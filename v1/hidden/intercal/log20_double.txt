@@ -1,0 +1,3 @@
+order 10 best 105
+doubled 940
+polished 940

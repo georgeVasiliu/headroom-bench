@@ -1,0 +1,17 @@
+area 1629 t 0.0 restart 1
+area 1701 t 0.0 restart 1
+area 1740 t 0.0 restart 1
+area 1769 t 0.0 restart 1
+area 1786 t 0.0 restart 1
+area 1810 t 0.0 restart 2
+area 1819 t 0.0 restart 2
+area 1846 t 0.1 restart 2
+area 1851 t 0.7 restart 15
+area 1855 t 0.7 restart 15
+area 1873 t 0.8 restart 16
+area 1925 t 0.8 restart 16
+area 1944 t 3.5 restart 73
+area 1954 t 5.0 restart 101
+area 1972 t 7.9 restart 162
+area 1987 t 16.7 restart 352
+best area 1987 restarts 5326

@@ -1,0 +1,10 @@
+Belief: cut-and-regrow w/ Warnsdorff reaches >200; falsified if plateau <190 in 25s
+Obs1: end-only regrow plateaus 193-195 (belief borderline false). Middle reroute -> 206 in <10s then frozen.
+Obs2 (structure): best path is almost all 3D staircase xyzxyz; pure staircase packing bound = 3/7 -> 216. nonpath mean path-nbrs 2.8; need ~4 for 252.
+Shared assumption on plateau: constant T, only -1 worsening accepted. Break: annealing schedule + middle moves that shorten by up to 3.
+Obs3 (surprise): anneal schedule + shortening moves, fresh start -> 207 again. Two different schedules hit the same wall => wall is not about temperature.
+Designed alternative: x-lines on (y,z) checkerboard w/ 1-cell bridges would give 223, but gap positions have holonomy +1/row over 4 cyclic rows (4 != 0 mod 7) -> costs 24 -> 199. Eliminated.
+Shared assumption now: energy = length only (equal-length reroutes are a blind random walk). Break: add compactness term lambda * #cells with zero path-neighbours.
+Obs4: compactness term (lam=0.15) -> 211 within 10s (wall broken, +4). Surprise: best came at T~0.65; after cooling stuck at 208 with F~2 (term saturated).
+=> next: keep T moderate; deepen compactness: weight cells by cnt (0,1,2 still usable; >=3 dead).
+Obs5: weighted compactness (1,.5,.25) fresh -> 213, still rising at end as T->0.45. Continue from it, T .48->.3

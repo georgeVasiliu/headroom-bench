@@ -1,0 +1,224 @@
+sumprod   baseline                     ok   SCORE 6995
+sumprod   empty                        ok   INVALID expected 100 non-empty lines, got 0
+sumprod   garbage                      ok   INVALID expected 100 non-empty lines, got 2
+sumprod   binary                       ok   INVALID non-ASCII content
+sumprod   huge                         ok   INVALID file too large
+sumprod   floats                       ok   INVALID line 1: bad integer token
+sumprod   negative                     ok   INVALID line 1: bad integer token
+sumprod noarg INVALID usage: verify.py <solution_file>
+intercal  baseline                     ok   SCORE 100
+intercal  empty                        ok   INVALID expected 20 non-empty lines, got 0
+intercal  garbage                      ok   INVALID expected 20 non-empty lines, got 2
+intercal  binary                       ok   INVALID non-ASCII content
+intercal  huge                         ok   INVALID file too large
+intercal  floats                       ok   INVALID line 1: bad integer token
+intercal  negative                     ok   INVALID line 1: bad integer token
+intercal noarg INVALID usage: verify.py <solution_file>
+snake     baseline                     ok   SCORE 8
+snake     empty                        ok   INVALID no vertices
+snake     garbage                      ok   INVALID line 1: expected 3 tokens
+snake     binary                       ok   INVALID non-ASCII content
+snake     huge                         ok   INVALID file too large
+snake     floats                       ok   INVALID line 2: bad integer token
+snake     negative                     ok   INVALID line 2: bad integer token
+snake noarg INVALID usage: verify.py <solution_file>
+tricover  baseline                     ok   SCORE 560
+tricover  empty                        ok   INVALID expected 31 non-empty lines, got 0
+tricover  garbage                      ok   INVALID expected 31 non-empty lines, got 2
+tricover  binary                       ok   INVALID non-ASCII content
+tricover  huge                         ok   INVALID file too large
+tricover  floats                       ok   INVALID expected 31 non-empty lines, got 1
+tricover  negative                     ok   INVALID line 1: bad token
+tricover noarg INVALID usage: verify.py <solution_file>
+acorr     baseline                     ok   SCORE 8498
+acorr     empty                        ok   INVALID expected 178 symbols, got 0
+acorr     garbage                      ok   INVALID expected 178 symbols, got 21
+acorr     binary                       ok   INVALID non-ASCII content
+acorr     huge                         ok   INVALID file too large
+acorr     floats                       ok   INVALID expected 178 symbols, got 3
+acorr     negative                     ok   INVALID expected 178 symbols, got 179
+acorr noarg INVALID usage: verify.py <solution_file>
+dvec      baseline                     ok   SCORE 32
+dvec      empty                        ok   INVALID expected 33 integers, got 0
+dvec      garbage                      ok   INVALID expected 33 integers, got 6
+dvec      binary                       ok   INVALID non-ASCII content
+dvec      huge                         ok   INVALID file too large
+dvec      floats                       ok   INVALID bad integer token
+dvec      negative                     ok   INVALID bad integer token
+dvec noarg INVALID usage: verify.py <solution_file>
+apdisc    baseline                     ok   SCORE 72
+apdisc    empty                        ok   INVALID expected 650 symbols, got 0
+apdisc    garbage                      ok   INVALID expected 650 symbols, got 21
+apdisc    binary                       ok   INVALID non-ASCII content
+apdisc    huge                         ok   INVALID file too large
+apdisc    floats                       ok   INVALID expected 650 symbols, got 3
+apdisc    negative                     ok   INVALID expected 650 symbols, got 651
+apdisc noarg INVALID usage: verify.py <solution_file>
+polypack  baseline                     ok   SCORE 1
+polypack  empty                        ok   INVALID no pieces
+polypack  garbage                      ok   INVALID line 1: expected 14 tokens
+polypack  binary                       ok   INVALID non-ASCII content
+polypack  huge                         ok   INVALID file too large
+polypack  floats                       ok   INVALID line 1: bad integer token
+polypack  negative                     ok   INVALID line 1: bad integer token
+polypack noarg INVALID usage: verify.py <solution_file>
+sumprod   99 lines                     ok   INVALID expected 100 non-empty lines, got 99
+sumprod   101 lines                    ok   INVALID expected 100 non-empty lines, got 101
+sumprod   duplicate                    ok   INVALID repeated value
+sumprod   zero                         ok   INVALID line 1: value out of range
+sumprod   too big                      ok   INVALID line 100: value out of range
+sumprod   max ok                       ok   SCORE 6834
+sumprod   two per line                 ok   INVALID expected 100 non-empty lines, got 99
+sumprod   leading zeros dup            ok   INVALID repeated value
+sumprod   unicode digits               ok   INVALID non-ASCII content
+sumprod   random recompute             ok   SCORE 1269
+sumprod   random recompute             ok   SCORE 1342
+sumprod   random recompute             ok   SCORE 1297
+intercal  19 rows                      ok   INVALID expected 20 non-empty lines, got 19
+intercal  col violation                ok   INVALID repeated symbol in column 1
+intercal  row violation                ok   INVALID line 4: repeated symbol in row
+intercal  symbol 20                    ok   INVALID line 4: symbol out of range
+intercal  short row                    ok   INVALID line 1: expected 20 tokens
+intercal  random recompute             ok   SCORE 109
+intercal  random recompute             ok   SCORE 120
+intercal  random recompute             ok   SCORE 143
+intercal  doubled order 10             ok   SCORE 940
+snake     full z cycle (chord)         ok   INVALID chord: entries 1 and 9 are adjacent in the graph
+snake     8 of 9                       ok   SCORE 8
+snake     repeat                       ok   INVALID vertex repeated (entries 1 and 3)
+snake     jump                         ok   INVALID entries 1 and 2 are not adjacent
+snake     diag step                    ok   INVALID entries 1 and 2 are not adjacent
+snake     out of range                 ok   INVALID line 1: coordinate out of range
+snake     out of range z               ok   INVALID line 1: coordinate out of range
+snake     wrap ok                      ok   SCORE 4
+snake     u-turn chord                 ok   INVALID chord: entries 1 and 4 are adjacent in the graph
+snake     single                       ok   SCORE 1
+snake     4 tokens                     ok   INVALID line 1: expected 3 tokens
+snake     random walk recompute        ok   INVALID vertex repeated (entries 3 and 5)
+snake     random walk recompute        ok   INVALID vertex repeated (entries 1 and 3)
+snake     random walk recompute        ok   INVALID vertex repeated (entries 3 and 5)
+snake     random walk recompute        ok   INVALID vertex repeated (entries 3 and 5)
+snake     random walk recompute        ok   SCORE 2
+snake     random walk recompute        ok   INVALID vertex repeated (entries 4 and 6)
+snake     random walk recompute        ok   INVALID vertex repeated (entries 8 and 10)
+snake     random walk recompute        ok   INVALID vertex repeated (entries 1 and 3)
+snake     random walk recompute        ok   INVALID chord: entries 5 and 8 are adjacent in the graph
+snake     random walk recompute        ok   INVALID vertex repeated (entries 1 and 3)
+snake     random walk recompute        ok   INVALID vertex repeated (entries 1 and 3)
+snake     random walk recompute        ok   SCORE 6
+snake     random walk recompute        ok   INVALID vertex repeated (entries 9 and 11)
+snake     random walk recompute        ok   SCORE 2
+snake     random walk recompute        ok   INVALID chord: entries 3 and 6 are adjacent in the graph
+snake     random walk recompute        ok   INVALID vertex repeated (entries 9 and 11)
+snake     random walk recompute        ok   INVALID vertex repeated (entries 5 and 7)
+snake     random walk recompute        ok   INVALID vertex repeated (entries 2 and 4)
+snake     random walk recompute        ok   INVALID vertex repeated (entries 2 and 4)
+snake     random walk recompute        ok   INVALID chord: entries 2 and 5 are adjacent in the graph
+snake     random walk recompute        ok   INVALID vertex repeated (entries 8 and 10)
+snake     random walk recompute        ok   SCORE 8
+snake     random walk recompute        ok   INVALID vertex repeated (entries 2 and 4)
+snake     random walk recompute        ok   INVALID vertex repeated (entries 4 and 6)
+snake     random walk recompute        ok   INVALID chord: entries 3 and 6 are adjacent in the graph
+snake     random walk recompute        ok   INVALID vertex repeated (entries 1 and 3)
+snake     random walk recompute        ok   INVALID vertex repeated (entries 1 and 3)
+snake     random walk recompute        ok   INVALID vertex repeated (entries 1 and 3)
+snake     random walk recompute        ok   INVALID vertex repeated (entries 3 and 5)
+snake     random walk recompute        ok   SCORE 2
+snake     random walk recompute        ok   SCORE 3
+snake     random walk recompute        ok   INVALID vertex repeated (entries 6 and 8)
+snake     random walk recompute        ok   SCORE 2
+snake     random walk recompute        ok   INVALID vertex repeated (entries 1 and 3)
+snake     random walk recompute        ok   INVALID chord: entries 2 and 5 are adjacent in the graph
+snake     random walk recompute        ok   INVALID vertex repeated (entries 1 and 3)
+snake     random walk recompute        ok   INVALID vertex repeated (entries 1 and 3)
+snake     random walk recompute        ok   INVALID vertex repeated (entries 1 and 3)
+snake     random walk recompute        ok   SCORE 2
+snake     random walk recompute        ok   INVALID vertex repeated (entries 2 and 4)
+tricover  30 rows                      ok   INVALID expected 31 non-empty lines, got 30
+tricover  32 rows                      ok   INVALID expected 31 non-empty lines, got 32
+tricover  15 cols                      ok   INVALID line 1: expected 16 tokens
+tricover  symbol 3                     ok   INVALID line 6: bad token
+tricover  token 01                     ok   INVALID line 1: bad token
+tricover  random recompute             ok   SCORE 10334
+tricover  random recompute             ok   SCORE 10540
+tricover  random recompute             ok   SCORE 10384
+acorr     177                          ok   INVALID expected 178 symbols, got 177
+acorr     179                          ok   INVALID expected 178 symbols, got 179
+acorr     bad char                     ok   INVALID bad symbol (only + and - are allowed)
+acorr     whitespace ok                ok   SCORE 8498
+acorr     multi-line ok                ok   SCORE 17834
+acorr     random recompute             ok   SCORE 1048236
+acorr     random recompute             ok   SCORE 1421444
+acorr     random recompute             ok   SCORE 1295021
+apdisc    649                          ok   INVALID expected 650 symbols, got 649
+apdisc    651                          ok   INVALID expected 650 symbols, got 651
+apdisc    bad char                     ok   INVALID bad symbol (only + and - are allowed)
+apdisc    digits                       ok   INVALID expected 650 symbols, got 975
+apdisc    whitespace ok                ok   SCORE 72
+apdisc    random recompute             ok   SCORE 2795
+apdisc    random recompute             ok   SCORE 8005
+dvec      32                           ok   INVALID expected 33 integers, got 32
+dvec      dup                          ok   INVALID repeated value (not a permutation)
+dvec      34 value                     ok   INVALID value out of range
+dvec      random recompute             ok   SCORE 415
+dvec      random recompute             ok   SCORE 434
+dvec      random recompute             ok   SCORE 429
+polypack  orientation 00               ok   SCORE 1
+polypack  orientation 01               ok   SCORE 1
+polypack  orientation 10               ok   SCORE 1
+polypack  orientation 11               ok   SCORE 1
+polypack  orientation 20               ok   SCORE 1
+polypack  orientation 21               ok   SCORE 1
+polypack  orientation 30               ok   SCORE 1
+polypack  orientation 31               ok   SCORE 1
+polypack  wrong shape (I7)             ok   INVALID line 1: cells do not form a copy of the piece
+polypack  wrong shape (near)           ok   INVALID line 1: cells do not form a copy of the piece
+polypack  6 cells                      ok   INVALID line 1: expected 14 tokens
+polypack  repeated cell                ok   INVALID line 1: repeated cell within a piece
+polypack  outside                      ok   INVALID line 1: cell outside the board
+polypack  flush corner                 ok   SCORE 1
+polypack  overlap                      ok   INVALID line 2: cell (2,1) already covered by an earlier piece
+polypack  two disjoint                 ok   SCORE 2
+polypack  shuffled cell order          ok   SCORE 1
+polypack  disconnected same bbox       ok   INVALID line 1: cells do not form a copy of the piece
+polypack  random recompute             ok   SCORE 4
+polypack  random recompute             ok   SCORE 2
+polypack  random recompute             ok   SCORE 1
+polypack  random recompute             ok   SCORE 1
+polypack  random recompute             ok   SCORE 1
+polypack  random recompute             ok   SCORE 1
+polypack  random recompute             ok   SCORE 2
+polypack  random recompute             ok   INVALID line 2: cell (7,7) already covered by an earlier piece
+polypack  random recompute             ok   SCORE 3
+polypack  random recompute             ok   SCORE 3
+polypack  random recompute             ok   SCORE 3
+polypack  random recompute             ok   SCORE 1
+polypack  random recompute             ok   SCORE 2
+polypack  random recompute             ok   INVALID line 2: cell (12,7) already covered by an earlier piece
+polypack  random recompute             ok   SCORE 3
+polypack  random recompute             ok   SCORE 3
+polypack  random recompute             ok   SCORE 4
+polypack  random recompute             ok   INVALID line 2: cell (4,9) already covered by an earlier piece
+polypack  random recompute             ok   INVALID line 2: cell (9,13) already covered by an earlier piece
+polypack  random recompute             ok   INVALID line 4: cell (11,10) already covered by an earlier piece
+polypack  random recompute             ok   SCORE 1
+polypack  random recompute             ok   SCORE 2
+polypack  random recompute             ok   SCORE 2
+polypack  random recompute             ok   SCORE 3
+polypack  random recompute             ok   SCORE 1
+polypack  random recompute             ok   SCORE 2
+polypack  random recompute             ok   SCORE 1
+polypack  random recompute             ok   SCORE 1
+polypack  random recompute             ok   SCORE 4
+polypack  random recompute             ok   INVALID line 2: cell (6,11) already covered by an earlier piece
+polypack  random recompute             ok   INVALID line 3: cell (8,9) already covered by an earlier piece
+polypack  random recompute             ok   INVALID line 2: cell (11,4) already covered by an earlier piece
+polypack  random recompute             ok   SCORE 3
+polypack  random recompute             ok   SCORE 2
+polypack  random recompute             ok   INVALID line 3: cell (2,4) already covered by an earlier piece
+polypack  random recompute             ok   SCORE 3
+polypack  random recompute             ok   SCORE 2
+polypack  random recompute             ok   SCORE 2
+polypack  random recompute             ok   SCORE 3
+polypack  random recompute             ok   SCORE 4
+FAILS 0

@@ -1,0 +1,14 @@
+You are solving one open mathematical construction problem. Your working directory is /tmp/claude-0/-home-claude/bb672557-fb64-58ac-b3c8-b7ea8badf962/scratchpad/bench/runs/dry/w017 .
+
+Read /tmp/claude-0/-home-claude/bb672557-fb64-58ac-b3c8-b7ea8badf962/scratchpad/bench/runs/dry/w017/problem.md . Your goal is the highest verified score you can reach within the compute budget.
+
+Rules (strict; runs that break them are discarded):
+- /tmp/claude-0/-home-claude/bb672557-fb64-58ac-b3c8-b7ea8badf962/scratchpad/bench/runs/dry/w017/solution.txt already holds a valid weak solution. Overwrite it whenever you have a better valid one. Only the final content of solution.txt counts.
+- Scoring is free and unlimited: `python3 /tmp/claude-0/-home-claude/bb672557-fb64-58ac-b3c8-b7ea8badf962/scratchpad/bench/runs/dry/w017/verify.py /tmp/claude-0/-home-claude/bb672557-fb64-58ac-b3c8-b7ea8badf962/scratchpad/bench/runs/dry/w017/solution.txt` (or any candidate file).
+- ALL other computation must go through the budgeted runner: `python3 /tmp/claude-0/-home-claude/bb672557-fb64-58ac-b3c8-b7ea8badf962/scratchpad/bench/harness/run.py /tmp/claude-0/-home-claude/bb672557-fb64-58ac-b3c8-b7ea8badf962/scratchpad/bench/runs/dry/w017 <script.py> [args]`. Write scripts into the working directory with the Write tool. The runner allows 240 CPU-seconds in total across all your runs, prints what remains after each run, kills a script at the limit, and then refuses further runs. Do not run python or any other compute in any other way (no `python3 -c`, no heredoc scripts, no background jobs). Have scripts save improved solutions to disk as they go, since a killed script loses its memory.
+- No web access. Do not read or write anything outside the working directory, and do not edit verify.py, problem.md or the runner's ledger.
+- At most about 40 tool calls in total. Stop when the compute budget is spent or you judge further gain unlikely.
+
+Method: before anything else, read /tmp/claude-0/-home-claude/bb672557-fb64-58ac-b3c8-b7ea8badf962/scratchpad/bench/runs/dry/w017/method.md and work according to it throughout.
+
+Final reply: the verified score of solution.txt on the first line, then at most 5 lines on what you did and what mattered most.

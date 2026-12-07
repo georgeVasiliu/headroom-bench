@@ -1,0 +1,5 @@
+skew177 E 2744 F 5.7086 t 0.1 run 1
+skew177 E 2544 F 6.1574 t 0.4 run 2
+skew177 E 2432 F 6.4410 t 1.8 run 8
+skew177 E 2328 F 6.7287 t 17.7 run 93
+[cpu this run: 78.3 s (stopped from outside); used 176.9 of 240; remaining 63.1 s]
