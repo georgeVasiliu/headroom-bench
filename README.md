@@ -30,9 +30,18 @@ No output means every recorded score was reproduced from the saved solutions. CI
 - `phase1/` (Phase 1 packets)
 - 31 compiled binaries left in run folders, listed in `v1/OMITTED_BINARIES.txt`
 
-## Plan for v2
+## v2 progress
 
-1. A task pool screened for headroom: keep only tasks where plain runs split.
-2. An enforced sandbox: no network, clean context, CPU and token budgets both capped.
-3. A power analysis from plain-arm variance, then a pre-registration with a sequential stopping rule.
-4. The one-sentence nudge as a primary comparison arm.
+| Step | State |
+|---|---|
+| Enforced sandbox with a CPU budget and tamper-proof scoring | built and tested, see [`docs/sandbox.md`](docs/sandbox.md) |
+| Agent loop with a token budget and a clean context | not started |
+| Task pool screened for headroom | not started |
+| Power analysis and pre-registration with a sequential stopping rule | not started |
+| Confirmatory runs, with the one-sentence nudge as a primary arm | not started |
+
+The harness is in `headroom/` (Python standard library only). Its tests need root on Linux:
+
+```
+sudo env "PATH=$PATH" python3 -m pytest
+```
