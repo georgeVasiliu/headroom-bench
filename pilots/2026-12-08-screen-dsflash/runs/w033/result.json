@@ -1,0 +1,23 @@
+{
+ "status": "tokens",
+ "valid": true,
+ "score": "81",
+ "verifier": "SCORE 81",
+ "turns": 13,
+ "tokens_used": 99990,
+ "token_budget": 100000,
+ "completion_tokens": 97485,
+ "fresh_prompt_tokens": 2505,
+ "billed_prompt_tokens": 342307,
+ "billed_tokens": 439792,
+ "billed_cap": null,
+ "cpu_used_s": 240.002684077,
+ "cpu_budget_s": 240.0,
+ "served_models": [
+  "deepseek/deepseek-v4.1-flash-1017"
+ ],
+ "served_providers": [
+  "Doubleword",
+  "River"
+ ]
+}

@@ -1,0 +1,36 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ----; cat /work/verify.py; echo ----; cat /work/solution.txt", "t": 1796732896.4617531}
+{"ev": "end", "id": 0, "cpu_s": 0.017614617, "rc": 0, "killed": null, "wall_s": 0.084, "t": 1796732896.5466247}
+{"ev": "begin", "id": 1, "limit_s": 239.982385383, "what": "cd /work && cat > ev.py << 'EOF'\ndef score(A):\n    n=len(A)\n    s=set(); p=set()\n    for i in range(n):\n        ai=A[i]\n        for j in range(i,n):\n            s.add(ai+A[j]); p.add(ai*A[j])\n    retu", "t": 1796732953.688996}
+{"ev": "end", "id": 1, "cpu_s": 0.018677069, "rc": 0, "killed": null, "wall_s": 0.074, "t": 1796732953.7635448}
+{"ev": "begin", "id": 2, "limit_s": 239.963708314, "what": "cd /work && cat > fam.py << 'EOF'\nfrom ev import score\nbest=[]\nfor b in [2,3,4,5,6,10]:\n    for k in range(0,6):\n        for L in range(1,101):\n            A=sorted({b**i*j for i in range(k+1) for j i", "t": 1796732955.478633}
+{"ev": "end", "id": 2, "cpu_s": 0.077751275, "rc": 0, "killed": null, "wall_s": 0.121, "t": 1796732955.600083}
+{"ev": "begin", "id": 3, "limit_s": 239.885957039, "what": "cd /work && python3 -c \"\nA=sorted({2**i*j for i in range(4) for j in range(1,41)})\nprint(len(A), A[:5], A[-5:])\n\"", "t": 1796732959.2983134}
+{"ev": "end", "id": 3, "cpu_s": 0.01714134, "rc": 0, "killed": null, "wall_s": 0.047, "t": 1796732959.3460972}
+{"ev": "begin", "id": 4, "limit_s": 239.868815699, "what": "cd /work && python3 -c \"\nA=sorted({2**i*j for i in range(4) for j in range(1,41)})\nprint(len(A))\nprint(A)\n\"", "t": 1796732962.678768}
+{"ev": "end", "id": 4, "cpu_s": 0.020520392, "rc": 0, "killed": null, "wall_s": 0.063, "t": 1796732962.7429433}
+{"ev": "begin", "id": 5, "limit_s": 239.848295307, "what": "cd /work && python3 -c \"\nimport numpy; print(numpy.__version__)\n\" 2>&1 | head -3; python3 -c \"import sys; print(sys.version)\"", "t": 1796732974.7190685}
+{"ev": "end", "id": 5, "cpu_s": 0.090060916, "rc": 0, "killed": null, "wall_s": 0.124, "t": 1796732974.8433099}
+{"ev": "begin", "id": 6, "limit_s": 239.758234391, "what": "cd /work && cat > fast.py << 'EOF'\nimport numpy as np\ndef score(A):\n    A=np.asarray(A,dtype=np.int64)\n    s=np.unique(A[:,None]+A[None,:]).size\n    p=np.unique(A[:,None]*A[None,:]).size\n    return in", "t": 1796732977.0253487}
+{"ev": "end", "id": 6, "cpu_s": 193.433134268, "rc": 124, "killed": null, "wall_s": 200.047, "t": 1796733177.073387}
+{"ev": "begin", "id": 7, "limit_s": 46.325100123, "what": "cd /work && cat > scan2.py << 'EOF'\nfrom fast import score\nimport json\nres=[]\ndef cnt(J,M):\n    c=0\n    for j in range(1,min(J,M)+1,2):\n        c+=M//j .bit_length()  # floor(log2(M//j))+1\n    return ", "t": 1796733183.5142689}
+{"ev": "end", "id": 7, "cpu_s": 0.007669134, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1796733183.5763378}
+{"ev": "begin", "id": 8, "limit_s": 46.317430989, "what": "cd /work && cat > scan2.py << 'EOF'\nfrom fast import score\nimport json\nres=[]\ndef cnt(J,M):\n    c=0\n    for j in range(1,min(J,M)+1,2):\n        c+=(M//j).bit_length()\n    return c\nfor J in range(1,400", "t": 1796733186.1247296}
+{"ev": "end", "id": 8, "cpu_s": 0.381224562, "rc": 0, "killed": null, "wall_s": 0.432, "t": 1796733186.557261}
+{"ev": "begin", "id": 9, "limit_s": 45.936206427, "what": "cd /work && python3 -c \"\nA=sorted(n for n in range(1,321) if (n//(n&-n))<=40)\nassert len(A)==100\nopen('solution.txt','w').write('\\n'.join(map(str,A))+'\\n')\n\" && python3 verify.py solution.txt", "t": 1796733204.241524}
+{"ev": "end", "id": 9, "cpu_s": 0.036304636, "rc": 0, "killed": null, "wall_s": 0.08, "t": 1796733204.3226075}
+{"ev": "begin", "id": 10, "limit_s": 45.89990179099999, "what": "cd /work && cat > sa.py << 'EOF'\nimport numpy as np, random, json, sys\ndef sc(A):\n    A=np.asarray(A,dtype=np.int64)\n    return int(np.unique(A[:,None]+A[None,:]).size+np.unique(A[:,None]*A[None,:]).s", "t": 1796733210.3123245}
+{"ev": "end", "id": 10, "cpu_s": 17.931664758, "rc": 0, "killed": null, "wall_s": 18.136, "t": 1796733228.44926}
+{"ev": "begin", "id": 11, "limit_s": 27.96823703299998, "what": "cd /work && cat > scan3.py << 'EOF'\nimport numpy as np, json\ndef sc(A):\n    A=np.asarray(A,dtype=np.int64)\n    return int(np.unique(A[:,None]+A[None,:]).size), int(np.unique(A[:,None]*A[None,:]).size)", "t": 1796733248.3965328}
+{"ev": "end", "id": 11, "cpu_s": 0.259034508, "rc": 0, "killed": null, "wall_s": 0.305, "t": 1796733248.7024553}
+{"ev": "begin", "id": 12, "limit_s": 27.709202524999966, "what": "cd /work && cat > scan4.py << 'EOF'\nimport numpy as np, json, itertools\ndef sc(A):\n    A=np.asarray(A,dtype=np.int64)\n    return int(np.unique(A[:,None]+A[None,:]).size), int(np.unique(A[:,None]*A[Non", "t": 1796733254.1431298}
+{"ev": "end", "id": 12, "cpu_s": 1.069508695, "rc": 0, "killed": null, "wall_s": 1.116, "t": 1796733255.2594101}
+{"ev": "begin", "id": 13, "limit_s": 26.63969382999997, "what": "cd /work && cat > build5.py << 'EOF'\nimport sys\ndef build(L,primes,cap):\n    A=[]\n    for m in range(1,min(L,cap)+1):\n        if any(m%q==0 for q in primes): continue\n        stack=[m]\n        while s", "t": 1796733257.8343792}
+{"ev": "end", "id": 13, "cpu_s": 0.038641008, "rc": 0, "killed": null, "wall_s": 0.073, "t": 1796733257.9080071}
+{"ev": "begin", "id": 14, "limit_s": 26.601052821999957, "what": "cd /work && cat > scan5.py << 'EOF'\nimport numpy as np, json, itertools\ndef sc(A):\n    A=np.asarray(A,dtype=np.int64)\n    return int(np.unique(A[:,None]+A[None,:]).size), int(np.unique(A[:,None]*A[Non", "t": 1796733260.3306906}
+{"ev": "end", "id": 14, "cpu_s": 3.158556036, "rc": 0, "killed": null, "wall_s": 3.241, "t": 1796733263.5723326}
+{"ev": "begin", "id": 15, "limit_s": 23.442496785999964, "what": "cd /work && cat > sa2.py << 'EOF'\nimport numpy as np, random, time\ndef sc(A):\n    A=np.asarray(A,dtype=np.int64)\n    return int(np.unique(A[:,None]+A[None,:]).size+np.unique(A[:,None]*A[None,:]).size)", "t": 1796733272.3125222}
+{"ev": "end", "id": 15, "cpu_s": 14.053295235, "rc": 0, "killed": null, "wall_s": 14.139, "t": 1796733286.451953}
+{"ev": "begin", "id": 16, "limit_s": 9.389201550999957, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && sed -i 's/^start=build(12,(2,3,5,7),6000)\\[:100\\]$/start=[int(x) for x in open(\"best.txt\")]/; s/time.time()-t0<14/time.time()-", "t": 1796733290.7852228}
+{"ev": "end", "id": 16, "cpu_s": 5.143408912, "rc": 0, "killed": null, "wall_s": 5.202, "t": 1796733295.9878223}
+{"ev": "begin", "id": 17, "limit_s": 4.245792638999944, "what": "cd /work && sed -i 's/time.time()-t0<5.0/time.time()-t0<2.6/; s/random.seed(21)/random.seed(99)/' sa2.py && timeout 6 python3 sa2.py; cp best.txt solution.txt; python3 verify.py solution.txt", "t": 1796733297.7652307}
+{"ev": "end", "id": 17, "cpu_s": 2.692487577, "rc": 0, "killed": null, "wall_s": 2.765, "t": 1796733300.5313144}

@@ -1,0 +1,18 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ----; cat /work/verify.py; echo ----; cat /work/solution.txt", "t": 1796732305.7565868}
+{"ev": "end", "id": 0, "cpu_s": 0.009556337, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1796732305.8103168}
+{"ev": "begin", "id": 1, "limit_s": 239.990443663, "what": "cd /work && python3 -c \"import scipy; print(scipy.__version__)\"; python3 -c \"import numpy; print(numpy.__version__)\"; ls", "t": 1796732307.3559632}
+{"ev": "end", "id": 1, "cpu_s": 0.190425135, "rc": 0, "killed": null, "wall_s": 0.274, "t": 1796732307.6307597}
+{"ev": "begin", "id": 2, "limit_s": 239.800018528, "what": "cd /work && timeout 100 python3 solver.py && python3 verify.py best.txt", "t": 1796732328.4036791}
+{"ev": "end", "id": 2, "cpu_s": 0.735239209, "rc": 1, "killed": null, "wall_s": 2.513, "t": 1796732330.917544}
+{"ev": "begin", "id": 3, "limit_s": 239.064779319, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('solver.py').read()\ns=s.replace(\"\"\"    pts=[]\n    for iy in range(4):\n        for ix in range(8):\n            pts.append((0.125+0.25*ix,0.125+0.25*iy))\"\"", "t": 1796732332.7892187}
+{"ev": "end", "id": 3, "cpu_s": 0.933152167, "rc": 0, "killed": null, "wall_s": 1.223, "t": 1796732334.013237}
+{"ev": "begin", "id": 4, "limit_s": 238.131627152, "what": "cd /work && cp best.txt seed0.txt && timeout 60 python3 multistart.py best.txt 50 1; python3 verify.py best.txt", "t": 1796732341.6646805}
+{"ev": "end", "id": 4, "cpu_s": 51.134543008, "rc": 0, "killed": null, "wall_s": 51.359, "t": 1796732393.0251644}
+{"ev": "begin", "id": 5, "limit_s": 186.99708414399998, "what": "cd /work && timeout 75 python3 multistart.py best.txt 65 2; python3 verify.py best.txt", "t": 1796732399.2514474}
+{"ev": "end", "id": 5, "cpu_s": 65.818418808, "rc": 0, "killed": null, "wall_s": 66.279, "t": 1796732465.5313628}
+{"ev": "begin", "id": 6, "limit_s": 121.178665336, "what": "cd /work && python3 -c \"\nimport numpy as np\nC=np.loadtxt('best.txt')\nC=C[np.argsort(-C[:,2])]\nfor x,y,r in C: print('%.6f %.6f %.6f'%(x,y,r))\nprint('sum',C[:,2].sum())\nprint('area frac',(C[:,2]**2).su", "t": 1796732468.6651866}
+{"ev": "end", "id": 6, "cpu_s": 0.104493338, "rc": 0, "killed": null, "wall_s": 0.151, "t": 1796732468.817089}
+{"ev": "begin", "id": 7, "limit_s": 121.074171998, "what": "cd /work && python3 - <<'EOF'\ns=open('multistart.py').read()\ns=s.replace(\"\"\"        r,mc2=solve(z0,maxiter=400)\n        v=-r.fun\"\"\",\"\"\"        r,mc2=solve(z0,maxiter=400)\n        if mc2>-1e-11:\n      ", "t": 1796732476.311888}
+{"ev": "end", "id": 7, "cpu_s": 100.18616549, "rc": 0, "killed": null, "wall_s": 100.874, "t": 1796732577.1867068}
+{"ev": "begin", "id": 8, "limit_s": 20.88800650799999, "what": "cd /work && timeout 16 python3 multistart.py best.txt 13 11; python3 -c \"\nimport numpy as np\nfrom solver import solve, write_sol\nz=np.loadtxt('best.txt').reshape(-1)\nr,mc=solve(z,400)\nprint(-r.fun, mc", "t": 1796732580.6456094}
+{"ev": "end", "id": 8, "cpu_s": 14.735290514, "rc": 0, "killed": null, "wall_s": 14.828, "t": 1796732595.4738913}

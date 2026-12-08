@@ -1,0 +1,14 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1796732601.20256}
+{"ev": "end", "id": 0, "cpu_s": 0.008435545, "rc": 0, "killed": null, "wall_s": 0.048, "t": 1796732601.251359}
+{"ev": "begin", "id": 1, "limit_s": 239.991564455, "what": "mkdir -p /work && cat > /work/ev.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 20\nstatic int L[N][N];\nint count(){\n  int tot=0;\n  for(int r1=0;r1<N;r1++)for(int r2=r1+", "t": 1796732780.584776}
+{"ev": "end", "id": 1, "cpu_s": 0.077381935, "rc": 0, "killed": null, "wall_s": 0.132, "t": 1796732780.7169948}
+{"ev": "begin", "id": 2, "limit_s": 239.91418252, "what": "cat > /work/sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 20\nstatic int L[N][N], T[N][N], BEST[N][N];\nstatic int bestcount=-1;\ni", "t": 1796732883.602001}
+{"ev": "end", "id": 2, "cpu_s": 20.74037572, "rc": 0, "killed": null, "wall_s": 9.188, "t": 1796732892.7906473}
+{"ev": "begin", "id": 3, "limit_s": 219.1738068, "what": "cd /work && cp best_1.txt solution.txt && python3 verify.py solution.txt && cat solution.txt | head -3 && python3 - <<'EOF'\nL=[list(map(int,l.split())) for l in open('/work/best_1.txt')]\nn=20\n# per ro", "t": 1796732899.0239446}
+{"ev": "end", "id": 3, "cpu_s": 0.043514843, "rc": 0, "killed": null, "wall_s": 0.087, "t": 1796732899.1116343}
+{"ev": "begin", "id": 4, "limit_s": 219.130291957, "what": "cd /work && python3 - <<'EOF'\nL=[list(map(int,l.split())) for l in open('/work/best_1.txt')]\nn=20\nG=[[0]*n for _ in range(n)]\nfor r1 in range(n):\n    for r2 in range(r1+1,n):\n        m=0\n        for c", "t": 1796732902.6613805}
+{"ev": "end", "id": 4, "cpu_s": 0.024275513, "rc": 0, "killed": null, "wall_s": 0.063, "t": 1796732902.725151}
+{"ev": "begin", "id": 5, "limit_s": 219.106016444, "what": "cat > /work/sa2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define N 20\nstatic int L[N][N], BEST[N][N];\nstatic int bestcount=-1;\nstatic int cnt(int M[N][N])", "t": 1796732977.136808}
+{"ev": "end", "id": 5, "cpu_s": 0.006644448, "rc": 0, "killed": null, "wall_s": 0.042, "t": 1796732977.1796255}
+{"ev": "begin", "id": 6, "limit_s": 219.099371996, "what": "cat > /work/sa3.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 20\nstatic int L[N][N],BEST[N][N],SAVE[N][N];\nstatic int bestcount=-1;", "t": 1796732984.2170389}
+{"ev": "end", "id": 6, "cpu_s": 219.112422777, "rc": -9, "killed": "cpu", "wall_s": 86.263, "t": 1796733070.4806063}

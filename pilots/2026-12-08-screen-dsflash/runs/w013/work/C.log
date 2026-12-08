@@ -1,0 +1,16 @@
+start m=192 V=0
+best 192 (V=0)
+best 193 (V=0)
+best 194 (V=0)
+best 195 (V=0)
+best 196 (V=0)
+best 197 (V=0)
+best 198 (V=0)
+best 199 (V=0)
+best 200 (V=0)
+best 201 (V=0)
+best 202 (V=0)
+best 203 (V=0)
+best 204 (V=0)
+best 205 (V=0)
+iters=219529582 acc=1071610 best=205 V=0 trueV=0 m=194

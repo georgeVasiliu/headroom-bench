@@ -1,0 +1,28 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1796733867.074931}
+{"ev": "end", "id": 0, "cpu_s": 0.012712127, "rc": 0, "killed": null, "wall_s": 0.048, "t": 1796733867.1243663}
+{"ev": "begin", "id": 1, "limit_s": 239.987287873, "what": "mkdir -p /work/s && cd /work/s && cat > count.py <<'EOF'\nN=23\ntrips=set()\ndeg=[0]*(N*N)\nfor x in range(N):\n  for y in range(N):\n    R=(x,y)\n    for u in range(N):\n      for v in range(N):\n        if (", "t": 1796733893.632475}
+{"ev": "end", "id": 1, "cpu_s": 0.09563312, "rc": 0, "killed": null, "wall_s": 0.152, "t": 1796733893.7853708}
+{"ev": "begin", "id": 2, "limit_s": 239.891654753, "what": "mkdir -p /work/s && cd /work/s && cat > gen.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 23\n#define NV (N*N)\nstatic int cmp3(const void*a,const void*b){const int*x=a,", "t": 1796733905.219069}
+{"ev": "end", "id": 2, "cpu_s": 0.083980551, "rc": 0, "killed": null, "wall_s": 0.141, "t": 1796733905.360814}
+{"ev": "begin", "id": 3, "limit_s": 239.807674202, "what": "cd /work/s && cat > sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define NV 529\nstatic int NT;\nstatic int (*tri)[3];\nstatic int *incv; st", "t": 1796733913.7396832}
+{"ev": "end", "id": 3, "cpu_s": 0.030833235, "rc": 1, "killed": null, "wall_s": 0.077, "t": 1796733913.8173966}
+{"ev": "begin", "id": 4, "limit_s": 239.776840967, "what": "cd /work/s && sed -i '/long saved=savez;/d' sa.c && gcc -O3 -o sa sa.c -lm && time ./sa 1.5 0.05 3000000 2.5 12345 2>&1 | tail -5", "t": 1796733915.1445384}
+{"ev": "end", "id": 4, "cpu_s": 1.720708471, "rc": 0, "killed": null, "wall_s": 1.781, "t": 1796733916.934114}
+{"ev": "begin", "id": 5, "limit_s": 238.056132496, "what": "cd /work/s && for lam in 3 5 10; do echo \"lam=$lam\"; ./sa 2.0 0.05 20000000 $lam 999 2>&1 | tail -1; done", "t": 1796733923.8130598}
+{"ev": "end", "id": 5, "cpu_s": 30.246594576, "rc": 0, "killed": null, "wall_s": 30.598, "t": 1796733954.4118123}
+{"ev": "begin", "id": 6, "limit_s": 207.80953792, "what": "cd /work/s && cat > ils.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define NV 529\nstatic int NT;\nstatic int (*tri)[3];\nstatic int *incv; static int incstart", "t": 1796733975.2890282}
+{"ev": "end", "id": 6, "cpu_s": 83.159849604, "rc": 0, "killed": null, "wall_s": 83.996, "t": 1796734059.2857385}
+{"ev": "begin", "id": 7, "limit_s": 124.649688316, "what": "cd /work/s && cat > 1d.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\n#define L 23\nstatic int cur[L]; static int n; static int bestn=0; static int best[L];\nstatic int has[L];\n// check adding positio", "t": 1796734095.5943933}
+{"ev": "end", "id": 7, "cpu_s": 0.060080555, "rc": 0, "killed": null, "wall_s": 0.111, "t": 1796734095.7063768}
+{"ev": "begin", "id": 8, "limit_s": 124.589607761, "what": "cd /work/s && cat > 1d.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\n#define L 23\nstatic int cur[L]; static int bestn=0; static int best[L]; static int has[L];\nstatic int ok(int j){\n  has[j]=1;\n  /", "t": 1796734147.61486}
+{"ev": "end", "id": 8, "cpu_s": 0.060747512, "rc": 0, "killed": null, "wall_s": 0.087, "t": 1796734147.703021}
+{"ev": "begin", "id": 9, "limit_s": 124.52886024899999, "what": "cd /work/s && python3 -c \"\nA=[0,1,2,4,7,8,9,18,19,20,22]\nwith open('/work/solution.txt','w') as f:\n    for x in A:\n        for y in A:\n            f.write('%d %d\\n'%(x,y))\nprint(len(A)**2)\n\" && cp /wo", "t": 1796734150.7677736}
+{"ev": "end", "id": 9, "cpu_s": 0.035746118, "rc": 0, "killed": null, "wall_s": 0.076, "t": 1796734150.8449016}
+{"ev": "begin", "id": 10, "limit_s": 124.49311413099998, "what": "cd /work/s && cat > 1d.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\n#define L 23\nstatic int cur[L]; static int bestn=0; static int best[L]; static int has[L]; static long nodes=0;\nstatic int ok(in", "t": 1796734163.2639055}
+{"ev": "end", "id": 10, "cpu_s": 0.064973601, "rc": 0, "killed": null, "wall_s": 0.11, "t": 1796734163.3751774}
+{"ev": "begin", "id": 11, "limit_s": 124.42814052999998, "what": "cd /work/s && python3 /work/verify.py best.txt; ./1d | head -2; cat > 1d2.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\nstatic int L; static int cur[64]; static int bestn=0; static int best[64]; st", "t": 1796734188.023161}
+{"ev": "end", "id": 11, "cpu_s": 1.062299908, "rc": 0, "killed": null, "wall_s": 1.12, "t": 1796734189.1443226}
+{"ev": "begin", "id": 12, "limit_s": 123.36584062199998, "what": "cd /work/s && cat > func.py <<'EOF'\ndef ok1d(A):\n    A=set(A); L=max(A)+1\n    for a in A:\n        for k in range(1,L):\n            for pat in ((a+k,a+3*k),(a+2*k,a+3*k)):\n                if all(x in A", "t": 1796734199.7567232}
+{"ev": "end", "id": 12, "cpu_s": 0.020590732, "rc": 0, "killed": null, "wall_s": 0.072, "t": 1796734199.8298686}
+{"ev": "begin", "id": 13, "limit_s": 123.34524988999998, "what": "cd /work/s && cat > sa2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define NV 529\nstatic int NT; static int (*tri)[3];\nstatic int *incv; static int incstart", "t": 1796734213.5580425}
+{"ev": "end", "id": 13, "cpu_s": 123.352449632, "rc": -9, "killed": "cpu", "wall_s": 124.79, "t": 1796734338.3488417}

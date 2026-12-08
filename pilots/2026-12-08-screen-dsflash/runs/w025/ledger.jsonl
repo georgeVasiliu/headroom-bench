@@ -1,0 +1,30 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo ==== && cat verify.py && echo ==== && cat solution.txt", "t": 1796733185.8806865}
+{"ev": "end", "id": 0, "cpu_s": 0.009646295, "rc": 0, "killed": null, "wall_s": 0.045, "t": 1796733185.9263542}
+{"ev": "begin", "id": 1, "limit_s": 239.990353705, "what": "cd /work && python3 -c \"import scipy, numpy; print(scipy.__version__, numpy.__version__)\"; nproc; python3 -c \"import sys; print(sys.version)\"", "t": 1796733189.123671}
+{"ev": "end", "id": 1, "cpu_s": 0.12158449, "rc": 0, "killed": null, "wall_s": 0.158, "t": 1796733189.2824857}
+{"ev": "begin", "id": 2, "limit_s": 239.868769215, "what": "cd /work && timeout 100 python3 opt.py 30 1", "t": 1796733223.4266346}
+{"ev": "end", "id": 2, "cpu_s": 3.465332221, "rc": 1, "killed": null, "wall_s": 3.531, "t": 1796733226.958604}
+{"ev": "begin", "id": 3, "limit_s": 236.403436994, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('opt.py').read()\ns=s.replace(\"\"\"    for j in range(4):\n        for i in range(8):\n            pts.append((0.125 + 0.25 * i, 0.125 + 0.25 * j))\"\"\",\"\"\"    ", "t": 1796733228.916024}
+{"ev": "end", "id": 3, "cpu_s": 91.41506508, "rc": 0, "killed": null, "wall_s": 92.203, "t": 1796733321.1200075}
+{"ev": "begin", "id": 4, "limit_s": 144.988371914, "what": "cd /work && timeout 120 python3 - <<'EOF'\nimport time, numpy as np\nimport opt\nrng=np.random.default_rng(5)\nfor k,fn in enumerate([lambda: opt.init_grid(rng,0.06), lambda: opt.init_random(rng,0.06), la", "t": 1796733332.6227708}
+{"ev": "end", "id": 4, "cpu_s": 3.779658098, "rc": 0, "killed": null, "wall_s": 3.814, "t": 1796733336.4379225}
+{"ev": "begin", "id": 5, "limit_s": 141.208713816, "what": "cd /work && cat best.txt && timeout 100 python3 - <<'EOF'\nimport numpy as np, scipy.optimize as so, time\nN=28; W=2.0; H=1.6\nIU,JU=np.triu_indices(N,1)\ndef cons(z):\n    xs=z[0::3];ys=z[1::3];rs=z[2::3]", "t": 1796733343.7087321}
+{"ev": "end", "id": 5, "cpu_s": 1.409063791, "rc": 0, "killed": null, "wall_s": 1.453, "t": 1796733345.1624403}
+{"ev": "begin", "id": 6, "limit_s": 139.799650025, "what": "cd /work && timeout 150 python3 - <<'EOF'\nimport numpy as np, scipy.optimize as so, time, sys\nsys.path.insert(0,'/work')\nimport opt\nN=28; W=2.0; H=1.6\nIU,JU=np.triu_indices(N,1)\ndef cons(z):\n    xs=z[", "t": 1796733352.897041}
+{"ev": "end", "id": 6, "cpu_s": 0.677073684, "rc": 1, "killed": null, "wall_s": 0.716, "t": 1796733353.6140964}
+{"ev": "begin", "id": 7, "limit_s": 139.122576341, "what": "cd /work && timeout 60 python3 - <<'EOF'\nimport numpy as np\nN=28; IU,JU=np.triu_indices(N,1)\ndef cons(z):\n    xs=z[0::3];ys=z[1::3];rs=z[2::3]\n    dxc=np.maximum(1-xs,0);dyc=np.maximum(1-ys,0)\n    dxx", "t": 1796733357.715754}
+{"ev": "end", "id": 7, "cpu_s": 0.144660264, "rc": 0, "killed": null, "wall_s": 0.181, "t": 1796733357.8977463}
+{"ev": "begin", "id": 8, "limit_s": 138.977916077, "what": "cd /work && cat > polish.py <<'EOF'\nimport numpy as np, scipy.optimize as so, time, sys\nsys.path.insert(0,'/work')\nimport opt\nN=28; W=2.0; H=1.6\nIU,JU=np.triu_indices(N,1)\ndef cons(z):\n    xs=z[0::3];", "t": 1796733363.5533106}
+{"ev": "end", "id": 8, "cpu_s": 1.588760001, "rc": 0, "killed": null, "wall_s": 1.644, "t": 1796733365.1987858}
+{"ev": "begin", "id": 9, "limit_s": 137.389156076, "what": "cd /work && cat > search.py <<'EOF'\nimport numpy as np, time, sys\nimport opt, polish\nN=28; W=2.0; H=1.6\nrng=np.random.default_rng(int(sys.argv[2]) if len(sys.argv)>2 else 0)\nbudget=float(sys.argv[1]) ", "t": 1796733373.147715}
+{"ev": "end", "id": 9, "cpu_s": 68.300586686, "rc": 0, "killed": null, "wall_s": 68.992, "t": 1796733442.140749}
+{"ev": "begin", "id": 10, "limit_s": 69.08856939, "what": "cd /work && cat > bh.py <<'EOF'\nimport numpy as np, time, sys\nimport opt, polish\nN=28; W=2.0; H=1.6\nrng=np.random.default_rng(int(sys.argv[2]) if len(sys.argv)>2 else 0)\nbudget=float(sys.argv[1])\ndef ", "t": 1796733452.2841954}
+{"ev": "end", "id": 10, "cpu_s": 35.45752352, "rc": 0, "killed": null, "wall_s": 35.816, "t": 1796733488.1011674}
+{"ev": "begin", "id": 11, "limit_s": 33.63104587000001, "what": "cd /work && cat > make_sol.py <<'EOF'\nimport numpy as np, sys\nimport opt\nN=28\nz=np.loadtxt('/work/best.txt').ravel()\nz=opt.repair(z)\nz[2::3]=z[2::3]-1e-9\nC=z.reshape(N,3)\nwith open('/work/solution.txt", "t": 1796733490.9430113}
+{"ev": "end", "id": 11, "cpu_s": 0.707330609, "rc": 0, "killed": null, "wall_s": 0.827, "t": 1796733491.771567}
+{"ev": "begin", "id": 12, "limit_s": 32.92371526100001, "what": "cd /work && python3 -c \"\nimport numpy as np\nC=np.loadtxt('best.txt'); C=C[np.argsort(-C[:,2])]\nfor x,y,r in C: print('%.4f %.4f %.4f'%(x,y,r))\nprint('sum r',C[:,2].sum(),'sum r2',(C[:,2]**2).sum(),'me", "t": 1796733494.4983826}
+{"ev": "end", "id": 12, "cpu_s": 0.082582688, "rc": 0, "killed": null, "wall_s": 0.162, "t": 1796733494.66089}
+{"ev": "begin", "id": 13, "limit_s": 32.84113257300001, "what": "cd /work && timeout 40 python3 bh.py 20 13 2>&1 | tail -5", "t": 1796733502.3138957}
+{"ev": "end", "id": 13, "cpu_s": 21.510817994, "rc": 0, "killed": null, "wall_s": 21.838, "t": 1796733524.1528854}
+{"ev": "begin", "id": 14, "limit_s": 11.330314579000003, "what": "cd /work && python3 make_sol.py && python3 verify.py solution.txt", "t": 1796733525.700921}
+{"ev": "end", "id": 14, "cpu_s": 0.695665471, "rc": 0, "killed": null, "wall_s": 0.746, "t": 1796733526.4481065}

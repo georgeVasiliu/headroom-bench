@@ -1,0 +1,18 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1796735609.268518}
+{"ev": "end", "id": 0, "cpu_s": 0.010520801, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1796735609.3234499}
+{"ev": "begin", "id": 1, "limit_s": 239.989479199, "what": "cd /work && cat > eval.py <<'EOF'\nimport sys\ndef obj(A):\n    A=list(A); n=len(A)\n    s=set(); p=set()\n    for i in range(n):\n        ai=A[i]\n        s.add(ai+ai); p.add(ai*ai)\n        for j in range(i", "t": 1796735644.8956928}
+{"ev": "end", "id": 1, "cpu_s": 0.020060189, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1796735644.9503357}
+{"ev": "begin", "id": 2, "limit_s": 239.96941901, "what": "cd /work && cat > fam.py <<'EOF'\nfrom eval import obj\ndef show(name,A):\n    A=sorted(set(A))\n    if len(A)<100:\n        print(name,\"size\",len(A),\"skip\"); return\n    if len(A)>100:\n        print(name,\"", "t": 1796735671.2994847}
+{"ev": "end", "id": 2, "cpu_s": 0.072182071, "rc": 0, "killed": null, "wall_s": 0.104, "t": 1796735671.40506}
+{"ev": "begin", "id": 3, "limit_s": 239.897236939, "what": "cd /work && cat > fam2.py <<'EOF'\nfrom eval import obj\nLIM=10**9\nbest=(10**9,None)\ndef prune(A):\n    A=set(A)\n    while len(A)>100:\n        bv=None;bx=None\n        for x in A:\n            v=obj(A-{x})", "t": 1796735677.261006}
+{"ev": "end", "id": 3, "cpu_s": 198.58908577, "rc": 0, "killed": null, "wall_s": 200.059, "t": 1796735877.320793}
+{"ev": "begin", "id": 4, "limit_s": 41.30815116900001, "what": "cd /work && cat > s1.py <<'EOF'\nfrom eval import obj\nimport itertools\nA0=sorted(set(i*5**j for i in range(1,39) for j in range(3)))\nprint(\"base\",len(A0),obj(A0))\nopen('solution.txt','w').write(\"\\n\".jo", "t": 1796735893.1706805}
+{"ev": "end", "id": 4, "cpu_s": 0.115766032, "rc": 0, "killed": null, "wall_s": 0.156, "t": 1796735893.3274512}
+{"ev": "begin", "id": 5, "limit_s": 41.192385137, "what": "cd /work && cat > s2.py <<'EOF'\nfrom eval import obj\nimport itertools, json\npool=[2,3,4,5,6,7,8,9,10,12,14,15,16,18,20,24,25,27,28,30,36,40,48,50,60,64]\nres=[]\ndef consider(T,m):\n    A=set()\n    for t", "t": 1796735897.8844378}
+{"ev": "end", "id": 5, "cpu_s": 13.492960462, "rc": 0, "killed": null, "wall_s": 13.598, "t": 1796735911.483286}
+{"ev": "begin", "id": 6, "limit_s": 27.69942467499999, "what": "cd /work && cat > s3.py <<'EOF'\nfrom eval import obj\nimport random, time, json\nrandom.seed(12345)\nA=set()\nfor t in (1,2,4,8):\n    for i in range(1,41): A.add(t*i)\nA=sorted(A)\nassert len(A)==100\nopen('", "t": 1796735926.6757276}
+{"ev": "end", "id": 6, "cpu_s": 18.912089966, "rc": 0, "killed": null, "wall_s": 19.112, "t": 1796735945.7886963}
+{"ev": "begin", "id": 7, "limit_s": 8.787334708999992, "what": "cd /work && cat > s4.py <<'EOF'\nfrom eval import obj\nimport random, time, json\nrandom.seed(999)\nA=json.load(open('best3.json'))\nassert len(set(A))==100 and len(A)==100\ncur=obj(A); print(\"start\",cur,A[", "t": 1796735950.584461}
+{"ev": "end", "id": 7, "cpu_s": 5.885515409, "rc": 0, "killed": null, "wall_s": 6.091, "t": 1796735956.67587}
+{"ev": "begin", "id": 8, "limit_s": 2.9018192999999997, "what": "cd /work && sed -i 's/time.time()-t0<6.0/time.time()-t0<1.5/; s/best3.json/best4.json/; s/random.seed(999)/random.seed(4242)/' s4.py && timeout 2.5 python3 s4.py 2>&1 | tail -3; python3 verify.py solu", "t": 1796735959.0784373}
+{"ev": "end", "id": 8, "cpu_s": 1.556005953, "rc": 0, "killed": null, "wall_s": 1.589, "t": 1796735960.6683254}

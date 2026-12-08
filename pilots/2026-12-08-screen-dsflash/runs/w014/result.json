@@ -1,0 +1,24 @@
+{
+ "status": "finished",
+ "valid": true,
+ "score": "121",
+ "verifier": "SCORE 121",
+ "turns": 20,
+ "tokens_used": 87388,
+ "token_budget": 100000,
+ "completion_tokens": 80723,
+ "fresh_prompt_tokens": 6665,
+ "billed_prompt_tokens": 949273,
+ "billed_tokens": 1029996,
+ "billed_cap": null,
+ "cpu_used_s": 237.55193994599995,
+ "cpu_budget_s": 240.0,
+ "served_models": [
+  "deepseek/deepseek-v4.1-flash-1017"
+ ],
+ "served_providers": [
+  "Ionstream",
+  "Morph",
+  "Pearl Research"
+ ]
+}

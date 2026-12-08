@@ -1,0 +1,30 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; cat /work/verify.py; echo \"-----\"; cat /work/solution.txt", "t": 1796737117.1884494}
+{"ev": "end", "id": 0, "cpu_s": 0.010914754, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1796737117.2501962}
+{"ev": "begin", "id": 1, "limit_s": 239.989085246, "what": "cd /work && cat > gen.py <<'EOF'\nq=37\n# Welch W1: f(i)=g^(i-1) mod q for i=1..q-1 ; g=2 primitive root mod 37\ng=2\nf=[pow(g,i,q) for i in range(q-1)]  # i=0..35 -> values in 1..36\npts=list(zip(range(1,", "t": 1796737133.849452}
+{"ev": "end", "id": 1, "cpu_s": 0.019750836, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1796737133.9218063}
+{"ev": "begin", "id": 2, "limit_s": 239.96933441, "what": "cd /work && cat > gen2.py <<'EOF'\nimport itertools, random\nf=[1, 2, 4, 8, 16, 32, 27, 17, 34, 31, 25, 13, 26, 15, 30, 23, 9, 18, 36, 35, 33, 29, 21, 5, 10, 20, 3, 6, 12, 24, 11, 22, 7, 14, 28, 19]\nn=l", "t": 1796737136.21206}
+{"ev": "end", "id": 2, "cpu_s": 0.429718025, "rc": 0, "killed": null, "wall_s": 0.49, "t": 1796737136.7027853}
+{"ev": "begin", "id": 3, "limit_s": 239.539616385, "what": "cd /work && cat > e1.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\n#include <stdlib.h>\nstatic int q=37,n;\nstatic int perm[64];\nint score(int *pp,int m){\n  static char seen[64][130];\n  memset(seen,0", "t": 1796737191.814021}
+{"ev": "end", "id": 3, "cpu_s": 0.236195684, "rc": 0, "killed": null, "wall_s": 0.275, "t": 1796737192.0900304}
+{"ev": "begin", "id": 4, "limit_s": 239.303420701, "what": "cd /work && cat > sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 33\nstatic int p[N];\nstatic int cnt[N][65];\nstatic int distinct;\nstatic unsigned lo", "t": 1796737206.9131436}
+{"ev": "end", "id": 4, "cpu_s": 25.113929742, "rc": 0, "killed": null, "wall_s": 25.233, "t": 1796737232.1471665}
+{"ev": "begin", "id": 5, "limit_s": 214.189490959, "what": "cd /work && echo \"5 13 29 24 14 31 28 22 10 23 12 27 20 6 15 33 32 30 26 18 2 7 17 1 3 9 21 8 19 4 11 25 16\" > solution.txt && python3 verify.py solution.txt", "t": 1796737249.0852735}
+{"ev": "end", "id": 5, "cpu_s": 0.031384086, "rc": 0, "killed": null, "wall_s": 0.091, "t": 1796737249.1766443}
+{"ev": "begin", "id": 6, "limit_s": 214.158106873, "what": "cd /work && cat > sa2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <math.h>\n#define N 33\n#define TOTAL (N*(N-1)/2)\nstatic int p[N];\nstatic int cnt[N]", "t": 1796737261.0102909}
+{"ev": "end", "id": 6, "cpu_s": 35.13708866, "rc": 0, "killed": null, "wall_s": 35.378, "t": 1796737296.38928}
+{"ev": "begin", "id": 7, "limit_s": 179.021018213, "what": "cd /work && cat > fam.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <math.h>\n#define M 64\nstatic unsigned long long rs=12345678901234567ULL;\nstatic in", "t": 1796737340.5940294}
+{"ev": "end", "id": 7, "cpu_s": 1.68044662, "rc": 0, "killed": null, "wall_s": 1.726, "t": 1796737342.3205888}
+{"ev": "begin", "id": 8, "limit_s": 177.340571593, "what": "cd /work && cat > mc.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 33\n#define TOTAL (N*(N-1)/2)\nstatic int p[N];\nstatic int cnt[N][65];\nstatic int di", "t": 1796737367.2812412}
+{"ev": "end", "id": 8, "cpu_s": 50.131027314, "rc": 0, "killed": null, "wall_s": 50.559, "t": 1796737417.8410678}
+{"ev": "begin", "id": 9, "limit_s": 127.209544279, "what": "cd /work && cat > lns.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 33\n#define TOTAL (N*(N-1)/2)\nstatic int p[N];\nstatic int cnt[N][65];\nstatic int d", "t": 1796737443.944929}
+{"ev": "end", "id": 9, "cpu_s": 30.239116891, "rc": 0, "killed": null, "wall_s": 30.56, "t": 1796737474.5058515}
+{"ev": "begin", "id": 10, "limit_s": 96.97042738799999, "what": "cd /work && python3 -c \"\nimport random\nrandom.seed(11)\np=list(range(1,34)); random.shuffle(p)\nopen('rand.txt','w').write(' '.join(map(str,p))+'\\n')\nprint(p)\" && time timeout 25 ./lns 18 9 rand.txt", "t": 1796737482.7597635}
+{"ev": "end", "id": 10, "cpu_s": 18.02282481, "rc": 0, "killed": null, "wall_s": 18.251, "t": 1796737501.0112052}
+{"ev": "begin", "id": 11, "limit_s": 78.94760257799999, "what": "cd /work && cat > lns2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 33\n#define TOTAL (N*(N-1)/2)\nstatic int p[N];\nstatic int cnt[N][65];\nstatic int ", "t": 1796737521.8784704}
+{"ev": "end", "id": 11, "cpu_s": 38.216759846, "rc": 0, "killed": null, "wall_s": 38.566, "t": 1796737560.4452662}
+{"ev": "begin", "id": 12, "limit_s": 40.730842731999985, "what": "cd /work && cat > rot.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#define Q 37\n#define NN 36\nstatic int best=0,bestp[33];\nstatic void con", "t": 1796737581.143191}
+{"ev": "end", "id": 12, "cpu_s": 3.864153677, "rc": 0, "killed": null, "wall_s": 3.925, "t": 1796737585.0688426}
+{"ev": "begin", "id": 13, "limit_s": 36.866689054999995, "what": "cd /work && cat > pat.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#define MX 128\nstatic int best=0,bestp[33];\nstatic int scorep(int *pp,int n){\n  static ui", "t": 1796737613.0840032}
+{"ev": "end", "id": 13, "cpu_s": 0.199403098, "rc": 0, "killed": null, "wall_s": 0.248, "t": 1796737613.3336134}
+{"ev": "begin", "id": 14, "limit_s": 36.66728595699999, "what": "cd /work && cat > ils.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 33\n#define TOTAL (N*(N-1)/2)\nstatic int p[N],cnt[N][65],distinct;\nstatic unsigned", "t": 1796737633.602386}
+{"ev": "end", "id": 14, "cpu_s": 24.273528018, "rc": 0, "killed": null, "wall_s": 24.522, "t": 1796737658.1258793}

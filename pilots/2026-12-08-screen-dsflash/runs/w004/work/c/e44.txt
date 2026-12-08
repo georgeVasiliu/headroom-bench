@@ -1,0 +1,10 @@
+size=96 it=23
+size=97 it=531
+size=98 it=1448
+size=99 it=2068
+size=100 it=2083
+size=101 it=14737
+size=102 it=23528
+size=103 it=113354
+size=104 it=164984
+final=104

@@ -1,0 +1,24 @@
+{
+ "status": "finished",
+ "valid": true,
+ "score": "233",
+ "verifier": "SCORE 233",
+ "turns": 20,
+ "tokens_used": 62180,
+ "token_budget": 100000,
+ "completion_tokens": 57281,
+ "fresh_prompt_tokens": 4899,
+ "billed_prompt_tokens": 744269,
+ "billed_tokens": 801550,
+ "billed_cap": null,
+ "cpu_used_s": 238.369266717,
+ "cpu_budget_s": 240.0,
+ "served_models": [
+  "deepseek/deepseek-v4.1-flash-1017"
+ ],
+ "served_providers": [
+  "InferenceNet",
+  "Pearl Research",
+  "Relace"
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "status": "finished",
+ "valid": true,
+ "score": "8378",
+ "verifier": "SCORE 8378",
+ "turns": 11,
+ "tokens_used": 23340,
+ "token_budget": 100000,
+ "completion_tokens": 18803,
+ "fresh_prompt_tokens": 4537,
+ "billed_prompt_tokens": 158176,
+ "billed_tokens": 176979,
+ "billed_cap": null,
+ "cpu_used_s": 238.654186653,
+ "cpu_budget_s": 240.0,
+ "served_models": [
+  "deepseek/deepseek-v4.1-flash-1017"
+ ],
+ "served_providers": [
+  "Morph",
+  "PrimeIntellect"
+ ]
+}

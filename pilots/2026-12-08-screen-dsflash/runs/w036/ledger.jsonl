@@ -1,0 +1,22 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1796732305.97295}
+{"ev": "end", "id": 0, "cpu_s": 0.011379918, "rc": 0, "killed": null, "wall_s": 0.05, "t": 1796732306.0241427}
+{"ev": "begin", "id": 1, "limit_s": 239.988620082, "what": "cd /work && cat > t.py <<'EOF'\nimport numpy as np\nH = np.array([[1]])\nfor _ in range(3): H = np.block([[H,H],[H,-H]])\nprint(H.diagonal())\nA = H[:7,:7]; w = H[:7,7]\nprint(\"A2 ok:\", np.all(A@A + np.oute", "t": 1796732540.3639646}
+{"ev": "end", "id": 1, "cpu_s": 0.094734456, "rc": 0, "killed": null, "wall_s": 0.133, "t": 1796732540.4981244}
+{"ev": "begin", "id": 2, "limit_s": 239.893885626, "what": "cd /work && cat > zdet.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 23\ntypedef long long ll;\nstatic int M[N][N], bestM[N][N];\nstat", "t": 1796732564.507623}
+{"ev": "end", "id": 2, "cpu_s": 0.163875407, "rc": 0, "killed": null, "wall_s": 0.214, "t": 1796732564.722094}
+{"ev": "begin", "id": 3, "limit_s": 239.730010219, "what": "cd /work && timeout 30 ./zdet 20 12345 2>&1 | tail -20; echo ---; cat best.txt | head -3; python3 verify.py best.txt", "t": 1796732566.914197}
+{"ev": "end", "id": 3, "cpu_s": 19.884260924, "rc": 0, "killed": null, "wall_s": 20.07, "t": 1796732586.985262}
+{"ev": "begin", "id": 4, "limit_s": 219.845749295, "what": "cd /work && cat > z2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#include <pthread.h>\n#define N 23\ntypedef long long ll;\nstatic ll gbest=-1", "t": 1796732618.9022577}
+{"ev": "end", "id": 4, "cpu_s": 0.158702779, "rc": 0, "killed": null, "wall_s": 0.197, "t": 1796732619.1003158}
+{"ev": "begin", "id": 5, "limit_s": 219.687046516, "what": "cd /work && timeout 60 ./z2 40 1 999 2>&1 | tail -12", "t": 1796732627.6704218}
+{"ev": "end", "id": 5, "cpu_s": 39.860196159, "rc": 0, "killed": null, "wall_s": 40.063, "t": 1796732667.734248}
+{"ev": "begin", "id": 6, "limit_s": 179.826850357, "what": "cd /work && cat > bnd.py <<'EOF'\nimport numpy as np, itertools, random\nN=23\nrng=np.random.default_rng(1)\ndef cost(B):\n    lam=np.linalg.eigvalsh(B)\n    if lam.min()<=-22: return -1e300\n    return np.s", "t": 1796732776.4056065}
+{"ev": "end", "id": 6, "cpu_s": 2.793026301, "rc": 0, "killed": null, "wall_s": 2.836, "t": 1796732779.2422094}
+{"ev": "begin", "id": 7, "limit_s": 177.03382405600001, "what": "cd /work && python3 -c \"\nimport numpy as np\nM=np.loadtxt('best.txt',dtype=int)\nG=M@M.T\nB=G-22*np.eye(23)\nprint('B off-diag counts:',{v:int((np.triu(B,1)==v).sum()) for v in sorted(set(np.unique(np.tri", "t": 1796732808.388761}
+{"ev": "end", "id": 7, "cpu_s": 0.091735606, "rc": 0, "killed": null, "wall_s": 0.132, "t": 1796732808.521409}
+{"ev": "begin", "id": 8, "limit_s": 176.94208845, "what": "cd /work && cat > gram.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 23\ntypedef long long ll;\nstatic int M[N][N],G[N][N];\nstatic ll", "t": 1796732826.4675457}
+{"ev": "end", "id": 8, "cpu_s": 68.951209875, "rc": 0, "killed": null, "wall_s": 70.18, "t": 1796732896.6484776}
+{"ev": "begin", "id": 9, "limit_s": 107.99087857500001, "what": "cd /work && cat > z3.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 23\ntypedef long long ll;\nstatic int M[N][N],gM[N][N]; static dou", "t": 1796732920.1179059}
+{"ev": "end", "id": 9, "cpu_s": 91.559373995, "rc": 0, "killed": null, "wall_s": 95.215, "t": 1796733015.3330932}
+{"ev": "begin", "id": 10, "limit_s": 16.431504580000023, "what": "cd /work && cp best.txt solution.txt && timeout 16 ./z3 13 777 2>&1 | tail -3; cp best.txt solution.txt; echo ok", "t": 1796733018.10268}
+{"ev": "end", "id": 10, "cpu_s": 11.804008146, "rc": 0, "killed": null, "wall_s": 13.078, "t": 1796733031.1811764}

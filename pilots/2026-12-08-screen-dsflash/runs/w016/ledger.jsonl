@@ -1,0 +1,46 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---- ; cat /work/solution.txt; echo ----; cat /work/verify.py", "t": 1796732306.3551297}
+{"ev": "end", "id": 0, "cpu_s": 0.009678749, "rc": 0, "killed": null, "wall_s": 0.043, "t": 1796732306.3994143}
+{"ev": "begin", "id": 1, "limit_s": 239.990321251, "what": "nproc; cat /proc/cpuinfo | grep \"model name\" | head -2; python3 -c \"print(1)\"", "t": 1796732328.9131775}
+{"ev": "end", "id": 1, "cpu_s": 0.024146712, "rc": 0, "killed": null, "wall_s": 0.254, "t": 1796732329.1683886}
+{"ev": "begin", "id": 2, "limit_s": 239.966174539, "what": "cd /work && gcc -O2 -march=native -o sa sa.c -lm && time ./sa 3 0.8 0.06 1", "t": 1796732337.5410995}
+{"ev": "end", "id": 2, "cpu_s": 0.127035481, "rc": 134, "killed": null, "wall_s": 0.184, "t": 1796732337.7263937}
+{"ev": "begin", "id": 3, "limit_s": 239.839139058, "what": "cd /work && sed -i 's/int ai\\[N\\], bi\\[N\\];/int ai[2*N], bi[2*N];/' sa.c && gcc -O2 -march=native -o sa sa.c -lm && time ./sa 5 0.8 0.06 1", "t": 1796732339.3762136}
+{"ev": "end", "id": 3, "cpu_s": 0.225467139, "rc": 0, "killed": null, "wall_s": 0.267, "t": 1796732339.6443224}
+{"ev": "begin", "id": 4, "limit_s": 239.613671919, "what": "cd /work && sed -i 's/            if(since_inc(&s)) {}\\n//' sa2.c && python3 - <<'EOF'\ns=open('/work/sa2.c').read()\ns=s.replace(\"            if(since_inc(&s)) {}\\n\",\"\")\nopen('/work/sa2.c','w').write(s", "t": 1796732361.4989557}
+{"ev": "end", "id": 4, "cpu_s": 0.557976322, "rc": 0, "killed": null, "wall_s": 0.608, "t": 1796732362.1078005}
+{"ev": "begin", "id": 5, "limit_s": 239.055695597, "what": "cd /work && gcc -O2 -march=native -DNVAL=29 -o sa29 sa3.c -lm && gcc -O2 -march=native -DNVAL=33 -o sa33 sa3.c -lm && time ./sa29 10 0.7 0.05 1 100000 64 8 /work/b29.txt", "t": 1796732382.8383765}
+{"ev": "end", "id": 5, "cpu_s": 1.11731172, "rc": 0, "killed": null, "wall_s": 1.162, "t": 1796732384.0009677}
+{"ev": "begin", "id": 6, "limit_s": 237.938383877, "what": "cd /work && for cfg in \"0.30 0.02 1000000\" \"0.45 0.05 1000000\" \"0.60 0.10 1000000\" \"0.20 0.02 1000000\"; do set -- $cfg; echo \"== T0=$1 T1=$2 L=$3\"; ./sa29 1 $1 $2 7 $3 64 8 /work/b29.txt 2>&1 | tail -", "t": 1796732389.2542903}
+{"ev": "end", "id": 6, "cpu_s": 3.570588313, "rc": 0, "killed": null, "wall_s": 3.625, "t": 1796732392.8801508}
+{"ev": "begin", "id": 7, "limit_s": 234.367795564, "what": "cd /work && gcc -O2 -march=native -DNVAL=29 -o tabu29 tabu.c -lm && gcc -O2 -march=native -DNVAL=33 -o tabu33 tabu.c -lm && time ./tabu29 3000000 1 5 15 2 /work/b29.txt 300000 2>&1 | tail -5", "t": 1796732451.45594}
+{"ev": "end", "id": 7, "cpu_s": 165.270148059, "rc": 0, "killed": null, "wall_s": 166.443, "t": 1796732617.8991365}
+{"ev": "begin", "id": 8, "limit_s": 69.097647505, "what": "cd /work && python3 gen_bases.py", "t": 1796732669.1358063}
+{"ev": "end", "id": 8, "cpu_s": 0.028346959, "rc": 0, "killed": null, "wall_s": 0.073, "t": 1796732669.2091143}
+{"ev": "begin", "id": 9, "limit_s": 69.069300546, "what": "cd /work && gcc -O2 -march=native -o embed embed.c -lm && time ./embed 2.0 1 /work/emb_best.txt 100000 2>&1 | tail -6 && cat emb_best.txt", "t": 1796732679.6104374}
+{"ev": "end", "id": 9, "cpu_s": 0.155234558, "rc": 1, "killed": null, "wall_s": 0.205, "t": 1796732679.8156881}
+{"ev": "begin", "id": 10, "limit_s": 68.914065988, "what": "cd /work && ./embed 2.0 1 /work/emb_best.txt 100000; echo \"exit=$?\"", "t": 1796732682.8760524}
+{"ev": "end", "id": 10, "cpu_s": 0.008775185, "rc": 0, "killed": null, "wall_s": 0.041, "t": 1796732682.9177551}
+{"ev": "begin", "id": 11, "limit_s": 68.90529080300001, "what": "cd /work && gcc -O1 -g -fsanitize=address -o embed_dbg embed.c -lm 2>&1 | head -5; ./embed_dbg 1.0 1 /work/emb_best.txt 1000 2>&1 | head -20", "t": 1796732689.258371}
+{"ev": "end", "id": 11, "cpu_s": 0.392778879, "rc": 0, "killed": null, "wall_s": 0.607, "t": 1796732689.865816}
+{"ev": "begin", "id": 12, "limit_s": 68.51251192400002, "what": "cd /work && sed -n '38,66p' embed.c | cat -n", "t": 1796732695.27092}
+{"ev": "end", "id": 12, "cpu_s": 0.009177773, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1796732695.3253078}
+{"ev": "begin", "id": 13, "limit_s": 68.50333415100002, "what": "cd /work && python3 - <<'EOF'\ns=open('/work/embed.c').read()\ns=s.replace('for(i=0;i<M;i++){ if(fscanf(f,\"%d\",&b[i])!=1){ok=0;break;} }','for(i=0;i<M;i++){ if(fscanf(f,\"%d\",&b[i])!=1){ok=0;break;} b[i]", "t": 1796732697.0824296}
+{"ev": "end", "id": 13, "cpu_s": 3.225058349, "rc": 0, "killed": null, "wall_s": 3.297, "t": 1796732700.380556}
+{"ev": "begin", "id": 14, "limit_s": 65.27827580200002, "what": "cd /work && cp emb_best.txt solution.txt && python3 verify.py solution.txt", "t": 1796732702.0991275}
+{"ev": "end", "id": 14, "cpu_s": 0.032464931, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1796732702.165454}
+{"ev": "begin", "id": 15, "limit_s": 65.24581087100003, "what": "cd /work && cp emb_best.txt sol503.txt && python3 verify.py sol503.txt", "t": 1796732748.1623006}
+{"ev": "end", "id": 15, "cpu_s": 0.032336864, "rc": 0, "killed": null, "wall_s": 0.078, "t": 1796732748.241033}
+{"ev": "begin", "id": 16, "limit_s": 65.21347400700003, "what": "cd /work && python3 - <<'EOF'\ns=open('/work/ls.c').read()\ns=s.replace(\"for(a=0;a<K;a++) if(!assignv[cl[a]]) cand[nc++]=cl[a];\",\"for(a=0;a<K;a++) if(!assignv[fr[a]]) cand[nc++]=fr[a];\")\ns=s.replace(\"st", "t": 1796732778.4777677}
+{"ev": "end", "id": 16, "cpu_s": 4.239486634, "rc": 0, "killed": null, "wall_s": 4.302, "t": 1796732782.781918}
+{"ev": "begin", "id": 17, "limit_s": 60.97398737300003, "what": "cd /work && gcc -O2 -march=native -o sa4 sa4.c -lm && time ./sa4 5 1 /work/sa_best.txt 0.5 0.03 50000 4 /work/sol503.txt 2>&1 | tail -4 && python3 verify.py sa_best.txt", "t": 1796732807.450781}
+{"ev": "end", "id": 17, "cpu_s": 0.136984751, "rc": 0, "killed": null, "wall_s": 0.181, "t": 1796732807.6325765}
+{"ev": "begin", "id": 18, "limit_s": 60.83700262200003, "what": "cd /work && time ./sa4 5 1 /work/sa_best.txt 0.5 0.03 50000 /work/sol503.txt 4 2>&1 | tail -4 && python3 verify.py sa_best.txt", "t": 1796732809.7054346}
+{"ev": "end", "id": 18, "cpu_s": 5.079730013, "rc": 0, "killed": null, "wall_s": 5.131, "t": 1796732814.8368638}
+{"ev": "begin", "id": 19, "limit_s": 55.75727260900004, "what": "cd /work && time ./sa4 24 7 /work/sa_best.txt 0.45 0.02 30000 /work/sa_best.txt 3 2>&1 | tail -3 && python3 verify.py sa_best.txt", "t": 1796732818.5921865}
+{"ev": "end", "id": 19, "cpu_s": 24.026803947, "rc": 0, "killed": null, "wall_s": 24.284, "t": 1796732842.8767989}
+{"ev": "begin", "id": 20, "limit_s": 31.73046866200005, "what": "cd /work && ./ls 10 3 /work/ls_best.txt 5 8 50000 /work/sa_best.txt 2>&1 | tail -4 && python3 verify.py ls_best.txt", "t": 1796732846.7260172}
+{"ev": "end", "id": 20, "cpu_s": 10.025887708, "rc": 0, "killed": null, "wall_s": 10.137, "t": 1796732856.8633556}
+{"ev": "begin", "id": 21, "limit_s": 21.70458095400005, "what": "cd /work && cp sa_best.txt solution.txt && (./sa4 14 999 /work/sa_best2.txt 0.55 0.02 20000 /work/sol503.txt 6 2>&1 | tail -2) ; python3 - <<'EOF'\nimport subprocess\ndef sc(f):\n    o=subprocess.run(['p", "t": 1796732868.3805413}
+{"ev": "end", "id": 21, "cpu_s": 14.117504892, "rc": 0, "killed": null, "wall_s": 14.208, "t": 1796732882.5896015}
+{"ev": "begin", "id": 22, "limit_s": 7.587076062000051, "what": "cd /work && (./sa4 5 424242 /work/sa_best3.txt 0.18 0.01 200000 /work/solution.txt 2 2>&1 | tail -2); python3 - <<'EOF'\nimport subprocess,shutil\ndef sc(f):\n    return subprocess.run(['python3','verify", "t": 1796732886.7103877}
+{"ev": "end", "id": 22, "cpu_s": 5.210158634, "rc": 0, "killed": null, "wall_s": 5.763, "t": 1796732892.4740467}

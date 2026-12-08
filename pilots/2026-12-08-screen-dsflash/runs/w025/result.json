@@ -1,0 +1,23 @@
+{
+ "status": "finished",
+ "valid": true,
+ "score": "4.390210862195",
+ "verifier": "SCORE 4.390210862195",
+ "turns": 18,
+ "tokens_used": 24185,
+ "token_budget": 100000,
+ "completion_tokens": 18322,
+ "fresh_prompt_tokens": 5863,
+ "billed_prompt_tokens": 269051,
+ "billed_tokens": 287373,
+ "billed_cap": null,
+ "cpu_used_s": 229.365350892,
+ "cpu_budget_s": 240.0,
+ "served_models": [
+  "deepseek/deepseek-v4.1-flash-1017"
+ ],
+ "served_providers": [
+  "River",
+  "Venice"
+ ]
+}

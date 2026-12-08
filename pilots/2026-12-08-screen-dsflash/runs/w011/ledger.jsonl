@@ -1,0 +1,26 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1796734717.3308742}
+{"ev": "end", "id": 0, "cpu_s": 0.011357359, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1796734717.3892696}
+{"ev": "begin", "id": 1, "limit_s": 239.988642641, "what": "cd /work && nproc && gcc --version | head -1 && python3 -c \"print('ok')\"", "t": 1796734734.9403656}
+{"ev": "end", "id": 1, "cpu_s": 0.02232434, "rc": 0, "killed": null, "wall_s": 0.073, "t": 1796734735.0138953}
+{"ev": "begin", "id": 2, "limit_s": 239.966318301, "what": "cd /work && gcc -O3 -o sa sa.c && ./sa 1 10 5000 2>&1 | tail -5 && head -31 best_M.txt | wc -l", "t": 1796734740.6019878}
+{"ev": "end", "id": 2, "cpu_s": 10.161581324, "rc": 0, "killed": null, "wall_s": 10.318, "t": 1796734750.9205248}
+{"ev": "begin", "id": 3, "limit_s": 229.804736977, "what": "cd /work && cat > sa2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define R 31\n#define K 16\n#define NT 560\n\nstatic int T[NT][3];\nstatic int tl[K][105];\nsta", "t": 1796734779.3249922}
+{"ev": "end", "id": 3, "cpu_s": 16.303223824, "rc": 0, "killed": null, "wall_s": 16.541, "t": 1796734795.8667424}
+{"ev": "begin", "id": 4, "limit_s": 213.501513153, "what": "cd /work && cat > sa3.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define R 31\n#define K 16\n#define NT 560\n\nstatic int T[NT][3];\nstatic int tl[K][105];\nsta", "t": 1796734818.7244973}
+{"ev": "end", "id": 4, "cpu_s": 0.00942063, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1796734818.7785394}
+{"ev": "begin", "id": 5, "limit_s": 213.492092523, "what": "cd /work && cat > sa4.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define R 31\n#define K 16\n#define NT 560\n\nstatic int T[NT][3];\nstatic int tl[K][105];\nsta", "t": 1796734835.6587236}
+{"ev": "end", "id": 5, "cpu_s": 36.268926328, "rc": 0, "killed": null, "wall_s": 36.719, "t": 1796734872.3781052}
+{"ev": "begin", "id": 6, "limit_s": 177.223166195, "what": "cd /work && python3 - << 'EOF'\ns=open('sa4.c').read()\ns=s.replace(\"\"\"    if(score>best){ best=score; write_best(); fprintf(stderr,\"best=%d\\\\n\",best); }\"\"\",\n\"\"\"    if(score>best){ best=score; memcpy(BM", "t": 1796734878.7104852}
+{"ev": "end", "id": 6, "cpu_s": 27.287297721, "rc": 0, "killed": null, "wall_s": 27.891, "t": 1796734906.601899}
+{"ev": "begin", "id": 7, "limit_s": 149.935868474, "what": "cd /work && cat > sa5.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define R 31\n#define K 16\n#define NT 560\n\nstatic int T3[NT][3];\nstatic ", "t": 1796734959.1346529}
+{"ev": "end", "id": 7, "cpu_s": 0.175901727, "rc": 1, "killed": null, "wall_s": 0.208, "t": 1796734959.3432398}
+{"ev": "begin", "id": 8, "limit_s": 149.759966747, "what": "cd /work && gcc -O3 -o sa5 sa5.c -lm && for cfg in \"1 20000\" \"2 0\"; do set -- $cfg; echo \"mode=$1 L=$2\"; ./sa5 5 8 $2 $1 0.7 0.05 2>&1 | grep -E \"final\"; done", "t": 1796734962.2652814}
+{"ev": "end", "id": 8, "cpu_s": 16.199058329, "rc": 0, "killed": null, "wall_s": 16.457, "t": 1796734978.722859}
+{"ev": "begin", "id": 9, "limit_s": 133.560908418, "what": "cd /work && cat > fin.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define R 31\n#define K 16\n#define NT 560\n\nstatic int T3[NT][3];\nstatic ", "t": 1796735006.716072}
+{"ev": "end", "id": 9, "cpu_s": 24.209923997, "rc": 0, "killed": null, "wall_s": 24.559, "t": 1796735031.279757}
+{"ev": "begin", "id": 10, "limit_s": 109.35098442099999, "what": "cd /work && ./fin 5 98 1 0.6 0.04 4000000 2>&1 | tail -2 && cp best_M.txt solution.txt && python3 verify.py solution.txt", "t": 1796735036.9888167}
+{"ev": "end", "id": 10, "cpu_s": 98.039874864, "rc": 0, "killed": null, "wall_s": 98.869, "t": 1796735135.8589742}
+{"ev": "begin", "id": 11, "limit_s": 11.311109557000009, "what": "cd /work && ./sa2 7 8 20000 1 2>&1 | tail -1; python3 verify.py best_M.txt", "t": 1796735140.3951926}
+{"ev": "end", "id": 11, "cpu_s": 8.031243639, "rc": 0, "killed": null, "wall_s": 8.2, "t": 1796735148.5965385}
+{"ev": "begin", "id": 12, "limit_s": 3.279865918000013, "what": "cd /work && cp best_M.txt solution.txt && wc -l solution.txt", "t": 1796735150.1518533}
+{"ev": "end", "id": 12, "cpu_s": 0.009086083, "rc": 0, "killed": null, "wall_s": 0.047, "t": 1796735150.2024746}

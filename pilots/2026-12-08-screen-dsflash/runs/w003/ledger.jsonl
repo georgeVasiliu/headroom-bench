@@ -1,0 +1,22 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo ==== && cat verify.py && echo ==== && cat solution.txt | head -50 && ls", "t": 1796735673.6370175}
+{"ev": "end", "id": 0, "cpu_s": 0.012724675, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1796735673.6934485}
+{"ev": "begin", "id": 1, "limit_s": 239.987275325, "what": "cd /work && python3 -c \"import scipy, numpy; print(scipy.__version__, numpy.__version__)\"; nproc; python3 -V", "t": 1796735678.9173963}
+{"ev": "end", "id": 1, "cpu_s": 0.114772924, "rc": 0, "killed": null, "wall_s": 0.156, "t": 1796735679.0747242}
+{"ev": "begin", "id": 2, "limit_s": 239.872502401, "what": "cd /work && timeout 120 python3 opt.py 60 2>&1 | tail -20", "t": 1796735694.475436}
+{"ev": "end", "id": 2, "cpu_s": 60.283277065, "rc": 0, "killed": null, "wall_s": 60.834, "t": 1796735755.3107853}
+{"ev": "begin", "id": 3, "limit_s": 179.589225336, "what": "cd /work && python3 -c \"\nimport opt,numpy as np\nz0=opt.init_lattice()\nprint('initmin',opt.cons(z0).min())\nres=opt.solve(z0,300)\nprint(res.status,res.message,res.nit)\nz=res.x\nprint('val',opt.total(z),'", "t": 1796735758.352859}
+{"ev": "end", "id": 3, "cpu_s": 0.650382642, "rc": 1, "killed": null, "wall_s": 0.703, "t": 1796735759.0563345}
+{"ev": "begin", "id": 4, "limit_s": 178.93884269400002, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('opt.py').read()\ns=s.replace(\"\"\"def solve(z0, maxiter=500):\n    consd=[{'type':'ineq','fun':cons,'jac':lambda z: sparse_from(cons_jac(z))}]\"\"\",\"\"\"def con", "t": 1796735761.6281092}
+{"ev": "end", "id": 4, "cpu_s": 0.852891063, "rc": 0, "killed": null, "wall_s": 0.925, "t": 1796735762.5544107}
+{"ev": "begin", "id": 5, "limit_s": 178.085951631, "what": "cd /work && timeout 70 python3 campaign.py 60 1 2>&1 | tail -25", "t": 1796735768.9645696}
+{"ev": "end", "id": 5, "cpu_s": 60.38791036, "rc": 0, "killed": null, "wall_s": 60.888, "t": 1796735829.853081}
+{"ev": "begin", "id": 6, "limit_s": 117.698041271, "what": "cd /work && timeout 60 python3 lpopt.py", "t": 1796735861.5979455}
+{"ev": "end", "id": 6, "cpu_s": 0.760831894, "rc": 0, "killed": null, "wall_s": 0.818, "t": 1796735862.4178536}
+{"ev": "begin", "id": 7, "limit_s": 116.93720937699999, "what": "cd /work && timeout 70 python3 run.py 45 1 2>&1 | tail -20", "t": 1796735867.1781414}
+{"ev": "end", "id": 7, "cpu_s": 69.544299794, "rc": 0, "killed": null, "wall_s": 70.068, "t": 1796735937.2472675}
+{"ev": "begin", "id": 8, "limit_s": 47.392909583000005, "what": "cd /work && timeout 40 python3 hop.py 33 7 2>&1 | tail -15", "t": 1796735946.6303391}
+{"ev": "end", "id": 8, "cpu_s": 33.286441471, "rc": 0, "killed": null, "wall_s": 33.583, "t": 1796735980.2140195}
+{"ev": "begin", "id": 9, "limit_s": 14.106468112000016, "what": "cd /work && python3 - <<'EOF'\nimport numpy as np, time, sys\nimport opt, lpopt\nbest=np.load('/work/best.npy')\nN=28\ndef write(z,path='/work/solution.txt'):\n    x=z[:N]; y=z[N:2*N]; r=z[2*N:]\n    lines=[", "t": 1796735987.0100806}
+{"ev": "end", "id": 9, "cpu_s": 0.731893259, "rc": 0, "killed": null, "wall_s": 0.771, "t": 1796735987.781929}
+{"ev": "begin", "id": 10, "limit_s": 13.374574853000013, "what": "cd /work && timeout 11 python3 hop2.py 9 3 2>&1 | tail -8; echo ---; cat solution.txt | head -3", "t": 1796735993.8430529}
+{"ev": "end", "id": 10, "cpu_s": 9.41046429, "rc": 0, "killed": null, "wall_s": 9.474, "t": 1796736003.317851}

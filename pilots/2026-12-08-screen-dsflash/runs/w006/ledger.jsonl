@@ -1,0 +1,24 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1796735645.6773126}
+{"ev": "end", "id": 0, "cpu_s": 0.011265322, "rc": 0, "killed": null, "wall_s": 0.046, "t": 1796735645.7249026}
+{"ev": "begin", "id": 1, "limit_s": 239.988734678, "what": "cd /work && cat > explore.py << 'EOF'\nimport itertools, sys\n\ndef counts(A):\n    n=len(A)\n    S=set(); P=set()\n    for i in range(n):\n        ai=A[i]\n        for j in range(i,n):\n            S.add(ai+A", "t": 1796735667.4487736}
+{"ev": "end", "id": 1, "cpu_s": 0.30669359, "rc": 0, "killed": null, "wall_s": 0.342, "t": 1796735667.7919428}
+{"ev": "begin", "id": 2, "limit_s": 239.682041088, "what": "cd /work && cat > ev.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\ntypedef long long ll;\ntypedef unsigned long long ull;\nstatic ll A[128]; static int N;\nstatic ll S[20000],P[20", "t": 1796735697.173411}
+{"ev": "end", "id": 2, "cpu_s": 0.061780992, "rc": 0, "killed": null, "wall_s": 0.115, "t": 1796735697.2889087}
+{"ev": "begin", "id": 3, "limit_s": 239.620260096, "what": "cd /work && cat > ex1.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\ntypedef long long ll;\nstatic ll A[128]; static int N; static ll S[20000],P[20000];\nint cmpll(const void*x,co", "t": 1796735702.9485004}
+{"ev": "end", "id": 3, "cpu_s": 0.612425715, "rc": 0, "killed": null, "wall_s": 0.649, "t": 1796735703.5988393}
+{"ev": "begin", "id": 4, "limit_s": 239.007834381, "what": "cd /work && cat > ex2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\ntypedef long long ll;\nstatic ll A[128]; static int N; static ll S[20000],P[20000];\nint cmpll(const void*x,co", "t": 1796735714.1337311}
+{"ev": "end", "id": 4, "cpu_s": 0.634903579, "rc": 0, "killed": null, "wall_s": 0.682, "t": 1796735714.8169153}
+{"ev": "begin", "id": 5, "limit_s": 238.372930802, "what": "cd /work && cat > opt.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\ntypedef long long ll;\nstatic ll A[128]; static int N; static ll S[20000],P[20000];\nint cmp", "t": 1796735729.078165}
+{"ev": "end", "id": 5, "cpu_s": 0.028712141, "rc": 1, "killed": null, "wall_s": 0.079, "t": 1796735729.1577792}
+{"ev": "begin", "id": 6, "limit_s": 238.344218661, "what": "cd /work && sed -i '1i #include <math.h>' opt.c && sed -i 's/#define BUILD() do{int ok=1;N=0;for(int mi=0;mi<L;mi++){ll x=M\\[mi\\];for(int e=0;e<k;e++){if(x>1000000000LL\\/r\\&\\&e<k-1){ok=0;break;}A\\[N++", "t": 1796735731.4319913}
+{"ev": "end", "id": 6, "cpu_s": 0.046053336, "rc": 1, "killed": null, "wall_s": 0.092, "t": 1796735731.5250251}
+{"ev": "begin", "id": 7, "limit_s": 238.298165325, "what": "cd /work && gcc -O3 -o opt opt.c -lm && for s in 1 2 3; do ./opt 20 5 2 150000 $s | head -2; done", "t": 1796735736.484934}
+{"ev": "end", "id": 7, "cpu_s": 231.730799036, "rc": 0, "killed": null, "wall_s": 234.1, "t": 1796735970.5858083}
+{"ev": "begin", "id": 8, "limit_s": 6.567366289000006, "what": "cd /work && python3 -c \"\nM=[39,63,15,7,5,33,13,49,55,21,65,9,27,45,75,1,25,35,11,3]\nA=sorted(m*(2**e) for m in M for e in range(5))\nassert len(set(A))==100 and max(A)<=10**9\nopen('solution.txt','w').w", "t": 1796735974.6691248}
+{"ev": "end", "id": 8, "cpu_s": 0.055271414, "rc": 0, "killed": null, "wall_s": 0.091, "t": 1796735974.760826}
+{"ev": "begin", "id": 9, "limit_s": 6.5120948750000025, "what": "cd /work && gcc -O3 -o hc hc.c -lm && timeout 4.5 ./hc 6000 > hcout.txt; head -1 hcout.txt", "t": 1796735983.5076346}
+{"ev": "end", "id": 9, "cpu_s": 2.891454194, "rc": 0, "killed": null, "wall_s": 2.968, "t": 1796735986.4765837}
+{"ev": "begin", "id": 10, "limit_s": 3.6206406809999976, "what": "cd /work && timeout 2.5 python3 -c \"\nA=[int(x) for x in open('solution.txt').read().split()]\ndef sc(A):\n S=set();P=set();n=len(A)\n for i in range(n):\n  for j in range(i,n):\n   S.add(A[i]+A[j]);P.add(A", "t": 1796735990.1758714}
+{"ev": "end", "id": 10, "cpu_s": 0.173981895, "rc": 0, "killed": null, "wall_s": 0.217, "t": 1796735990.3932726}
+{"ev": "begin", "id": 11, "limit_s": 3.4466587860000004, "what": "cd /work && timeout 2.6 python3 -c \"\nimport random,math\nM=[39,63,15,7,5,33,13,49,55,21,65,9,27,45,75,1,25,35,11,3]\ndef ev(M):\n A=[m<<e for m in M for e in range(5)]\n S=set();P=set()\n for i in range(10", "t": 1796735995.5124803}
+{"ev": "end", "id": 11, "cpu_s": 1.496317347, "rc": 0, "killed": null, "wall_s": 1.549, "t": 1796735997.0616188}

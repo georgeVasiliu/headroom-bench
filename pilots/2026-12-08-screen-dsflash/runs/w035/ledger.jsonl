@@ -1,0 +1,8 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo ---- && cat verify.py && echo ---- && cat solution.txt", "t": 1796736635.3832495}
+{"ev": "end", "id": 0, "cpu_s": 0.009573351, "rc": 0, "killed": null, "wall_s": 0.043, "t": 1796736635.4276967}
+{"ev": "begin", "id": 1, "limit_s": 239.990426649, "what": "cd /work && gcc -O2 -o snake snake.c -lm 2>&1 | head -20 && ./snake 15 2>&1 | tail -20 && python3 verify.py best.txt", "t": 1796736970.1546092}
+{"ev": "end", "id": 1, "cpu_s": 15.182795489, "rc": 0, "killed": null, "wall_s": 15.371, "t": 1796736985.5261648}
+{"ev": "begin", "id": 2, "limit_s": 224.80763116, "what": "cd /work && cp best.txt solution.txt && gcc -O2 -o exp exp.c 2>&1|head -5 && ./exp 8000 20 2>&1|tail -3 && python3 verify.py beam.txt && cp beam.txt solution.txt && python3 verify.py solution.txt", "t": 1796737587.1686454}
+{"ev": "end", "id": 2, "cpu_s": 0.161675835, "rc": 0, "killed": null, "wall_s": 0.207, "t": 1796737587.3791375}
+{"ev": "begin", "id": 3, "limit_s": 224.645955325, "what": "cd /work && sed -i 's/int need=K-take;/if(nc<=K){thr=NV+1;take=0;} int need=K-take;/' exp.c && gcc -O2 -o exp exp.c && ./exp 8000 25 2>&1|tail -2 && python3 verify.py beam.txt", "t": 1796737592.5693944}
+{"ev": "end", "id": 3, "cpu_s": 0.143954583, "rc": 0, "killed": null, "wall_s": 0.213, "t": 1796737592.7829328}

@@ -1,0 +1,8 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1796733306.5937533}
+{"ev": "end", "id": 0, "cpu_s": 0.012674786, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1796733306.6540556}
+{"ev": "begin", "id": 1, "limit_s": 239.987325214, "what": "cd /work && python3 -c \"\nimport random\nN=650\ndef E(x):\n    x=[0]+x\n    tot=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d,N+1,d):\n            t+=x[i]; tot+=t*t\n    return tot\ndef TM", "t": 1796733340.5711987}
+{"ev": "end", "id": 1, "cpu_s": 0.024041138, "rc": 0, "killed": null, "wall_s": 0.085, "t": 1796733340.6570916}
+{"ev": "begin", "id": 2, "limit_s": 239.963284076, "what": "cd /work && gcc -O2 -o ann ann.c -lm && time ./ann 15 12345 0 2>/dev/null; cat best.txt | head -c 700; echo; python3 verify.py best.txt", "t": 1796733359.6243284}
+{"ev": "end", "id": 2, "cpu_s": 0.045381881, "rc": 0, "killed": null, "wall_s": 0.076, "t": 1796733359.7011988}
+{"ev": "begin", "id": 3, "limit_s": 239.917902195, "what": "cd /work && sed -i 's/static FILE \\*logf;//' ann.c && gcc -O2 -o ann ann.c -lm && time ./ann 15 12345 0 2>/dev/null; python3 verify.py best.txt", "t": 1796733362.5769057}
+{"ev": "end", "id": 3, "cpu_s": 239.93963603, "rc": -9, "killed": "cpu", "wall_s": 242.116, "t": 1796733604.6937504}

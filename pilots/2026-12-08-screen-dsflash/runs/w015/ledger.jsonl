@@ -1,0 +1,44 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ====; cat /work/solution.txt; echo ====; cat /work/verify.py", "t": 1796733669.0681763}
+{"ev": "end", "id": 0, "cpu_s": 0.009759946, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1796733669.131618}
+{"ev": "begin", "id": 1, "limit_s": 239.990240054, "what": "cd /work && gcc -O2 -o sa sa.c -lm && time ./sa 1 3000000 1.5 0.15 t1.txt && python3 verify.py t1.txt", "t": 1796733767.1608279}
+{"ev": "end", "id": 1, "cpu_s": 0.667751833, "rc": 0, "killed": null, "wall_s": 0.735, "t": 1796733767.8970008}
+{"ev": "begin", "id": 2, "limit_s": 239.322488221, "what": "cd /work && for T0 in 0.8 1.5 2.5; do for T1 in 0.05 0.2; do echo -n \"T0=$T0 T1=$T1: \"; ./sa 7 20000000 $T0 $T1 tmp.txt; done; done", "t": 1796733770.4302437}
+{"ev": "end", "id": 2, "cpu_s": 18.640987217, "rc": 0, "killed": null, "wall_s": 18.822, "t": 1796733789.252962}
+{"ev": "begin", "id": 3, "limit_s": 220.681501004, "what": "cd /work && for T0 in 3 4 6 10; do echo -n \"T0=$T0: \"; ./sa 7 20000000 $T0 0.05 tmp.txt; done", "t": 1796733791.373736}
+{"ev": "end", "id": 3, "cpu_s": 13.233850376, "rc": 0, "killed": null, "wall_s": 13.368, "t": 1796733804.7425702}
+{"ev": "begin", "id": 4, "limit_s": 207.44765062800002, "what": "cd /work && for s in 1 2 3; do echo -n \"seed $s: \"; ./sa $s 100000000 2.5 0.02 tmp_$s.txt; done", "t": 1796733843.5201027}
+{"ev": "end", "id": 4, "cpu_s": 50.24546158, "rc": 0, "killed": null, "wall_s": 50.736, "t": 1796733894.256984}
+{"ev": "begin", "id": 5, "limit_s": 157.202189048, "what": "cd /work && python3 -c \"\nM=[list(map(int,l.split())) for l in open('tmp_1.txt')]\nR=31;K=16\nfrom collections import Counter\nhist=Counter(); tot=0\nfor i in range(K):\n for j in range(i+1,K):\n  for l in r", "t": 1796733897.473312}
+{"ev": "end", "id": 5, "cpu_s": 0.025094987, "rc": 0, "killed": null, "wall_s": 0.079, "t": 1796733897.5528462}
+{"ev": "begin", "id": 6, "limit_s": 157.177094061, "what": "cd /work && python3 -c \"\nM=[list(map(int,l.split())) for l in open('tmp_1.txt')]\nR=31;K=16\nfrom collections import Counter\nbad=[]; cntcol=Counter()\nfor i in range(K):\n for j in range(i+1,K):\n  for l i", "t": 1796733900.8618145}
+{"ev": "end", "id": 6, "cpu_s": 0.023400736, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1796733900.9284863}
+{"ev": "begin", "id": 7, "limit_s": 157.153693325, "what": "cd /work && md5sum tmp_1.txt && python3 -c \"\nfrom collections import Counter\nM=[list(map(int,l.split())) for l in open('tmp_1.txt')]\nR=31;K=16\nhist=Counter()\nfor i in range(K):\n for j in range(i+1,K):", "t": 1796733906.3120575}
+{"ev": "end", "id": 7, "cpu_s": 0.027036144, "rc": 0, "killed": null, "wall_s": 0.07, "t": 1796733906.3834379}
+{"ev": "begin", "id": 8, "limit_s": 157.126657181, "what": "cd /work && python3 -c \"\nfrom collections import Counter\nM=[list(map(int,ln.split())) for ln in open('tmp_1.txt')]\nR=31;K=16\ngood=Counter()\nbad=Counter()\nfor i in range(K):\n for j in range(i+1,K):\n  f", "t": 1796733910.7041855}
+{"ev": "end", "id": 8, "cpu_s": 0.023195838, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1796733910.769217}
+{"ev": "begin", "id": 9, "limit_s": 157.103461343, "what": "cd /work && gcc -O2 -o sa2 sa2.c -lm && ./sa2 5 1000000 2.5 0.05 0 t0.txt && python3 verify.py t0.txt && for s in 5 6; do echo -n \"cyc2M seed$s: \"; ./sa2 $s 60000000 2.5 0.05 2000000 c_$s.txt; done", "t": 1796733938.0077138}
+{"ev": "end", "id": 9, "cpu_s": 0.026737051, "rc": 1, "killed": null, "wall_s": 0.072, "t": 1796733938.0805478}
+{"ev": "begin", "id": 10, "limit_s": 157.076724292, "what": "cd /work && sed -i 's/^  int co\\[105\\], cn\\[105\\];/  int co[105], cn[105]; double T=T0;/' sa2.c && gcc -O2 -o sa2 sa2.c -lm && ./sa2 5 1000000 2.5 0.05 0 t0.txt && python3 verify.py t0.txt && for s in", "t": 1796733940.5006688}
+{"ev": "end", "id": 10, "cpu_s": 20.260660066, "rc": 0, "killed": null, "wall_s": 20.664, "t": 1796733961.1651537}
+{"ev": "begin", "id": 11, "limit_s": 136.816064226, "what": "cd /work && python3 -c \"\nfrom collections import Counter\nfrom math import comb\nM=[list(map(int,ln.split())) for ln in open('tmp_1.txt')]\nR=31;K=16\nah=Counter()\nfor r in range(R):\n for s in range(r+1,R", "t": 1796734032.3449004}
+{"ev": "end", "id": 11, "cpu_s": 0.031841147, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1796734032.4050338}
+{"ev": "begin", "id": 12, "limit_s": 136.78422307900001, "what": "cd /work && python3 -c \"\nfrom collections import Counter\nM=[list(map(int,ln.split())) for ln in open('tmp_1.txt')]\nR=31;K=16\nfor i in range(K):\n for j in range(i+1,K):\n  cnt=Counter((M[r][i],M[r][j]) ", "t": 1796734038.876568}
+{"ev": "end", "id": 12, "cpu_s": 0.020100243, "rc": 0, "killed": null, "wall_s": 0.048, "t": 1796734038.9251318}
+{"ev": "begin", "id": 13, "limit_s": 136.764122836, "what": "cd /work && gcc -O2 -o sa3 sa3.c -lm && cp tmp_1.txt best.txt && ./sa3 11 40000000 2.5 0.05 4000000 r1.txt 0001001000010001 2>&1 | tail -2; echo \"mask=3,4,7,10,13,15\"; python3 verify.py r1.txt", "t": 1796734053.7516139}
+{"ev": "end", "id": 13, "cpu_s": 6.719392219, "rc": 0, "killed": null, "wall_s": 6.877, "t": 1796734060.6294591}
+{"ev": "begin", "id": 14, "limit_s": 130.04473061700003, "what": "cd /work && ./sa3 11 60000000 3.0 0.05 5000000 r1.txt 0001110100100010 best.txt 2>&1 | tail -2; python3 verify.py r1.txt", "t": 1796734063.498705}
+{"ev": "end", "id": 14, "cpu_s": 9.733599838, "rc": 0, "killed": null, "wall_s": 9.808, "t": 1796734073.3071718}
+{"ev": "begin", "id": 15, "limit_s": 120.31113077900001, "what": "cd /work && cat > pb.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define R 31\n#define K 16\nstatic unsigned char M[R][K];\nstatic int pc[K][K][3][3];\nstatic in", "t": 1796734121.2370932}
+{"ev": "end", "id": 15, "cpu_s": 1.691371857, "rc": 0, "killed": null, "wall_s": 1.764, "t": 1796734123.0014858}
+{"ev": "begin", "id": 16, "limit_s": 118.61975892200002, "what": "cd /work && cat > pb.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define R 31\n#define K 16\nstatic unsigned char M[R][K], bm[R][K];\nstatic int pc[K][K][3][3];", "t": 1796734135.1444707}
+{"ev": "end", "id": 16, "cpu_s": 47.535060331, "rc": 0, "killed": null, "wall_s": 48.14, "t": 1796734183.285202}
+{"ev": "begin", "id": 17, "limit_s": 71.084698591, "what": "cd /work && python3 verify.py pb_1.txt; python3 verify.py pb_2.txt; python3 verify.py pb_3.txt; ./sa3 21 60000000 1.2 0.05 0 s_from_pb2.txt 1111111111111111 pb_2.txt 2>&1|tail -1; python3 verify.py s_", "t": 1796734202.67268}
+{"ev": "end", "id": 17, "cpu_s": 11.051802154, "rc": 0, "killed": null, "wall_s": 11.19, "t": 1796734213.863692}
+{"ev": "begin", "id": 18, "limit_s": 60.032896437000005, "what": "cd /work && sed -e 's/static int tot;/static int tot; static int pc[K][K][3][3]; static int D; static double LAM;/' -e 's/memset(cnt,0,sizeof(cnt));/memset(cnt,0,sizeof(cnt)); memset(pc,0,sizeof(pc));", "t": 1796734225.021946}
+{"ev": "end", "id": 18, "cpu_s": 14.521284128, "rc": 0, "killed": null, "wall_s": 14.717, "t": 1796734239.7395122}
+{"ev": "begin", "id": 19, "limit_s": 45.511612309000014, "what": "cd /work && python3 - <<'EOF'\ns=open('/work/sa4.c').read()\ns=s.replace(\"double T=T0;\",\"double T=T0; double lam=LAM;\")\ns=s.replace(\"if((it&255)==0 || period==0) T = T0*pow(T1/T0,(double)ph/(double)plen", "t": 1796734249.7586787}
+{"ev": "end", "id": 19, "cpu_s": 35.819909508, "rc": 0, "killed": null, "wall_s": 36.406, "t": 1796734286.165289}
+{"ev": "begin", "id": 20, "limit_s": 9.69170280100002, "what": "cd /work && cp best.txt solution.txt && head -2 solution.txt", "t": 1796734289.5123854}
+{"ev": "end", "id": 20, "cpu_s": 0.008994561, "rc": 0, "killed": null, "wall_s": 0.041, "t": 1796734289.55419}
+{"ev": "begin", "id": 21, "limit_s": 9.68270824000001, "what": "cd /work && timeout 7 ./sa3 999 25000000 4.0 0.05 6000000 solution.txt 1111111111111111 best.txt 2>&1|tail -1; echo done", "t": 1796734294.159921}
+{"ev": "end", "id": 21, "cpu_s": 3.925068882, "rc": 0, "killed": null, "wall_s": 4.002, "t": 1796734298.162468}

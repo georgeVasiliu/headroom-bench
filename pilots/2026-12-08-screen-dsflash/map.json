@@ -1,0 +1,259 @@
+{
+ "map": {
+  "w001": {
+   "arm": "P",
+   "block": "sumprod/2",
+   "rep": 2,
+   "task": "sumprod"
+  },
+  "w002": {
+   "arm": "P",
+   "block": "acorr/2",
+   "rep": 2,
+   "task": "acorr"
+  },
+  "w003": {
+   "arm": "P",
+   "block": "lpack/1",
+   "rep": 1,
+   "task": "lpack"
+  },
+  "w004": {
+   "arm": "P",
+   "block": "trisect/2",
+   "rep": 2,
+   "task": "trisect"
+  },
+  "w005": {
+   "arm": "P",
+   "block": "intercal/2",
+   "rep": 2,
+   "task": "intercal"
+  },
+  "w006": {
+   "arm": "P",
+   "block": "sumprod/1",
+   "rep": 1,
+   "task": "sumprod"
+  },
+  "w007": {
+   "arm": "P",
+   "block": "apdisc/0",
+   "rep": 0,
+   "task": "apdisc"
+  },
+  "w008": {
+   "arm": "P",
+   "block": "zdet/2",
+   "rep": 2,
+   "task": "zdet"
+  },
+  "w009": {
+   "arm": "P",
+   "block": "snake/1",
+   "rep": 1,
+   "task": "snake"
+  },
+  "w010": {
+   "arm": "P",
+   "block": "apdisc/2",
+   "rep": 2,
+   "task": "apdisc"
+  },
+  "w011": {
+   "arm": "P",
+   "block": "tricover/1",
+   "rep": 1,
+   "task": "tricover"
+  },
+  "w012": {
+   "arm": "P",
+   "block": "dvec/1",
+   "rep": 1,
+   "task": "dvec"
+  },
+  "w013": {
+   "arm": "P",
+   "block": "c45free/0",
+   "rep": 0,
+   "task": "c45free"
+  },
+  "w014": {
+   "arm": "P",
+   "block": "trisect/1",
+   "rep": 1,
+   "task": "trisect"
+  },
+  "w015": {
+   "arm": "P",
+   "block": "tricover/0",
+   "rep": 0,
+   "task": "tricover"
+  },
+  "w016": {
+   "arm": "P",
+   "block": "dvec/0",
+   "rep": 0,
+   "task": "dvec"
+  },
+  "w017": {
+   "arm": "P",
+   "block": "lpack/0",
+   "rep": 0,
+   "task": "lpack"
+  },
+  "w018": {
+   "arm": "P",
+   "block": "dvec/2",
+   "rep": 2,
+   "task": "dvec"
+  },
+  "w019": {
+   "arm": "P",
+   "block": "intercal/1",
+   "rep": 1,
+   "task": "intercal"
+  },
+  "w020": {
+   "arm": "P",
+   "block": "zdet/0",
+   "rep": 0,
+   "task": "zdet"
+  },
+  "w021": {
+   "arm": "P",
+   "block": "acorr/0",
+   "rep": 0,
+   "task": "acorr"
+  },
+  "w022": {
+   "arm": "P",
+   "block": "polypack/2",
+   "rep": 2,
+   "task": "polypack"
+  },
+  "w023": {
+   "arm": "P",
+   "block": "intercal/0",
+   "rep": 0,
+   "task": "intercal"
+  },
+  "w024": {
+   "arm": "P",
+   "block": "polypack/1",
+   "rep": 1,
+   "task": "polypack"
+  },
+  "w025": {
+   "arm": "P",
+   "block": "lpack/2",
+   "rep": 2,
+   "task": "lpack"
+  },
+  "w026": {
+   "arm": "P",
+   "block": "snake/0",
+   "rep": 0,
+   "task": "snake"
+  },
+  "w027": {
+   "arm": "P",
+   "block": "c45free/1",
+   "rep": 1,
+   "task": "c45free"
+  },
+  "w028": {
+   "arm": "P",
+   "block": "trisect/0",
+   "rep": 0,
+   "task": "trisect"
+  },
+  "w029": {
+   "arm": "P",
+   "block": "acorr/1",
+   "rep": 1,
+   "task": "acorr"
+  },
+  "w030": {
+   "arm": "P",
+   "block": "c45free/2",
+   "rep": 2,
+   "task": "c45free"
+  },
+  "w031": {
+   "arm": "P",
+   "block": "tricover/2",
+   "rep": 2,
+   "task": "tricover"
+  },
+  "w032": {
+   "arm": "P",
+   "block": "polypack/0",
+   "rep": 0,
+   "task": "polypack"
+  },
+  "w033": {
+   "arm": "P",
+   "block": "apdisc/1",
+   "rep": 1,
+   "task": "apdisc"
+  },
+  "w034": {
+   "arm": "P",
+   "block": "sumprod/0",
+   "rep": 0,
+   "task": "sumprod"
+  },
+  "w035": {
+   "arm": "P",
+   "block": "snake/2",
+   "rep": 2,
+   "task": "snake"
+  },
+  "w036": {
+   "arm": "P",
+   "block": "zdet/1",
+   "rep": 1,
+   "task": "zdet"
+  }
+ },
+ "order": [
+  "w016",
+  "w033",
+  "w036",
+  "w017",
+  "w019",
+  "w034",
+  "w013",
+  "w025",
+  "w010",
+  "w020",
+  "w015",
+  "w028",
+  "w026",
+  "w021",
+  "w029",
+  "w018",
+  "w023",
+  "w011",
+  "w032",
+  "w030",
+  "w008",
+  "w009",
+  "w014",
+  "w001",
+  "w006",
+  "w003",
+  "w031",
+  "w027",
+  "w005",
+  "w024",
+  "w007",
+  "w022",
+  "w035",
+  "w002",
+  "w012",
+  "w004"
+ ],
+ "spec_sha256": "4f0c1ee21dc24cb826e1f467029d767746dc31f1f153b22395417489717d914b"
+}

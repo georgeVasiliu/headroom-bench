@@ -1,0 +1,32 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo ---- && cat verify.py && echo ---- && cat solution.txt | head -50", "t": 1796735277.0071385}
+{"ev": "end", "id": 0, "cpu_s": 0.01462508, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1796735277.070105}
+{"ev": "begin", "id": 1, "limit_s": 239.98537492, "what": "cd /work && sed -i 's/for(int i=0;i<2;i++) nbadd: { nbrs\\[id\\]\\[c++\\]=((xs\\[i\\]\\*NY)+y)\\*NZ+z; }/for(int i=0;i<2;i++){ nbrs[id][c++]=((xs[i]*NY)+y)*NZ+z; }/' snake.c && gcc -O2 -o snake snake.c && tim", "t": 1796735300.755977}
+{"ev": "end", "id": 1, "cpu_s": 6.036382914, "rc": 0, "killed": null, "wall_s": 6.207, "t": 1796735306.9640326}
+{"ev": "begin", "id": 2, "limit_s": 233.948992006, "what": "cd /work && ./snake 30 7 && mv best.txt best_30.txt && wc -l best_30.txt", "t": 1796735309.9650955}
+{"ev": "end", "id": 2, "cpu_s": 29.827324335, "rc": 0, "killed": null, "wall_s": 30.061, "t": 1796735340.026491}
+{"ev": "begin", "id": 3, "limit_s": 204.121667671, "what": "cd /work && python3 - <<'EOF'\ns=open('ils.c').read()\nold=\"\"\"    int newlen=grow(newcom,mode);\n    if(newlen>=curlen){\n      curlen=newlen;\n    } else if(newlen>=curlen-1 && (rnd()%2)==0){\n      curlen", "t": 1796735358.8949559}
+{"ev": "end", "id": 3, "cpu_s": 20.043556664, "rc": 0, "killed": null, "wall_s": 20.23, "t": 1796735379.1252644}
+{"ev": "begin", "id": 4, "limit_s": 184.078111007, "what": "cd /work && gcc -O2 -o dfs2 dfs2.c && cp best.txt best151.txt && ./dfs2 20 5 140 2>&1 | tail -2 && wc -l best.txt", "t": 1796735398.0736384}
+{"ev": "end", "id": 4, "cpu_s": 0.138697428, "rc": 0, "killed": null, "wall_s": 0.194, "t": 1796735398.2684507}
+{"ev": "begin", "id": 5, "limit_s": 183.939413579, "what": "cd /work && python3 - <<'EOF'\ns=open('dfs2.c').read()\nold=\"\"\"  int use = startlen<bestlen?startlen:bestlen;\n  int total=0;\n  /* DFS from a prefix: iterate over prefixes near the best length, with node", "t": 1796735402.9965541}
+{"ev": "end", "id": 5, "cpu_s": 14.869845158, "rc": 0, "killed": null, "wall_s": 15.178, "t": 1796735418.1751409}
+{"ev": "begin", "id": 6, "limit_s": 169.06956842099999, "what": "cd /work && cp best151.txt best.txt && ./dfs3 12 21 20 2>&1|tail -2 && wc -l best.txt && cp best.txt best_try1.txt", "t": 1796735423.6707673}
+{"ev": "end", "id": 6, "cpu_s": 11.908505219, "rc": 0, "killed": null, "wall_s": 12.059, "t": 1796735435.730131}
+{"ev": "begin", "id": 7, "limit_s": 157.16106320199998, "what": "cd /work && gcc -O2 -o hybrid hybrid.c && cp best_try1.txt best.txt && ./hybrid 20 33 24 2>&1|tail -2 && wc -l best.txt", "t": 1796735450.449015}
+{"ev": "end", "id": 7, "cpu_s": 20.04261713, "rc": 0, "killed": null, "wall_s": 20.228, "t": 1796735470.6777418}
+{"ev": "begin", "id": 8, "limit_s": 137.11844607199998, "what": "cd /work && cp best.txt best167.txt && ./hybrid 40 47 24 2>&1|tail -2 && wc -l best.txt && cp best.txt best_try2.txt", "t": 1796735471.9937224}
+{"ev": "end", "id": 8, "cpu_s": 39.609642683, "rc": 0, "killed": null, "wall_s": 40.063, "t": 1796735512.0580413}
+{"ev": "begin", "id": 9, "limit_s": 97.50880338900001, "what": "cd /work && cp best.txt solution.txt && wc -l solution.txt", "t": 1796735523.4295352}
+{"ev": "end", "id": 9, "cpu_s": 0.012566794, "rc": 0, "killed": null, "wall_s": 0.09, "t": 1796735523.520701}
+{"ev": "begin", "id": 10, "limit_s": 97.496236595, "what": "cd /work && python3 - <<'EOF'\ns=open('hybrid.c').read()\n# add tail extension helper before main\nhelper = '''\nstatic void upd_best(int len){ if(len>bestlen){ bestlen=len; memcpy(bestv,pathv,sizeof(int)", "t": 1796735526.3013082}
+{"ev": "end", "id": 10, "cpu_s": 0.020869257, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1796735526.36091}
+{"ev": "begin", "id": 11, "limit_s": 97.47536733800001, "what": "cd /work && python3 - <<'EOF'\nD=(7,8,9)\nP=[tuple(map(int,l.split())) for l in open('best.txt') if l.strip()]\nS=set(P)\ndef nb(v):\n    out=[]\n    for k in range(3):\n        for d in (1,-1):\n            ", "t": 1796735536.0990202}
+{"ev": "end", "id": 11, "cpu_s": 0.019110626, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1796735536.1532037}
+{"ev": "begin", "id": 12, "limit_s": 97.456256712, "what": "cd /work && python3 - <<'EOF'\ns=open('hybrid3.c').read()\nold=\"\"\"    int bestHere=0;\n    int mode=(int)(rnd()%4);\n    if(mode!=0){\n      for(int rep=0;rep<8&&!stopflag;rep++){\n        resetstate();\n   ", "t": 1796735563.073874}
+{"ev": "end", "id": 12, "cpu_s": 20.031779078, "rc": 0, "killed": null, "wall_s": 20.279, "t": 1796735583.353239}
+{"ev": "begin", "id": 13, "limit_s": 77.424477634, "what": "cd /work && cp best.txt solution.txt && cp best.txt best181.txt && ./hybrid3 35 202 28 2>&1|tail -2 && wc -l best.txt", "t": 1796735586.2651167}
+{"ev": "end", "id": 13, "cpu_s": 34.639122574, "rc": 0, "killed": null, "wall_s": 35.08, "t": 1796735621.3462863}
+{"ev": "begin", "id": 14, "limit_s": 42.78535506, "what": "cd /work && ./hybrid3 40 555 32 2>&1|tail -2 && wc -l best.txt", "t": 1796735626.0890849}
+{"ev": "end", "id": 14, "cpu_s": 39.824639932, "rc": 0, "killed": null, "wall_s": 40.076, "t": 1796735666.1659164}
+{"ev": "begin", "id": 15, "limit_s": 2.960715128000004, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt", "t": 1796735668.1131163}
+{"ev": "end", "id": 15, "cpu_s": 0.031676274, "rc": 0, "killed": null, "wall_s": 0.079, "t": 1796735668.1931257}

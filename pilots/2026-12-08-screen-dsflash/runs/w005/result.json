@@ -1,0 +1,24 @@
+{
+ "status": "tokens",
+ "valid": true,
+ "score": "100",
+ "verifier": "SCORE 100",
+ "turns": 24,
+ "tokens_used": 100110,
+ "token_budget": 100000,
+ "completion_tokens": 93979,
+ "fresh_prompt_tokens": 6131,
+ "billed_prompt_tokens": 1333106,
+ "billed_tokens": 1427085,
+ "billed_cap": null,
+ "cpu_used_s": 30.256163896,
+ "cpu_budget_s": 240.0,
+ "served_models": [
+  "deepseek/deepseek-v4.1-flash-1017"
+ ],
+ "served_providers": [
+  "Pearl Research",
+  "Reka",
+  "River"
+ ]
+}

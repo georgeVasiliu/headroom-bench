@@ -1,0 +1,24 @@
+{
+ "status": "finished",
+ "valid": true,
+ "score": "272",
+ "verifier": "SCORE 272",
+ "turns": 29,
+ "tokens_used": 58770,
+ "token_budget": 100000,
+ "completion_tokens": 47723,
+ "fresh_prompt_tokens": 11047,
+ "billed_prompt_tokens": 871311,
+ "billed_tokens": 919034,
+ "billed_cap": null,
+ "cpu_used_s": 239.146125986,
+ "cpu_budget_s": 240.0,
+ "served_models": [
+  "deepseek/deepseek-v4.1-flash-1017"
+ ],
+ "served_providers": [
+  "Pearl Research",
+  "Reka",
+  "Relace"
+ ]
+}

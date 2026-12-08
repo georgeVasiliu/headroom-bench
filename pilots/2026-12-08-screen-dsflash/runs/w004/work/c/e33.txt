@@ -1,0 +1,13 @@
+size=95 it=2
+size=97 it=6
+size=98 it=11
+size=99 it=39
+size=100 it=60
+size=101 it=73
+size=103 it=84
+size=104 it=149
+size=105 it=2323
+size=106 it=9726
+size=107 it=48187
+size=108 it=65901
+final=108

@@ -1,0 +1,10 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1796732305.6809008}
+{"ev": "end", "id": 0, "cpu_s": 0.011791308, "rc": 0, "killed": null, "wall_s": 0.047, "t": 1796732305.7287803}
+{"ev": "begin", "id": 1, "limit_s": 239.988208692, "what": "cd /work && python3 -c \"\nimport numpy as np\nN=650\nimport sys\n# build A matrix\nA=np.zeros((N+1,N+1))\nfor d in range(1,N+1):\n    M=N//d\n    for k in range(1,M+1):\n        for l in range(1,M+1):\n        ", "t": 1796732343.764879}
+{"ev": "end", "id": 1, "cpu_s": 0.336010089, "rc": 0, "killed": null, "wall_s": 0.38, "t": 1796732344.1460376}
+{"ev": "begin", "id": 2, "limit_s": 239.652198603, "what": "cd /work && cat > cand.py <<'EOF'\nimport random,sys\nN=650\ndef E(x):\n    tot=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d,N+1,d):\n            t+=x[i-1]; tot+=t*t\n    return tot\ndef", "t": 1796732347.4513702}
+{"ev": "end", "id": 2, "cpu_s": 0.02482498, "rc": 0, "killed": null, "wall_s": 0.081, "t": 1796732347.5338025}
+{"ev": "begin", "id": 3, "limit_s": 239.627373623, "what": "cd /work && cat > anneal.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 650\nstatic int C[N+1][N+1];\nstatic int xx[N+1];\nstatic long ", "t": 1796732354.620207}
+{"ev": "end", "id": 3, "cpu_s": 0.119396727, "rc": 0, "killed": null, "wall_s": 0.17, "t": 1796732354.7915504}
+{"ev": "begin", "id": 4, "limit_s": 239.507976896, "what": "cd /work && cat > chk.py <<'EOF'\nimport sys\nN=650\ndef E(s):\n    x=[0]+[1 if c=='+' else -1 for c in s]\n    tot=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d,N+1,d):\n            t+=", "t": 1796732357.2420688}
+{"ev": "end", "id": 4, "cpu_s": 239.510660973, "rc": -9, "killed": "cpu", "wall_s": 1050.023, "t": 1796733407.2658327}

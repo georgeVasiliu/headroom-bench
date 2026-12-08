@@ -1,0 +1,6 @@
+N=23 hyperedges=30800
+restart 0 best=100 heviol=0
+restart 1 best=100 heviol=2
+restart 2 best=100 heviol=0
+restart 3 best=101 heviol=0
+restart 4 best=103 heviol=0

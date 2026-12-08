@@ -1,0 +1,34 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && ls -la", "t": 1796736008.9148738}
+{"ev": "end", "id": 0, "cpu_s": 0.009976358, "rc": 0, "killed": null, "wall_s": 0.047, "t": 1796736008.9630847}
+{"ev": "begin", "id": 1, "limit_s": 239.990023642, "what": "cd /work && cat verify.py && cat solution.txt", "t": 1796736008.963488}
+{"ev": "end", "id": 1, "cpu_s": 0.009885842, "rc": 0, "killed": null, "wall_s": 0.048, "t": 1796736009.0120392}
+{"ev": "begin", "id": 2, "limit_s": 239.9801378, "what": "cd /work && python3 tools.py", "t": 1796736219.4048872}
+{"ev": "end", "id": 2, "cpu_s": 0.034137318, "rc": 1, "killed": null, "wall_s": 0.079, "t": 1796736219.4849353}
+{"ev": "begin", "id": 3, "limit_s": 239.946000482, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\ns=s.replace(\"\"\"long long rescore(int a,int b){\n    long long old=0,nu=0;\"\"\",\"\"\"long long rescore(int a,int b){\n    for(int c=0;c<n;c++){ pos_[a][L[a", "t": 1796736253.5109987}
+{"ev": "end", "id": 3, "cpu_s": 0.151331745, "rc": 139, "killed": null, "wall_s": 0.186, "t": 1796736253.698208}
+{"ev": "begin", "id": 4, "limit_s": 239.794668737, "what": "cd /work && gcc -O1 -g -fsanitize=address -o sa_dbg sa.c -lm 2>&1 | head -5; ./sa_dbg 10 1 3.0 0.05 1000 0 /tmp/o10.txt 0 2>&1 | head -20", "t": 1796736256.8499608}
+{"ev": "end", "id": 4, "cpu_s": 0.256314078, "rc": 0, "killed": null, "wall_s": 0.281, "t": 1796736257.131422}
+{"ev": "begin", "id": 5, "limit_s": 239.538354659, "what": "cd /work && sed -n '40,70p' sa.c | cat -n", "t": 1796736261.5010335}
+{"ev": "end", "id": 5, "cpu_s": 0.009138049, "rc": 0, "killed": null, "wall_s": 0.039, "t": 1796736261.5408154}
+{"ev": "begin", "id": 6, "limit_s": 239.52921661, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\ns=s.replace(\"\"\"    int sig[MAXN];\n    for(int c=0;c<n;c++) sig[c]=pos_[a][L[b][c]];\"\"\",\"\"\"    int sig[MAXN];\n    for(int c=0;c<n;c++) pos_[a][L[a][c", "t": 1796736266.2432373}
+{"ev": "end", "id": 6, "cpu_s": 10.057823552, "rc": 0, "killed": null, "wall_s": 10.179, "t": 1796736276.42312}
+{"ev": "begin", "id": 7, "limit_s": 229.471393058, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\ns=s.replace(\"else { undoMove(a,b); }\",\"else { undoMove(a,b); rescore(a,b); }\")\nopen('sa.c','w').write(s)\nEOF\ngcc -O2 -o sa sa.c -lm && for s in 1 2 ", "t": 1796736279.6708117}
+{"ev": "end", "id": 7, "cpu_s": 4.210428026, "rc": 0, "killed": null, "wall_s": 4.33, "t": 1796736284.0017183}
+{"ev": "begin", "id": 8, "limit_s": 225.260965032, "what": "cd /work && python3 - <<'EOF'\nfrom tools import *\nD20=dihedral(20); D10=dihedral(10); Z2=cyc(2)\ndef wr(name,L):\n    open(name,'w').write('\\n'.join(' '.join(map(str,r)) for r in L)+'\\n')\nwr('start_D20.", "t": 1796736343.8954751}
+{"ev": "end", "id": 8, "cpu_s": 4.530125182, "rc": 0, "killed": null, "wall_s": 4.608, "t": 1796736348.5044389}
+{"ev": "begin", "id": 9, "limit_s": 220.73083985, "what": "cd /work && gcc -O2 -o sa3 sa3.c -lm && python3 -c \"\nfrom tools import *\nopen('start_D10.txt','w').write('\\n'.join(' '.join(map(str,r)) for r in dihedral(10))+'\\n')\n\" && ./sa3 20 1 1.0 0.01 400000 0 /", "t": 1796736373.4258056}
+{"ev": "end", "id": 9, "cpu_s": 1.371938128, "rc": 0, "killed": null, "wall_s": 1.416, "t": 1796736374.8422768}
+{"ev": "begin", "id": 10, "limit_s": 219.358901722, "what": "cd /work && for s in 1 2 3 4; do (./sa3 10 $s 1.5 0.02 2000000 0 /tmp/r10_$s.txt 1 x 20000 1 50 2>/dev/null > /tmp/r10_$s.log &) ; done; wait; sleep 20; for s in 1 2 3 4; do cat /tmp/r10_$s.log; done", "t": 1796736381.4528263}
+{"ev": "end", "id": 10, "cpu_s": 6.689866857, "rc": 0, "killed": null, "wall_s": 20.068, "t": 1796736401.5215921}
+{"ev": "begin", "id": 11, "limit_s": 212.66903486500001, "what": "cd /work && python3 - <<'EOF'\nfrom tools import score, check\nn=20\n# standard round robin 1-factorization of K_20: vertices 0..18 and 19=inf\n# factor i: pairs (i-x mod 19) for x in Z19; plus (inf,i)\nfa", "t": 1796736422.6756005}
+{"ev": "end", "id": 11, "cpu_s": 0.028067259, "rc": 1, "killed": null, "wall_s": 0.077, "t": 1796736422.753426}
+{"ev": "begin", "id": 12, "limit_s": 212.640967606, "what": "cd /work && python3 - <<'EOF'\nfrom tools import score, check\nn=20; inf=19\nfac=[]\nfor i in range(19):\n    p=[None]*n\n    p[inf]=i; p[i]=inf\n    for x in range(1,10):\n        p[(i+x)%19]=(i-x)%19\n      ", "t": 1796736425.7720084}
+{"ev": "end", "id": 12, "cpu_s": 0.032634208, "rc": 0, "killed": null, "wall_s": 0.08, "t": 1796736425.853198}
+{"ev": "begin", "id": 13, "limit_s": 212.608333398, "what": "cd /work && timeout 60 python3 - <<'EOF'\nfrom tools import score\n# enumerate reduced latin squares order 5\nn=5\nres=[]\ndef rec(rows):\n    if len(rows)==n:\n        res.append([r[:] for r in rows]); retu", "t": 1796736439.7903621}
+{"ev": "end", "id": 13, "cpu_s": 0.058376192, "rc": 0, "killed": null, "wall_s": 0.104, "t": 1796736439.8954775}
+{"ev": "begin", "id": 14, "limit_s": 212.549957206, "what": "cd /work && python3 - <<'EOF'\ns=open('sa4.c').read()\ns=s.replace(\"int L[MAXN][MAXN], A[MAXN][MAXN], bestL[MAXN][MAXN];\",\"int L[MAXN][MAXN], A[MAXN][MAXN], bestA[MAXN][MAXN], bestp[3];\")\ns=s.replace(\"\"", "t": 1796736472.750677}
+{"ev": "end", "id": 14, "cpu_s": 0.05050647, "rc": 1, "killed": null, "wall_s": 0.084, "t": 1796736472.8357801}
+{"ev": "begin", "id": 15, "limit_s": 212.499450736, "what": "cd /work && python3 - <<'EOF'\ns=open('sa4.c').read()\ni=s.index(\"void saveUnused(){\"); j=s.index(\"int main(\")\ns=s[:i]+s[j:]\ns=s.replace(\"conj(\",\"cj(\").replace(\"void cj(int\",\"void cj(int\")\nopen('sa4.c',", "t": 1796736475.1186042}
+{"ev": "end", "id": 15, "cpu_s": 2.518045133, "rc": 0, "killed": null, "wall_s": 2.597, "t": 1796736477.716221}
+{"ev": "begin", "id": 16, "limit_s": 209.98140560299998, "what": "cd /work && timeout 120 python3 - <<'EOF'\nfrom tools import score\nfrom collections import Counter\nn=6\ncnt=Counter(); best=0; bd=None\nrows=[]\ndef rec(r):\n    global best,bd\n    if r==n:\n        s=score", "t": 1796736497.9290364}
+{"ev": "end", "id": 16, "cpu_s": 0.237569499, "rc": 0, "killed": null, "wall_s": 0.286, "t": 1796736498.2154167}

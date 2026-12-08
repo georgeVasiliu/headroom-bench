@@ -1,0 +1,16 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt | head -50", "t": 1796734708.5732517}
+{"ev": "end", "id": 0, "cpu_s": 0.011363445, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1796734708.6328855}
+{"ev": "begin", "id": 1, "limit_s": 239.988636555, "what": "cd /work && cat > try1.py <<'EOF'\nimport itertools, time\n\ndef count_inter(L):\n    n=len(L); tot=0\n    pos=[0]*(n*n)\n    for r1 in range(n):\n        a=L[r1]\n        for r2 in range(r1+1,n):\n           ", "t": 1796734793.1545377}
+{"ev": "end", "id": 1, "cpu_s": 0.028299238, "rc": 0, "killed": null, "wall_s": 0.078, "t": 1796734793.2331798}
+{"ev": "begin", "id": 2, "limit_s": 239.960337317, "what": "cd /work && cat > try2.py <<'EOF'\ndef count_inter(L):\n    n=len(L); tot=0\n    pos=[0]*(n*n)\n    for r1 in range(n):\n        a=L[r1]\n        for r2 in range(r1+1,n):\n            b=L[r2]\n            use", "t": 1796734798.8411665}
+{"ev": "end", "id": 2, "cpu_s": 0.031667842, "rc": 0, "killed": null, "wall_s": 0.075, "t": 1796734798.9176002}
+{"ev": "begin", "id": 3, "limit_s": 239.928669475, "what": "mkdir -p /work && cd /work && cat > sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n\n#define N 20\nstatic int L[N][N];\nstatic int pos[N*N];\nstatic int cnt;\n\nst", "t": 1796735027.6523952}
+{"ev": "end", "id": 3, "cpu_s": 0.667028084, "rc": 0, "killed": null, "wall_s": 0.711, "t": 1796735028.3643937}
+{"ev": "begin", "id": 4, "limit_s": 239.261641391, "what": "cd /work && cat > n6.py <<'EOF'\nimport sys\nN=6\nbest=0; bestL=None\ncnt=0\ndef count6(L):\n    t=0\n    for r1 in range(N):\n        for r2 in range(r1+1,N):\n            for c1 in range(N):\n                ", "t": 1796735154.3990703}
+{"ev": "end", "id": 4, "cpu_s": 0.340412584, "rc": 0, "killed": null, "wall_s": 0.394, "t": 1796735154.7943614}
+{"ev": "begin", "id": 5, "limit_s": 238.921228807, "what": "cd /work && cat > sa2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define MAXN 20\nstatic int N;\nstatic int L[MAXN][MAXN];\nstatic int pos[MAXN*MAXN];\n\nstatic ", "t": 1796735183.8666594}
+{"ev": "end", "id": 5, "cpu_s": 0.255517068, "rc": 0, "killed": null, "wall_s": 0.309, "t": 1796735184.176167}
+{"ev": "begin", "id": 6, "limit_s": 238.665711739, "what": "cd /work && for s in 1 2 3; do ./sa2 10 $s 1000000 2.5 0.99999 0 /tmp/b10_$s.txt | tail -2; done; echo ---; ./sa2 12 1 1500000 2.5 0.99999 2 /tmp/b12.txt | tail -3", "t": 1796735187.8577585}
+{"ev": "end", "id": 6, "cpu_s": 3.9989878, "rc": 0, "killed": null, "wall_s": 4.056, "t": 1796735191.9148352}
+{"ev": "begin", "id": 7, "limit_s": 234.666723939, "what": "cd /work && ./sa2 20 1 2000000 3.0 0.999998 2 /tmp/b20_d10.txt | tail -3; echo ---; ./sa2 20 2 2000000 3.0 0.999998 1 /tmp/b20_rnd.txt | tail -3; echo ---; ./sa2 16 3 600000 3.0 0.99999 1 /tmp/b16.txt", "t": 1796735195.067854}
+{"ev": "end", "id": 7, "cpu_s": 24.761376275, "rc": 0, "killed": null, "wall_s": 25.034, "t": 1796735220.1026402}

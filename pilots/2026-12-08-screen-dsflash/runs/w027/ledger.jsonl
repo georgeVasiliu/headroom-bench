@@ -1,0 +1,32 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; head -c 2000 /work/solution.txt", "t": 1796736003.4970293}
+{"ev": "end", "id": 0, "cpu_s": 0.010525555, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1796736003.5515652}
+{"ev": "begin", "id": 1, "limit_s": 239.989474445, "what": "mkdir -p /work && cat > /work/explore.py <<'EOF'\nimport itertools\n\ndef er_graph(q):\n    # points = normalized 1-dim subspaces of F_q^3\n    pts=[]\n    for a in range(q):\n        for b in range(q):\n    ", "t": 1796736041.3008368}
+{"ev": "end", "id": 1, "cpu_s": 0.071738241, "rc": 0, "killed": null, "wall_s": 0.112, "t": 1796736041.413212}
+{"ev": "begin", "id": 2, "limit_s": 239.917736204, "what": "cat > /work/explore.py <<'EOF'\ndef er_graph(q):\n    pts=[]\n    for b in range(q):\n        for c in range(q): pts.append((1,b,c))\n    for c in range(q): pts.append((0,1,c))\n    pts.append((0,0,1))\n    ", "t": 1796736044.1908057}
+{"ev": "end", "id": 2, "cpu_s": 0.044754471, "rc": 0, "killed": null, "wall_s": 0.092, "t": 1796736044.2834375}
+{"ev": "begin", "id": 3, "limit_s": 239.872981733, "what": "cat > /work/search.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\ntypedef unsigned __int128 bs;\n#define N 77\nbs adj[N];\nint ne;\n\nstatic inline int pc(bs x){retu", "t": 1796736073.112804}
+{"ev": "end", "id": 3, "cpu_s": 0.120544356, "rc": 0, "killed": null, "wall_s": 0.152, "t": 1796736073.2657077}
+{"ev": "begin", "id": 4, "limit_s": 239.752437377, "what": "cd /work && timeout 40 ./search 20 /work/best1.txt 12345 2>&1 | tail -20; python3 verify.py /work/best1.txt", "t": 1796736074.8442829}
+{"ev": "end", "id": 4, "cpu_s": 19.900077922, "rc": 0, "killed": null, "wall_s": 20.061, "t": 1796736094.9059074}
+{"ev": "begin", "id": 5, "limit_s": 219.852359455, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('search.c').read()\nold_start=s.index('static inline int addable')\nold_end=s.index('static inline void add_edge')\nnew='''static inline int addable(int u,i", "t": 1796736106.5697339}
+{"ev": "end", "id": 5, "cpu_s": 25.030072118, "rc": 0, "killed": null, "wall_s": 25.161, "t": 1796736131.7314596}
+{"ev": "begin", "id": 6, "limit_s": 194.822287337, "what": "cat > /work/search2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\ntypedef unsigned __int128 bs;\n#define N 77\nbs adj[N];\nint ne, MODE=0; /*0=general,1=bipartite", "t": 1796736174.1241615}
+{"ev": "end", "id": 6, "cpu_s": 30.092458593, "rc": 0, "killed": null, "wall_s": 30.278, "t": 1796736204.4033682}
+{"ev": "begin", "id": 7, "limit_s": 164.729828744, "what": "cd /work && (timeout 70 ./search2 45 /work/b3.txt 0 777 /work/b2.txt 2>/work/log3 &  timeout 40 ./search2 20 /work/b4.txt 1 555 2>/work/log4 ; wait) ; tail -2 log3 log4; python3 verify.py b3.txt; pyth", "t": 1796736208.7498481}
+{"ev": "end", "id": 7, "cpu_s": 64.440896147, "rc": 0, "killed": null, "wall_s": 45.112, "t": 1796736253.8629177}
+{"ev": "begin", "id": 8, "limit_s": 100.28893259699998, "what": "cat > /work/search3.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\ntypedef unsigned __int128 bs;\n#define N 77\nbs adj[N], cur[N], best[N];\nint ", "t": 1796736272.8009517}
+{"ev": "end", "id": 8, "cpu_s": 68.806415934, "rc": 0, "killed": null, "wall_s": 40.234, "t": 1796736313.0360317}
+{"ev": "begin", "id": 9, "limit_s": 31.482516662999984, "what": "cd /work && cat > ca.py <<'EOF'\nimport itertools,subprocess,os\ndef idx(a,b): return a*11+b   # Z7 x Z11\ndef build(S):\n    E=set()\n    for a in range(7):\n        for b in range(11):\n            u=idx(a", "t": 1796736347.0077062}
+{"ev": "end", "id": 9, "cpu_s": 0.037805338, "rc": 0, "killed": null, "wall_s": 0.086, "t": 1796736347.095074}
+{"ev": "begin", "id": 10, "limit_s": 31.444711324999986, "what": "cd /work && cat > ca.py <<'EOF'\nimport itertools,subprocess\ndef idx(a,b): return a*11+b\ndef build(S):\n    E=set()\n    for a in range(7):\n        for b in range(11):\n            u=idx(a,b)\n            ", "t": 1796736352.2416785}
+{"ev": "end", "id": 10, "cpu_s": 0.670393902, "rc": 0, "killed": null, "wall_s": 0.722, "t": 1796736352.9647596}
+{"ev": "begin", "id": 11, "limit_s": 30.774317422999985, "what": "cd /work && sed -i 's/        if .SCORE. in r and int(r.split()\\[1\\])>250.*/        print(sorted(S),len(E),r)/' ca.py && sed -i 's/^    else: continue//;s/^        break$//' ca.py && python3 ca.py 2>&", "t": 1796736355.341851}
+{"ev": "end", "id": 11, "cpu_s": 0.250487656, "rc": 0, "killed": null, "wall_s": 0.302, "t": 1796736355.6451616}
+{"ev": "begin", "id": 12, "limit_s": 30.523829766999995, "what": "cat > /work/circ.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\nint inS[77];\nint S[8];\nstatic inline int inm(int x){ if(x<0) x+=77; if(x>=77) x-=77; return inS[x]; }\nint check(void){\n  int i,j,k;\n  ", "t": 1796736381.8399336}
+{"ev": "end", "id": 12, "cpu_s": 0.090005883, "rc": 0, "killed": null, "wall_s": 0.162, "t": 1796736382.0026639}
+{"ev": "begin", "id": 13, "limit_s": 30.43382388399999, "what": "cd /work && python3 - <<'EOF'\ns=open('search3.c').read()\nold=\"\"\"    if(mv<40){ int R=1+rnd()%6; int a[3000],b[3000],c;\n      for(int k=0;k<R;k++){ collect(a,b,&c); if(!c)break; int q=rnd()%c; del_edge", "t": 1796736404.7512572}
+{"ev": "end", "id": 13, "cpu_s": 24.046653005, "rc": 0, "killed": null, "wall_s": 24.281, "t": 1796736429.0332859}
+{"ev": "begin", "id": 14, "limit_s": 6.387170878999996, "what": "cd /work && cp b6.txt solution.txt && python3 verify.py solution.txt", "t": 1796736445.9691598}
+{"ev": "end", "id": 14, "cpu_s": 0.029808154, "rc": 0, "killed": null, "wall_s": 0.085, "t": 1796736446.05444}
+{"ev": "begin", "id": 15, "limit_s": 6.3573627250000015, "what": "cd /work && python3 - <<'EOF'\ns=open('search3.c').read()\ns=s.replace('  save(fn); fprintf(stderr,\"it=%ld best=%d\\\\n\",it,bestne);','  memcpy(adj,best,sizeof(best)); ne=bestne; save(fn); fprintf(stderr,", "t": 1796736448.5874498}
+{"ev": "end", "id": 15, "cpu_s": 4.726629442, "rc": 0, "killed": null, "wall_s": 4.805, "t": 1796736453.3929727}

@@ -1,0 +1,26 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ----; cat /work/verify.py; echo ----; cat /work/solution.txt", "t": 1796735154.2230825}
+{"ev": "end", "id": 0, "cpu_s": 0.010889221, "rc": 0, "killed": null, "wall_s": 0.048, "t": 1796735154.2721481}
+{"ev": "begin", "id": 1, "limit_s": 239.989110779, "what": "cd /work && gcc -O2 -o zdet zdet.c -lm 2>&1 | head -20 && timeout 20 ./zdet 3 1 2>&1 | tail -5 && python3 verify.py best.txt", "t": 1796735265.7331085}
+{"ev": "end", "id": 1, "cpu_s": 3.192073723, "rc": 0, "killed": null, "wall_s": 3.316, "t": 1796735269.0502594}
+{"ev": "begin", "id": 2, "limit_s": 236.797037056, "what": "cd /work && cp best.txt best_keep.txt && timeout 70 ./zdet 60 7 2>&1 | tail -6", "t": 1796735274.2912328}
+{"ev": "end", "id": 2, "cpu_s": 60.013632256, "rc": 0, "killed": null, "wall_s": 60.483, "t": 1796735334.774946}
+{"ev": "begin", "id": 3, "limit_s": 176.7834048, "what": "cd /work && gcc -O2 -march=native -o zdet2 zdet2.c -lm && cp best.txt best_v1.txt && timeout 30 ./zdet2 20 99 2>&1 | tail -4 && python3 verify.py best.txt", "t": 1796735391.127859}
+{"ev": "end", "id": 3, "cpu_s": 20.200842852, "rc": 0, "killed": null, "wall_s": 20.425, "t": 1796735411.5534618}
+{"ev": "begin", "id": 4, "limit_s": 156.582561948, "what": "cd /work && cat > an.py <<'EOF'\nimport itertools, sys\nM=[l.split() for l in open('best.txt') if l.strip()]\nM=[[int(x) for x in r] for r in M]\nn=len(M)\nG=[[sum(M[i][k]*M[j][k] for k in range(n)) for j ", "t": 1796735459.6008527}
+{"ev": "end", "id": 4, "cpu_s": 0.029134706, "rc": 0, "killed": null, "wall_s": 0.069, "t": 1796735459.6707356}
+{"ev": "begin", "id": 5, "limit_s": 156.553427242, "what": "cd /work && sed -n '1,200p' zdet2.c > /dev/null && echo ok", "t": 1796735477.6821175}
+{"ev": "end", "id": 5, "cpu_s": 0.010098347, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1796735477.7392137}
+{"ev": "begin", "id": 6, "limit_s": 156.543328895, "what": "cd /work && python3 - <<'EOF'\ns=open('zdet4.c').read()\ns=s.replace(\"\"\"    if (argc > 4) loadmat(argv[4]);\"\"\",\"\"\"    if (argc > 4) { loadmat(argv[4]); __int128 e0 = exact_det(); bestdet = e0; bestf = (", "t": 1796735492.4034963}
+{"ev": "end", "id": 6, "cpu_s": 25.202397464, "rc": 0, "killed": null, "wall_s": 25.4, "t": 1796735517.8046122}
+{"ev": "begin", "id": 7, "limit_s": 131.340931431, "what": "cd /work && python3 - <<'EOF'\ns=open('zdet4.c').read()\ns=s.replace(\"\"\"    while (elapsed(t0) < tlimit) {\"\"\",\"\"\"    long tick = 0;\n    while (++tick % 4096 || elapsed(t0) < tlimit) {\"\"\")\nopen('zdet4.c'", "t": 1796735552.2504122}
+{"ev": "end", "id": 7, "cpu_s": 20.20771377, "rc": 0, "killed": null, "wall_s": 20.516, "t": 1796735572.767569}
+{"ev": "begin", "id": 8, "limit_s": 111.133217661, "what": "cd /work && python3 - <<'EOF'\ns=open('zdet4.c').read()\ns=s.replace('static const char *outpath = \"/work/best.txt\";','static char *outpath = \"/work/best.txt\";')\ns=s.replace('    seedrng(sd);','    if (", "t": 1796735578.230293}
+{"ev": "end", "id": 8, "cpu_s": 89.246620747, "rc": 0, "killed": null, "wall_s": 30.499, "t": 1796735608.7302704}
+{"ev": "begin", "id": 9, "limit_s": 21.886596913999995, "what": "cd /work && cp o3.txt solution.txt && python3 verify.py solution.txt", "t": 1796735612.958278}
+{"ev": "end", "id": 9, "cpu_s": 0.009566487, "rc": 1, "killed": null, "wall_s": 0.063, "t": 1796735613.0227296}
+{"ev": "begin", "id": 10, "limit_s": 21.877030426999994, "what": "cd /work && python3 verify.py best.txt && wc -l best.txt", "t": 1796735615.2552924}
+{"ev": "end", "id": 10, "cpu_s": 0.020736126, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1796735615.3185854}
+{"ev": "begin", "id": 11, "limit_s": 21.85629430099999, "what": "cd /work && cp best.txt solution.txt && timeout 16 ./zdet4 14 909 3000000 best.txt 2>&1 | tail -3 && cp best.txt solution.txt && python3 verify.py solution.txt", "t": 1796735617.783276}
+{"ev": "end", "id": 11, "cpu_s": 14.02919149, "rc": 0, "killed": null, "wall_s": 14.211, "t": 1796735631.995288}
+{"ev": "begin", "id": 12, "limit_s": 7.827102811000003, "what": "cd /work && timeout 7 ./zdet4 6 1234 8000000 best.txt 2>&1 | tail -2; cp best.txt solution.txt; python3 verify.py solution.txt", "t": 1796735634.677671}
+{"ev": "end", "id": 12, "cpu_s": 6.031525838, "rc": 0, "killed": null, "wall_s": 6.117, "t": 1796735640.7951438}

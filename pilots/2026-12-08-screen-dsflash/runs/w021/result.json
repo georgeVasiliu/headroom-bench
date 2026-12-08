@@ -1,0 +1,23 @@
+{
+ "status": "finished",
+ "valid": true,
+ "score": "6304019",
+ "verifier": "SCORE 6304019",
+ "turns": 34,
+ "tokens_used": 74171,
+ "token_budget": 100000,
+ "completion_tokens": 63386,
+ "fresh_prompt_tokens": 10785,
+ "billed_prompt_tokens": 1240703,
+ "billed_tokens": 1304089,
+ "billed_cap": null,
+ "cpu_used_s": 240.00670703400004,
+ "cpu_budget_s": 240.0,
+ "served_models": [
+  "deepseek/deepseek-v4.1-flash-1017"
+ ],
+ "served_providers": [
+  "PrimeIntellect",
+  "Relace"
+ ]
+}

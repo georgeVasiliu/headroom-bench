@@ -1,0 +1,28 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; head -c 2000 /work/solution.txt", "t": 1796734025.2854314}
+{"ev": "end", "id": 0, "cpu_s": 0.011095391, "rc": 0, "killed": null, "wall_s": 0.05, "t": 1796734025.336389}
+{"ev": "begin", "id": 1, "limit_s": 239.988904609, "what": "cd /work && ls -la && wc -l solution.txt && python3 -c \"print(open('solution.txt').read().split()[:9])\" && nproc && gcc --version | head -1", "t": 1796734120.5267797}
+{"ev": "end", "id": 1, "cpu_s": 0.022574118, "rc": 0, "killed": null, "wall_s": 0.075, "t": 1796734120.6024413}
+{"ev": "begin", "id": 2, "limit_s": 239.966330491, "what": "cd /work && gcc -O2 -o snake snake.c && ./snake 5 1 && python3 verify.py best.txt", "t": 1796734133.313697}
+{"ev": "end", "id": 2, "cpu_s": 5.142787782, "rc": 0, "killed": null, "wall_s": 5.296, "t": 1796734138.6107314}
+{"ev": "begin", "id": 3, "limit_s": 234.823542709, "what": "cd /work && gcc -O2 -o snake2 snake2.c && ./snake2 8 1 50000 && python3 verify.py best.txt", "t": 1796734163.2610412}
+{"ev": "end", "id": 3, "cpu_s": 8.142870352, "rc": 0, "killed": null, "wall_s": 8.313, "t": 1796734171.5748053}
+{"ev": "begin", "id": 4, "limit_s": 226.680672357, "what": "cd /work && python3 -c \"\nP=[tuple(map(int,l.split())) for l in open('best.txt') if l.strip()]\nprint(len(P))\nfrom collections import Counter\nprint('z levels', Counter(v[2] for v in P))\nprint('x', Count", "t": 1796734175.0007353}
+{"ev": "end", "id": 4, "cpu_s": 0.02223432, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1796734175.0637825}
+{"ev": "begin", "id": 5, "limit_s": 226.658438037, "what": "cd /work && gcc -O2 -o mono mono.c && ./mono 8 1 && python3 verify.py best.txt", "t": 1796734276.468918}
+{"ev": "end", "id": 5, "cpu_s": 8.111828842, "rc": 0, "killed": null, "wall_s": 8.268, "t": 1796734284.7376323}
+{"ev": "begin", "id": 6, "limit_s": 218.546609195, "what": "cd /work && python3 -c \"\nP=[tuple(map(int,l.split())) for l in open('best.txt') if l.strip()]\nprint(len(P), P[:5])\nprint(len(set(P)))\nfor i in range(len(P)):\n  for j in range(i+1,len(P)):\n    if P[i]=", "t": 1796734289.728394}
+{"ev": "end", "id": 6, "cpu_s": 0.018954315, "rc": 0, "killed": null, "wall_s": 0.051, "t": 1796734289.7797244}
+{"ev": "begin", "id": 7, "limit_s": 218.52765488, "what": "cd /work && cat > dbg.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define NX 7\n#define NY 8\n#define NZ 9\n#define NV (NX*NY*NZ)\nstatic int nbr[NV][6];\nstatic int pos[NV];\nstati", "t": 1796734300.584589}
+{"ev": "end", "id": 7, "cpu_s": 0.087744819, "rc": 0, "killed": null, "wall_s": 0.115, "t": 1796734300.7004395}
+{"ev": "begin", "id": 8, "limit_s": 218.439910061, "what": "cd /work && sed -i 's/w=vid(nxv,y,z);/w=vid(nxv,y%NY,z%NZ);/; s/w=vid(x,nyv,z);/w=vid(x%NX,nyv,z%NZ);/; s/w=vid(x,y,nzv);/w=vid(x%NX,y%NY,nzv);/' mono.c && grep -n \"w=vid\" mono.c && gcc -O2 -o mono mo", "t": 1796734305.059901}
+{"ev": "end", "id": 8, "cpu_s": 8.116404196, "rc": 0, "killed": null, "wall_s": 8.169, "t": 1796734313.2298164}
+{"ev": "begin", "id": 9, "limit_s": 210.32350586500002, "what": "cd /work && for s in 1 7 13; do ./snake 4 $s 2>/dev/null && python3 verify.py best.txt; done", "t": 1796734347.615964}
+{"ev": "end", "id": 9, "cpu_s": 12.091275383, "rc": 0, "killed": null, "wall_s": 12.306, "t": 1796734359.9226987}
+{"ev": "begin", "id": 10, "limit_s": 198.232230482, "what": "cd /work && gcc -O2 -o mono2 mono2.c && ./mono2 8 1 100000 && python3 verify.py best.txt && ./mono2 8 2 400000 && python3 verify.py best.txt", "t": 1796734392.756054}
+{"ev": "end", "id": 10, "cpu_s": 16.162529829, "rc": 0, "killed": null, "wall_s": 16.324, "t": 1796734409.0804808}
+{"ev": "begin", "id": 11, "limit_s": 182.069700653, "what": "cd /work && python3 - <<'EOF'\ns=open('snake3.c').read()\nold=\"\"\"            if((int)(rnd()%100)<25) k=curL-k;\n            curL-=k;\"\"\"\nnew=\"\"\"            if((int)(rnd()%100)<25){ memmove(cur,cur+k,(curL", "t": 1796734456.6023133}
+{"ev": "end", "id": 11, "cpu_s": 20.179492049, "rc": 0, "killed": null, "wall_s": 20.384, "t": 1796734476.9876695}
+{"ev": "begin", "id": 12, "limit_s": 161.890208604, "what": "cd /work && python3 - <<'EOF'\ns=open('snake3.c').read()\ns=s.replace('#define NX 7\\n#define NY 8\\n#define NZ 9\\n#define NV (NX*NY*NZ)','#define NXMAX 7\\n#define NYMAX 8\\n#define NZMAX 9\\n#define NV (NX", "t": 1796734494.6671677}
+{"ev": "end", "id": 12, "cpu_s": 34.255159572, "rc": 0, "killed": null, "wall_s": 34.64, "t": 1796734529.3081746}
+{"ev": "begin", "id": 13, "limit_s": 127.63504903200001, "what": "cd /work && gcc -O2 -o sa sa.c -lm && gcc -O2 -o snake4 snake4.c && ./snake4 4 5 20000 20 >/dev/null && python3 verify.py best.txt && ./sa 45 1 1.5 1 && python3 verify.py best.txt", "t": 1796734585.2137444}
+{"ev": "end", "id": 13, "cpu_s": 49.346454297, "rc": 0, "killed": null, "wall_s": 49.767, "t": 1796734634.9818282}

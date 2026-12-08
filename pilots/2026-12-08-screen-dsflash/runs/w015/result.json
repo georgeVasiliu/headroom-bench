@@ -1,0 +1,24 @@
+{
+ "status": "finished",
+ "valid": true,
+ "score": "13149",
+ "verifier": "SCORE 13149",
+ "turns": 28,
+ "tokens_used": 73954,
+ "token_budget": 100000,
+ "completion_tokens": 67694,
+ "fresh_prompt_tokens": 6260,
+ "billed_prompt_tokens": 1177945,
+ "billed_tokens": 1245639,
+ "billed_cap": null,
+ "cpu_used_s": 234.242360642,
+ "cpu_budget_s": 240.0,
+ "served_models": [
+  "deepseek/deepseek-v4.1-flash-1017"
+ ],
+ "served_providers": [
+  "DeepInfra",
+  "Relace",
+  "River"
+ ]
+}

@@ -1,0 +1,44 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1796734567.5431306}
+{"ev": "end", "id": 0, "cpu_s": 0.009753617, "rc": 0, "killed": null, "wall_s": 0.047, "t": 1796734567.5906725}
+{"ev": "begin", "id": 1, "limit_s": 239.990246383, "what": "cd /work && gcc -O2 -march=native -o sa sa.c -lm && time ./sa 1 1.5 0.05 2000000 && ls best_*", "t": 1796734595.0375013}
+{"ev": "end", "id": 1, "cpu_s": 1.240641384, "rc": 0, "killed": null, "wall_s": 1.311, "t": 1796734596.3488986}
+{"ev": "begin", "id": 2, "limit_s": 238.749604999, "what": "cd /work && rm -f best_*.txt && cat > dbg.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define N 33\nstatic int p[N];\nstatic unsigned char cnt[32*65];\nstatic i", "t": 1796734604.2368991}
+{"ev": "end", "id": 2, "cpu_s": 0.074922665, "rc": 1, "killed": null, "wall_s": 0.111, "t": 1796734604.3483334}
+{"ev": "begin", "id": 3, "limit_s": 238.674682334, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\nold='''static inline void pairs(int a,int b,int add){\n    for(int j=0;j<N;j++){\n        if(j==a||j==b) continue;\n        int i1 = a<j?a:j, j1 = a<j?", "t": 1796734609.4297373}
+{"ev": "end", "id": 3, "cpu_s": 2.249365511, "rc": 0, "killed": null, "wall_s": 2.315, "t": 1796734611.7460375}
+{"ev": "begin", "id": 4, "limit_s": 236.425316823, "what": "cd /work && rm -f best_*.txt && (time ./sa 11 1.2 0.05 10000000) 2>&1 | tail -3", "t": 1796734626.2796547}
+{"ev": "end", "id": 4, "cpu_s": 9.794165282, "rc": 0, "killed": null, "wall_s": 9.911, "t": 1796734636.1912951}
+{"ev": "begin", "id": 5, "limit_s": 226.631151541, "what": "cd /work && ls best_*.txt && cat best_$(ls best_*.txt | sed 's/best_//;s/.txt//' | sort -n | head -1).txt", "t": 1796734637.5163064}
+{"ev": "end", "id": 5, "cpu_s": 0.018391962, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1796734637.5730412}
+{"ev": "begin", "id": 6, "limit_s": 226.612759579, "what": "cd /work && gcc -O2 -o costas costas.c && time ./costas 33 | tail -40", "t": 1796734659.592855}
+{"ev": "end", "id": 6, "cpu_s": 0.087544757, "rc": 0, "killed": null, "wall_s": 0.137, "t": 1796734659.7312262}
+{"ev": "begin", "id": 7, "limit_s": 226.525214822, "what": "cd /work && gcc -O2 -march=native -o lns lns.c && time ./lns 1 3000 7 0.5 && ls lnsbest_* 2>/dev/null | head -5", "t": 1796734684.7314925}
+{"ev": "end", "id": 7, "cpu_s": 1.778736351, "rc": 134, "killed": null, "wall_s": 1.844, "t": 1796734686.5764863}
+{"ev": "begin", "id": 8, "limit_s": 224.746478471, "what": "cd /work && sed -i 's/int cand\\[N\\],nc=0;/int cand[2*N*N],nc=0;/' lns.c && gcc -O2 -march=native -o lns lns.c && time ./lns 1 3000 7 0.5 2>&1 | tail -2 && ls lnsbest_* | sort -t_ -k2 -n | head -3", "t": 1796734688.3866408}
+{"ev": "end", "id": 8, "cpu_s": 1.715850768, "rc": 0, "killed": null, "wall_s": 1.781, "t": 1796734690.1679316}
+{"ev": "begin", "id": 9, "limit_s": 223.030627703, "what": "cd /work && gcc -O2 -march=native -o beam beam.c && time ./beam 1 200 2>&1 | tail -12", "t": 1796734710.6938992}
+{"ev": "end", "id": 9, "cpu_s": 0.915165095, "rc": 0, "killed": null, "wall_s": 0.953, "t": 1796734711.647611}
+{"ev": "begin", "id": 10, "limit_s": 222.115462608, "what": "cd /work && time ./beam 7 3000 2>&1 | tail -6", "t": 1796734713.6732235}
+{"ev": "end", "id": 10, "cpu_s": 12.826191848, "rc": 0, "killed": null, "wall_s": 13.003, "t": 1796734726.6765175}
+{"ev": "begin", "id": 11, "limit_s": 209.28927076, "what": "cd /work && cat > gen.py <<'EOF'\nfrom itertools import product\ndef iscostas(p):\n    n=len(p); s=set()\n    for i in range(n):\n        for j in range(i+1,n):\n            d=(j-i,p[j]-p[i])\n            if", "t": 1796734741.5348115}
+{"ev": "end", "id": 11, "cpu_s": 0.142396903, "rc": 0, "killed": null, "wall_s": 0.212, "t": 1796734741.7479134}
+{"ev": "begin", "id": 12, "limit_s": 209.146873857, "what": "cd /work && awk '{print NF}' seeds30.txt | sort | uniq -c && grep -c . seeds30.txt", "t": 1796734744.9643097}
+{"ev": "end", "id": 12, "cpu_s": 0.013990696, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1796734745.0178473}
+{"ev": "begin", "id": 13, "limit_s": 209.132883161, "what": "cd /work && gcc -O2 -march=native -o beads beads.c && (time ./beads seeds30.txt 30 2000 5 20000) 2>&1 | tail -8 && ls seed_c*.txt | sort -t_ -k2 -n | head", "t": 1796734750.217276}
+{"ev": "end", "id": 13, "cpu_s": 0.10776943, "rc": 0, "killed": null, "wall_s": 0.132, "t": 1796734750.350256}
+{"ev": "begin", "id": 14, "limit_s": 209.025113731, "what": "cd /work && awk 'NF==30' seeds30.txt > s30.txt && wc -l s30.txt && (time ./beads s30.txt 30 2000 5 20000) 2>&1 | tail -6 && ls seed_c*.txt 2>/dev/null | head", "t": 1796734751.1204245}
+{"ev": "end", "id": 14, "cpu_s": 2.324617194, "rc": 0, "killed": null, "wall_s": 2.42, "t": 1796734753.5414824}
+{"ev": "begin", "id": 15, "limit_s": 206.700496537, "what": "cd /work && ls seed_c*.txt && gcc -O2 -march=native -o lns2 lns2.c && (time ./lns2 1 200000 8 seed_c6_s5.txt 3000) 2>&1 | tail -12", "t": 1796734769.4652574}
+{"ev": "end", "id": 15, "cpu_s": 178.196778309, "rc": -9, "killed": "wall", "wall_s": 180.007, "t": 1796734949.4738326}
+{"ev": "begin", "id": 16, "limit_s": 28.503718227999997, "what": "cd /work && cat best.txt && python3 verify.py best.txt", "t": 1796734954.1306124}
+{"ev": "end", "id": 16, "cpu_s": 0.032134416, "rc": 0, "killed": null, "wall_s": 0.07, "t": 1796734954.2011046}
+{"ev": "begin", "id": 17, "limit_s": 28.471583812000006, "what": "cd /work && cp best.txt sol522.txt && sed -e 's|writefile(\"/work/best.txt\");|writefile(OUT);|g' -e 's|int stag=argc>5?atoi(argv\\[5\\]):2000;|int stag=argc>5?atoi(argv[5]):2000; const char*OUT=argc>6?ar", "t": 1796734988.5038328}
+{"ev": "end", "id": 17, "cpu_s": 0.17084676, "rc": 0, "killed": null, "wall_s": 0.216, "t": 1796734988.720424}
+{"ev": "begin", "id": 18, "limit_s": 28.300737052000017, "what": "cd /work && sed -i 's|bestDelta=1<<30; runDelta=0;|bestDelta=1<<30; runDelta=0; nodes=0;|' lns3.c && gcc -O2 -march=native -o lns3 lns3.c && echo OK && timeout 7 ./lns3 1 4000 10 seed_c6_s5.txt 3000 o", "t": 1796734993.2743056}
+{"ev": "end", "id": 18, "cpu_s": 14.052555496, "rc": 0, "killed": null, "wall_s": 14.197, "t": 1796735007.4726408}
+{"ev": "begin", "id": 19, "limit_s": 14.24818155600002, "what": "cd /work && python3 -c \"\nfor f in ['sol522.txt','outA.txt','outB.txt']:\n    try:\n        p=[int(x) for x in open(f).read().split()]\n        s=set()\n        for i in range(33):\n            for j in ran", "t": 1796735010.692804}
+{"ev": "end", "id": 19, "cpu_s": 0.017453203, "rc": 0, "killed": null, "wall_s": 0.045, "t": 1796735010.7385502}
+{"ev": "begin", "id": 20, "limit_s": 14.230728353000018, "what": "cd /work && awk 'NF==28' seeds30.txt > s28.txt && wc -l < s28.txt && timeout 8 ./beads s28.txt 28 1200 3 30000 2>&1 | tail -6", "t": 1796735022.671604}
+{"ev": "end", "id": 20, "cpu_s": 2.1509599, "rc": 0, "killed": null, "wall_s": 2.224, "t": 1796735024.896856}
+{"ev": "begin", "id": 21, "limit_s": 12.079768453000014, "what": "cd /work && timeout 5 ./beads s30.txt 30 4000 9 40000 2>&1 | tail -4; b=$(ls seed_c*.txt | sort -t_ -k2 -n | head -1); echo \"bestseed $b\"; timeout 5 ./lns3 7 100000 11 $b 1500 outC.txt 1200000 2>&1 | ", "t": 1796735045.2987533}
+{"ev": "end", "id": 21, "cpu_s": 9.121599585, "rc": 0, "killed": null, "wall_s": 9.262, "t": 1796735054.5624583}

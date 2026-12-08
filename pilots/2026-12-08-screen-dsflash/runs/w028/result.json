@@ -1,0 +1,22 @@
+{
+ "status": "finished",
+ "valid": true,
+ "score": "100",
+ "verifier": "SCORE 100",
+ "turns": 20,
+ "tokens_used": 91491,
+ "token_budget": 100000,
+ "completion_tokens": 88040,
+ "fresh_prompt_tokens": 3451,
+ "billed_prompt_tokens": 666929,
+ "billed_tokens": 754969,
+ "billed_cap": null,
+ "cpu_used_s": 240.007199742,
+ "cpu_budget_s": 240.0,
+ "served_models": [
+  "deepseek/deepseek-v4.1-flash-1017"
+ ],
+ "served_providers": [
+  "Relace"
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "status": "finished",
+ "valid": true,
+ "score": "13149",
+ "verifier": "SCORE 13149",
+ "turns": 16,
+ "tokens_used": 38178,
+ "token_budget": 100000,
+ "completion_tokens": 22432,
+ "fresh_prompt_tokens": 15746,
+ "billed_prompt_tokens": 391947,
+ "billed_tokens": 414379,
+ "billed_cap": null,
+ "cpu_used_s": 237.767936862,
+ "cpu_budget_s": 240.0,
+ "served_models": [
+  "deepseek/deepseek-v4.1-flash-1017"
+ ],
+ "served_providers": [
+  "Pearl Research",
+  "Relace",
+  "River"
+ ]
+}

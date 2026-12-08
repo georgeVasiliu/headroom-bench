@@ -1,0 +1,28 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ====; cat /work/verify.py; echo ====; cat /work/solution.txt", "t": 1796735964.773365}
+{"ev": "end", "id": 0, "cpu_s": 0.009170947, "rc": 0, "killed": null, "wall_s": 0.052, "t": 1796735964.826447}
+{"ev": "begin", "id": 1, "limit_s": 239.990829053, "what": "mkdir -p /work && cat > /work/sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <stdint.h>\n\n#define R 31\n#define K 16\n#define NT 560\n\nint M[R][K];\nint ", "t": 1796735989.211244}
+{"ev": "end", "id": 1, "cpu_s": 0.126826382, "rc": 139, "killed": null, "wall_s": 0.157, "t": 1796735989.3707201}
+{"ev": "begin", "id": 2, "limit_s": 239.864002671, "what": "cd /work && gcc -O0 -g -fsanitize=address -o sa_dbg sa.c -lm && ./sa_dbg 1 1000 2.0 0.05 \"\" b1.txt 2>&1 | head -20", "t": 1796735992.16908}
+{"ev": "end", "id": 2, "cpu_s": 0.160108515, "rc": 0, "killed": null, "wall_s": 0.189, "t": 1796735992.3585374}
+{"ev": "begin", "id": 3, "limit_s": 239.703894156, "what": "cd /work && sed -n 28,40p sa.c | cat -n", "t": 1796735995.6926932}
+{"ev": "end", "id": 3, "cpu_s": 0.008540561, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1796735995.749183}
+{"ev": "begin", "id": 4, "limit_s": 239.695353595, "what": "cd /work && cat > t.c <<'EOF'\n#include <stdio.h>\n#define K 16\nint eN[K];\nint main(){int t=0;for(int i=0;i<K;i++)for(int j=i+1;j<K;j++)for(int l=j+1;l<K;l++){for(int q=0;q<K;q++){if(eN[q]>=120)printf(\"", "t": 1796735999.0229678}
+{"ev": "end", "id": 4, "cpu_s": 0.051646021, "rc": 0, "killed": null, "wall_s": 0.109, "t": 1796735999.1328146}
+{"ev": "begin", "id": 5, "limit_s": 239.643707574, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\nold=\"\"\"        for(int q=0;q<K;q++){ eT[q][eN[q]]=t; eA[q][eN[q]]=i;eB[q][eN[q]]=j;eC2[q][eN[q]]=l;\n            eIdxW[q][eN[q]] = (i==q)?9:((j==q)?3", "t": 1796736002.9472218}
+{"ev": "end", "id": 5, "cpu_s": 2.483758035, "rc": 0, "killed": null, "wall_s": 2.55, "t": 1796736005.4983935}
+{"ev": "begin", "id": 6, "limit_s": 237.159949539, "what": "cd /work && for a in \"1 10000000 2.0 0.05\" \"2 10000000 1.0 0.02\" \"3 10000000 3.0 0.10\" \"4 10000000 0.7 0.02\"; do ./sa $a \"\" bb.txt | tail -1; done", "t": 1796736009.6299453}
+{"ev": "end", "id": 6, "cpu_s": 32.020176323, "rc": 0, "killed": null, "wall_s": 32.543, "t": 1796736042.1737373}
+{"ev": "begin", "id": 7, "limit_s": 205.139773216, "what": "cat > /work/lahc.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <stdint.h>\n#define R 31\n#define K 16\n#define NT 560\nint M[R][K];\nint trip[NT][3];\nint e", "t": 1796736083.9445903}
+{"ev": "end", "id": 7, "cpu_s": 46.795860484, "rc": 0, "killed": null, "wall_s": 47.001, "t": 1796736130.9468124}
+{"ev": "begin", "id": 8, "limit_s": 158.343912732, "what": "cd /work && for L in 100000 1000000; do time ./lahc 11 22000000 $L 0 \"\" bb_$L.txt | tail -1; done 2>&1 | grep -E \"seed|real\"", "t": 1796736134.0535846}
+{"ev": "end", "id": 8, "cpu_s": 44.374751803, "rc": 0, "killed": null, "wall_s": 44.736, "t": 1796736178.7898335}
+{"ev": "begin", "id": 9, "limit_s": 113.969160929, "what": "cd /work && python3 - <<'EOF'\ns=open('lahc.c').read()\ns=s.replace(\"\"\"    if(score>bestScore){bestScore=score; memcpy(bestM,M,sizeof(M));}\"\"\",\n\"\"\"    if(score>bestScore){bestScore=score; memcpy(bestM,M", "t": 1796736186.259073}
+{"ev": "end", "id": 9, "cpu_s": 22.821274591, "rc": 0, "killed": null, "wall_s": 23.294, "t": 1796736209.5535781}
+{"ev": "begin", "id": 10, "limit_s": 91.147886338, "what": "cd /work && time ./lahc 7 40000000 20000 0 \"\" c7.txt | tail -1", "t": 1796736216.66375}
+{"ev": "end", "id": 10, "cpu_s": 28.276708012, "rc": 0, "killed": null, "wall_s": 28.674, "t": 1796736245.3383565}
+{"ev": "begin", "id": 11, "limit_s": 62.871178326000006, "what": "cd /work && cp c7.txt cur_best.txt && timeout 52 ./lahc 7 200000000 20000 0 cur_best.txt cfinal.txt; echo \"exit $?\"; head -2 cfinal.txt", "t": 1796736250.631763}
+{"ev": "end", "id": 11, "cpu_s": 51.703224946, "rc": 1, "killed": null, "wall_s": 52.058, "t": 1796736302.6914077}
+{"ev": "begin", "id": 12, "limit_s": 11.16795338, "what": "cd /work && cp c7.txt solution.txt && python3 verify.py solution.txt", "t": 1796736305.9265013}
+{"ev": "end", "id": 12, "cpu_s": 0.025315365, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1796736305.982737}
+{"ev": "begin", "id": 13, "limit_s": 11.142638014999989, "what": "cd /work && timeout 9 ./lahc 99 40000000 20000 0 solution.txt d99.txt; echo exit=$?; ls -la d99.txt 2>/dev/null | wc -l", "t": 1796736308.8086987}
+{"ev": "end", "id": 13, "cpu_s": 8.910574877, "rc": 0, "killed": null, "wall_s": 9.05, "t": 1796736317.858887}
