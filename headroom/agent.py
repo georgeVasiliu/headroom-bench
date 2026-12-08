@@ -3,9 +3,12 @@
 The model's context is exactly: one fixed system line, the task prompt, and
 what its own tool calls returned. Nothing else enters it.
 
-Budgets: CPU seconds (RunEnv) and tokens. The token budget counts every
-token the provider bills, prompt and completion, summed over all calls,
-because that is what a longer instruction or a longer deliberation costs.
+Budgets: CPU seconds (RunEnv) and tokens. The token budget counts each token
+once: everything the model writes, reasoning included, and everything it
+reads for the first time (the prompt, then each tool result). Re-reading the
+conversation on later calls is not charged to the budget, so the budget does
+not depend on how many calls the work is split into. What the provider
+bills in total is recorded, and capped separately as a cost backstop.
 """
 import json
 import os
@@ -25,13 +28,13 @@ TOOLS = [
             "required": ["command"]}}},
     {"type": "function", "function": {
         "name": "write_file",
-        "description": "Write text to a file under /work (relative path). Free; works after the CPU budget is spent.",
+        "description": "Write text to a file under /work. Free of CPU charge; works after the CPU budget is spent.",
         "parameters": {"type": "object", "properties": {
             "path": {"type": "string"}, "content": {"type": "string"}},
             "required": ["path", "content"]}}},
     {"type": "function", "function": {
         "name": "score",
-        "description": "Score a file under /work (relative path, default solution.txt) with the official verifier. Free.",
+        "description": "Score a file under /work (default solution.txt) with the official verifier. Free of CPU charge.",
         "parameters": {"type": "object", "properties": {"path": {"type": "string"}}}}},
 ]
 
@@ -68,17 +71,27 @@ def _clean_assistant(msg):
 
 
 class Solver:
-    def __init__(self, env, model, token_budget, max_turns=80, per_call_max_tokens=8000, clock=time.time):
+    def __init__(self, env, model, token_budget, max_turns=80, per_call_max_tokens=32000,
+                 billed_cap=None, clock=time.time):
         self.env, self.model = env, model
         self.token_budget, self.max_turns = int(token_budget), int(max_turns)
         self.per_call_max_tokens = int(per_call_max_tokens)
-        self.prompt_tokens = self.completion_tokens = 0
+        # Cost backstop: total tokens billed, re-reads included. Off unless set;
+        # the turn limit already bounds it at about max_turns x token_budget / 2.
+        self.billed_cap = int(billed_cap) if billed_cap is not None else None
+        self.prompt_tokens = self.completion_tokens = 0   # as billed, summed over calls
+        self.fresh_prompt_tokens = 0                      # prompt tokens seen for the first time
         self.turns = 0
         self._clock = clock
         self._log_path = os.path.join(env.run_dir, "transcript.jsonl")
 
     @property
     def tokens_used(self):
+        """What the token budget counts: each token once."""
+        return self.fresh_prompt_tokens + self.completion_tokens
+
+    @property
+    def billed_tokens(self):
         return self.prompt_tokens + self.completion_tokens
 
     def _log(self, kind, **data):
@@ -126,26 +139,40 @@ class Solver:
             self._log("message", message=m)
         self._log("config", model=getattr(self.model, "describe", lambda: {})(),
                   token_budget=self.token_budget, max_turns=self.max_turns,
-                  per_call_max_tokens=self.per_call_max_tokens, cpu_budget_s=self.env.ledger.budget_s)
-        next_prompt_est = sum(_est_tokens(m["content"]) for m in messages) + _est_tokens(json.dumps(TOOLS))
+                  per_call_max_tokens=self.per_call_max_tokens, billed_cap=self.billed_cap,
+                  cpu_budget_s=self.env.ledger.budget_s)
+        # Estimated size of what the next call adds to the context, and of the whole next prompt.
+        fresh_est = sum(_est_tokens(m["content"]) for m in messages) + _est_tokens(json.dumps(TOOLS))
+        prompt_est = fresh_est
+        last_prompt = last_completion = 0
         served = set()
         status = None
         while status is None:
-            allowance = self.token_budget - self.tokens_used - next_prompt_est
+            allowance = self.token_budget - self.tokens_used - fresh_est
             if allowance < MIN_COMPLETION:
                 status = "tokens"
                 break
             if self.turns >= self.max_turns:
                 status = "turns"
                 break
+            if self.billed_cap is not None and self.billed_tokens + prompt_est > self.billed_cap:
+                status = "billed"
+                break
             c = self.model.complete(messages, TOOLS, max_tokens=min(self.per_call_max_tokens, allowance))
+            # First-time prompt tokens: what this prompt holds beyond the previous
+            # prompt and the previous reply. Never negative, and the first call
+            # is fresh in full.
+            fresh = c.prompt_tokens if self.turns == 0 else max(0, c.prompt_tokens - last_prompt - last_completion)
             self.turns += 1
             self.prompt_tokens += c.prompt_tokens
             self.completion_tokens += c.completion_tokens
+            self.fresh_prompt_tokens += fresh
+            last_prompt, last_completion = c.prompt_tokens, c.completion_tokens
             if c.model:
                 served.add(c.model)
             self._log("usage", prompt_tokens=c.prompt_tokens, completion_tokens=c.completion_tokens,
-                      model=c.model, finish_reason=c.finish_reason, estimated_prompt=next_prompt_est)
+                      fresh_prompt_tokens=fresh, model=c.model, finish_reason=c.finish_reason,
+                      estimated_fresh=fresh_est, provider_usage=getattr(c, "usage_raw", None))
             added = 0
             try:
                 msg = _clean_assistant(c.message)
@@ -154,7 +181,8 @@ class Solver:
                 note = {"role": "user", "content": "Your last tool call was malformed (%s). Send it again." % e}
                 messages += [msg, note]
                 self._log("message", message=msg); self._log("message", message=note)
-                next_prompt_est = c.prompt_tokens + c.completion_tokens + _est_tokens(note["content"])
+                fresh_est = _est_tokens(note["content"])
+                prompt_est = c.prompt_tokens + c.completion_tokens + fresh_est
                 continue
             messages.append(msg)
             self._log("message", message=msg)
@@ -173,12 +201,14 @@ class Solver:
                 messages.append(tool_msg)
                 self._log("message", message=tool_msg)
                 added += _est_tokens(text)
-            next_prompt_est = c.prompt_tokens + c.completion_tokens + added
+            fresh_est = added
+            prompt_est = c.prompt_tokens + c.completion_tokens + added
         final = self.env.score("solution.txt")
         result = {
             "status": status, "valid": final["valid"], "score": final["score"], "verifier": final["raw"][:200],
-            "turns": self.turns, "prompt_tokens": self.prompt_tokens, "completion_tokens": self.completion_tokens,
-            "tokens_used": self.tokens_used, "token_budget": self.token_budget,
+            "turns": self.turns, "tokens_used": self.tokens_used, "token_budget": self.token_budget,
+            "completion_tokens": self.completion_tokens, "fresh_prompt_tokens": self.fresh_prompt_tokens,
+            "billed_prompt_tokens": self.prompt_tokens, "billed_tokens": self.billed_tokens, "billed_cap": self.billed_cap,
             "cpu_used_s": self.env.ledger.used_s, "cpu_budget_s": self.env.ledger.budget_s,
             "served_models": sorted(served),
         }

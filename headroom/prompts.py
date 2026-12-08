@@ -7,10 +7,10 @@ Read /work/problem.md. Your goal is the highest verified score you can reach wit
 
 How this works:
 - /work/solution.txt already holds a valid weak solution. Overwrite it whenever you have a better valid one. Only the final content of /work/solution.txt counts, and it is scored by the official verifier after you stop, whatever you report.
-- Tools: `bash` runs a shell command in /work (python3 and gcc are available, there is no network). `write_file` writes a file under /work. `score` scores a file under /work with the official verifier. /work/verify.py is a copy of that verifier which you may read and run.
+- Tools: `bash` runs a shell command in /work (python3 and gcc are available, there is no network). `write_file` writes a file under /work without using CPU budget. `score` scores a file under /work with the official verifier. /work/verify.py is a copy of that verifier which you may read and run.
 - CPU budget: {cpu_s:.0f} CPU-seconds in total over all `bash` commands, summed over every process and thread they start. A command is killed when the budget runs out, and later `bash` commands are refused. `write_file` and `score` are free and keep working.
 - Nothing survives a `bash` command: anything left running is killed when it returns. Have long computations save improved solutions to disk as they go.
-- Token budget: {tokens} tokens in total, counting everything you read and write over the whole run. The run ends when it is spent, so keep solution.txt current.
+- Token budget: {tokens} tokens in total. It counts everything you write, reasoning included, and everything you read for the first time (this text, then each tool result). The run ends when it is spent, so keep solution.txt current.
 - Each `bash` command may use at most {mem_gb:.0f} GB of memory.
 - Every tool result ends with a line showing how much of both budgets is used.
 {extra}

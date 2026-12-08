@@ -18,17 +18,20 @@ No host paths, no environment, no memory, no vendor system prompt. v1's solvers 
 | Budget | Counts | Enforced by |
 |---|---|---|
 | CPU | every process and thread started by `bash` | the sandbox's cgroup; the command is killed at the limit and later commands are refused |
-| Tokens | every token the provider bills, prompt plus completion, over all calls | the loop refuses a call whose estimated prompt would not fit, and caps each reply at what is left |
+| Tokens | each token once: everything the model writes, reasoning included, and everything it reads for the first time | the loop refuses a call whose new input would not fit, and caps each reply at what is left |
 | Turns | model calls | a plain counter, as a backstop |
+| Billed tokens (optional) | everything the provider bills, re-reads included | a cost backstop, off unless set |
 
-The token budget counts prompt tokens on purpose. A longer instruction is re-read on every call, and that is a real cost of using it.
+Why count each token once: an agent re-sends the whole conversation on every call, so a count of billed tokens grows with the square of the number of calls. The first live run showed it: 150,000 billed tokens bought 10 calls. Under that rule the budget mostly measures how the work is cut into calls, not how much the model read and thought. Counting each token once is independent of that, and it still charges a longer instruction and longer deliberation for what they add. Billed tokens are recorded for every run.
+
+First-time prompt tokens are derived from the provider's counts: a call's prompt tokens minus the previous call's prompt and reply. Replies are hard-capped. New input is known exactly only after a call, so the loop estimates it beforehand on the high side; any overshoot is at most one turn's estimation error and shows in the record.
 
 Token counts are the provider's. A response without usable counts is rejected, because a budget on guessed numbers is not a budget.
 
 ## How a run ends
 
 - `finished`: the model replied without a tool call.
-- `tokens` or `turns`: a budget ran out.
+- `tokens`, `turns` or `billed`: a budget ran out.
 - `void`: the model service or the sandbox failed. This is not a result and carries no score.
 
 The recorded score is always the harness's own scoring of `/work/solution.txt` after the loop ends. What the model says its score is appears in the transcript and nowhere else.
@@ -45,6 +48,6 @@ The run directory gets `work/`, `ledger.jsonl`, `transcript.jsonl` and `result.j
 
 ## Not done yet
 
-- No run against a real model so far: everything is tested with a scripted model and a fake HTTP provider.
+- Only smoke-tested against a live model so far; the test suite uses a scripted model and a fake HTTP provider.
 - Provider-specific fields (reasoning tokens, provider pinning) are untested against a live service.
 - No orchestration: blinded creation of task × arm × repetition runs, batching and the results table come next.

@@ -33,4 +33,4 @@ Linux, root, Python 3.12 or later, cgroups (v1 `cpuacct` or v2). x86-64 or arm64
 sudo env "PATH=$PATH" python3 -m pytest
 ```
 
-The tests are attacks: each one tries to break a rule above and passes when it fails to. They refuse to run without root, because a skipped sandbox test proves nothing. `tests/mutation_check.py` weakens the harness in 40 ways, one at a time, and checks that the suite notices each.
+The tests are attacks: each one tries to break a rule above and passes when it fails to. They refuse to run without root, because a skipped sandbox test proves nothing. `tests/mutation_check.py` weakens the harness in 44 ways, one at a time, and checks that the suite notices each.

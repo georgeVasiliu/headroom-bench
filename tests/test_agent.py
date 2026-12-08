@@ -39,7 +39,7 @@ class Scripted:
         self.requests.append({"messages": copy.deepcopy(messages), "tools": copy.deepcopy(tools), "max_tokens": max_tokens})
         step = self.steps[min(len(self.requests) - 1, len(self.steps) - 1)]
         if callable(step):
-            step = step(messages)
+            step = step(messages, max_tokens)
         msg, p, c, fr = (step + (None,) * 4)[:4] if isinstance(step, tuple) else (step, None, None, None)
         return Completion(copy.deepcopy(msg), self.usage[0] if p is None else p, self.usage[1] if c is None else c,
                           "scripted-1", fr or ("tool_calls" if msg.get("tool_calls") else "stop"))
@@ -106,34 +106,94 @@ def test_arms_differ_only_by_their_paragraph_and_file():
     assert "SKILLTEXT" not in s and "/home" not in p and "/tmp/" not in p
 
 
+def realistic(reply_tokens=50, reasoning_kept=True, out_chars=600):
+    """A model whose prompt size is what the conversation really holds
+    (4 chars per token), like a provider would count it. Returns the step
+    and a list of (prompt, completion) it reported."""
+    reported = []
+    def step(messages, max_tokens):
+        p = sum(len(json.dumps(m)) for m in messages) // 4
+        if not reasoning_kept and reported:
+            p = max(1, p - 400)              # provider dropped earlier reasoning from the context
+        c = min(reply_tokens, max_tokens)    # a provider honours max_tokens
+        reported.append((p, c))
+        return (call("bash", command="echo %s" % ("x" * out_chars)), p, c, None)
+    return step, reported
+
+
+def expected_fresh(reported):
+    total, prev = 0, None
+    for p, c in reported:
+        total += p if prev is None else max(0, p - prev[0] - prev[1])
+        prev = (p, c)
+    return total + sum(c for _, c in reported)
+
+
 def test_token_budget_stops_a_model_that_never_stops(env):
     result, model = solve(env, [call("score")], token_budget=5000, usage=(900, 100))
     assert result["status"] == "tokens"
-    assert result["tokens_used"] <= 5000, result
-    assert result["tokens_used"] >= 3000          # and it was allowed to use most of it
+    assert 4000 <= result["tokens_used"] <= 5000, result
     assert all(r["max_tokens"] >= 64 for r in model.requests)
 
 
-def test_token_budget_holds_when_context_grows_every_turn(env):
-    """Prompt tokens grow each call, as in a real conversation. The loop must
-    refuse the call that would overrun, not notice afterwards."""
-    state = {"n": 0}
-    def step(messages):
-        state["n"] += 1
-        chars = sum(len(json.dumps(m)) for m in messages)
-        return (call("bash", command="echo %s" % ("x" * 600)), chars // 4, 50, None)
-    result, model = solve(env, [step], token_budget=20000)
+def test_each_token_is_counted_once(env):
+    step, reported = realistic()
+    result, model = solve(env, [step], token_budget=20000, max_turns=1000)
     assert result["status"] == "tokens"
+    assert result["tokens_used"] == expected_fresh(reported)
     assert result["tokens_used"] <= 20000, result
-    assert result["turns"] >= 5
+    assert result["billed_tokens"] == sum(p + c for p, c in reported) > 3 * result["tokens_used"]
+    assert result["completion_tokens"] == sum(c for _, c in reported)
+    # the context a real provider would bill for the last call is about what was counted
+    assert abs(reported[-1][0] + reported[-1][1] - result["tokens_used"]) < 0.25 * result["tokens_used"]
+
+
+def test_budget_does_not_depend_on_how_the_work_is_split_into_calls(tmp_path):
+    """Nine tool results read in 9 calls or in 3 calls of 3 must cost about
+    the same. Under a count of billed tokens the first would cost far more."""
+    def run(per_call, name):
+        env = RunEnv.create(str(tmp_path / name), TASK, 3.0)
+        def step(messages, max_tokens):
+            p = sum(len(json.dumps(m)) for m in messages) // 4
+            done = sum(1 for m in messages if m["role"] == "tool")
+            if done >= 9:
+                return (say("done"), p, 30, None)
+            msg = {"role": "assistant", "content": None, "tool_calls": [
+                {"id": "c%d" % (done + i), "type": "function",
+                 "function": {"name": "bash", "arguments": json.dumps({"command": "echo %s" % ("y" * 800)})}}
+                for i in range(per_call)]}
+            return (msg, p, 30 * per_call, None)
+        return solve(env, [step], token_budget=10 ** 6)[0]
+    one, three = run(1, "a"), run(3, "b")
+    assert one["turns"] == 10 and three["turns"] == 4
+    assert abs(one["tokens_used"] - three["tokens_used"]) < 0.05 * one["tokens_used"], (one, three)
+    assert one["billed_tokens"] > 1.8 * three["billed_tokens"]
+
+
+def test_fresh_count_never_goes_negative_when_the_provider_trims_context(env):
+    step, reported = realistic(reply_tokens=500, reasoning_kept=False, out_chars=20)
+    result, _ = solve(env, [step], token_budget=8000)
+    assert result["tokens_used"] == expected_fresh(reported)
+    assert result["fresh_prompt_tokens"] >= reported[0][0]
+    assert result["completion_tokens"] == sum(c for _, c in reported) <= 8000
+
+
+def test_billed_cap_is_a_separate_backstop(env):
+    step, reported = realistic(reply_tokens=5, out_chars=3000)
+    result, model = solve(env, [step], token_budget=10 ** 6, billed_cap=30000)
+    assert result["status"] == "billed"
+    assert result["billed_tokens"] <= 30000 and result["tokens_used"] < 30000
+    assert result["billed_tokens"] + reported[-1][0] > 30000 * 0.6     # it stopped near the cap, not far short
 
 
 def test_per_call_limit_never_exceeds_what_is_left(env):
-    result, model = solve(env, [call("score")], token_budget=3000, usage=(500, 1), per_call_max_tokens=8000)
+    step, reported = realistic(reply_tokens=700)
+    result, model = solve(env, [step], token_budget=6000, per_call_max_tokens=32000)
     used = 0
-    for r in model.requests:
-        assert r["max_tokens"] <= 3000 - used
-        used += 501
+    for i, r in enumerate(model.requests):
+        assert 64 <= r["max_tokens"] <= 6000 - used, (i, r["max_tokens"], used)
+        used = expected_fresh(reported[:i + 1])
+    assert result["tokens_used"] <= 6000
 
 
 def test_turn_limit(env):
@@ -269,10 +329,28 @@ def test_transcript_records_everything_and_is_out_of_reach(env):
     events = [json.loads(l) for l in open(os.path.join(env.run_dir, "transcript.jsonl"))]
     kinds = [e["kind"] for e in events]
     assert kinds == ["message", "message", "config", "usage", "message", "message", "usage", "message", "result"]
-    assert events[-1]["status"] == "finished" and events[-1]["tokens_used"] == 240
+    assert events[-1]["status"] == "finished" and events[-1]["billed_tokens"] == 240
+    assert events[-1]["tokens_used"] == 100 + 20 + 20      # first prompt once, then two replies
     assert events[-1]["served_models"] == ["scripted-1"]
 
 
 def test_token_counts_are_the_providers_numbers(env):
     result, _ = solve(env, [(call("score"), 1234, 56, None), (say("done"), 2000, 7, None)])
-    assert (result["prompt_tokens"], result["completion_tokens"], result["tokens_used"]) == (3234, 63, 3297)
+    assert (result["billed_prompt_tokens"], result["completion_tokens"], result["billed_tokens"]) == (3234, 63, 3297)
+    assert result["fresh_prompt_tokens"] == 1234 + (2000 - 1234 - 56)
+    assert result["tokens_used"] == 1234 + 710 + 63
+
+
+@pytest.mark.parametrize("path,ok", [("/work/a.txt", True), ("/work/d/e.txt", True), ("a.txt", True),
+                                     ("/work/../ledger.jsonl", False), ("/workx/a", False), ("/work/", False),
+                                     ("/work//a", False), ("/work", False), ("/work/./a", False)])
+def test_sandbox_style_paths(env, path, ok):
+    """Models name files the way they see them. '/work/x' is 'x'; nothing
+    else that starts with a slash is accepted."""
+    r = env.write_file(path, "1 2 3\n")
+    assert r["ok"] is ok, r
+    assert sorted(set(os.listdir(env.run_dir)) - {"staging"}) == ["work"]
+    if ok:
+        assert env.score(path)["raw"].startswith("INVALID") and "bad path" not in env.score(path)["raw"]
+    else:
+        assert env.score(path)["raw"] == "INVALID bad path"

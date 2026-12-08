@@ -72,6 +72,11 @@ class RunEnv:
                 "used_s": self.ledger.used_s, "remaining_s": self.ledger.remaining_s}
 
     @staticmethod
+    def _rel(path):
+        """Solvers think in sandbox paths. '/work/x' means 'x'."""
+        return path[len("/work/"):] if isinstance(path, str) and path.startswith("/work/") else path
+
+    @staticmethod
     def _bad_path(relpath):
         return (not isinstance(relpath, str) or not relpath or relpath.startswith("/") or "\0" in relpath
                 or any(p in ("", ".", "..") for p in relpath.split("/")))
@@ -81,8 +86,9 @@ class RunEnv:
         still available when the CPU budget is spent. The write happens
         inside the sandbox as the solver, so a symlink planted in the work
         directory cannot make the harness write anywhere else."""
+        relpath = self._rel(relpath)
         if self._bad_path(relpath):
-            return {"ok": False, "error": "bad path: use a relative path inside the working directory"}
+            return {"ok": False, "error": "bad path: the file must be inside /work"}
         if not isinstance(content, str):
             return {"ok": False, "error": "content must be text"}
         data = content.encode("utf-8", "surrogatepass")
@@ -107,6 +113,7 @@ class RunEnv:
     def score(self, relpath="solution.txt"):
         """Score a file in the work directory with the task's own verifier,
         not the copy the solver can edit. Free of charge."""
+        relpath = self._rel(relpath)
         if self._bad_path(relpath):
             return {"valid": False, "score": None, "raw": "INVALID bad path"}
         # -I: no user site-packages, no PYTHON* variables, no script or working

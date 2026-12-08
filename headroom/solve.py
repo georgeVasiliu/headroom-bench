@@ -31,9 +31,10 @@ def main(argv=None):
     arm.add_argument("--arm", choices=["P", "B", "N"], default="P")
     arm.add_argument("--skill", help="file whose text the solver gets as /work/method.md")
     ap.add_argument("--cpu", type=float, default=240.0, help="CPU-second budget")
-    ap.add_argument("--tokens", type=int, default=400000, help="token budget, prompt plus completion over all calls")
+    ap.add_argument("--tokens", type=int, default=400000, help="token budget: each token counted once (written, or read for the first time)")
     ap.add_argument("--max-turns", type=int, default=80)
-    ap.add_argument("--per-call-max-tokens", type=int, default=8000)
+    ap.add_argument("--per-call-max-tokens", type=int, default=32000)
+    ap.add_argument("--billed-cap", type=int, help="cost backstop on total billed tokens (default: none)")
     ap.add_argument("--mem-gb", type=float, default=2.0)
     ap.add_argument("--temperature", type=float)
     ap.add_argument("--seed", type=int)
@@ -49,7 +50,7 @@ def main(argv=None):
     env = RunEnv.create(a.run_dir, a.task, a.cpu, extra_files=files, sandbox=Sandbox(mem_bytes=mem))
     model = OpenAIChat(a.base_url, a.model, key, temperature=a.temperature, seed=a.seed)
     try:
-        result = Solver(env, model, a.tokens, a.max_turns, a.per_call_max_tokens).run(prompt)
+        result = Solver(env, model, a.tokens, a.max_turns, a.per_call_max_tokens, a.billed_cap).run(prompt)
         code = 0
     except (InfraError, SandboxError) as e:
         result = {"status": "void", "error": "%s: %s" % (type(e).__name__, e)}
