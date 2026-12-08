@@ -145,7 +145,7 @@ class Solver:
         fresh_est = sum(_est_tokens(m["content"]) for m in messages) + _est_tokens(json.dumps(TOOLS))
         prompt_est = fresh_est
         last_prompt = last_completion = 0
-        served = set()
+        served, providers = set(), set()
         status = None
         while status is None:
             allowance = self.token_budget - self.tokens_used - fresh_est
@@ -170,8 +170,11 @@ class Solver:
             last_prompt, last_completion = c.prompt_tokens, c.completion_tokens
             if c.model:
                 served.add(c.model)
+            if getattr(c, "provider", None):
+                providers.add(c.provider)
             self._log("usage", prompt_tokens=c.prompt_tokens, completion_tokens=c.completion_tokens,
-                      fresh_prompt_tokens=fresh, model=c.model, finish_reason=c.finish_reason,
+                      fresh_prompt_tokens=fresh, model=c.model, provider=getattr(c, "provider", None),
+                      finish_reason=c.finish_reason,
                       estimated_fresh=fresh_est, provider_usage=getattr(c, "usage_raw", None))
             added = 0
             try:
@@ -210,7 +213,7 @@ class Solver:
             "completion_tokens": self.completion_tokens, "fresh_prompt_tokens": self.fresh_prompt_tokens,
             "billed_prompt_tokens": self.prompt_tokens, "billed_tokens": self.billed_tokens, "billed_cap": self.billed_cap,
             "cpu_used_s": self.env.ledger.used_s, "cpu_budget_s": self.env.ledger.budget_s,
-            "served_models": sorted(served),
+            "served_models": sorted(served), "served_providers": sorted(providers),
         }
         self._log("result", **result)
         return result

@@ -46,8 +46,23 @@ sudo env "PATH=$PATH" HEADROOM_API_KEY=... python3 -m headroom.solve \
 
 The run directory gets `work/`, `ledger.jsonl`, `transcript.jsonl` and `result.json`. The arm is not written into it; give the directory a neutral name.
 
+## Running many
+
+`headroom/experiment.py` plans, runs and collects a set of runs from one JSON spec (see the module's docstring for the fields).
+
+```
+python3 -m headroom.experiment plan spec.json ROOT
+sudo env "PATH=$PATH" HEADROOM_API_KEY=... python3 -m headroom.experiment run PHASE ROOT --jobs 4
+python3 -m headroom.experiment collect PHASE ROOT > results.csv
+```
+
+- **Blinding.** Run directories are named `w001`, `w002`, ... in an order unrelated to arm or position. The map from run to task, arm and repetition lives in `ROOT/hidden/PHASE/`, which solvers cannot reach.
+- **Balance.** Runs are ordered in blocks, one repetition of one task with every arm in random order, so stopping early leaves the arms balanced.
+- **Frozen spec.** The spec and every skill's text are copied at planning time and hashed; a later edit is detected and refused.
+- **Void runs.** A run that fails because the model service or the sandbox failed carries no score and is repeated in a new directory, up to a fixed number of times. Every attempt is logged.
+- **Resumable.** `run` skips what is finished; it can be stopped and started again.
+
 ## Not done yet
 
-- Only smoke-tested against a live model so far; the test suite uses a scripted model and a fake HTTP provider.
-- Provider-specific fields (reasoning tokens, provider pinning) are untested against a live service.
-- No orchestration: blinded creation of task × arm × repetition runs, batching and the results table come next.
+- Provider-specific fields (reasoning tokens, provider pinning) are only lightly exercised against a live service.
+- No analysis code yet: the pre-registered test and its power analysis come after the task pool.

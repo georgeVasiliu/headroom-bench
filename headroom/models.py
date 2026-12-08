@@ -19,6 +19,7 @@ class Completion:
     model: str | None        # the model the provider says served the call
     finish_reason: str | None
     usage_raw: dict | None = None   # the provider's whole usage object, for the record
+    provider: str | None = None     # upstream host, where a router reports one
 
 
 class OpenAIChat:
@@ -90,4 +91,5 @@ class OpenAIChat:
         # No usage, no budget: refuse to guess.
         if not (isinstance(p, int) and isinstance(c, int)) or isinstance(p, bool) or isinstance(c, bool) or p < 0 or c < 0:
             raise ValueError("token usage missing or malformed")
-        return Completion(msg, p, c, obj.get("model"), choice.get("finish_reason"), usage)
+        return Completion(msg, p, c, obj.get("model"), choice.get("finish_reason"), usage,
+                          obj.get("provider") if isinstance(obj.get("provider"), str) else None)

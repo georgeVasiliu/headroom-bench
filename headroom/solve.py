@@ -21,6 +21,21 @@ from .runenv import RunEnv
 from .sandbox import Sandbox, SandboxError
 
 
+def run_one(task_dir, run_dir, model, cpu_s, tokens, arm="P", skill_text=None, mem_bytes=2 << 30,
+            max_turns=80, per_call_max_tokens=32000, billed_cap=None):
+    """Create the run directory, run one solver, write result.json. Returns
+    the result; status "void" means the service or the sandbox failed."""
+    prompt, files = prompts.build(cpu_s, tokens, mem_bytes, arm, skill_text)
+    env = RunEnv.create(run_dir, task_dir, cpu_s, extra_files=files, sandbox=Sandbox(mem_bytes=mem_bytes))
+    try:
+        result = Solver(env, model, tokens, max_turns, per_call_max_tokens, billed_cap).run(prompt)
+    except (InfraError, SandboxError) as e:
+        result = {"status": "void", "error": "%s: %s" % (type(e).__name__, e)}
+    with open(os.path.join(env.run_dir, "result.json"), "w") as f:
+        json.dump(result, f, indent=1)
+    return result
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="headroom.solve", description=__doc__.split("\n")[0])
     ap.add_argument("--task", required=True, help="directory with problem.md, verify.py, baseline.txt")
@@ -46,17 +61,10 @@ def main(argv=None):
         ap.error("set %s to the API key" % a.key_env)
     mem = int(a.mem_gb * (1 << 30))
     skill = open(a.skill).read() if a.skill else None
-    prompt, files = prompts.build(a.cpu, a.tokens, mem, a.arm, skill)
-    env = RunEnv.create(a.run_dir, a.task, a.cpu, extra_files=files, sandbox=Sandbox(mem_bytes=mem))
     model = OpenAIChat(a.base_url, a.model, key, temperature=a.temperature, seed=a.seed)
-    try:
-        result = Solver(env, model, a.tokens, a.max_turns, a.per_call_max_tokens, a.billed_cap).run(prompt)
-        code = 0
-    except (InfraError, SandboxError) as e:
-        result = {"status": "void", "error": "%s: %s" % (type(e).__name__, e)}
-        code = 2
-    with open(os.path.join(env.run_dir, "result.json"), "w") as f:
-        json.dump(result, f, indent=1)
+    result = run_one(a.task, a.run_dir, model, a.cpu, a.tokens, a.arm, skill, mem, a.max_turns,
+                     a.per_call_max_tokens, a.billed_cap)
+    code = 2 if result["status"] == "void" else 0
     json.dump(result, sys.stdout, indent=1)
     print()
     return code
