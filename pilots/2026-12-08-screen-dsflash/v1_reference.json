@@ -1,0 +1,50 @@
+{
+ "acorr": {
+  "baseline": 8498.0,
+  "v1_best": 6896821.0
+ },
+ "apdisc": {
+  "baseline": 72.0,
+  "v1_best": 255689.0
+ },
+ "c45free": {
+  "baseline": 76.0,
+  "v1_best": 238.0
+ },
+ "dvec": {
+  "baseline": 32.0,
+  "v1_best": 520.0
+ },
+ "intercal": {
+  "baseline": 100.0,
+  "v1_best": 1500.0
+ },
+ "lpack": {
+  "baseline": 3.5,
+  "v1_best": 4.396167709928
+ },
+ "polypack": {
+  "baseline": 1.0,
+  "v1_best": 299.0
+ },
+ "snake": {
+  "baseline": 8.0,
+  "v1_best": 228.0
+ },
+ "sumprod": {
+  "baseline": 6995.0,
+  "v1_best": 8551.0
+ },
+ "tricover": {
+  "baseline": 560.0,
+  "v1_best": 13154.0
+ },
+ "trisect": {
+  "baseline": 9.0,
+  "v1_best": 121.0
+ },
+ "zdet": {
+  "baseline": 22.0,
+  "v1_best": 2147561798764974.0
+ }
+}

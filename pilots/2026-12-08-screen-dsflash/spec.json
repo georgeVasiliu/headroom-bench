@@ -1,0 +1,30 @@
+{
+ "phase": "screen-dsflash",
+ "seed": 20261208,
+ "tasks_dir": "v1/bench/tasks",
+ "tasks": [
+  "acorr",
+  "apdisc",
+  "c45free",
+  "dvec",
+  "intercal",
+  "lpack",
+  "polypack",
+  "snake",
+  "sumprod",
+  "tricover",
+  "trisect",
+  "zdet"
+ ],
+ "arms": {
+  "P": {}
+ },
+ "reps": 3,
+ "cpu_s": 240,
+ "tokens": 100000,
+ "max_turns": 60,
+ "model": {
+  "base_url": "https://openrouter.ai/api/v1",
+  "model": "deepseek/deepseek-v4.1-flash-1017"
+ }
+}
