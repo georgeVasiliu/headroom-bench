@@ -1,0 +1,40 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "ls -la /work && sed -n '1,240p' /work/problem.md && printf '\\n--- verify.py ---\\n' && sed -n '1,280p' /work/verify.py && printf '\\n--- solution ---\\n' && sed -n '1,200p' /work/solution.txt", "t": 1796724245.366139}
+{"ev": "end", "id": 0, "cpu_s": 0.012637936, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1796724245.4218318}
+{"ev": "begin", "id": 1, "limit_s": 239.987362064, "what": "g++ -O3 -march=native -o /work/opt /work/opt.cpp && /work/opt 15 123 /dev/null /work/testsol.txt 2>/work/log1.txt; tail -15 /work/log1.txt; python3 /work/verify.py /work/testsol.txt", "t": 1796724324.7403164}
+{"ev": "end", "id": 1, "cpu_s": 1.196548673, "rc": 0, "killed": null, "wall_s": 1.277, "t": 1796724326.0181382}
+{"ev": "begin", "id": 2, "limit_s": 238.790813391, "what": "/work/opt 15 123 2>/work/log1.txt; tail -20 /work/log1.txt; python3 /work/verify.py /work/solution.txt", "t": 1796724330.1615977}
+{"ev": "end", "id": 2, "cpu_s": 14.867389148, "rc": 0, "killed": null, "wall_s": 15.079, "t": 1796724345.2418816}
+{"ev": "begin", "id": 3, "limit_s": 223.923424243, "what": "head -30 /work/log1.txt; grep 'best' /work/log1.txt | head -5; wc -l /work/log1.txt", "t": 1796724350.43747}
+{"ev": "end", "id": 3, "cpu_s": 0.012318304, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1796724350.4923985}
+{"ev": "begin", "id": 4, "limit_s": 223.911105939, "what": "python3 /work/analyze.py /work/solution.txt", "t": 1796724395.6197164}
+{"ev": "end", "id": 4, "cpu_s": 0.019724539, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1796724395.6775892}
+{"ev": "begin", "id": 5, "limit_s": 223.8913814, "what": "sed -i 's/int base=c==i?3\\*a\\[r\\]\\[j\\]:a\\[r\\]\\[j\\]/int base=c==i?a[r][j]:3*a[r][j]/g' /work/opt2.cpp; g++ -O3 -march=native -o /work/opt2 /work/opt2.cpp && /work/opt2 20 321 - /work/cand2.txt 2>/work/", "t": 1796724481.9086328}
+{"ev": "end", "id": 5, "cpu_s": 0.979092628, "rc": 1, "killed": null, "wall_s": 1.03, "t": 1796724482.9397721}
+{"ev": "begin", "id": 6, "limit_s": 222.912288772, "what": "python3 - <<'PY'\np='/work/opt2.cpp'\ns=open(p).read().replace('a[rng()%(r+1)]);','a[rng()%(r+1)][c]);')\nopen(p,'w').write(s)\nPY\ng++ -O3 -march=native -o /work/opt2 /work/opt2.cpp && /work/opt2 20 321 -", "t": 1796724487.7440467}
+{"ev": "end", "id": 6, "cpu_s": 21.133934183, "rc": 0, "killed": null, "wall_s": 21.337, "t": 1796724509.0815918}
+{"ev": "begin", "id": 7, "limit_s": 201.778354589, "what": "python3 - <<'PY'\np='/work/greedy.cpp';s=open(p).read();s=s.replace('int a[R][K],ba[R][K],cnts','int a[R][K],ba[R][K],oa[R][K],cnts');start=s.index(' for(active=4;active<=K;active++)')\n# replacements o", "t": 1796724656.5715806}
+{"ev": "end", "id": 7, "cpu_s": 33.634161581, "rc": 0, "killed": null, "wall_s": 33.894, "t": 1796724690.4664037}
+{"ev": "begin", "id": 8, "limit_s": 168.144193008, "what": "cp /work/greedy.txt /work/solution.txt; python3 /work/analyze.py /work/solution.txt; cp /work/solution.txt /work/base13147.txt; /work/opt2 15 55 /work/base13147.txt /work/cand3.txt 2>/work/log3.txt; t", "t": 1796724697.9000869}
+{"ev": "end", "id": 8, "cpu_s": 14.93609948, "rc": 0, "killed": null, "wall_s": 15.119, "t": 1796724713.02}
+{"ev": "begin", "id": 9, "limit_s": 153.208093528, "what": "python3 - <<'PY'\nimport itertools\nA=[list(map(int,l.split())) for l in open('/work/solution.txt')]\nvec=[(1,a,b) for a in range(3) for b in range(3)]+[(0,1,a) for a in range(3)]+[(0,0,1)]\npts=list(iter", "t": 1796724770.0777102}
+{"ev": "end", "id": 9, "cpu_s": 0.031133595, "rc": 0, "killed": null, "wall_s": 0.078, "t": 1796724770.1567235}
+{"ev": "begin", "id": 10, "limit_s": 153.176959933, "what": "python3 - <<'PY'\nimport itertools\nA=[list(map(int,l.split())) for l in open('/work/solution.txt')]\nvec=[(1,a,b) for a in range(3) for b in range(3)]+[(0,1,a) for a in range(3)]+[(0,0,1)]\npts=list(iter", "t": 1796724779.747623}
+{"ev": "end", "id": 10, "cpu_s": 0.021910433, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1796724779.8032835}
+{"ev": "begin", "id": 11, "limit_s": 153.15504950000002, "what": "python3 - <<'PY'\nA=[list(map(int,l.split())) for l in open('/work/solution.txt')]\nfor i,j in [(5,14),(7,13),(10,15)]:\n print(i,j)\n print([[sum(A[r][i]==x and A[r][j]==y for r in range(27)) for y in ra", "t": 1796724798.1645303}
+{"ev": "end", "id": 11, "cpu_s": 0.017590155, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1796724798.2227085}
+{"ev": "begin", "id": 12, "limit_s": 153.13745934500002, "what": "cp /work/opt2.cpp /work/opt3.cpp; python3 - <<'PY'\np='/work/opt3.cpp';s=open(p).read();s=s.replace('temp=0.7*pow(.025/.7,phase);lambda=phase<.7?2.0:0.0;','temp=0.20*pow(.003/.20,phase);lambda=0.0;');o", "t": 1796724815.5201225}
+{"ev": "end", "id": 12, "cpu_s": 16.340673699, "rc": 0, "killed": null, "wall_s": 16.512, "t": 1796724832.0326035}
+{"ev": "begin", "id": 13, "limit_s": 136.79678564600002, "what": "g++ -O3 -march=native -o /work/rowopt /work/rowopt.cpp && /work/rowopt 20 99 /work/base13147.txt 2>/work/logr.txt; tail -30 /work/logr.txt; python3 /work/verify.py /work/rowcand.txt; python3 /work/ana", "t": 1796724926.9350684}
+{"ev": "end", "id": 13, "cpu_s": 21.066626273, "rc": 0, "killed": null, "wall_s": 21.338, "t": 1796724948.273996}
+{"ev": "begin", "id": 14, "limit_s": 115.73015937300002, "what": "/work/greedy 30 123 2>/work/logg2.txt; cat /work/logg2.txt; python3 /work/verify.py /work/greedy.txt; if python3 /work/verify.py /work/greedy.txt | grep -q 'SCORE 1314[89]\\|SCORE 13[2-9]'; then cp /wo", "t": 1796724960.7456439}
+{"ev": "end", "id": 14, "cpu_s": 32.289587811, "rc": 0, "killed": null, "wall_s": 32.632, "t": 1796724993.378315}
+{"ev": "begin", "id": 15, "limit_s": 83.44057156200003, "what": "python3 - <<'PY'\nimport itertools,numpy as np\nv=[(1,a,b) for a in range(3) for b in range(3)]+[(0,1,a) for a in range(3)]+[(0,0,1)]\ndef rank(vs):\n for a in itertools.product(range(3),repeat=3):\n  if n", "t": 1796725040.7240932}
+{"ev": "end", "id": 15, "cpu_s": 2.457005229, "rc": 0, "killed": null, "wall_s": 2.5, "t": 1796725043.2249496}
+{"ev": "begin", "id": 16, "limit_s": 80.98356633300003, "what": "python3 - <<'PY'\nimport itertools,random\nrandom.seed(1)\nv=[(1,a,b) for a in range(3) for b in range(3)]+[(0,1,a) for a in range(3)]+[(0,0,1)]\ninds=list(range(13))+[0,1,3]\npts=list(itertools.product(ra", "t": 1796725060.1557734}
+{"ev": "end", "id": 16, "cpu_s": 16.358887192, "rc": 0, "killed": null, "wall_s": 16.507, "t": 1796725076.6639895}
+{"ev": "begin", "id": 17, "limit_s": 64.62467914100003, "what": "python3 - <<'PY'\np='/work/rowopt.cpp';s=open(p).read();s=s.replace('if(add>bestadd){bestadd=add;memcpy(bestrow,a[r],sizeof(bestrow));}','if(add>bestadd || (add==bestadd && rng()%2000==0)){bestadd=add;", "t": 1796725097.6225364}
+{"ev": "end", "id": 17, "cpu_s": 13.072840074, "rc": 0, "killed": null, "wall_s": 13.215, "t": 1796725110.83832}
+{"ev": "begin", "id": 18, "limit_s": 51.55183906700003, "what": "python3 - <<'PY'\ns=open('/work/greedy.cpp').read();prefix=s[:s.index('int main(')]\nmain=r'''int main(int ac,char**av){double secs=ac>1?atof(av[1]):20;rng.seed(ac>2?strtoull(av[2],0,10):1);const char*l", "t": 1796725150.5905895}
+{"ev": "end", "id": 18, "cpu_s": 21.093755999, "rc": 0, "killed": null, "wall_s": 21.433, "t": 1796725172.0244784}
+{"ev": "begin", "id": 19, "limit_s": 30.458083068000036, "what": "/work/greedy 25 999 2>/work/logg3.txt; cat /work/logg3.txt; python3 /work/verify.py /work/greedy.txt", "t": 1796725180.0546622}
+{"ev": "end", "id": 19, "cpu_s": 26.968148455, "rc": 0, "killed": null, "wall_s": 27.199, "t": 1796725207.2547}

@@ -1,0 +1,36 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; head -100 /work/verify.py", "t": 1796722768.5563054}
+{"ev": "end", "id": 0, "cpu_s": 0.009859088, "rc": 0, "killed": null, "wall_s": 0.05, "t": 1796722768.607856}
+{"ev": "begin", "id": 1, "limit_s": 239.990140912, "what": "cd /work && gcc -O2 -o bf bf.c && python3 verify.py solution.txt", "t": 1796722856.0275445}
+{"ev": "end", "id": 1, "cpu_s": 0.095802554, "rc": 0, "killed": null, "wall_s": 0.138, "t": 1796722856.1655705}
+{"ev": "begin", "id": 2, "limit_s": 239.894338358, "what": "cd /work && for d in \"3 3 1\" \"4 4 1\" \"5 5 1\" \"3 4 1\" \"6 6 1\" \"3 3 3\" \"4 3 3\" \"5 3 3\" \"3 4 3\"; do timeout 20 ./bf $d 30000000 2>/dev/null | head -1; done", "t": 1796722857.431861}
+{"ev": "end", "id": 2, "cpu_s": 0.03348291, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1796722857.4851975}
+{"ev": "begin", "id": 3, "limit_s": 239.860855448, "what": "cd /work && sed -i '/temporarily? no, don.t modify/d' bf.c && gcc -O2 -o bf bf.c && for d in \"3 3 1\" \"4 4 1\" \"5 5 1\" \"3 4 1\" \"6 6 1\" \"3 3 3\" \"4 3 3\" \"5 3 3\" \"3 4 3\" \"4 4 3\"; do timeout 30 ./bf $d 5000", "t": 1796722862.332525}
+{"ev": "end", "id": 3, "cpu_s": 0.293718954, "rc": 0, "killed": null, "wall_s": 0.322, "t": 1796722862.6548448}
+{"ev": "begin", "id": 4, "limit_s": 239.567136494, "what": "cd /work && gcc -O2 -o bf bf.c && echo built", "t": 1796722886.5461884}
+{"ev": "end", "id": 4, "cpu_s": 0.12269319, "rc": 0, "killed": null, "wall_s": 0.161, "t": 1796722886.7079923}
+{"ev": "begin", "id": 5, "limit_s": 239.444443304, "what": "cd /work && for d in \"3 3 1\" \"4 4 1\" \"5 5 1\" \"6 6 1\" \"7 7 1\" \"5 6 1\" \"6 7 1\" \"7 8 1\" \"8 8 1\" \"4 5 1\"; do timeout 25 ./bf $d 200000000 2>/dev/null | head -1; done", "t": 1796722891.3544002}
+{"ev": "end", "id": 5, "cpu_s": 0.040814597, "rc": 0, "killed": null, "wall_s": 0.067, "t": 1796722891.4223166}
+{"ev": "begin", "id": 6, "limit_s": 239.403628707, "what": "cd /work && echo noop", "t": 1796722901.0254889}
+{"ev": "end", "id": 6, "cpu_s": 0.006436909, "rc": 0, "killed": null, "wall_s": 0.051, "t": 1796722901.0767102}
+{"ev": "begin", "id": 7, "limit_s": 239.397191798, "what": "cd /work && gcc -O2 -o bf bf.c && for d in \"3 3 1\" \"4 4 1\" \"5 5 1\" \"6 6 1\" \"7 7 1\" \"5 6 1\" \"6 7 1\" \"7 8 1\" \"4 5 1\"; do timeout 25 ./bf $d 300000000 2>/dev/null | head -1; done", "t": 1796722907.014991}
+{"ev": "end", "id": 7, "cpu_s": 8.814341269, "rc": 0, "killed": null, "wall_s": 8.893, "t": 1796722915.908666}
+{"ev": "begin", "id": 8, "limit_s": 230.582850529, "what": "cd /work && PRINTPATH=1 ./bf 6 6 1 300000000 2>/dev/null | tail -22 && echo ===== && PRINTPATH=1 ./bf 4 4 1 300000000 2>/dev/null | tail -9", "t": 1796722922.0535743}
+{"ev": "end", "id": 8, "cpu_s": 0.034380418, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1796722922.1254733}
+{"ev": "begin", "id": 9, "limit_s": 230.548470111, "what": "cd /work && python3 - <<'EOF'\nimport re\nsrc = open('bf.c').read()\nold = \"\"\"static void dfs(int v,int len){\n    nodes++;\n    if(nodes>node_limit){ limit_hit=1; return; }\n    if(len>best){\n        best=", "t": 1796722930.3931687}
+{"ev": "end", "id": 9, "cpu_s": 0.136364531, "rc": 0, "killed": null, "wall_s": 0.187, "t": 1796722930.5809486}
+{"ev": "begin", "id": 10, "limit_s": 230.41210558, "what": "cd /work && python3 - <<'EOF'\nsrc = open('bf.c').read()\nold = \"\"\"    if(!limit_hit){\n        int mc = max_adj_component(v);\n        if((long long)len + mc <= best) return;\n    }\n\"\"\"\nnew = \"\"\"    if(!l", "t": 1796722947.9117246}
+{"ev": "end", "id": 10, "cpu_s": 0.121703002, "rc": 0, "killed": null, "wall_s": 0.159, "t": 1796722948.071084}
+{"ev": "begin", "id": 11, "limit_s": 230.290402578, "what": "cd /work && PRINTPATH=1 NOCOMP=1 ./bf 6 6 1 300000000 2>/dev/null | tail -21 > /tmp/p21.txt && cat /tmp/p21.txt && python3 - <<'EOF'\n# validate path and compute per-prefix component bound\nimport sys\nP", "t": 1796722954.0197296}
+{"ev": "end", "id": 11, "cpu_s": 0.023877911, "rc": 0, "killed": null, "wall_s": 0.067, "t": 1796722954.0876372}
+{"ev": "begin", "id": 12, "limit_s": 230.266524667, "what": "cd /work && python3 - <<'EOF'\nA,B,C=6,6,1\nP=[]\nfor ln in open('/tmp/p21.txt'):\n    t=ln.split()\n    if len(t)==3: P.append(tuple(map(int,t)))\ndef nbrs(v):\n    out=set()\n    for k,(d,n) in enumerate(zi", "t": 1796722964.0975413}
+{"ev": "end", "id": 12, "cpu_s": 0.02806476, "rc": 1, "killed": null, "wall_s": 0.067, "t": 1796722964.1654649}
+{"ev": "begin", "id": 13, "limit_s": 230.238459907, "what": "cd /work && PRINTPATH=1 NOCOMP=1 ./bf 6 6 1 300000000 2>/dev/null | tail -21 > p21.txt && python3 - <<'EOF'\nA,B,C=6,6,1\nP=[]\nfor ln in open('/work/p21.txt'):\n    t=ln.split()\n    if len(t)==3: P.appen", "t": 1796722967.37761}
+{"ev": "end", "id": 13, "cpu_s": 0.023269559, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1796722967.4436393}
+{"ev": "begin", "id": 14, "limit_s": 230.215190348, "what": "cd /work && python3 - <<'EOF'\nsrc=open('bf.c').read()\nold=\"\"\"    clrbit(0);\n    printf(\"N=%d best=%d nodes=%lld limit=%d\\\\n\",N,best,nodes,limit_hit);\"\"\"\nnew=\"\"\"    clrbit(0);\n    if(getenv(\"CHECKPATH\"", "t": 1796722975.5586686}
+{"ev": "end", "id": 14, "cpu_s": 0.117350206, "rc": 0, "killed": null, "wall_s": 0.142, "t": 1796722975.7015767}
+{"ev": "begin", "id": 15, "limit_s": 230.097840142, "what": "cd /work && python3 - <<'EOF'\nsrc=open('bf.c').read()\nold=\"\"\"    if((long long)len + popcount_unvisited <= best) return;\n    if(!limit_hit && !getenv(\"NOCOMP\")){\n        int mc = max_adj_component(v);", "t": 1796722989.3411644}
+{"ev": "end", "id": 15, "cpu_s": 1.291158984, "rc": 0, "killed": null, "wall_s": 1.334, "t": 1796722990.6761928}
+{"ev": "begin", "id": 16, "limit_s": 228.806681158, "what": "cd /work && for d in \"6 8 1\" \"5 7 1\" \"7 8 1\" \"8 8 1\" \"8 9 1\" \"9 9 1\" \"7 9 1\"; do timeout 40 ./bf $d 400000000 2>/dev/null | head -1; done", "t": 1796722993.0003526}
+{"ev": "end", "id": 16, "cpu_s": 158.263754493, "rc": 0, "killed": null, "wall_s": 159.211, "t": 1796723152.212283}
+{"ev": "begin", "id": 17, "limit_s": 70.54292666500001, "what": "cd /work && for d in \"3 3 3\" \"4 3 3\" \"5 3 3\" \"6 3 3\" \"4 4 3\" \"3 4 3\" \"5 4 3\" \"4 4 4\" \"3 3 4\"; do timeout 40 ./bf $d 400000000 2>/dev/null | head -1; done", "t": 1796723152.2125723}
+{"ev": "end", "id": 17, "cpu_s": 70.551067301, "rc": -9, "killed": "cpu", "wall_s": 70.862, "t": 1796723223.0753016}

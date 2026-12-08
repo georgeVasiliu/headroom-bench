@@ -1,0 +1,19 @@
+{
+ "status": "finished",
+ "valid": true,
+ "score": "193",
+ "verifier": "SCORE 193",
+ "turns": 23,
+ "tokens_used": 33863,
+ "token_budget": 100000,
+ "completion_tokens": 21364,
+ "fresh_prompt_tokens": 12499,
+ "billed_prompt_tokens": 507861,
+ "billed_tokens": 529225,
+ "billed_cap": 800000,
+ "cpu_used_s": 237.771251348,
+ "cpu_budget_s": 240.0,
+ "served_models": [
+  "z-ai/glm-5.4"
+ ]
+}

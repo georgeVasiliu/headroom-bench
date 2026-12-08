@@ -1,0 +1,42 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md && echo '--- verify.py ---' && sed -n '1,240p' /work/verify.py && echo '--- solution ---' && cat /work/solution.txt", "t": 1796724238.1536736}
+{"ev": "end", "id": 0, "cpu_s": 0.009719005, "rc": 0, "killed": null, "wall_s": 0.032, "t": 1796724238.1865923}
+{"ev": "begin", "id": 1, "limit_s": 239.990280995, "what": "which python3 gcc; python3 - <<'PY'\nimport importlib.util\nfor x in ['numpy','scipy','networkx','ortools','pyscipopt','z3','cvxpy','numba']:\n print(x, bool(importlib.util.find_spec(x)))\nPY\nfor x in sci", "t": 1796724251.1928704}
+{"ev": "end", "id": 1, "cpu_s": 0.022862421, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1796724251.2540138}
+{"ev": "begin", "id": 2, "limit_s": 239.967418574, "what": "python3 - <<'PY'\nimport itertools\nfor k,s in [(5,2)]:\n for S in itertools.combinations(range(k),s):\n  SS=set(S)\n  for abc in itertools.product(range(1,k),repeat=3):\n   # independence: for every step d", "t": 1796724268.3573499}
+{"ev": "end", "id": 2, "cpu_s": 0.01823904, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1796724268.415406}
+{"ev": "begin", "id": 3, "limit_s": 239.949179534, "what": "python3 - <<'PY'\nimport itertools\n\ndef go(k):\n S0=2*k//5\n sol=[]\n for abc in itertools.product(range(1,k),repeat=3):\n  if abc[0]>abc[1] or abc[1]>abc[2]: pass\n  steps=[d for a in abc for d in (a,-a)]\n", "t": 1796724281.470368}
+{"ev": "end", "id": 3, "cpu_s": 0.107148266, "rc": 0, "killed": null, "wall_s": 0.146, "t": 1796724281.6170113}
+{"ev": "begin", "id": 4, "limit_s": 239.842031268, "what": "python3 - <<'PY'\nfrom scipy.optimize import milp,LinearConstraint,Bounds\nimport scipy\nprint(scipy.__version__)\nPY", "t": 1796724295.9097054}
+{"ev": "end", "id": 4, "cpu_s": 0.672926248, "rc": 0, "killed": null, "wall_s": 2.435, "t": 1796724298.3457325}
+{"ev": "begin", "id": 5, "limit_s": 239.16910502, "what": "cat > /work/milp.py <<'PY'\nimport numpy as np, itertools, time, sys\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nfrom scipy.sparse import lil_matrix\nD=(7,8,9); n=504\nV=list(itertools.prod", "t": 1796724301.4358008}
+{"ev": "end", "id": 5, "cpu_s": 1.934755038, "rc": 0, "killed": null, "wall_s": 1.96, "t": 1796724303.3961785}
+{"ev": "begin", "id": 6, "limit_s": 237.234349982, "what": "cat > /work/milp2.py <<'PY'\nexec(open('/work/milp.py').read().split('m=len(edges)+n')[0])\nfrom scipy.optimize import milp,LinearConstraint,Bounds\nA=lil_matrix((n,n));lo=np.full(n,4.);hi=np.full(n,np.i", "t": 1796724307.4662125}
+{"ev": "end", "id": 6, "cpu_s": 61.207270032, "rc": 0, "killed": null, "wall_s": 60.708, "t": 1796724368.1747093}
+{"ev": "begin", "id": 7, "limit_s": 176.02707995, "what": "python3 - <<'PY'\nimport numpy as np,collections\nb=np.load('/work/blue2.npy'); V=[(x,y,z) for x in range(7) for y in range(8) for z in range(9)];idx={v:i for i,v in enumerate(V)}\nred={v for v,i in idx.", "t": 1796724370.2872772}
+{"ev": "end", "id": 7, "cpu_s": 0.082725244, "rc": 0, "killed": null, "wall_s": 0.124, "t": 1796724370.4123569}
+{"ev": "begin", "id": 8, "limit_s": 175.944354706, "what": "cat > /work/milp3.py <<'PY'\nexec(open('/work/milp.py').read().split('m=len(edges)+n')[0])\nfrom scipy.optimize import milp,LinearConstraint,Bounds\n# vars b[0:n], e[n:2n]\nnv=2*n\nrows=[];los=[];his=[]\nde", "t": 1796724378.7703214}
+{"ev": "end", "id": 8, "cpu_s": 60.378028145, "rc": 0, "killed": null, "wall_s": 60.75, "t": 1796724439.520832}
+{"ev": "begin", "id": 9, "limit_s": 115.566326561, "what": "python3 - <<'PY'\nimport numpy as np,collections\nb=np.load('/work/blue3.npy');D=(7,8,9);V=[(x,y,z) for x in range(7) for y in range(8) for z in range(9)];red={v for v,i in zip(V,b) if not i};adj={v:[] ", "t": 1796724441.1859927}
+{"ev": "end", "id": 9, "cpu_s": 0.085638894, "rc": 0, "killed": null, "wall_s": 0.125, "t": 1796724441.311817}
+{"ev": "begin", "id": 10, "limit_s": 115.480687667, "what": "cat > /work/extract.py <<'PY'\nimport numpy as np,collections,sys\nfn=sys.argv[1] if len(sys.argv)>1 else '/work/blue3.npy';out=sys.argv[2] if len(sys.argv)>2 else '/work/solution.txt'\nb=np.load(fn);D=(", "t": 1796724443.6715515}
+{"ev": "end", "id": 10, "cpu_s": 0.10935226, "rc": 0, "killed": null, "wall_s": 0.165, "t": 1796724443.837328}
+{"ev": "begin", "id": 11, "limit_s": 115.371335407, "what": "python3 - <<'PY'\nimport importlib.util\nprint(importlib.util.find_spec('highspy'))\nPY", "t": 1796724453.519676}
+{"ev": "end", "id": 11, "cpu_s": 0.022560371, "rc": 0, "killed": null, "wall_s": 0.075, "t": 1796724453.595907}
+{"ev": "begin", "id": 12, "limit_s": 115.348775036, "what": "cat > /work/search.cpp <<'CPP'\n#include <bits/stdc++.h>\nusing namespace std;\nconst int D[3]={7,8,9}; int id[7][8][9]; array<array<int,6>,504> nb; int inv[504][3];\nmt19937 rng(12345);\nstruct Cand{int v", "t": 1796724461.4486415}
+{"ev": "end", "id": 12, "cpu_s": 0.948931184, "rc": 127, "killed": null, "wall_s": 1.013, "t": 1796724462.4627235}
+{"ev": "begin", "id": 13, "limit_s": 114.399843852, "what": "sed -i 's/inv\\[cur\\]={x,y,z}/inv[cur][0]=x;inv[cur][1]=y;inv[cur][2]=z/' /work/search.cpp\ng++ -O3 -std=c++17 /work/search.cpp -o /work/search && /work/search 20 0", "t": 1796724463.446277}
+{"ev": "end", "id": 13, "cpu_s": 21.025874167, "rc": 0, "killed": null, "wall_s": 21.252, "t": 1796724484.6987836}
+{"ev": "begin", "id": 14, "limit_s": 93.37396968499999, "what": "cp /work/greedy.txt /work/solution.txt && python3 /work/verify.py /work/solution.txt && wc -l /work/greedy.txt", "t": 1796724485.982776}
+{"ev": "end", "id": 14, "cpu_s": 0.032748239, "rc": 0, "killed": null, "wall_s": 0.072, "t": 1796724486.0551856}
+{"ev": "begin", "id": 15, "limit_s": 93.34122144599999, "what": "python3 - <<'PY'\np=[tuple(map(int,l.split())) for l in open('/work/greedy.txt')]\nprint(len(p),p[5],p[180])\nfor i,v in enumerate(p[:10]):print(i+1,v)\n# earliest invalid using same criterion\nused=set();", "t": 1796724493.9733357}
+{"ev": "end", "id": 15, "cpu_s": 0.019952204, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1796724494.0300465}
+{"ev": "begin", "id": 16, "limit_s": 93.321269242, "what": "nl -ba /work/greedy.txt | sed -n '1,12p;170,196p'; grep -n '^2 0 6$' /work/greedy.txt; grep -n '^2 0 7$' /work/greedy.txt", "t": 1796724497.2107022}
+{"ev": "end", "id": 16, "cpu_s": 0.013965316, "rc": 0, "killed": null, "wall_s": 0.051, "t": 1796724497.2626739}
+{"ev": "begin", "id": 17, "limit_s": 93.307303926, "what": "python3 - <<'PY'\np='/work/search.cpp'\ns=open(p).read();s=s.replace('auto v=inv[i];for(int k=0;k<3;k++)for(int d=-1;d<=1;d+=2){auto w=v;','array<int,3> v={inv[i][0],inv[i][1],inv[i][2]};for(int k=0;k<3", "t": 1796724501.462062}
+{"ev": "end", "id": 17, "cpu_s": 21.151916255, "rc": 0, "killed": null, "wall_s": 21.389, "t": 1796724522.8513644}
+{"ev": "begin", "id": 18, "limit_s": 72.155387671, "what": "for m in 1 3 2; do /work/search 12 $m 2>/work/log$m.txt; tail -2 /work/log$m.txt; cp /work/greedy.txt /work/cand$m.txt; done\nfor m in 1 3 2; do echo mode$m; python3 /work/verify.py /work/cand$m.txt; d", "t": 1796724524.339057}
+{"ev": "end", "id": 18, "cpu_s": 35.795441244, "rc": 0, "killed": null, "wall_s": 36.126, "t": 1796724560.4652596}
+{"ev": "begin", "id": 19, "limit_s": 36.35994642700001, "what": "cp /work/cand3.txt /work/solution.txt; /work/search 25 3 2>/work/log4.txt; tail -5 /work/log4.txt; cp /work/greedy.txt /work/cand4.txt; python3 /work/verify.py /work/cand4.txt; python3 /work/verify.py", "t": 1796724561.932771}
+{"ev": "end", "id": 19, "cpu_s": 24.827811389, "rc": 0, "killed": null, "wall_s": 25.101, "t": 1796724587.03468}
+{"ev": "begin", "id": 20, "limit_s": 11.532135038000007, "what": "python3 - <<'PY'\np='/work/search.cpp';s=open(p).read();s=s.replace('mt19937 rng(12345);','mt19937 rng(random_device{}());');s=s.replace('growone(st,mode,20000)','growone(st,mode,argc>3?atoll(argv[3]):", "t": 1796724589.1243694}
+{"ev": "end", "id": 20, "cpu_s": 9.303386386, "rc": 0, "killed": null, "wall_s": 9.401, "t": 1796724598.526166}

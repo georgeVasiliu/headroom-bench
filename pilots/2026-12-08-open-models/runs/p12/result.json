@@ -1,0 +1,19 @@
+{
+ "status": "billed",
+ "valid": true,
+ "score": "166",
+ "verifier": "SCORE 166",
+ "turns": 15,
+ "tokens_used": 89596,
+ "token_budget": 100000,
+ "completion_tokens": 85713,
+ "fresh_prompt_tokens": 3883,
+ "billed_prompt_tokens": 709432,
+ "billed_tokens": 795145,
+ "billed_cap": 800000,
+ "cpu_used_s": 21.075131040000002,
+ "cpu_budget_s": 240.0,
+ "served_models": [
+  "qwen/qwen3.8-2.4t-a95b"
+ ]
+}

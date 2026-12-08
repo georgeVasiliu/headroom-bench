@@ -1,0 +1,40 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md && printf '\\n--- solution ---\\n' && cat /work/solution.txt && printf '\\n--- files ---\\n' && ls -la /work", "t": 1796724238.1193855}
+{"ev": "end", "id": 0, "cpu_s": 0.009241945, "rc": 0, "killed": null, "wall_s": 0.043, "t": 1796724238.1634984}
+{"ev": "begin", "id": 1, "limit_s": 239.990758055, "what": "cat > /work/analyze.py <<'PY'\nimport itertools, numpy as np\n\ndef gf3_rank(A):\n    A=np.array(A,dtype=int)%3\n    m,n=A.shape; r=0\n    for c in range(n):\n        p=next((i for i in range(r,m) if A[i,c])", "t": 1796724266.0367708}
+{"ev": "end", "id": 1, "cpu_s": 0.094632449, "rc": 0, "killed": null, "wall_s": 0.151, "t": 1796724266.1883647}
+{"ev": "begin", "id": 2, "limit_s": 239.896125606, "what": "cat > /work/search_f.cpp <<'CPP'\n#include <bits/stdc++.h>\nusing namespace std;\nstruct Line{array<int,3> p;};\nint main(int argc,char**argv){\n  int pts[27][3]; int id[3][3][3]; int n=0;\n  for(int x=0;x<", "t": 1796724285.6873467}
+{"ev": "end", "id": 2, "cpu_s": 1.424441086, "rc": 0, "killed": null, "wall_s": 1.587, "t": 1796724287.2749557}
+{"ev": "begin", "id": 3, "limit_s": 238.47168452, "what": "cat > /work/linear_opt.py <<'PY'\nimport itertools,numpy as np\npts=[v for v in itertools.product(range(3),repeat=3) if v>(0,0,0)]\n# canonical directions\nD=[]\nfor v in pts:\n    if next(x for x in v if x", "t": 1796724295.905441}
+{"ev": "end", "id": 3, "cpu_s": 0.109148542, "rc": 0, "killed": null, "wall_s": 0.249, "t": 1796724296.1549757}
+{"ev": "begin", "id": 4, "limit_s": 238.362535978, "what": "cat > /work/extra_opt.cpp <<'CPP'\n#include <bits/stdc++.h>\nusing namespace std;\nstruct T{int i,j,k; uint32_t base; array<uint32_t,4> cur;};\nint main(int argc,char**argv){\n  int restarts=argc>1?atoi(ar", "t": 1796724322.4248865}
+{"ev": "end", "id": 4, "cpu_s": 0.845184921, "rc": 1, "killed": null, "wall_s": 0.891, "t": 1796724323.3172495}
+{"ev": "begin", "id": 5, "limit_s": 237.517351057, "what": "python3 - <<'PY'\np='/work/extra_opt.cpp'\ns=open(p).read().replace('    for(auto&row:v)for(int&x:v)if(false){} \\n','')\nopen(p,'w').write(s)\nPY\ng++ -O3 -o /work/extra_opt /work/extra_opt.cpp && /work/ex", "t": 1796724324.3292134}
+{"ev": "end", "id": 5, "cpu_s": 1.293129744, "rc": 0, "killed": null, "wall_s": 1.346, "t": 1796724325.6762636}
+{"ev": "begin", "id": 6, "limit_s": 236.224221313, "what": "tail -n 31 /work/extra_solution.txt > /work/solution.txt && python3 /work/verify.py /work/solution.txt && cat /work/extra_err.txt", "t": 1796724326.8224056}
+{"ev": "end", "id": 6, "cpu_s": 0.025032689, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1796724326.88366}
+{"ev": "begin", "id": 7, "limit_s": 236.199188624, "what": "cat > /work/anneal.cpp <<'CPP'\n#include <bits/stdc++.h>\nusing namespace std;\nstruct Tri{int i,j,k;};\nint main(int argc,char**argv){\n  ifstream fin(argv[1]);array<array<int,16>,31>a;\n  for(auto&r:a)for", "t": 1796724359.0527673}
+{"ev": "end", "id": 7, "cpu_s": 5.12673077, "rc": 0, "killed": null, "wall_s": 5.209, "t": 1796724364.26255}
+{"ev": "begin", "id": 8, "limit_s": 231.072457854, "what": "cp /work/annealed_solution.txt /work/solution.txt && /work/anneal /work/solution.txt 30000000 3 2.0 >/work/anneal_out2.txt 2>/work/anneal_err2.txt && cat /work/anneal_out2.txt && tail -30 /work/anneal", "t": 1796724366.3505623}
+{"ev": "end", "id": 8, "cpu_s": 35.500755822, "rc": 0, "killed": null, "wall_s": 35.779, "t": 1796724402.1307395}
+{"ev": "begin", "id": 9, "limit_s": 195.571702032, "what": "python3 - <<'PY'\nimport itertools,collections,sys\ndef rd(p):\n return [list(map(int,l.split())) for l in open(p) if l.strip()]\nfor p in ['/work/solution.txt','/work/extra_solution.txt']:\n if 'extra' in", "t": 1796724403.61616}
+{"ev": "end", "id": 9, "cpu_s": 0.042558817, "rc": 1, "killed": null, "wall_s": 0.107, "t": 1796724403.7241504}
+{"ev": "begin", "id": 10, "limit_s": 195.529143215, "what": "cat > /work/poly_opt.cpp <<'CPP'\n#include <bits/stdc++.h>\nusing namespace mt19937;\nCPP\ncat > /work/poly_opt.cpp <<'CPP'\n#include <bits/stdc++.h>\nusing namespace std;\nstruct Pt{int x,y,z;};\nint main(){", "t": 1796724419.6323073}
+{"ev": "end", "id": 10, "cpu_s": 5.542439294, "rc": 0, "killed": null, "wall_s": 5.594, "t": 1796724425.2273746}
+{"ev": "begin", "id": 11, "limit_s": 189.98670392100001, "what": "cat > /work/subset_search.cpp <<'CPP'\n#include <bits/stdc++.h>\nusing namespace std;\nstruct Tri{int i,j,k;bool fullH;};\nint main(int argc,char**argv){\n int samples=argc>1?atoi(argv[1]):1000;\n vector<ar", "t": 1796724444.5033348}
+{"ev": "end", "id": 11, "cpu_s": 0.966071521, "rc": 1, "killed": null, "wall_s": 1.01, "t": 1796724445.514564}
+{"ev": "begin", "id": 12, "limit_s": 189.0206324, "what": "sed -i 's/int inv=pow(A\\[r\\]\\[col\\],1,3);/int inv=A[r][col]==1?1:2;/' /work/subset_search.cpp && g++ -O3 -o /work/subset_search /work/subset_search.cpp && /work/subset_search 2000 >/dev/null 2>/work/s", "t": 1796724446.6194704}
+{"ev": "end", "id": 12, "cpu_s": 1.491923546, "rc": 0, "killed": null, "wall_s": 1.551, "t": 1796724448.171555}
+{"ev": "begin", "id": 13, "limit_s": 187.528708854, "what": "python3 - <<'PY'\nimport itertools,numpy as np\nD=[v for v in itertools.product(range(3),repeat=3) if v>(0,0,0) and next(x for x in v if x)==1]\ndirs=D+[D[0],D[1],D[4]]\nprint(len(D),len(dirs))\ncnt=0\nfor ", "t": 1796724452.0349138}
+{"ev": "end", "id": 13, "cpu_s": 0.103411245, "rc": 0, "killed": null, "wall_s": 0.156, "t": 1796724452.1919556}
+{"ev": "begin", "id": 14, "limit_s": 187.42529760899998, "what": "python3 - <<'PY'\np='/work/subset_search.cpp';s=open(p).read()\nold='for(int i=0;i<3;i++)if(i!=r&&A[i][col])for(int j=col;j<3;j++)A[i][j]=(A[i][j]-A[i][col]*A[r][j]%3+3)%3;'\nnew='for(int i=0;i<3;i++)if(", "t": 1796724454.803307}
+{"ev": "end", "id": 14, "cpu_s": 1.344671651, "rc": 0, "killed": null, "wall_s": 1.387, "t": 1796724456.1907005}
+{"ev": "begin", "id": 15, "limit_s": 186.08062595799998, "what": "python3 - <<'PY'\np='/work/subset_search.cpp';s=open(p).read();s=s.replace('if(samp==0)w.fill(0);else for(int&x:w)x=rng()%3;','for(int&x:w)x=rng()%3;');open(p,'w').write(s)\nPY\ng++ -O3 -o /work/subset_s", "t": 1796724457.698303}
+{"ev": "end", "id": 15, "cpu_s": 1.59467967, "rc": 0, "killed": null, "wall_s": 1.644, "t": 1796724459.342884}
+{"ev": "begin", "id": 16, "limit_s": 184.485946288, "what": "cat > /work/h1_search.cpp <<'CPP'\n#include <bits/stdc++.h>\nusing namespace std;\nstruct Tri{int i,j,k;bool full;uint32_t base;};\nint rank3(array<int,3>a,array<int,3>b,array<int,3>c){int A[3][3]={{a[0],", "t": 1796724468.736769}
+{"ev": "end", "id": 16, "cpu_s": 2.077841059, "rc": 0, "killed": null, "wall_s": 2.141, "t": 1796724470.878537}
+{"ev": "begin", "id": 17, "limit_s": 182.408105229, "what": "python3 - <<'PY'\np='/work/anneal.cpp';s=open(p).read()\ns=s.replace('int r=rng()%31,c=rng()%16,old=v[r][c]', 'int r=rng()%31,c=(it/1000000)%16,old=v[r][c]')\ns=s.replace('double T=T0*pow(0.001,(double)i", "t": 1796724489.6456532}
+{"ev": "end", "id": 17, "cpu_s": 7.917454873, "rc": 0, "killed": null, "wall_s": 8.022, "t": 1796724497.6689818}
+{"ev": "begin", "id": 18, "limit_s": 174.490650356, "what": "/work/extra_opt 1500 > /work/extra_best_raw.txt 2>/work/extra_best_err.txt && tail -20 /work/extra_best_err.txt && tail -n 31 /work/extra_best_raw.txt > /work/extra_best.txt && python3 /work/verify.py", "t": 1796724510.685327}
+{"ev": "end", "id": 18, "cpu_s": 0.129556566, "rc": 0, "killed": null, "wall_s": 0.165, "t": 1796724510.8513882}
+{"ev": "begin", "id": 19, "limit_s": 174.36109378999998, "what": "wc -l /work/extra_best_err.txt /work/extra_best_raw.txt && head -5 /work/extra_best_err.txt && tail -5 /work/extra_best_err.txt && ls -l /work/extra_best_raw.txt", "t": 1796724511.8237708}
+{"ev": "end", "id": 19, "cpu_s": 0.011452006, "rc": 0, "killed": null, "wall_s": 0.042, "t": 1796724511.8664684}

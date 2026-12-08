@@ -1,0 +1,24 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "ls -la /work && printf '\\n--- problem.md ---\\n' && cat /work/problem.md && printf '\\n--- solution.txt ---\\n' && cat /work/solution.txt && printf '\\n--- verify.py ---\\n' && sed -n '1,260p' /work/verify", "t": 1796724245.450797}
+{"ev": "end", "id": 0, "cpu_s": 0.01226786, "rc": 0, "killed": null, "wall_s": 0.046, "t": 1796724245.4975696}
+{"ev": "begin", "id": 1, "limit_s": 239.98773214, "what": "command -v minisat || true; command -v kissat || true; command -v z3 || true; python3 - <<'PY'\ntry:\n import scipy; print('scipy',scipy.__version__)\nexcept Exception as e: print(e)\ntry:\n import ortools", "t": 1796724278.3549469}
+{"ev": "end", "id": 1, "cpu_s": 0.101100515, "rc": 0, "killed": null, "wall_s": 0.196, "t": 1796724278.5519876}
+{"ev": "begin", "id": 2, "limit_s": 239.886631625, "what": "cd /work && OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 milp.py 45 > milp.log 2>&1; tail -80 milp.log; if test -f milp_solution.txt; then python3 verify.py milp_solution.txt; fi", "t": 1796724429.8031795}
+{"ev": "end", "id": 2, "cpu_s": 45.798746266, "rc": 0, "killed": null, "wall_s": 45.736, "t": 1796724475.5404544}
+{"ev": "begin", "id": 3, "limit_s": 194.08788535899998, "what": "cd /work && g++ -O3 -std=c++17 snake.cpp -o snake && ./snake 18 0 1 2>run0.log; tail -25 run0.log; python3 verify.py solution.txt", "t": 1796724587.8454678}
+{"ev": "end", "id": 3, "cpu_s": 19.043618893, "rc": 0, "killed": null, "wall_s": 19.301, "t": 1796724607.1471634}
+{"ev": "begin", "id": 4, "limit_s": 175.044266466, "what": "cd /work && ./snake 15 1 2 2>run1.log; tail -20 run1.log; ./snake 15 2 3 2>run2.log; tail -20 run2.log; ./snake 15 3 4 2>run3.log; tail -20 run3.log; python3 verify.py solution.txt", "t": 1796724611.687735}
+{"ev": "end", "id": 4, "cpu_s": 44.72003505, "rc": 0, "killed": null, "wall_s": 45.073, "t": 1796724656.7620678}
+{"ev": "begin", "id": 5, "limit_s": 130.324231416, "what": "cd /work && python3 - <<'PY'\np='snake.cpp'\ns=open(p).read()\npos=s.index('vector<int> readpath')\nfun=r'''\n// Large-neighborhood search: replace an interior segment by an induced reroute.\nstruct SegSear", "t": 1796724798.8930151}
+{"ev": "end", "id": 5, "cpu_s": 31.301875745, "rc": 0, "killed": null, "wall_s": 31.612, "t": 1796724830.5063934}
+{"ev": "begin", "id": 6, "limit_s": 99.02235567100001, "what": "cd /work && python3 - <<'PY'\np=[tuple(map(int,l.split())) for l in open('solution.txt')]\nprint(len(p))\nfor z in range(9):\n q=[(i,v) for i,v in enumerate(p) if v[2]==z]\n print('z',z,'count',len(q),'ind", "t": 1796724842.8535776}
+{"ev": "end", "id": 6, "cpu_s": 0.018182698, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1796724842.919225}
+{"ev": "begin", "id": 7, "limit_s": 99.00417297300001, "what": "cd /work && cp lns.cpp testseg.cpp && python3 - <<'PY'\np='testseg.cpp';s=open(p).read();a=s.index(' auto start=chrono');b=s.index('cerr<<\"done',a)\ns=s[:a]+r''' int succ=0, gain=0; cur=best;\n for(int q", "t": 1796724894.9193313}
+{"ev": "end", "id": 7, "cpu_s": 1.776411247, "rc": 0, "killed": null, "wall_s": 1.825, "t": 1796724896.7451568}
+{"ev": "begin", "id": 8, "limit_s": 97.22776172600001, "what": "cd /work && cat > periodic.cpp <<'CPP'\n#include <bits/stdc++.h>\nusing namespace std;const int D[3]={7,8,9},N=504;uint64_t rs=88123;inline uint64_t rng(){rs^=rs<<7;rs^=rs>>9;return rs;}inline int rnd(i", "t": 1796724981.2274323}
+{"ev": "end", "id": 8, "cpu_s": 13.116705814, "rc": 0, "killed": null, "wall_s": 13.274, "t": 1796724994.5027196}
+{"ev": "begin", "id": 9, "limit_s": 84.11105591200001, "what": "cd /work && cat > pilot.cpp <<'CPP'\n#define main old_snake_main\n#include \"snake.cpp\"\n#undef main\nint main(int argc,char**argv){\n for(int v=0;v<N;v++){co[v]={v/72,(v/9)%8,v%9};int q=0;for(int k=0;k<3;k", "t": 1796725043.8551996}
+{"ev": "end", "id": 9, "cpu_s": 23.232537502, "rc": 0, "killed": null, "wall_s": 23.556, "t": 1796725067.4116595}
+{"ev": "begin", "id": 10, "limit_s": 60.87851841000003, "what": "cd /work && python3 - <<'PY'\ns=open('milp.py').read()\ns=s.replace(\"N=n+E+2*E; M=n-1\",\"N=n+E; M=n-1\")\ns=s.replace(\"ub[n+E:]=M\",\"\")\n# remove f capacity constraints\ns=s.replace(\" for direc in (0,1):\\n  f", "t": 1796725121.2126858}
+{"ev": "end", "id": 10, "cpu_s": 26.801689065, "rc": 0, "killed": null, "wall_s": 26.933, "t": 1796725148.1464837}
+{"ev": "begin", "id": 11, "limit_s": 34.07682934500002, "what": "cd /work && cp solution.txt best206.txt && ./snake 29 1 928374 2>finalrun.log; tail -30 finalrun.log; python3 verify.py solution.txt", "t": 1796725155.3932636}
+{"ev": "end", "id": 11, "cpu_s": 28.769489903, "rc": 0, "killed": null, "wall_s": 29.07, "t": 1796725184.464416}

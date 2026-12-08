@@ -1,0 +1,19 @@
+{
+ "status": "billed",
+ "valid": true,
+ "score": "8",
+ "verifier": "SCORE 8",
+ "turns": 29,
+ "tokens_used": 62161,
+ "token_budget": 100000,
+ "completion_tokens": 55792,
+ "fresh_prompt_tokens": 6369,
+ "billed_prompt_tokens": 729425,
+ "billed_tokens": 785217,
+ "billed_cap": 800000,
+ "cpu_used_s": 201.73490646500002,
+ "cpu_budget_s": 240.0,
+ "served_models": [
+  "deepseek/deepseek-v4-pro-0813"
+ ]
+}

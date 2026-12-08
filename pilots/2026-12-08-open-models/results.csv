@@ -1,0 +1,13 @@
+run,task,model,arm,status,score,turns,tokens_used,billed_tokens,cpu_s,cost_usd
+p01,tricover,qwen/qwen4-35b-a3b,P,finished,12640,24,46032,721227,229.2,0.026
+p02,snake,qwen/qwen4-35b-a3b,P,tokens,8,20,99997,800836,240.0,0.045
+p03,tricover,deepseek/deepseek-v4.1-flash-1017,P,billed,13150,19,75370,800804,162.9,0.016
+p04,snake,deepseek/deepseek-v4.1-flash-1017,P,billed,204,21,76271,777997,234.4,0.017
+p05,tricover,z-ai/glm-5.4,P,billed,13147,20,63754,776858,65.7,0.461
+p06,snake,z-ai/glm-5.4,P,finished,193,23,33863,529225,237.8,0.247
+p07,tricover,moonshotai/kimi-k3.1-pro,P,finished,13147,27,40972,656309,236.5,0.588
+p08,snake,moonshotai/kimi-k3.1-pro,P,finished,206,16,31353,292334,234.7,0.434
+p09,tricover,deepseek/deepseek-v4-pro-0813,P,billed,10586,30,45329,780787,38.9,0.383
+p10,snake,deepseek/deepseek-v4-pro-0813,P,billed,8,29,62161,785217,201.7,0.491
+p11,tricover,qwen/qwen3.8-2.4t-a95b,P,finished,13151,19,57613,761632,238.5,0.631
+p12,snake,qwen/qwen3.8-2.4t-a95b,P,billed,166,15,89596,795145,21.1,0.849

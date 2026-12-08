@@ -1,0 +1,19 @@
+{
+ "status": "tokens",
+ "valid": true,
+ "score": "8",
+ "verifier": "SCORE 8",
+ "turns": 20,
+ "tokens_used": 99997,
+ "token_budget": 100000,
+ "completion_tokens": 94238,
+ "fresh_prompt_tokens": 5759,
+ "billed_prompt_tokens": 706598,
+ "billed_tokens": 800836,
+ "billed_cap": 800000,
+ "cpu_used_s": 240.008140636,
+ "cpu_budget_s": 240.0,
+ "served_models": [
+  "qwen/qwen4-35b-a3b"
+ ]
+}

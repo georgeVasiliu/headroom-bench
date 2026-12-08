@@ -1,0 +1,56 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md", "t": 1796725225.4103642}
+{"ev": "end", "id": 0, "cpu_s": 0.00701866, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1796725225.4643667}
+{"ev": "begin", "id": 1, "limit_s": 239.99298134, "what": "ls -la /work && cat /work/solution.txt | head -50", "t": 1796725225.4647005}
+{"ev": "end", "id": 1, "cpu_s": 0.010030413, "rc": 0, "killed": null, "wall_s": 0.033, "t": 1796725225.4978585}
+{"ev": "begin", "id": 2, "limit_s": 239.982950927, "what": "cat /work/verify.py", "t": 1796725227.8763545}
+{"ev": "end", "id": 2, "cpu_s": 0.006834353, "rc": 0, "killed": null, "wall_s": 0.047, "t": 1796725227.92402}
+{"ev": "begin", "id": 3, "limit_s": 239.976116574, "what": "python3 /work/verify.py /work/solution.txt", "t": 1796725234.4195976}
+{"ev": "end", "id": 3, "cpu_s": 0.024694838, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1796725234.4869397}
+{"ev": "begin", "id": 4, "limit_s": 239.951421736, "what": "cd /work && gcc -O3 -march=native -o search search.c -lm && timeout 20 ./search 2>&1 | tail -50; echo DONE; python3 verify.py solution.txt", "t": 1796725265.8817077}
+{"ev": "end", "id": 4, "cpu_s": 0.062111333, "rc": 0, "killed": null, "wall_s": 0.105, "t": 1796725265.9877627}
+{"ev": "begin", "id": 5, "limit_s": 239.889310403, "what": "cd /work && python3 - <<'PY'\np='search.c'\ns=open(p).read()\ns=s.replace('#include <unistd.h>\\n','#include <unistd.h>\\n#include <math.h>\\n')\ns=s.replace('    for (int c=0;c<C;c++) nlist[c]=0;\\n','    in", "t": 1796725267.3028224}
+{"ev": "end", "id": 5, "cpu_s": 0.19162585, "rc": 0, "killed": null, "wall_s": 0.237, "t": 1796725267.5407085}
+{"ev": "begin", "id": 6, "limit_s": 239.697684553, "what": "cd /work && timeout 5 ./search > /tmp/out 2>/tmp/err; echo rc=$?; cat /tmp/err | head; python3 verify.py solution.txt", "t": 1796725269.6028278}
+{"ev": "end", "id": 6, "cpu_s": 0.029287635, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1796725269.6658237}
+{"ev": "begin", "id": 7, "limit_s": 239.668396918, "what": "cd /work && python3 - <<'PY'\np='search.c'\ns=open(p).read()\ns=s.replace('#define PAIRS_PER_C 105\\n', '#define PAIRS_PER_C 105\\nstatic int triple_index[16][16][16];\\n')\ns=s.replace('static void init_lis", "t": 1796725273.2390788}
+{"ev": "end", "id": 7, "cpu_s": 0.528943182, "rc": 0, "killed": null, "wall_s": 0.572, "t": 1796725273.8116372}
+{"ev": "begin", "id": 8, "limit_s": 239.139453736, "what": "cd /work && gcc -O3 -march=native -lm -o search2 search2.c && timeout 20 ./search2 0 12345 5000 2>/tmp/err >/tmp/out; echo rc=$?; tail -20 /tmp/err; python3 verify.py solution.txt", "t": 1796725331.6351006}
+{"ev": "end", "id": 8, "cpu_s": 0.280552546, "rc": 0, "killed": null, "wall_s": 0.324, "t": 1796725331.9599588}
+{"ev": "begin", "id": 9, "limit_s": 238.85890119, "what": "cd /work && gcc -O3 -march=native -o search2 search2.c -lm && timeout 20 ./search2 0 12345 5000 2>/tmp/err >/tmp/out; echo rc=$?; tail -20 /tmp/err; python3 verify.py solution.txt", "t": 1796725333.55832}
+{"ev": "end", "id": 9, "cpu_s": 20.115877385, "rc": 0, "killed": null, "wall_s": 20.34, "t": 1796725353.8991034}
+{"ev": "begin", "id": 10, "limit_s": 218.743023805, "what": "cd /work && time timeout 10 ./search2 0 12345 2 2>/tmp/err; cat /tmp/err; python3 verify.py solution.txt", "t": 1796725357.8615193}
+{"ev": "end", "id": 10, "cpu_s": 0.10761527, "rc": 0, "killed": null, "wall_s": 0.147, "t": 1796725358.0097125}
+{"ev": "begin", "id": 11, "limit_s": 218.635408535, "what": "cd /work && /usr/bin/time -f 'TIME %e cpu %P' timeout 20 ./search >/tmp/out 2>/tmp/err || true; tail -5 /tmp/err; head -5 /tmp/err; python3 verify.py solution.txt", "t": 1796725366.8294363}
+{"ev": "end", "id": 11, "cpu_s": 0.029134932, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1796725366.898432}
+{"ev": "begin", "id": 12, "limit_s": 218.606273603, "what": "cd /work && timeout 5 ./search >/tmp/out 2>/tmp/err; echo rc=$?; cat /tmp/err | head; cat /tmp/err | tail; python3 verify.py solution.txt", "t": 1796725367.9518104}
+{"ev": "end", "id": 12, "cpu_s": 0.156082506, "rc": 0, "killed": null, "wall_s": 0.197, "t": 1796725368.1497922}
+{"ev": "begin", "id": 13, "limit_s": 218.450191097, "what": "cd /work && timeout 10 ./search2 0 12345 100 >/tmp/out 2>/tmp/err; echo rc=$?; wc -l /tmp/err; cat /tmp/err; python3 verify.py solution.txt", "t": 1796725373.2652214}
+{"ev": "end", "id": 13, "cpu_s": 3.791507036, "rc": 0, "killed": null, "wall_s": 3.909, "t": 1796725377.1753044}
+{"ev": "begin", "id": 14, "limit_s": 214.658684061, "what": "cd /work && timeout 10 ./search >/tmp/out 2>/tmp/err; echo rc=$?; wc -l /tmp/err; grep 'restart ' /tmp/err | tail -5; grep -c 'BEST' /tmp/err", "t": 1796725378.756375}
+{"ev": "end", "id": 14, "cpu_s": 0.11655421, "rc": 0, "killed": null, "wall_s": 0.177, "t": 1796725378.9339807}
+{"ev": "begin", "id": 15, "limit_s": 214.542129851, "what": "cd /work && grep -n \"static void greedy\" -A25 search.c; grep -n \"static void greedy\" -A25 search2.c", "t": 1796725389.5740361}
+{"ev": "end", "id": 15, "cpu_s": 0.009940563, "rc": 1, "killed": null, "wall_s": 0.049, "t": 1796725389.623504}
+{"ev": "begin", "id": 16, "limit_s": 214.53218928799998, "what": "cd /work && grep -n \"static int greedy\" -A25 search2.c", "t": 1796725390.6528685}
+{"ev": "end", "id": 16, "cpu_s": 0.007542404, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1796725390.7127073}
+{"ev": "begin", "id": 17, "limit_s": 214.524646884, "what": "cd /work && TIMEFORMAT='real %R user %U sys %S'; time timeout 10 ./search >/tmp/out 2>/tmp/err; echo old_rc=$?; time timeout 10 ./search2 0 12345 20 >/tmp/out2 2>/tmp/err2; echo new_rc=$?", "t": 1796725393.8215652}
+{"ev": "end", "id": 17, "cpu_s": 0.930974763, "rc": 0, "killed": null, "wall_s": 0.982, "t": 1796725394.804479}
+{"ev": "begin", "id": 18, "limit_s": 213.593672121, "what": "cd /work && python3 - <<'PY'\ns=open('search2.c').read()\nold='''    while(improved && pass<max_pass){\\n        improved=0; pass++;\\n        for(int k=0;k<R*C;k++) perm[k]=k;\\n        for(int k=R*C-1;k>", "t": 1796725398.8767881}
+{"ev": "end", "id": 18, "cpu_s": 1.04982673, "rc": 0, "killed": null, "wall_s": 1.083, "t": 1796725399.9607499}
+{"ev": "begin", "id": 19, "limit_s": 212.543845391, "what": "cd /work && cp search.c search_fast.c && python3 - <<'PY'\ns=open('search_fast.c').read()\n# Replace main with flexible version\nold='''int main(int argc, char **argv) {\\n'''\nnew='''int main(int argc, ch", "t": 1796725409.9296272}
+{"ev": "end", "id": 19, "cpu_s": 0.459539685, "rc": 0, "killed": null, "wall_s": 0.503, "t": 1796725410.4337504}
+{"ev": "begin", "id": 20, "limit_s": 212.084305706, "what": "cd /work && sed -n '190,260p' search_fast.c", "t": 1796725413.1616735}
+{"ev": "end", "id": 20, "cpu_s": 0.008643028, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1796725413.2192707}
+{"ev": "begin", "id": 21, "limit_s": 212.075662678, "what": "cd /work && python3 - <<'PY'\ns=open('search_fast.c').read()\ns=s.replace('''    if (argc>1) {\\n        /* read array from file */\\n        FILE *f=fopen(argv[1],\"r\"); if(!f){perror(\"fopen\");return 1;}\\", "t": 1796725415.1391027}
+{"ev": "end", "id": 21, "cpu_s": 0.538854154, "rc": 0, "killed": null, "wall_s": 0.575, "t": 1796725415.7150986}
+{"ev": "begin", "id": 22, "limit_s": 211.536808524, "what": "cd /work && (timeout 30 ./search_fast 77777 200000 0 >/tmp/out 2>/tmp/err); echo rc=$?; tail -5 /tmp/err; grep -c 'BEST' /tmp/err; grep 'BEST' /tmp/err; python3 verify.py solution.txt", "t": 1796725417.8872788}
+{"ev": "end", "id": 22, "cpu_s": 9.223987613, "rc": 0, "killed": null, "wall_s": 9.374, "t": 1796725427.262203}
+{"ev": "begin", "id": 23, "limit_s": 202.312820911, "what": "cd /work && TIMEFORMAT='real %R user %U sys %S'; time timeout 20 ./search_fast 999 0 1 >/tmp/out 2>/tmp/err; echo rc=$?; tail -6 /tmp/err; python3 verify.py solution.txt", "t": 1796725431.4067266}
+{"ev": "end", "id": 23, "cpu_s": 0.118179964, "rc": 0, "killed": null, "wall_s": 0.154, "t": 1796725431.5618594}
+{"ev": "begin", "id": 24, "limit_s": 202.19464094699998, "what": "python3 - <<'PY'\nmods=['numpy','scipy','ortools','pulp','z3','mip']\nfor m in mods:\n try:\n  __import__(m); print(m,'yes')\n except Exception as e: print(m,'no')\nPY", "t": 1796725439.079838}
+{"ev": "end", "id": 24, "cpu_s": 0.10377247, "rc": 0, "killed": null, "wall_s": 0.153, "t": 1796725439.233558}
+{"ev": "begin", "id": 25, "limit_s": 202.090868477, "what": "cd /work && gcc -O3 -march=native -o tabu tabu.c -lm && TIMEFORMAT='real %R user %U sys %S'; time timeout 10 ./tabu /work/solution.txt 1000 120 5555 >/tmp/out 2>/tmp/err; echo rc=$?; tail -10 /tmp/err", "t": 1796725458.403469}
+{"ev": "end", "id": 25, "cpu_s": 0.427159837, "rc": 0, "killed": null, "wall_s": 0.543, "t": 1796725458.9470577}
+{"ev": "begin", "id": 26, "limit_s": 201.66370863999998, "what": "cd /work && python3 - <<'PY'\nimport re\nfor fn in ['search.c','search_fast.c','search2.c','tabu.c']:\n s=open(fn).read()\n # We'll replace the body of apply_flip function greedily.\n # Use simple string r", "t": 1796725471.6168594}
+{"ev": "end", "id": 26, "cpu_s": 0.593817835, "rc": 0, "killed": null, "wall_s": 0.638, "t": 1796725472.2560444}
+{"ev": "begin", "id": 27, "limit_s": 201.069890805, "what": "cd /work && grep -n \"static inline void apply_flip\" -A18 search_fast.c; echo ----; grep -n \"static inline void apply_flip\" -A18 tabu.c; echo ----; grep -n \"static inline void apply_flip\" -A15 search.c", "t": 1796725473.341159}
+{"ev": "end", "id": 27, "cpu_s": 0.010585677, "rc": 0, "killed": null, "wall_s": 0.05, "t": 1796725473.3917527}

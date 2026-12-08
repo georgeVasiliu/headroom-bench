@@ -1,0 +1,19 @@
+{
+ "status": "billed",
+ "valid": true,
+ "score": "13150",
+ "verifier": "SCORE 13150",
+ "turns": 19,
+ "tokens_used": 75370,
+ "token_budget": 100000,
+ "completion_tokens": 69981,
+ "fresh_prompt_tokens": 5389,
+ "billed_prompt_tokens": 730823,
+ "billed_tokens": 800804,
+ "billed_cap": 800000,
+ "cpu_used_s": 162.92024469300003,
+ "cpu_budget_s": 240.0,
+ "served_models": [
+  "deepseek/deepseek-v4.1-flash-1017"
+ ]
+}

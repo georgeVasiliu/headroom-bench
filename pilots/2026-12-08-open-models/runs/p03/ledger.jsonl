@@ -1,0 +1,30 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; ls -la /work; echo ---; cat /work/solution.txt", "t": 1796722770.8257692}
+{"ev": "end", "id": 0, "cpu_s": 0.010128772, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1796722770.8793852}
+{"ev": "begin", "id": 1, "limit_s": 239.989871228, "what": "cat /work/verify.py", "t": 1796722770.8796763}
+{"ev": "end", "id": 1, "cpu_s": 0.007398709, "rc": 0, "killed": null, "wall_s": 0.028, "t": 1796722770.908364}
+{"ev": "begin", "id": 2, "limit_s": 239.982472519, "what": "cd /work && gcc -O2 -o sa sa.c -lm 2>&1 | head -20 && time ./sa 10 12345 2>&1 | tail -20", "t": 1796722832.9221685}
+{"ev": "end", "id": 2, "cpu_s": 10.145011785, "rc": 0, "killed": null, "wall_s": 10.272, "t": 1796722843.1948707}
+{"ev": "begin", "id": 3, "limit_s": 229.837460734, "what": "cd /work && python3 -c \"\nimport itertools,collections\nM=[list(map(int,l.split())) for l in open('best.txt') if l.split()]\nR=31;K=16\nbad=0;\npairs={}\nfor i,j in itertools.combinations(range(K),2):\n    c", "t": 1796722875.3883145}
+{"ev": "end", "id": 3, "cpu_s": 0.019462463, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1796722875.452807}
+{"ev": "begin", "id": 4, "limit_s": 229.817998271, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('sa2.c').read()\nstart=s.index('/* Simulated annealing restricted to one column')\nend=s.index('int main(')\nnew = r'''/* Simulated annealing restricted to ", "t": 1796722911.412081}
+{"ev": "end", "id": 4, "cpu_s": 20.241738079, "rc": 0, "killed": null, "wall_s": 20.375, "t": 1796722931.78805}
+{"ev": "begin", "id": 5, "limit_s": 209.576260192, "what": "cd /work && for s in 1 2 3 4 5; do ./sa 4 $s - t_$s.txt 1.0 0.15 2>/dev/null; done; echo ---; python3 -c \"\n# PG(2,3) start\npts=[(a,b,c) for a in range(3) for b in range(3) for c in range(3)]\nfuns=[]\ns", "t": 1796722943.2612817}
+{"ev": "end", "id": 5, "cpu_s": 20.066295096, "rc": 1, "killed": null, "wall_s": 20.455, "t": 1796722963.7172813}
+{"ev": "begin", "id": 6, "limit_s": 189.509965096, "what": "cd /work && gcc -O2 -o sa3 sa3.c -lm && echo \"== OA start, free cols13-15 + rows27-30\" && ./sa3 15 1 11 o1.txt 2>&1 | head -6 && ./sa3 15 1 11 o1.txt o1.txt 2>&1 | tail -4", "t": 1796723039.0121217}
+{"ev": "end", "id": 6, "cpu_s": 0.911414225, "rc": 0, "killed": null, "wall_s": 0.965, "t": 1796723039.977456}
+{"ev": "begin", "id": 7, "limit_s": 188.598550871, "what": "cd /work && python3 - <<'EOF'\nimport itertools\nM=[list(map(int,l.split())) for l in open('o1.txt') if l.split()]\nd={'ccc':[0,0],'ccn':[0,0],'cnn':[0,0],'nnn':[0,0]}\ncore=set(range(13))\nfor i,j,l in it", "t": 1796723057.08037}
+{"ev": "end", "id": 7, "cpu_s": 20.122566327, "rc": 0, "killed": null, "wall_s": 20.332, "t": 1796723077.4129806}
+{"ev": "begin", "id": 8, "limit_s": 168.475984544, "what": "cd /work && for s in 21 22 23; do ./sa3 8 $s 11 oa_$s.txt 2>/dev/null; done; for f in oa_21.txt oa_22.txt oa_23.txt; do echo -n \"$f \"; python3 verify.py $f; done", "t": 1796723106.9303927}
+{"ev": "end", "id": 8, "cpu_s": 24.274176388, "rc": 0, "killed": null, "wall_s": 24.566, "t": 1796723131.4974494}
+{"ev": "begin", "id": 9, "limit_s": 144.201808156, "what": "cd /work && cp oa_23.txt solution.txt && python3 verify.py solution.txt", "t": 1796723181.0954218}
+{"ev": "end", "id": 9, "cpu_s": 0.025288885, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1796723181.1546557}
+{"ev": "begin", "id": 10, "limit_s": 144.17651927100002, "what": "cd /work && sed -i 's/,bpo=0;/;/; s/;bpo=po_; /; /; s/^    (void)bpo;$//' breakout.c && grep -n \"bpo\" breakout.c; gcc -O2 -o breakout breakout.c -lm && ./breakout 12 5 bo1.txt solution.txt 200000 0.4 ", "t": 1796723192.465669}
+{"ev": "end", "id": 10, "cpu_s": 12.593753392, "rc": 0, "killed": null, "wall_s": 12.716, "t": 1796723205.1829033}
+{"ev": "begin", "id": 11, "limit_s": 131.58276587900002, "what": "cd /work && cp solution.txt cur_best.txt && echo \"== sa2 block from 13150\" && ./sa2 12 42 cur_best.txt blk.txt 2>&1 | tail -2 && echo \"== sa3 seeds\" && for s in 31 32 33; do ./sa3 12 $s 11 oa_$s.txt 2", "t": 1796723239.785143}
+{"ev": "end", "id": 11, "cpu_s": 48.209753683, "rc": 0, "killed": null, "wall_s": 48.564, "t": 1796723288.3499274}
+{"ev": "begin", "id": 12, "limit_s": 83.37301219599999, "what": "cd /work && gcc -O2 -o tmax tmax.c -lm && ./tmax 6 5 2>&1 | tail -5", "t": 1796723364.2002435}
+{"ev": "end", "id": 12, "cpu_s": 0.133875241, "rc": 0, "killed": null, "wall_s": 0.179, "t": 1796723364.3796659}
+{"ev": "begin", "id": 13, "limit_s": 83.23913695499999, "what": "cd /work && sed -i 's|  /\\* build directions \\*/|  memset(ptLines,-1,sizeof(ptLines));\\n  /* build directions */|' tmax.c && gcc -O2 -o tmax tmax.c -lm && ./tmax 6 5 2>&1 | tail -4", "t": 1796723368.0651078}
+{"ev": "end", "id": 13, "cpu_s": 6.138304908, "rc": 0, "killed": null, "wall_s": 6.179, "t": 1796723374.2446806}
+{"ev": "begin", "id": 14, "limit_s": 77.10083204699998, "what": "cd /work && python3 - <<'EOF'\nimport itertools\nM=[list(map(int,l.split())) for l in open('solution.txt') if l.split()]\n# rows 0..26 = points x*9+y*3+z\ndef pt(x,y,z): return x*9+y*3+z\n# 13 projective f", "t": 1796723390.6422136}
+{"ev": "end", "id": 14, "cpu_s": 0.02107674, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1796723390.7064118}

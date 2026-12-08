@@ -1,0 +1,36 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; head -100 /work/verify.py", "t": 1796722768.4370084}
+{"ev": "end", "id": 0, "cpu_s": 0.00992512, "rc": 0, "killed": null, "wall_s": 0.045, "t": 1796722768.4830039}
+{"ev": "begin", "id": 1, "limit_s": 239.99007488, "what": "cd /work && python3 -c \"import numpy; print(numpy.__version__)\" && python3 - <<'EOF'\nimport numpy as np, time, random\n# quick prototype: check numpy timing for move eval\nrng = np.random.default_rng(0)", "t": 1796722807.7838378}
+{"ev": "end", "id": 1, "cpu_s": 0.182417869, "rc": 0, "killed": null, "wall_s": 0.249, "t": 1796722808.0337753}
+{"ev": "begin", "id": 2, "limit_s": 239.807657011, "what": "cd /work && python3 - <<'EOF'\nimport re\ns = open('opt.py').read()\ns = s.replace(\"np.add.at(self.C, (np.arange(NT)[None, :].repeat(R, 0), E.T), 1)\",\n              \"np.add.at(self.C, (np.arange(NT)[:, N", "t": 1796722847.8453429}
+{"ev": "end", "id": 2, "cpu_s": 0.351138266, "rc": 0, "killed": null, "wall_s": 0.399, "t": 1796722848.244634}
+{"ev": "begin", "id": 3, "limit_s": 239.456518745, "what": "cd /work && timeout 60 python3 - <<'EOF'\nimport numpy as np, time, sys\nsys.path.insert(0,'/work')\nfrom opt import *\nrng = np.random.default_rng(2)\nM = rng.integers(0,3,size=(R,K))\nst = State(M)\nprint(", "t": 1796722850.1014755}
+{"ev": "end", "id": 3, "cpu_s": 0.731782405, "rc": 0, "killed": null, "wall_s": 0.783, "t": 1796722850.8856936}
+{"ev": "begin", "id": 4, "limit_s": 238.72473634, "what": "cd /work && timeout 60 python3 - <<'EOF'\nimport numpy as np, time, sys\nsys.path.insert(0,'/work')\nfrom opt import *\nbest=(0,None)\nt0=time.time()\nfor seed in range(10):\n    rng = np.random.default_rng(", "t": 1796722852.4239352}
+{"ev": "end", "id": 4, "cpu_s": 28.14316277, "rc": 0, "killed": null, "wall_s": 28.333, "t": 1796722880.7575905}
+{"ev": "begin", "id": 5, "limit_s": 210.58157357, "what": "cd /work && timeout 100 python3 - <<'EOF'\nimport numpy as np, sys\nsys.path.insert(0,'/work')\nfrom opt import *\n\ndef score_M(M):\n    st = State(np.array(M,dtype=np.int64))\n    return st.full_score()\n\n#", "t": 1796722883.5344121}
+{"ev": "end", "id": 5, "cpu_s": 59.807777138, "rc": 0, "killed": null, "wall_s": 60.153, "t": 1796722943.6877074}
+{"ev": "begin", "id": 6, "limit_s": 150.77379643199998, "what": "cd /work && timeout 60 python3 - <<'EOF'\nimport numpy as np\nM = np.loadtxt('g3.txt', dtype=int)\nprint(M.shape)\n# column balance\nfor c in range(16):\n    u,ct = np.unique(M[:,c], return_counts=True)\n   ", "t": 1796722946.5293534}
+{"ev": "end", "id": 6, "cpu_s": 0.086608269, "rc": 0, "killed": null, "wall_s": 0.131, "t": 1796722946.6611898}
+{"ev": "begin", "id": 7, "limit_s": 150.687188163, "what": "cd /work && timeout 60 python3 - <<'EOF'\nimport numpy as np, collections\nM = np.loadtxt('g3.txt', dtype=int)\ncov = []\nfor i in range(16):\n    for j in range(i+1,16):\n        for l in range(j+1,16):\n  ", "t": 1796722949.578842}
+{"ev": "end", "id": 7, "cpu_s": 0.097702204, "rc": 0, "killed": null, "wall_s": 0.137, "t": 1796722949.71665}
+{"ev": "begin", "id": 8, "limit_s": 150.589485959, "what": "cd /work && timeout 100 python3 - <<'EOF'\nimport numpy as np, collections\nM = np.loadtxt('g3.txt', dtype=int)\n# loss analysis per triple: which combos missing, and why\nloss_by_pairmin = collections.Co", "t": 1796722951.6229262}
+{"ev": "end", "id": 8, "cpu_s": 0.105449045, "rc": 0, "killed": null, "wall_s": 0.151, "t": 1796722951.7749453}
+{"ev": "begin", "id": 9, "limit_s": 150.484036914, "what": "cd /work && timeout 120 python3 - <<'EOF'\nimport numpy as np, itertools, sys\nsys.path.insert(0,'/work')\nfrom opt import State\n\n# rows: (x,y) in GF(3)^2, 30 rows; plus extra row (0,0) again -> 31\nrows3", "t": 1796722954.8460214}
+{"ev": "end", "id": 9, "cpu_s": 0.087102544, "rc": 1, "killed": null, "wall_s": 0.132, "t": 1796722954.9787583}
+{"ev": "begin", "id": 10, "limit_s": 150.39693437, "what": "cd /work && python3 - <<'EOF'\ns = open('sa2.py').read()\ns = s.replace(\"\"\"        return int(newd.sum() - oldd.sum()), Enew, newd\"\"\",\n\"\"\"        return int(newd.sum() - oldd.sum()), Enew, newd, int(old", "t": 1796723006.5853083}
+{"ev": "end", "id": 10, "cpu_s": 25.257006325, "rc": 0, "killed": null, "wall_s": 25.472, "t": 1796723032.058223}
+{"ev": "begin", "id": 11, "limit_s": 125.139928045, "what": "cd /work && python3 - <<'EOF'\ns = open('sa3.py').read()\n# replace stale Epos approach with fresh gather from st.E each batch\ns = s.replace(\"\"\"        st.Ts = self.ts_c\n        # rows: (496,3) = r, c, ", "t": 1796723046.4192197}
+{"ev": "end", "id": 11, "cpu_s": 0.111787023, "rc": 0, "killed": null, "wall_s": 0.15, "t": 1796723046.5693948}
+{"ev": "begin", "id": 12, "limit_s": 125.028141022, "what": "cd /work && python3 - <<'EOF'\ns = open('sa3.py').read()\ns = s.replace(\"\"\"        u = st.M[positions[:,0], positions[:,1]]\n        newv = (u + deltas[:,None]) % 3\n        d = newv - u[:,None]\"\"\",\n\"\"\"  ", "t": 1796723050.4659057}
+{"ev": "end", "id": 12, "cpu_s": 24.875605859, "rc": 0, "killed": null, "wall_s": 25.161, "t": 1796723075.6272242}
+{"ev": "begin", "id": 13, "limit_s": 100.15253516300001, "what": "cd /work && python3 - <<'EOF'\ns = open('ils.py').read()\ns = s.replace(\"\"\"        for _ in range(k):\n            r = rng.randrange(R); c = rng.randrange(K)\n            v = rng.randrange(3)\n            ", "t": 1796723098.0089138}
+{"ev": "end", "id": 13, "cpu_s": 0.137517865, "rc": 0, "killed": null, "wall_s": 0.194, "t": 1796723098.2039187}
+{"ev": "begin", "id": 14, "limit_s": 100.015017298, "what": "cd /work && sed -i '/DPOS/d' ils.py && timeout 45 python3 ils.py g3.txt 30 11 /work/best4.txt 2>&1 | tail -8 && python3 verify.py /work/best4.txt", "t": 1796723099.0320215}
+{"ev": "end", "id": 14, "cpu_s": 29.898890661, "rc": 0, "killed": null, "wall_s": 30.178, "t": 1796723129.2113137}
+{"ev": "begin", "id": 15, "limit_s": 70.11612663700001, "what": "cd /work && timeout 60 python3 final.py g3.txt 45 23 /work/best5.txt 2>&1 | tail -6 && python3 verify.py /work/best5.txt && cp /work/best5.txt /work/solution.txt && python3 verify.py /work/solution.tx", "t": 1796723138.032634}
+{"ev": "end", "id": 15, "cpu_s": 44.328157643, "rc": 0, "killed": null, "wall_s": 45.179, "t": 1796723183.2123377}
+{"ev": "begin", "id": 16, "limit_s": 25.78796899400001, "what": "cd /work && python3 verify.py best.txt && cp best.txt solution.txt && python3 verify.py solution.txt && wc -c solution.txt && wc -l solution.txt", "t": 1796723187.6751733}
+{"ev": "end", "id": 16, "cpu_s": 0.043403199, "rc": 0, "killed": null, "wall_s": 0.081, "t": 1796723187.7571921}
+{"ev": "begin", "id": 17, "limit_s": 25.744565795, "what": "cd /work && timeout 30 python3 final.py best.txt 15 99 /work/best6.txt 2>&1 | tail -3; python3 verify.py best6.txt; if [ \"$(python3 verify.py best6.txt | awk '{print $2}')\" -gt 12629 ]; then cp best6.", "t": 1796723189.904473}
+{"ev": "end", "id": 17, "cpu_s": 14.938579389, "rc": 0, "killed": null, "wall_s": 15.198, "t": 1796723205.1030073}

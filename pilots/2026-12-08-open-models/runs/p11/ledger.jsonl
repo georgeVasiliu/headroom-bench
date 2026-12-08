@@ -1,0 +1,34 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; ls -la /work", "t": 1796725231.0244849}
+{"ev": "end", "id": 0, "cpu_s": 0.008586678, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1796725231.0826476}
+{"ev": "begin", "id": 1, "limit_s": 239.991413322, "what": "cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1796725231.0828493}
+{"ev": "end", "id": 1, "cpu_s": 0.007762689, "rc": 0, "killed": null, "wall_s": 0.03, "t": 1796725231.1130393}
+{"ev": "begin", "id": 2, "limit_s": 239.983650633, "what": "cd /work && cp solution.txt weak_backup.txt && python3 -c \"import numpy\" 2>&1 | head -1; python3 verify.py solution.txt", "t": 1796725686.2827675}
+{"ev": "end", "id": 2, "cpu_s": 0.08944595, "rc": 0, "killed": null, "wall_s": 0.126, "t": 1796725686.4095445}
+{"ev": "begin", "id": 3, "limit_s": 239.894204683, "what": "cd /work && time python3 init_build.py 1 2>&1 | tail -5 && python3 verify.py init.txt", "t": 1796725755.53774}
+{"ev": "end", "id": 3, "cpu_s": 2.664425538, "rc": 0, "killed": null, "wall_s": 2.727, "t": 1796725758.2655752}
+{"ev": "begin", "id": 4, "limit_s": 237.229779145, "what": "cd /work && g++ -O2 -std=gnu++20 -o anneal anneal.cpp 2>&1 | head; echo compiled; echo \"RANDOM\" | ./anneal 7 3 test.txt; python3 verify.py test.txt", "t": 1796725758.2658298}
+{"ev": "end", "id": 4, "cpu_s": 4.44210805, "rc": 0, "killed": null, "wall_s": 4.551, "t": 1796725762.8170836}
+{"ev": "begin", "id": 5, "limit_s": 232.787671095, "what": "cd /work && cp test.txt solution.txt && sed -i 's/printf(\"IMPROVE %d t=%.1fs restart=%d\\\\n\", bestscore, elapsed(t0), restarts); fflush(stdout);/static int lastp=0; if(bestscore>=lastp+25){printf(\"IMPR", "t": 1796725826.5158343}
+{"ev": "end", "id": 5, "cpu_s": 1.751713905, "rc": 0, "killed": null, "wall_s": 1.82, "t": 1796725828.3364825}
+{"ev": "begin", "id": 6, "limit_s": 231.03595719, "what": "cd /work && cat solution.txt | ./anneal 11 70 solution.txt 2>&1 | tail -15; python3 verify.py solution.txt", "t": 1796725835.155005}
+{"ev": "end", "id": 6, "cpu_s": 69.475326812, "rc": 0, "killed": null, "wall_s": 70.103, "t": 1796725905.2585902}
+{"ev": "begin", "id": 7, "limit_s": 161.56063037799998, "what": "cd /work && python3 - <<'EOF'\nM=[[int(x) for x in l.split()] for l in open('solution.txt')]\nR,K=31,16\nimport itertools, collections\n# pairwise balance\nmiss=0; worst=[]\nfor i,j in itertools.combination", "t": 1796725938.4145465}
+{"ev": "end", "id": 7, "cpu_s": 0.025457778, "rc": 1, "killed": null, "wall_s": 0.064, "t": 1796725938.4795904}
+{"ev": "begin", "id": 8, "limit_s": 161.5351726, "what": "cd /work && python3 - <<'EOF'\nM=[[int(x) for x in l.split()] for l in open('solution.txt')]\nR,K=31,16\nimport itertools, collections\nmiss=0; worst=[]\nfor i,j in itertools.combinations(range(K),2):\n    ", "t": 1796725952.8912704}
+{"ev": "end", "id": 8, "cpu_s": 0.023490706, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1796725952.9567578}
+{"ev": "begin", "id": 9, "limit_s": 161.511681894, "what": "cd /work && python3 - <<'EOF'\nM=[[int(x) for x in l.split()] for l in open('solution.txt')]\nR,K=31,16\nimport itertools, collections\nbad=[]\nscore_by_col=collections.Counter()\nfor i,j,l in itertools.com", "t": 1796725974.4613032}
+{"ev": "end", "id": 9, "cpu_s": 0.0904609, "rc": 0, "killed": null, "wall_s": 0.136, "t": 1796725974.5977628}
+{"ev": "begin", "id": 10, "limit_s": 161.421220994, "what": "cd /work && python3 - <<'EOF'\nsrc=open('anneal2.cpp').read()\nold=\"\"\"        int d1=eval_move(r,c,(ov+1)%3);\n        int d2=eval_move(r,c,(ov+2)%3);\n        if(d1>0 && d1>=d2) commit(r,c,(ov+1)%3), any", "t": 1796726186.2296286}
+{"ev": "end", "id": 10, "cpu_s": 1.298145807, "rc": 1, "killed": null, "wall_s": 1.394, "t": 1796726187.6245694}
+{"ev": "begin", "id": 11, "limit_s": 160.12307518699998, "what": "cd /work && sed -i 's|int main(int argc, char\\*\\* argv){|struct UndoItem { uint8_t r,c,oldv; };\\nint main(int argc, char** argv){|' anneal2.cpp && g++ -O2 -std=gnu++20 -o anneal2 anneal2.cpp && echo c", "t": 1796726192.765532}
+{"ev": "end", "id": 11, "cpu_s": 11.755968238, "rc": 0, "killed": null, "wall_s": 11.99, "t": 1796726204.756824}
+{"ev": "begin", "id": 12, "limit_s": 148.367106949, "what": "cd /work && python3 - <<'EOF'\nM=[[int(x) for x in l.split()] for l in open('solution.txt')]\nR,K=31,16\nimport itertools, collections, numpy as np\nA=np.array(M)\nfunc=[]\nfor i,j in itertools.combinations", "t": 1796726252.433609}
+{"ev": "end", "id": 12, "cpu_s": 0.104716571, "rc": 0, "killed": null, "wall_s": 0.187, "t": 1796726252.6215234}
+{"ev": "begin", "id": 13, "limit_s": 148.26239037800002, "what": "cd /work && python3 - <<'EOF'\nsrc=open('anneal2.cpp').read()\n# balanced column regeneration\nold=\"\"\"        int nc = 1 + (rnd()>>3)%2;\n        for(int q=0;q<nc;q++){\n          int c=(rnd()>>8)%K;\n     ", "t": 1796726449.1744177}
+{"ev": "end", "id": 13, "cpu_s": 46.445508931, "rc": 0, "killed": null, "wall_s": 47.097, "t": 1796726496.2724388}
+{"ev": "begin", "id": 14, "limit_s": 101.81688144700001, "what": "cd /work && python3 -c \"\nimport random\nrandom.seed(101)\nrows=[[0]*16 for _ in range(31)]\nfor c in range(16):\n    col=[0]*10+[1]*10+[2]*11\n    random.shuffle(col)\n    for r in range(31): rows[r][c]=col", "t": 1796726548.8083115}
+{"ev": "end", "id": 14, "cpu_s": 44.6051574, "rc": 0, "killed": null, "wall_s": 45.067, "t": 1796726593.8771157}
+{"ev": "begin", "id": 15, "limit_s": 57.21172404700002, "what": "cd /work && cat solution.txt | ./anneal 999 50 solution.txt 2>&1 | tail -6; python3 verify.py solution.txt", "t": 1796726604.317637}
+{"ev": "end", "id": 15, "cpu_s": 49.684499491, "rc": 0, "killed": null, "wall_s": 50.144, "t": 1796726654.4622366}
+{"ev": "begin", "id": 16, "limit_s": 7.5272245560000215, "what": "cd /work && cat solution.txt | ./anneal 31337 6 solution.txt 2>&1 | tail -3; python3 verify.py solution.txt", "t": 1796726665.7406313}
+{"ev": "end", "id": 16, "cpu_s": 6.016860247, "rc": 0, "killed": null, "wall_s": 6.083, "t": 1796726671.824102}

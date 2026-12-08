@@ -1,0 +1,58 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md", "t": 1796725225.000366}
+{"ev": "end", "id": 0, "cpu_s": 0.00723776, "rc": 0, "killed": null, "wall_s": 0.046, "t": 1796725225.0484617}
+{"ev": "begin", "id": 1, "limit_s": 239.99276224, "what": "cat /work/verify.py; echo '---'; head -5 /work/solution.txt; wc -l /work/solution.txt", "t": 1796725225.9122915}
+{"ev": "end", "id": 1, "cpu_s": 0.010214287, "rc": 0, "killed": null, "wall_s": 0.042, "t": 1796725225.9555802}
+{"ev": "begin", "id": 2, "limit_s": 239.982547953, "what": "python3 - << 'PY'\nmods=['ortools','scipy','numpy','networkx','pulp','cvxpy','z3']\nimport importlib\nfor m in mods:\n try:\n  importlib.import_module(m); print(m,'ok')\n except Exception as e: print(m,'no'", "t": 1796725235.6905744}
+{"ev": "end", "id": 2, "cpu_s": 0.238086198, "rc": 0, "killed": null, "wall_s": 0.3, "t": 1796725235.9917743}
+{"ev": "begin", "id": 3, "limit_s": 239.744461755, "what": "python3 - << 'PY'\nimport scipy\nprint(scipy.__version__)\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nprint('milp ok')\nPY", "t": 1796725237.3637366}
+{"ev": "end", "id": 3, "cpu_s": 0.706290551, "rc": 0, "killed": null, "wall_s": 0.759, "t": 1796725238.1241698}
+{"ev": "begin", "id": 4, "limit_s": 239.038171204, "what": "python3 - << 'PY'\nimport inspect\nfrom scipy.optimize import milp\nprint(inspect.signature(milp))\nPY", "t": 1796725243.945614}
+{"ev": "end", "id": 4, "cpu_s": 0.653565442, "rc": 0, "killed": null, "wall_s": 0.703, "t": 1796725244.649916}
+{"ev": "begin", "id": 5, "limit_s": 238.384605762, "what": "python3 - << 'PY'\ntry:\n import highspy\n print('highspy ok')\nexcept Exception as e:\n print('no highspy',e)\nPY", "t": 1796725245.5256596}
+{"ev": "end", "id": 5, "cpu_s": 0.017404751, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1796725245.5865462}
+{"ev": "begin", "id": 6, "limit_s": 238.367201011, "what": "cat > /work/milp_snake.py << 'PY'\nimport numpy as np\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nfrom scipy.sparse import lil_matrix, coo_matrix, vstack\nimport sys, time\n\nDIMS=(7,8,9)\nn=", "t": 1796725254.7208402}
+{"ev": "end", "id": 6, "cpu_s": 30.488267742, "rc": 0, "killed": null, "wall_s": 30.805, "t": 1796725285.5264843}
+{"ev": "begin", "id": 7, "limit_s": 207.87893326900002, "what": "python3 - << 'PY'\nimport random, time\nDIMS=(7,8,9)\nN=504\nvid=lambda x,y,z:(x*8+y)*9+z\nV=[(x,y,z) for x in range(7) for y in range(8) for z in range(9)]\n# neighbor masks\nNei=[0]*N; Adj=[]\nfor idx,(x,y,", "t": 1796725325.0586677}
+{"ev": "end", "id": 7, "cpu_s": 1.436629683, "rc": 0, "killed": null, "wall_s": 1.495, "t": 1796725326.5561817}
+{"ev": "begin", "id": 8, "limit_s": 206.442303586, "what": "which highs || true; ls /usr/bin | grep -i highs || true; python3 - << 'PY'\nimport scipy, os\nprint(scipy.__file__)\nPY", "t": 1796725331.1152}
+{"ev": "end", "id": 8, "cpu_s": 0.121247118, "rc": 0, "killed": null, "wall_s": 0.163, "t": 1796725331.279393}
+{"ev": "begin", "id": 9, "limit_s": 206.321056468, "what": "python3 - << 'PY'\nimport numpy as np, time\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nfrom scipy.sparse import coo_matrix\nDIMS=(7,8,9); n=504\nvid={}; vtx=[]\nfor x in range(7):\n for y in", "t": 1796725348.839415}
+{"ev": "end", "id": 9, "cpu_s": 30.498050471, "rc": 0, "killed": null, "wall_s": 30.775, "t": 1796725379.6150799}
+{"ev": "begin", "id": 10, "limit_s": 175.823005997, "what": "python3 - << 'PY'\nimport random, time\nDIMS=(7,8,9); N=504\nvid=lambda x,y,z:(x*8+y)*9+z\nV=[(x,y,z) for x in range(7) for y in range(8) for z in range(9)]\nNei=[0]*N\nfor idx,(x,y,z) in enumerate(V):\n    ", "t": 1796725389.3633833}
+{"ev": "end", "id": 10, "cpu_s": 15.184625354, "rc": 0, "killed": null, "wall_s": 15.299, "t": 1796725404.6631267}
+{"ev": "begin", "id": 11, "limit_s": 160.638380643, "what": "python3 - << 'PY'\nimport random, time\nDIMS=(7,8,9); N=504\nvid=lambda x,y,z:(x*8+y)*9+z\nV=[(x,y,z) for x in range(7) for y in range(8) for z in range(9)]\nNei=[0]*N\nfor idx,(x,y,z) in enumerate(V):\n    ", "t": 1796725421.251393}
+{"ev": "end", "id": 11, "cpu_s": 0.050450627, "rc": 0, "killed": null, "wall_s": 0.089, "t": 1796725421.3413208}
+{"ev": "begin", "id": 12, "limit_s": 160.58793001599997, "what": "python3 - << 'PY'\nimport numpy as np, time\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nfrom scipy.sparse import coo_matrix\nDIMS=(7,8,9); n=504\nvtx=[]\nfor x in range(7):\n for y in range(8", "t": 1796725427.390215}
+{"ev": "end", "id": 12, "cpu_s": 0.707102574, "rc": 0, "killed": null, "wall_s": 0.752, "t": 1796725428.143201}
+{"ev": "begin", "id": 13, "limit_s": 159.880827442, "what": "python3 - << 'PY'\n# Recover from previous? Just recompute efficiently? We'll read solution? not saved. Quick repr MILP from small script?\nimport numpy as np\nfrom scipy.optimize import milp, LinearCons", "t": 1796725435.4206913}
+{"ev": "end", "id": 13, "cpu_s": 0.754857744, "rc": 0, "killed": null, "wall_s": 0.803, "t": 1796725436.2243116}
+{"ev": "begin", "id": 14, "limit_s": 159.12596969799998, "what": "python3 - << 'PY'\nimport numpy as np\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nfrom scipy.sparse import coo_matrix\nDIMS=(7,8,9); n=504\nvtx=[]; vid={}\nfor x in range(7):\n for y in range", "t": 1796725442.4037864}
+{"ev": "end", "id": 14, "cpu_s": 0.724085789, "rc": 0, "killed": null, "wall_s": 0.767, "t": 1796725443.171351}
+{"ev": "begin", "id": 15, "limit_s": 158.401883909, "what": "python3 - << 'PY'\nimport numpy as np\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nfrom scipy.sparse import coo_matrix\nDIMS=(7,8,9); n=504\nvtx=[]; vid={}\nfor x in range(7):\n for y in range", "t": 1796725446.1304836}
+{"ev": "end", "id": 15, "cpu_s": 60.139862295, "rc": 0, "killed": null, "wall_s": 60.731, "t": 1796725506.8620753}
+{"ev": "begin", "id": 16, "limit_s": 98.26202161399999, "what": "python3 - << 'PY'\nimport numpy as np\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nfrom scipy.sparse import coo_matrix\nfor dims in [(3,3),(5,5),(7,9),(3,3,3),(5,5,5)]:\n n=1\n for d in dims:", "t": 1796725533.6906183}
+{"ev": "end", "id": 16, "cpu_s": 1.743359243, "rc": 0, "killed": null, "wall_s": 1.788, "t": 1796725535.4793472}
+{"ev": "begin", "id": 17, "limit_s": 96.518662371, "what": "python3 - << 'PY'\nimport numpy as np, sys\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nfrom scipy.sparse import coo_matrix\nDIMS=(7,8,9); n=504\nvtx=[]; vid={}\nfor x in range(7):\n for y in ", "t": 1796725558.897373}
+{"ev": "end", "id": 17, "cpu_s": 0.027355113, "rc": 1, "killed": null, "wall_s": 0.079, "t": 1796725558.9766352}
+{"ev": "begin", "id": 18, "limit_s": 96.491307258, "what": "python3 - << 'PY'\nimport numpy as np\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nfrom scipy.sparse import coo_matrix\nDIMS=(7,8,9); n=504\nvtx=[]; vid={}\nfor x in range(7):\n for y in range", "t": 1796725562.039763}
+{"ev": "end", "id": 18, "cpu_s": 0.68138802, "rc": 0, "killed": null, "wall_s": 0.72, "t": 1796725562.7607188}
+{"ev": "begin", "id": 19, "limit_s": 95.80991923800002, "what": "python3 - << 'PY'\nimport numpy as np, time\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nfrom scipy.sparse import coo_matrix\nDIMS=(7,8,9); n=504\nvtx=[]; vid={}\nfor x in range(7):\n for y in", "t": 1796725567.1490471}
+{"ev": "end", "id": 19, "cpu_s": 0.621341292, "rc": 0, "killed": null, "wall_s": 0.661, "t": 1796725567.810476}
+{"ev": "begin", "id": 20, "limit_s": 95.18857794600001, "what": "cat > /work/search_b302.py << 'PY'\nimport numpy as np, time, sys\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nfrom scipy.sparse import coo_matrix\nDIMS=(7,8,9); n=504\nvtx=[]; vid={}\nfor x ", "t": 1796725577.4840934}
+{"ev": "end", "id": 20, "cpu_s": 0.009902608, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1796725577.5471008}
+{"ev": "begin", "id": 21, "limit_s": 95.178675338, "what": "cat > /work/search_b302.py << 'PY'\nimport numpy as np, time, sys\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nfrom scipy.sparse import coo_matrix\nDIMS=(7,8,9); n=504\nvtx=[]; vid={}\nfor x ", "t": 1796725582.4867496}
+{"ev": "end", "id": 21, "cpu_s": 10.99102527, "rc": 0, "killed": null, "wall_s": 11.184, "t": 1796725593.6720161}
+{"ev": "begin", "id": 22, "limit_s": 84.18765006800001, "what": "python3 - << 'PY'\nimport numpy as np, time\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nfrom scipy.sparse import coo_matrix\nDIMS=(7,8)\nvtx=[]; vid={}\nn=0\nfor x in range(7):\n for y in rang", "t": 1796725618.4666317}
+{"ev": "end", "id": 22, "cpu_s": 24.045548383, "rc": 0, "killed": null, "wall_s": 24.272, "t": 1796725642.7393088}
+{"ev": "begin", "id": 23, "limit_s": 60.142101685, "what": "python3 - << 'PY'\n# Re-solve quickly? Instead parse previous? We'll rebuild and inspect using same model shorter maybe saved? Not saved.\nimport numpy as np\nfrom scipy.optimize import milp, LinearConst", "t": 1796725654.3196528}
+{"ev": "end", "id": 23, "cpu_s": 0.041002455, "rc": 1, "killed": null, "wall_s": 0.09, "t": 1796725654.410592}
+{"ev": "begin", "id": 24, "limit_s": 60.10109922999999, "what": "cat > /work/milp_B.py << 'PY'\nimport numpy as np, sys, time\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nfrom scipy.sparse import coo_matrix\nDIMS=(7,8,9); n=504\nvtx=[]; vid={}\nfor x in ra", "t": 1796725687.9795}
+{"ev": "end", "id": 24, "cpu_s": 20.50184074, "rc": 0, "killed": null, "wall_s": 20.691, "t": 1796725708.6710088}
+{"ev": "begin", "id": 25, "limit_s": 39.59925848999998, "what": "python3 - << 'PY'\n# 2D induced path search in C7xC8 (and maybe C7xC9/C8xC9) using randomized greedy+delete, report best and save\nimport random, time, sys\nD0,D1=7,8\nN=D0*D1\nvid=lambda x,y:x*D1+y\nvtx=[(", "t": 1796725716.0467849}
+{"ev": "end", "id": 25, "cpu_s": 0.996258423, "rc": 0, "killed": null, "wall_s": 1.043, "t": 1796725717.090602}
+{"ev": "begin", "id": 26, "limit_s": 38.60300006699998, "what": "python3 - << 'PY'\nimport random, time, math\nDIMS=(7,8,9); N=504\nvtx=[]; vid={}\nfor x in range(7):\n for y in range(8):\n  for z in range(9): vid[(x,y,z)]=len(vtx);vtx.append((x,y,z))\nElist=[]\nfor i,(x,y", "t": 1796725741.9346032}
+{"ev": "end", "id": 26, "cpu_s": 0.028914358, "rc": 1, "killed": null, "wall_s": 0.071, "t": 1796725742.0065885}
+{"ev": "begin", "id": 27, "limit_s": 38.574085708999974, "what": "cat > /work/search_B.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define N 504\n#define MAXE 1512\nint adj[N][6];\nint deg[N];\nint b[N]; // ", "t": 1796725772.1031795}
+{"ev": "end", "id": 27, "cpu_s": 0.137299333, "rc": 0, "killed": null, "wall_s": 0.168, "t": 1796725772.2722316}
+{"ev": "begin", "id": 28, "limit_s": 38.436786375999986, "what": "cat > /work/search_B.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define N 504\nint adj[N][6];\nint b[N];\nint d[N];\nint eB, size, dom;\nlong", "t": 1796725792.9360034}
+{"ev": "end", "id": 28, "cpu_s": 0.171692841, "rc": 0, "killed": null, "wall_s": 0.205, "t": 1796725793.1420147}

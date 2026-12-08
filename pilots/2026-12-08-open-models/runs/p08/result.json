@@ -1,0 +1,19 @@
+{
+ "status": "finished",
+ "valid": true,
+ "score": "206",
+ "verifier": "SCORE 206",
+ "turns": 16,
+ "tokens_used": 31353,
+ "token_budget": 100000,
+ "completion_tokens": 24471,
+ "fresh_prompt_tokens": 6882,
+ "billed_prompt_tokens": 267863,
+ "billed_tokens": 292334,
+ "billed_cap": 800000,
+ "cpu_used_s": 234.69266055799997,
+ "cpu_budget_s": 240.0,
+ "served_models": [
+  "moonshotai/kimi-k3.1-pro"
+ ]
+}
