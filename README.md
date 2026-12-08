@@ -35,7 +35,7 @@ No output means every recorded score was reproduced from the saved solutions. CI
 | Step | State |
 |---|---|
 | Enforced sandbox with a CPU budget and tamper-proof scoring | built and tested, see [`docs/sandbox.md`](docs/sandbox.md) |
-| Agent loop with a token budget and a clean context | not started |
+| Agent loop with a token budget and a clean context | built; tested with a scripted model only, see [`docs/solver.md`](docs/solver.md) |
 | Task pool screened for headroom | not started |
 | Power analysis and pre-registration with a sequential stopping rule | not started |
 | Confirmatory runs, with the one-sentence nudge as a primary arm | not started |

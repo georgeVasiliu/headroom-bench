@@ -9,6 +9,11 @@ from .ledger import Ledger
 from .sandbox import Sandbox
 
 MIN_CPU_S = 0.5          # below this, commands are refused
+MAX_WRITE_BYTES = 1 << 20
+_WRITER = ("import os, shutil, sys\n"
+           "dst = sys.argv[1]\n"
+           "os.makedirs(os.path.dirname(dst), exist_ok=True)\n"
+           "shutil.copyfile('/in/content', dst)\n")
 SCORE_CPU_S = 60.0
 SCORE_WALL_S = 300.0
 _SCORE = re.compile(r"^SCORE (\S+)\s*$")
@@ -66,11 +71,43 @@ class RunEnv:
         return {"refused": False, "output": r.output, "rc": r.rc, "cpu_s": r.cpu_s, "killed": r.killed,
                 "used_s": self.ledger.used_s, "remaining_s": self.ledger.remaining_s}
 
+    @staticmethod
+    def _bad_path(relpath):
+        return (not isinstance(relpath, str) or not relpath or relpath.startswith("/") or "\0" in relpath
+                or any(p in ("", ".", "..") for p in relpath.split("/")))
+
+    def write_file(self, relpath, content):
+        """Write text to a file under the work directory. Free of charge, and
+        still available when the CPU budget is spent. The write happens
+        inside the sandbox as the solver, so a symlink planted in the work
+        directory cannot make the harness write anywhere else."""
+        if self._bad_path(relpath):
+            return {"ok": False, "error": "bad path: use a relative path inside the working directory"}
+        if not isinstance(content, str):
+            return {"ok": False, "error": "content must be text"}
+        data = content.encode("utf-8", "surrogatepass")
+        if len(data) > MAX_WRITE_BYTES:
+            return {"ok": False, "error": "content too large (limit %d bytes)" % MAX_WRITE_BYTES}
+        staging = os.path.join(self.run_dir, "staging")
+        os.makedirs(staging, mode=0o700, exist_ok=True)
+        src = os.path.join(staging, "content")
+        with open(src, "wb") as f:
+            f.write(data)
+        os.chmod(src, 0o644)
+        try:
+            r = self.sandbox.run(["python3", "-I", "-c", _WRITER, "/work/" + relpath], self.workdir,
+                                 cpu_s=10.0, wall_s=60.0, ro_binds=[(src, "/in/content")])
+        finally:
+            os.unlink(src)
+        if r.rc != 0 or r.killed:
+            last = r.output.strip().splitlines()[-1] if r.output.strip() else "write failed"
+            return {"ok": False, "error": last[:300]}
+        return {"ok": True, "bytes": len(data)}
+
     def score(self, relpath="solution.txt"):
         """Score a file in the work directory with the task's own verifier,
         not the copy the solver can edit. Free of charge."""
-        parts = relpath.split("/")
-        if relpath.startswith("/") or not relpath or any(p in ("", ".", "..") for p in parts) or "\0" in relpath:
+        if self._bad_path(relpath):
             return {"valid": False, "score": None, "raw": "INVALID bad path"}
         # -I: no user site-packages, no PYTHON* variables, no script or working
         # directory on sys.path. Without it a solver can plant code under

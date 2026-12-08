@@ -172,8 +172,9 @@ def test_create_refuses_to_reuse_a_run_directory(env):
 
 
 def test_extra_file_names_cannot_escape(tmp_path):
-    for bad in ("../x", "a/b", ".hidden", "/etc/x"):
+    for bad in ("../x", "a/b", ".hidden", str(tmp_path / "abs_target")):
         with pytest.raises(ValueError):
             RunEnv.create(str(tmp_path / ("r" + str(abs(hash(bad))))), TASK, 3.0, extra_files={bad: "x"})
+    assert not os.path.exists(tmp_path / "abs_target") and not os.path.exists(tmp_path / "x")
     env = RunEnv.create(str(tmp_path / "ok"), TASK, 3.0, extra_files={"method.md": "be careful"})
     assert "be careful" in env.bash("cat method.md")["output"]
