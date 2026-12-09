@@ -1,0 +1,44 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1796831164.0124345}
+{"ev": "end", "id": 0, "cpu_s": 0.012202725, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1796831164.0819046}
+{"ev": "begin", "id": 1, "limit_s": 239.987797275, "what": "cd /work && python3 -c \"\nN=23\npts=[(x,y) for x in range(N) for y in range(N)]\nidx={p:i for i,p in enumerate(pts)}\nE=set()\nfor P in pts:\n    for Q in pts:\n        if P==Q: continue\n        sx=P[0]+2*Q[", "t": 1796831211.3237634}
+{"ev": "end", "id": 1, "cpu_s": 0.111792863, "rc": 0, "killed": null, "wall_s": 0.152, "t": 1796831211.476573}
+{"ev": "begin", "id": 2, "limit_s": 239.876004412, "what": "cd /work && cat > oned.c << 'EOF'\n#include <stdio.h>\n#include <string.h>\nint n=23;\nint best=0; unsigned bestmask=0;\nint cur[30];\nvoid rec(int pos, int cnt, unsigned mask){\n  if(pos==n){ if(cnt>best){b", "t": 1796831263.1127858}
+{"ev": "end", "id": 2, "cpu_s": 0.054239799, "rc": 0, "killed": null, "wall_s": 0.096, "t": 1796831263.2093127}
+{"ev": "begin", "id": 3, "limit_s": 239.821764613, "what": "cd /work && cat > ls.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 23\n#define V (N*N)\nstatic int E[3][40000]; static int ne=0;\nstatic int *adj[V]; s", "t": 1796831332.912829}
+{"ev": "end", "id": 3, "cpu_s": 20.154331539, "rc": 0, "killed": null, "wall_s": 20.257, "t": 1796831353.1703901}
+{"ev": "begin", "id": 4, "limit_s": 219.667433074, "what": "cd /work && python3 -c \"\nA=[0,1,2,5,9,12,14,16,19,21,22]\nS=[(x,y) for x in A for y in A]\nopen('prod.txt','w').write('\\n'.join('%d %d'%p for p in S)+'\\n')\nprint(len(S))\n\" && python3 verify.py prod.txt", "t": 1796831385.251802}
+{"ev": "end", "id": 4, "cpu_s": 0.035424471, "rc": 0, "killed": null, "wall_s": 0.072, "t": 1796831385.3243632}
+{"ev": "begin", "id": 5, "limit_s": 219.632008603, "what": "cd /work && cat > oned2.c << 'EOF'\n#include <stdio.h>\nint n=23; int best=0; unsigned bestmask=0;\nvoid rec(int pos,int cnt,unsigned mask){\n  if(pos==n){ if(cnt>best){best=cnt;bestmask=mask;} return; }\n", "t": 1796831403.92439}
+{"ev": "end", "id": 5, "cpu_s": 0.07091441, "rc": 0, "killed": null, "wall_s": 0.122, "t": 1796831404.0469084}
+{"ev": "begin", "id": 6, "limit_s": 219.561094193, "what": "cd /work && cat > oned3.c << 'EOF'\n#include <stdio.h>\nint n=23; int best=0; unsigned bestmask=0;\nvoid rec(int pos,int cnt,unsigned mask){\n  if(pos==n){ if(cnt>best){best=cnt;bestmask=mask;} return; }\n", "t": 1796831420.5234597}
+{"ev": "end", "id": 6, "cpu_s": 0.052104981, "rc": 0, "killed": null, "wall_s": 0.093, "t": 1796831420.6171138}
+{"ev": "begin", "id": 7, "limit_s": 219.508989212, "what": "cd /work && cat > sa.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <math.h>\n#define N 23\n#define V (N*N)\n#define MAXE 40000\nstatic int E[MAXE][3]; st", "t": 1796831480.3385441}
+{"ev": "end", "id": 7, "cpu_s": 0.039434431, "rc": 127, "killed": null, "wall_s": 0.083, "t": 1796831480.4221635}
+{"ev": "begin", "id": 8, "limit_s": 219.469554781, "what": "cd /work && sed -i 's/static int T\\[MAXE\\]\\[3\\]/static int TR[MAXE][3]/; s/T\\[i\\]\\[0\\]=a;T\\[i\\]\\[1\\]=b;T\\[i\\]\\[2\\]=c;/TR[i][0]=a;TR[i][1]=b;TR[i][2]=c;/; s/qsort(T,ne,3\\*sizeof(int),cmpf)/qsort(TR,ne,", "t": 1796831484.033948}
+{"ev": "end", "id": 8, "cpu_s": 25.205339831, "rc": 0, "killed": null, "wall_s": 25.366, "t": 1796831509.4005814}
+{"ev": "begin", "id": 9, "limit_s": 194.26421495, "what": "cd /work && python3 -c \"\ntry:\n    import scipy; print('scipy', scipy.__version__)\nexcept Exception as e: print('no scipy', e)\ntry:\n    import numpy; print('numpy', numpy.__version__)\nexcept Exception ", "t": 1796831547.7420301}
+{"ev": "end", "id": 9, "cpu_s": 0.114332298, "rc": 0, "killed": null, "wall_s": 0.161, "t": 1796831547.9038494}
+{"ev": "begin", "id": 10, "limit_s": 194.149882652, "what": "cd /work && cat > lp.py << 'EOF'\nimport numpy as np, itertools, json, time\nfrom scipy.sparse import coo_matrix\nfrom scipy.optimize import linprog\nN=23\nidx=lambda x,y: x*N+y\nrows=[];cols=[];vals=[]\nedg", "t": 1796831555.5122302}
+{"ev": "end", "id": 10, "cpu_s": 1.287468424, "rc": 0, "killed": null, "wall_s": 3.674, "t": 1796831559.187498}
+{"ev": "begin", "id": 11, "limit_s": 192.86241422799998, "what": "cd /work && python3 -c \"\nimport numpy as np, json\nfrom scipy.sparse import coo_matrix\nedges=json.load(open('edges.json'))\nprint(len(edges), edges[:3])\nA=coo_matrix((np.ones(3*len(edges)),([i for e in ", "t": 1796831569.12565}
+{"ev": "end", "id": 11, "cpu_s": 0.285711882, "rc": 0, "killed": null, "wall_s": 0.332, "t": 1796831569.458315}
+{"ev": "begin", "id": 12, "limit_s": 192.576702346, "what": "cd /work && cat > lp.py << 'EOF'\nimport numpy as np, json, time\nfrom scipy.sparse import coo_matrix\nfrom scipy.optimize import linprog\nedges=json.load(open('edges.json'))\nne=len(edges)\nrows=[e for e i", "t": 1796831580.9019535}
+{"ev": "end", "id": 12, "cpu_s": 1.303211559, "rc": 0, "killed": null, "wall_s": 1.361, "t": 1796831582.2637846}
+{"ev": "begin", "id": 13, "limit_s": 191.273490787, "what": "cd /work && cat > lines.py << 'EOF'\nimport numpy as np, json, math, time\nfrom scipy.sparse import coo_matrix\nfrom scipy.optimize import linprog\nfrom math import gcd\nN=23\n# 1D maxima for length L (posi", "t": 1796831597.611542}
+{"ev": "end", "id": 13, "cpu_s": 1.141917455, "rc": 0, "killed": null, "wall_s": 1.204, "t": 1796831598.8162425}
+{"ev": "begin", "id": 14, "limit_s": 190.131573332, "what": "cd /work && cat > milp.py << 'EOF'\nimport numpy as np, time\nfrom scipy.sparse import coo_matrix\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nA=np.load('lineA.npy'); b=np.load('lineb.npy')", "t": 1796831606.4045048}
+{"ev": "end", "id": 14, "cpu_s": 100.653652448, "rc": 0, "killed": null, "wall_s": 100.816, "t": 1796831707.2217858}
+{"ev": "begin", "id": 15, "limit_s": 89.47792088399999, "what": "cd /work && cat > small.py << 'EOF'\nimport numpy as np\nfrom math import gcd\nfrom scipy.sparse import coo_matrix\nfrom scipy.optimize import milp, LinearConstraint, Bounds\ndef solve(N,tl=20):\n    V=N*N\n", "t": 1796831737.183106}
+{"ev": "end", "id": 15, "cpu_s": 45.795045357, "rc": 0, "killed": null, "wall_s": 45.574, "t": 1796831782.7582319}
+{"ev": "begin", "id": 16, "limit_s": 43.68287552699999, "what": "cd /work && cat > show.py << 'EOF'\nimport numpy as np\nfrom scipy.sparse import coo_matrix\nfrom scipy.optimize import milp, LinearConstraint, Bounds\ndef solve(N,tl=15):\n    V=N*N\n    edges=set()\n    fo", "t": 1796831894.192394}
+{"ev": "end", "id": 16, "cpu_s": 5.610864777, "rc": 0, "killed": null, "wall_s": 5.511, "t": 1796831899.7041535}
+{"ev": "begin", "id": 17, "limit_s": 38.072010750000004, "what": "cd /work && gcc -O3 -o lns lns.c && ./lns 28 2>&1 | tail -5 && python3 verify.py lns_best.txt", "t": 1796831947.8651943}
+{"ev": "end", "id": 17, "cpu_s": 25.207471063, "rc": 0, "killed": null, "wall_s": 25.326, "t": 1796831973.1919353}
+{"ev": "begin", "id": 18, "limit_s": 12.86453968699999, "what": "cd /work && gcc -O3 -o cv cv.c && ./cv 9 2>&1 | tail -3 && python3 verify.py cv_best.txt", "t": 1796832032.7331302}
+{"ev": "end", "id": 18, "cpu_s": 9.174140773, "rc": 0, "killed": null, "wall_s": 9.263, "t": 1796832041.996914}
+{"ev": "begin", "id": 19, "limit_s": 3.690398913999985, "what": "cd /work && cp cv_best.txt solution.txt && gcc -O3 -o lns2 lns2.c && ./lns2 2.0 2>&1 | tail -2 && python3 verify.py solution.txt", "t": 1796832101.499774}
+{"ev": "end", "id": 19, "cpu_s": 2.215505087, "rc": 0, "killed": null, "wall_s": 2.28, "t": 1796832103.7807496}
+{"ev": "begin", "id": 20, "limit_s": 1.4748938269999883, "what": "cd /work && timeout 20 python3 lin.py && python3 verify.py lin_sol.txt", "t": 1796832315.610697}
+{"ev": "end", "id": 20, "cpu_s": 0.040594224, "rc": 1, "killed": null, "wall_s": 0.073, "t": 1796832315.6846921}
+{"ev": "begin", "id": 21, "limit_s": 1.4342996029999995, "what": "cd /work && sed -i 's/^    m=greedy(o) if False else None$//; s/for it in range(40)/for it in range(8)/' lin.py && python3 lin.py && python3 verify.py lin_sol.txt && cp lin_sol.txt solution.txt && pyt", "t": 1796832337.7981787}
+{"ev": "end", "id": 21, "cpu_s": 0.081595033, "rc": 0, "killed": null, "wall_s": 0.115, "t": 1796832337.9144723}

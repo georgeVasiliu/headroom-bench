@@ -1,0 +1,135 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+
+#define NX 7
+#define NY 8
+#define NZ 9
+#define NV (NX*NY*NZ)
+#define ASZ (2*NV+16)
+
+static int nbr[NV][6];
+static unsigned char inpath[NV];
+static unsigned char cntv[NV];
+static int a[ASZ];
+static int lo, hi;
+static int bestpath[NV];
+static int bestlen = 0;
+static unsigned long long rs;
+
+static inline unsigned int rnd(void){ rs^=rs<<13; rs^=rs>>7; rs^=rs<<17; return (unsigned int)(rs>>11); }
+
+static void initgraph(void){
+    for(int x=0;x<NX;x++)for(int y=0;y<NY;y++)for(int z=0;z<NZ;z++){
+        int v=(x*NY+y)*NZ+z, k=0;
+        int nx=(x+1)%NX, px=(x+NX-1)%NX, ny=(y+1)%NY, py=(y+NY-1)%NY, nz=(z+1)%NZ, pz=(z+NZ-1)%NZ;
+        nbr[v][k++]= (nx*NY+y)*NZ+z;
+        nbr[v][k++]= (px*NY+y)*NZ+z;
+        nbr[v][k++]= (x*NY+ny)*NZ+z;
+        nbr[v][k++]= (x*NY+py)*NZ+z;
+        nbr[v][k++]= (x*NY+y)*NZ+nz;
+        nbr[v][k++]= (x*NY+y)*NZ+pz;
+    }
+}
+
+static inline void addv(int v){ inpath[v]=1; for(int i=0;i<6;i++) cntv[nbr[v][i]]++; }
+static inline void remv(int v){ inpath[v]=0; for(int i=0;i<6;i++) cntv[nbr[v][i]]--; }
+static inline int freenb(int w){ int c=0; for(int i=0;i<6;i++){ int u=nbr[w][i]; if(!inpath[u]) c++; } return c; }
+
+static void save(const char *fn){
+    FILE *f=fopen(fn,"w");
+    if(!f) return;
+    for(int i=0;i<bestlen;i++){
+        int v=bestpath[i];
+        int z=v%NZ; int t=v/NZ; int y=t%NY; int x=t/NY;
+        fprintf(f,"%d %d %d\n",x,y,z);
+    }
+    fclose(f);
+}
+
+static double tlim; static clock_t t0;
+static void setbest(void){
+    int L=hi-lo;
+    if(L>bestlen){
+        bestlen=L;
+        for(int i=0;i<L;i++) bestpath[i]=a[lo+i];
+        save("best.txt");
+        fprintf(stderr,"best %d t=%.2f\n",bestlen,(double)(clock()-t0)/CLOCKS_PER_SEC);
+    }
+}
+
+static long nodesleft;
+static long long totalnodes=0;
+
+static void dfs(void){
+    if(nodesleft<=0) return;
+    nodesleft--; totalnodes++;
+    int L=hi-lo;
+    if(L>bestlen) setbest();
+    int headv=a[hi-1], tailv=a[lo];
+    int cv[12], ch[12], cs[12], n=0;
+    for(int i=0;i<6;i++){ int u=nbr[headv][i]; if(!inpath[u]&&cntv[u]==1){ cv[n]=u; ch[n]=1; cs[n]=freenb(u)*8+(int)(rnd()%8); n++; } }
+    for(int i=0;i<6;i++){ int u=nbr[tailv][i]; if(!inpath[u]&&cntv[u]==1){ cv[n]=u; ch[n]=0; cs[n]=freenb(u)*8+(int)(rnd()%8); n++; } }
+    if(n==0) return;
+    for(int i=1;i<n;i++){
+        int v=cv[i],h=ch[i],s=cs[i],j=i-1;
+        while(j>=0 && cs[j]>s){ cv[j+1]=cv[j]; ch[j+1]=ch[j]; cs[j+1]=cs[j]; j--; }
+        cv[j+1]=v; ch[j+1]=h; cs[j+1]=s;
+    }
+    for(int i=0;i<n;i++){
+        int w=cv[i];
+        if(ch[i]) a[hi++]=w; else a[--lo]=w;
+        addv(w);
+        dfs();
+        remv(w);
+        if(ch[i]) hi--; else lo++;
+        if(nodesleft<=0) return;
+    }
+}
+
+/* setup path as prefix of bestpath of length t */
+static void setprefix(int t){
+    memset(inpath,0,sizeof(inpath));
+    memset(cntv,0,sizeof(cntv));
+    lo=NV; hi=NV;
+    for(int i=0;i<t;i++){ a[hi++]=bestpath[i]; addv(bestpath[i]); }
+}
+
+int main(int argc,char**argv){
+    tlim = argc>1? atof(argv[1]) : 10.0;
+    rs = argc>2? strtoull(argv[2],0,10) : 88172645463325252ULL;
+    long budget = argc>3? atol(argv[3]) : 5000;
+    int fresh = argc>4? atoi(argv[4]) : 10;  /* percent fresh random starts */
+    if(!rs) rs=12345;
+    initgraph();
+    t0=clock();
+
+    /* seed: greedy from random starts */
+    while(bestlen<1){
+        memset(inpath,0,sizeof(inpath)); memset(cntv,0,sizeof(cntv));
+        lo=NV; hi=NV;
+        int s=(int)(rnd()%NV); a[hi++]=s; addv(s);
+        nodesleft=budget; dfs();
+    }
+    long iters=0;
+    while((double)(clock()-t0)/CLOCKS_PER_SEC < tlim){
+        iters++;
+        if((int)(rnd()%100) < fresh){
+            memset(inpath,0,sizeof(inpath)); memset(cntv,0,sizeof(cntv));
+            lo=NV; hi=NV;
+            int s=(int)(rnd()%NV); a[hi++]=s; addv(s);
+            nodesleft=budget; dfs();
+        } else {
+            int L=bestlen;
+            int span = L/2; if(span<5) span=5;
+            int t = L - 1 - (int)(rnd()%(unsigned)span);
+            if(t<1) t=1;
+            setprefix(t);
+            nodesleft=budget; dfs();
+        }
+    }
+    fprintf(stderr,"final best %d iters %ld nodes %lld\n",bestlen,iters,totalnodes);
+    save("best.txt");
+    return 0;
+}

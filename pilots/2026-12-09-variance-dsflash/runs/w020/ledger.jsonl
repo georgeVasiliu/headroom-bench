@@ -1,0 +1,56 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1796837158.3393264}
+{"ev": "end", "id": 0, "cpu_s": 0.011494557, "rc": 0, "killed": null, "wall_s": 0.051, "t": 1796837158.391865}
+{"ev": "begin", "id": 1, "limit_s": 239.988505443, "what": "cd /work && cat > ev.py << 'EOF'\nimport sys\ndef ev(A):\n    n=len(A)\n    S=set(); P=set()\n    for i in range(n):\n        ai=A[i]\n        for j in range(i,n):\n            S.add(ai+A[j]); P.add(ai*A[j])\n", "t": 1796837320.1704996}
+{"ev": "end", "id": 1, "cpu_s": 0.025175323, "rc": 0, "killed": null, "wall_s": 0.07, "t": 1796837320.2417927}
+{"ev": "begin", "id": 2, "limit_s": 239.96333012, "what": "cd /work && cat > fam.py << 'EOF'\ndef ev(A):\n    n=len(A); S=set(); P=set()\n    for i in range(n):\n        ai=A[i]\n        for j in range(i,n):\n            S.add(ai+A[j]); P.add(ai*A[j])\n    return le", "t": 1796837323.4186425}
+{"ev": "end", "id": 2, "cpu_s": 0.036647119, "rc": 0, "killed": null, "wall_s": 0.081, "t": 1796837323.5007713}
+{"ev": "begin", "id": 3, "limit_s": 239.926683001, "what": "cd /work && cat > fam2.py << 'EOF'\ndef ev(A):\n    n=len(A); S=set(); P=set()\n    for i in range(n):\n        ai=A[i]\n        for j in range(i,n):\n            S.add(ai+A[j]); P.add(ai*A[j])\n    return l", "t": 1796837329.4079723}
+{"ev": "end", "id": 3, "cpu_s": 0.143945841, "rc": 0, "killed": null, "wall_s": 0.199, "t": 1796837329.6075146}
+{"ev": "begin", "id": 4, "limit_s": 239.78273716, "what": "cd /work && cat > fam3.py << 'EOF'\nfrom math import gcd\ndef ev(A):\n    n=len(A); S=set(); P=set()\n    for i in range(n):\n        ai=A[i]\n        for j in range(i,n):\n            S.add(ai+A[j]); P.add(", "t": 1796837336.6528895}
+{"ev": "end", "id": 4, "cpu_s": 0.151381169, "rc": 0, "killed": null, "wall_s": 0.203, "t": 1796837336.8571825}
+{"ev": "begin", "id": 5, "limit_s": 239.631355991, "what": "cd /work && cat > fam4.py << 'EOF'\ndef ev(A):\n    n=len(A); S=set(); P=set()\n    for i in range(n):\n        ai=A[i]\n        for j in range(i,n):\n            S.add(ai+A[j]); P.add(ai*A[j])\n    return l", "t": 1796837342.4711795}
+{"ev": "end", "id": 5, "cpu_s": 0.698936202, "rc": 0, "killed": null, "wall_s": 0.74, "t": 1796837343.2121758}
+{"ev": "begin", "id": 6, "limit_s": 238.932419789, "what": "cd /work && cat > insp.py << 'EOF'\ndef ev(A):\n    n=len(A); S=set(); P=set()\n    for i in range(n):\n        ai=A[i]\n        for j in range(i,n):\n            S.add(ai+A[j]); P.add(ai*A[j])\n    return l", "t": 1796837355.5947213}
+{"ev": "end", "id": 6, "cpu_s": 0.030028946, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1796837355.6619704}
+{"ev": "begin", "id": 7, "limit_s": 238.902390843, "what": "cd /work && cat > fam5.py << 'EOF'\ndef ev(A):\n    n=len(A); S=set(); P=set()\n    for i in range(n):\n        ai=A[i]\n        for j in range(i,n):\n            S.add(ai+A[j]); P.add(ai*A[j])\n    return l", "t": 1796837395.5993452}
+{"ev": "end", "id": 7, "cpu_s": 0.395521469, "rc": 0, "killed": null, "wall_s": 0.452, "t": 1796837396.0526838}
+{"ev": "begin", "id": 8, "limit_s": 238.506869374, "what": "cd /work && cat > srch.cpp << 'EOF'\n#include <bits/stdc++.h>\nusing namespace std;\ntypedef long long ll;\nstatic int N=100;\nll S[6000],P[6000];\nint K;\ninline int evalA(const vector<ll>&A){\n    K=0;\n    ", "t": 1796837422.2822247}
+{"ev": "end", "id": 8, "cpu_s": 1.133397825, "rc": 0, "killed": null, "wall_s": 1.253, "t": 1796837423.5359666}
+{"ev": "begin", "id": 9, "limit_s": 237.373471549, "what": "cd /work && python3 -c \"\ndef smooth(P,lim):\n    res=set([1]); stack=[1]\n    while stack:\n        y=stack.pop()\n        for p in P:\n            z=y*p\n            if z<=lim and z not in res:\n           ", "t": 1796837426.3275678}
+{"ev": "end", "id": 9, "cpu_s": 5.029794737, "rc": 0, "killed": null, "wall_s": 5.125, "t": 1796837431.4528873}
+{"ev": "begin", "id": 10, "limit_s": 232.343676812, "what": "cd /work && cat > fast.cpp << 'EOF'\n#include <bits/stdc++.h>\nusing namespace std;\ntypedef long long ll;\nstatic const int POOL=2000;\nstatic const int SMAX=4005;\nstatic const int PMAX=POOL*POOL+5;\nint s", "t": 1796837479.3879912}
+{"ev": "end", "id": 10, "cpu_s": 6.242099622, "rc": 0, "killed": null, "wall_s": 6.33, "t": 1796837485.7192335}
+{"ev": "begin", "id": 11, "limit_s": 226.10157719, "what": "cd /work && cat > f2.cpp << 'EOF'\n#include <bits/stdc++.h>\nusing namespace std;\ntypedef long long ll;\nstatic int POOL=2000;\nstatic const int SMAX=8005;\nstatic int PMAX=4000005;\nvector<int> sumc, prodc", "t": 1796837499.9674802}
+{"ev": "end", "id": 11, "cpu_s": 0.931526074, "rc": 1, "killed": null, "wall_s": 0.977, "t": 1796837500.9448595}
+{"ev": "begin", "id": 12, "limit_s": 225.170051116, "what": "cd /work && sed -i 's/vector<int> bestA=A,A+nA;/vector<int> bestA(A,A+nA);/; s/bestA.assign(A,A+nA);/bestA.assign(A,A+nA);/' f2.cpp && g++ -O2 -o f2 f2.cpp && ./f2 20 o2.txt start.txt 1 2>&1 | tail -8", "t": 1796837503.0664957}
+{"ev": "end", "id": 12, "cpu_s": 21.193753937, "rc": 0, "killed": null, "wall_s": 21.304, "t": 1796837524.3714075}
+{"ev": "begin", "id": 13, "limit_s": 203.976297179, "what": "cd /work && cat > scan.py << 'EOF'\nimport itertools, sys\ndef ev(A):\n    n=len(A); S=set(); P=set()\n    for i in range(n):\n        ai=A[i]\n        for j in range(i,n):\n            S.add(ai+A[j]); P.add", "t": 1796837577.1720395}
+{"ev": "end", "id": 13, "cpu_s": 0.22586425, "rc": 0, "killed": null, "wall_s": 0.279, "t": 1796837577.4521413}
+{"ev": "begin", "id": 14, "limit_s": 203.750432929, "what": "cd /work && cat > scan2.py << 'EOF'\nimport itertools\ndef ev(A):\n    n=len(A); S=set(); P=set()\n    for i in range(n):\n        ai=A[i]\n        for j in range(i,n):\n            S.add(ai+A[j]); P.add(ai*", "t": 1796837602.7647555}
+{"ev": "end", "id": 14, "cpu_s": 0.108829968, "rc": 0, "killed": null, "wall_s": 0.143, "t": 1796837602.9089243}
+{"ev": "begin", "id": 15, "limit_s": 203.641602961, "what": "cd /work && cat > f3.cpp << 'EOF'\n#include <bits/stdc++.h>\nusing namespace std;\nstatic const int POOL=1600;\nstatic const int SMAX=2*POOL+5;\nstatic const int PMAX=POOL*POOL+5;\nstatic int sumc[SMAX], pr", "t": 1796837681.0539894}
+{"ev": "end", "id": 15, "cpu_s": 26.515844469, "rc": 0, "killed": null, "wall_s": 26.682, "t": 1796837707.736526}
+{"ev": "begin", "id": 16, "limit_s": 177.125758492, "what": "cd /work && python3 -c \"\nA=sorted(int(x) for x in open('o3.txt'))\nprint(A)\nprint(len(A),max(A))\nimport sympy\n\" 2>/dev/null || python3 -c \"\nA=sorted(int(x) for x in open('o3.txt'))\nprint(A); print(len(", "t": 1796837717.0119145}
+{"ev": "end", "id": 16, "cpu_s": 0.04674224, "rc": 0, "killed": null, "wall_s": 0.095, "t": 1796837717.1072838}
+{"ev": "begin", "id": 17, "limit_s": 177.079016252, "what": "cd /work && sed -e 's/static const int POOL=1600;/static const int POOL=1600;\\nstatic vector<int> POOLV;/' -e 's/int v=1+rng()%P;/int v=POOLV[rng()%POOLV.size()];/' -e 's/int v=1+rng()%P; bool/int v=P", "t": 1796837790.3600683}
+{"ev": "end", "id": 17, "cpu_s": 0.008708956, "rc": 0, "killed": null, "wall_s": 0.045, "t": 1796837790.405991}
+{"ev": "begin", "id": 18, "limit_s": 177.070307296, "what": "cd /work && python3 - << 'EOF'\nimport re\ns=open('f4.cpp').read()\ns=s.replace('vector<int> S; { ifstream f(startf); int x; while(f>>x) S.push_back(x); }',\n 'vector<int> S; { ifstream f(startf); int x; ", "t": 1796837794.9479842}
+{"ev": "end", "id": 18, "cpu_s": 1.265596942, "rc": 0, "killed": null, "wall_s": 1.294, "t": 1796837796.242936}
+{"ev": "begin", "id": 19, "limit_s": 175.804710354, "what": "cd /work && python3 -c \"\ndef smooth(P,lim):\n    res=set([1]); stack=[1]\n    while stack:\n        y=stack.pop()\n        for p in P:\n            z=y*p\n            if z<=lim and z not in res:\n           ", "t": 1796837802.4052706}
+{"ev": "end", "id": 19, "cpu_s": 60.097179843, "rc": 1, "killed": null, "wall_s": 28.745, "t": 1796837831.1517866}
+{"ev": "begin", "id": 20, "limit_s": 115.70753051099999, "what": "cd /work && for f in lA.txt lB.txt lC.txt lD.txt; do echo \"== $f\"; tail -n 2 $f; done; echo; python3 -c \"\nimport os\nfor f in ['rA.txt','rB.txt','rC.txt','rD.txt']:\n    if os.path.exists(f):\n        A=", "t": 1796837833.8375294}
+{"ev": "end", "id": 20, "cpu_s": 0.02585586, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1796837833.9099872}
+{"ev": "begin", "id": 21, "limit_s": 115.681674651, "what": "cd /work && cat > hyb.py << 'EOF'\ndef ev(A):\n    n=len(A); S=set(); P=set()\n    for i in range(n):\n        ai=A[i]\n        for j in range(i,n):\n            S.add(ai+A[j]); P.add(ai*A[j])\n    return le", "t": 1796837871.9248586}
+{"ev": "end", "id": 21, "cpu_s": 0.0243673, "rc": 0, "killed": null, "wall_s": 0.051, "t": 1796837871.9764378}
+{"ev": "begin", "id": 22, "limit_s": 115.657307351, "what": "cd /work && cat > f5.cpp << 'EOF'\n#include <bits/stdc++.h>\nusing namespace std;\nstatic const int POOL=1600;\nstatic const int SMAX=2*POOL+5;\nstatic const int PMAX=POOL*POOL+5;\nstatic int sumc[SMAX], pr", "t": 1796837893.3342848}
+{"ev": "end", "id": 22, "cpu_s": 11.537973359, "rc": 0, "killed": null, "wall_s": 11.633, "t": 1796837904.9681299}
+{"ev": "begin", "id": 23, "limit_s": 104.11933399200001, "what": "cd /work && python3 -c \"\ndef smooth(P,lim):\n    res=set([1]); stack=[1]\n    while stack:\n        y=stack.pop()\n        for p in P:\n            z=y*p\n            if z<=lim and z not in res:\n           ", "t": 1796837927.7145624}
+{"ev": "end", "id": 23, "cpu_s": 46.289818576, "rc": 0, "killed": null, "wall_s": 16.763, "t": 1796837944.4778504}
+{"ev": "begin", "id": 24, "limit_s": 57.82951541599999, "what": "cd /work && cp o3.txt solution.txt && wc -l solution.txt && sort -n solution.txt | uniq | wc -l", "t": 1796837960.3311367}
+{"ev": "end", "id": 24, "cpu_s": 0.014036952, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1796837960.385158}
+{"ev": "begin", "id": 25, "limit_s": 57.815478463999995, "what": "cd /work && cat > f6.cpp << 'EOF'\n#include <bits/stdc++.h>\nusing namespace std;\nstatic const int POOL=1600;\nstatic const int SMAX=2*POOL+5;\nstatic const int PMAX=POOL*POOL+5;\nstatic int sumc[SMAX], pr", "t": 1796837990.9650867}
+{"ev": "end", "id": 25, "cpu_s": 13.364866902, "rc": 0, "killed": null, "wall_s": 13.489, "t": 1796838004.4546638}
+{"ev": "begin", "id": 26, "limit_s": 44.450611562000006, "what": "cd /work && python3 -c \"\ndef smooth(P,lim):\n    res=set([1]); stack=[1]\n    while stack:\n        y=stack.pop()\n        for p in P:\n            z=y*p\n            if z<=lim and z not in res:\n           ", "t": 1796838022.112637}
+{"ev": "end", "id": 26, "cpu_s": 36.051424293, "rc": 0, "killed": null, "wall_s": 18.584, "t": 1796838040.6970894}
+{"ev": "begin", "id": 27, "limit_s": 8.39918726900001, "what": "cd /work && python3 verify.py solution.txt && head -3 solution.txt && sort -n solution.txt | tail -1", "t": 1796838044.6396878}
+{"ev": "end", "id": 27, "cpu_s": 0.031973134, "rc": 0, "killed": null, "wall_s": 0.075, "t": 1796838044.7154288}

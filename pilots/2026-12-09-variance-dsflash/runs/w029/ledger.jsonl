@@ -1,0 +1,24 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo \"=====\" && cat verify.py && echo \"=====\" && cat solution.txt", "t": 1796834695.0600083}
+{"ev": "end", "id": 0, "cpu_s": 0.010638883, "rc": 0, "killed": null, "wall_s": 0.047, "t": 1796834695.1075964}
+{"ev": "begin", "id": 1, "limit_s": 239.989361117, "what": "cd /work && gcc -O2 -o small small.c 2>&1 && ./small 5 && ./small 6", "t": 1796834982.8133798}
+{"ev": "end", "id": 1, "cpu_s": 0.075323285, "rc": 0, "killed": null, "wall_s": 0.114, "t": 1796834982.928475}
+{"ev": "begin", "id": 2, "limit_s": 239.914037832, "what": "cd /work && sed -i '1i #include <stdlib.h>' small.c && gcc -O2 -o small small.c && ./small 5 && ./small 6 && ./small 7", "t": 1796834986.5560617}
+{"ev": "end", "id": 2, "cpu_s": 0.068658991, "rc": 0, "killed": null, "wall_s": 0.101, "t": 1796834986.6573496}
+{"ev": "begin", "id": 3, "limit_s": 239.845378841, "what": "cd /work && cat > dbg.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\nint n=5;\nint L[8][8];\nlong long nodes=0;\nint ok(int r,int c,int v){\n    for(int i=0;i<c;i++) if(L[r][i]==v) return 0;\n    for(int", "t": 1796834996.3016655}
+{"ev": "end", "id": 3, "cpu_s": 0.067664511, "rc": 0, "killed": null, "wall_s": 0.11, "t": 1796834996.4122381}
+{"ev": "begin", "id": 4, "limit_s": 239.77771433, "what": "cd /work && sed -i 's/for(int v=1;v<n;v++)/for(int v=0;v<n;v++)/' small.c && gcc -O2 -o small small.c && ./small 5 && ./small 6", "t": 1796835007.4071815}
+{"ev": "end", "id": 4, "cpu_s": 0.090428928, "rc": 0, "killed": null, "wall_s": 0.132, "t": 1796835007.5403748}
+{"ev": "begin", "id": 5, "limit_s": 239.687285402, "what": "cd /work && gcc -O2 -o ls ls.c -lm && timeout 30 ./ls 1 2000000 1.5 0.02 \"\" b1.txt", "t": 1796835149.0859523}
+{"ev": "end", "id": 5, "cpu_s": 5.033735333, "rc": 0, "killed": null, "wall_s": 5.132, "t": 1796835154.2192035}
+{"ev": "begin", "id": 6, "limit_s": 234.653550069, "what": "cd /work && cat > t2.c <<'EOF'\n#define main main_orig\n#include \"ls.c\"\n#undef main\nint main(){\n    rs=999;\n    for(int i=0;i<10;i++)for(int f=0;f<2;f++){int r=i*2+f;\n      for(int j=0;j<10;j++)for(int ", "t": 1796835160.5626702}
+{"ev": "end", "id": 6, "cpu_s": 0.828399641, "rc": 0, "killed": null, "wall_s": 0.868, "t": 1796835161.432428}
+{"ev": "begin", "id": 7, "limit_s": 233.825150428, "what": "cd /work && cat > t3.c <<'EOF'\n#define main main_orig\n#include \"ls.c\"\n#undef main\nint main(){\n    rs=999;\n    for(int i=0;i<10;i++)for(int f=0;f<2;f++){int r=i*2+f;\n      for(int j=0;j<10;j++)for(int ", "t": 1796835170.0421834}
+{"ev": "end", "id": 7, "cpu_s": 0.700375143, "rc": 0, "killed": null, "wall_s": 0.746, "t": 1796835170.788632}
+{"ev": "begin", "id": 8, "limit_s": 233.124775285, "what": "cd /work && cat > t4.c <<'EOF'\n#define main main_orig\n#include \"ls.c\"\n#undef main\nint main(){\n    rs=999;\n    for(int i=0;i<10;i++)for(int f=0;f<2;f++){int r=i*2+f;\n      for(int j=0;j<10;j++)for(int ", "t": 1796835185.507019}
+{"ev": "end", "id": 8, "cpu_s": 0.159679876, "rc": 0, "killed": null, "wall_s": 0.191, "t": 1796835185.6998515}
+{"ev": "begin", "id": 9, "limit_s": 232.965095409, "what": "cd /work && gcc -O2 -o gen gen.c && ./gen && python3 verify.py d1200.txt && cp d1200.txt solution.txt && python3 verify.py solution.txt", "t": 1796835462.3799279}
+{"ev": "end", "id": 9, "cpu_s": 0.100326637, "rc": 0, "killed": null, "wall_s": 0.14, "t": 1796835462.5206249}
+{"ev": "begin", "id": 10, "limit_s": 232.864768772, "what": "cd /work && for s in 11 22 33 44; do ./ls $s 1500000 2.5 0.05 d1200.txt o$s.txt | tail -1; done", "t": 1796835471.153675}
+{"ev": "end", "id": 10, "cpu_s": 14.797794573, "rc": 0, "killed": null, "wall_s": 14.939, "t": 1796835486.093266}
+{"ev": "begin", "id": 11, "limit_s": 218.06697419900001, "what": "cd /work && python3 verify.py solution.txt && head -2 solution.txt", "t": 1796835495.21444}
+{"ev": "end", "id": 11, "cpu_s": 0.03154901, "rc": 0, "killed": null, "wall_s": 0.08, "t": 1796835495.295604}

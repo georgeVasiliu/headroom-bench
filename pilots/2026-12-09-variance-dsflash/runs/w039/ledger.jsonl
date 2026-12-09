@@ -1,0 +1,36 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ----; cat /work/verify.py; echo ----; cat /work/solution.txt", "t": 1796832601.8405573}
+{"ev": "end", "id": 0, "cpu_s": 0.011870678, "rc": 0, "killed": null, "wall_s": 0.05, "t": 1796832601.8921397}
+{"ev": "begin", "id": 1, "limit_s": 239.988129322, "what": "cd /work && gcc -O2 -o search search.c -lm 2>&1 | head -20 && time ./search 10 1", "t": 1796832762.6212583}
+{"ev": "end", "id": 1, "cpu_s": 10.125533391, "rc": 0, "killed": null, "wall_s": 10.223, "t": 1796832772.8451247}
+{"ev": "begin", "id": 2, "limit_s": 229.862595931, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && python3 -c \"\nimport itertools\nM=[list(map(int,l.split())) for l in open('solution.txt')]\nn=23\nG=[[sum(M[i][k]*M[j][k] for k in", "t": 1796832786.7040994}
+{"ev": "end", "id": 2, "cpu_s": 0.055562626, "rc": 0, "killed": null, "wall_s": 0.083, "t": 1796832786.7880816}
+{"ev": "begin", "id": 3, "limit_s": 229.807033305, "what": "cd /work && cat > cand.py <<'EOF'\nimport itertools, random\n\ndef det_exact(M):\n    n=len(M)\n    M=[row[:] for row in M]\n    sign=1; prev=1\n    for k in range(n-1):\n        if M[k][k]==0:\n            pi", "t": 1796832850.1862073}
+{"ev": "end", "id": 3, "cpu_s": 0.191658894, "rc": 0, "killed": null, "wall_s": 0.237, "t": 1796832850.4248202}
+{"ev": "begin", "id": 4, "limit_s": 229.615374411, "what": "cd /work && gcc -O2 -o search2 search2.c -lm && time ./search2 25 7 && cp best.txt solution.txt && python3 verify.py solution.txt", "t": 1796832958.678308}
+{"ev": "end", "id": 4, "cpu_s": 25.15588472, "rc": 0, "killed": null, "wall_s": 25.281, "t": 1796832983.9608626}
+{"ev": "begin", "id": 5, "limit_s": 204.459489691, "what": "cd /work && python3 -c \"\nimport numpy as np\nM=np.array([list(map(int,l.split())) for l in open('solution.txt')])\nprint('symmetric?', (M==M.T).all())\nG=M@M.T\nprint('row sums',M.sum(1))\nw=np.linalg.eigv", "t": 1796833043.0685022}
+{"ev": "end", "id": 5, "cpu_s": 0.10122243, "rc": 0, "killed": null, "wall_s": 0.142, "t": 1796833043.2114487}
+{"ev": "begin", "id": 6, "limit_s": 204.358267261, "what": "cd /work && gcc -O2 -o sa sa.c -lm && time ./sa 25 0.06 0.004 7", "t": 1796833089.0345225}
+{"ev": "end", "id": 6, "cpu_s": 25.14362284, "rc": 0, "killed": null, "wall_s": 25.25, "t": 1796833114.2854745}
+{"ev": "begin", "id": 7, "limit_s": 179.214644421, "what": "cd /work && gcc -O2 -o sa2 sa2.c -lm && time ./sa2 25 0.06 0.003 7 0.15", "t": 1796833147.0078712}
+{"ev": "end", "id": 7, "cpu_s": 25.141604227, "rc": 0, "killed": null, "wall_s": 25.317, "t": 1796833172.3252318}
+{"ev": "begin", "id": 8, "limit_s": 154.073040194, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && python3 -c \"\nimport numpy as np\nM=np.array([list(map(int,l.split())) for l in open('solution.txt')])\nG=M@M.T\nw=np.linalg.eigva", "t": 1796833178.0843873}
+{"ev": "end", "id": 8, "cpu_s": 0.150374273, "rc": 0, "killed": null, "wall_s": 0.19, "t": 1796833178.2749386}
+{"ev": "begin", "id": 9, "limit_s": 153.922665921, "what": "cd /work && sed -e 's/double p2 = (argc>5)?atof(argv\\[5\\]):0.15;/double p2 = (argc>5)?atof(argv[5]):0.15; double p3 = (argc>6)?atof(argv[6]):0.02; int ncyc = (argc>7)?atoi(argv[7]):3;/' sa2.c > sa3.c ", "t": 1796833225.4355829}
+{"ev": "end", "id": 9, "cpu_s": 0.185135384, "rc": 0, "killed": null, "wall_s": 0.237, "t": 1796833225.6730175}
+{"ev": "begin", "id": 10, "limit_s": 153.737530537, "what": "cd /work && time ./sa3 60 0.08 0.003 11 0.15 0.02 3 && cp best.txt solution.txt && python3 verify.py solution.txt", "t": 1796833229.0916839}
+{"ev": "end", "id": 10, "cpu_s": 60.022058625, "rc": 0, "killed": null, "wall_s": 60.31, "t": 1796833289.402153}
+{"ev": "begin", "id": 11, "limit_s": 93.715471912, "what": "cd /work && python3 - <<'EOF'\ns=open('/work/sa3.c').read()\nold=\"\"\"  build_free();\n  clock_t t0=clock();\n  bestdet=0;\n  long long acc=0, tot=0;\n  gauge_init_random();\n  compute_inv();\n  descend();\n  co", "t": 1796833365.4846377}
+{"ev": "end", "id": 11, "cpu_s": 0.20760022, "rc": 0, "killed": null, "wall_s": 0.251, "t": 1796833365.7364438}
+{"ev": "begin", "id": 12, "limit_s": 93.50787169200001, "what": "cd /work && cp solution.txt seed.txt && time ./sa3 45 0.05 0.002 31 0.15 0.02 4 && cp best.txt solution.txt && python3 verify.py solution.txt", "t": 1796833370.0560715}
+{"ev": "end", "id": 12, "cpu_s": 45.0305311, "rc": 0, "killed": null, "wall_s": 45.271, "t": 1796833415.3284712}
+{"ev": "begin", "id": 13, "limit_s": 48.47734059200002, "what": "cd /work && python3 -c \"\nimport numpy as np, sympy\nM=np.array([list(map(int,l.split())) for l in open('solution.txt')])\nd=abs(round(np.linalg.det(M.astype(float))))\nG=M@M.T\nvals={}\nfor i in range(23):", "t": 1796833442.766506}
+{"ev": "end", "id": 13, "cpu_s": 0.101850756, "rc": 0, "killed": null, "wall_s": 0.152, "t": 1796833442.9191809}
+{"ev": "begin", "id": 14, "limit_s": 48.375489836000014, "what": "cd /work && python3 -c \"\nimport numpy as np\nM=np.array([list(map(int,l.split())) for l in open('solution.txt')])\nG=M@M.T\nvals={}\nfor i in range(23):\n  for j in range(23):\n    if i!=j: vals[G[i,j]]=val", "t": 1796833446.0759373}
+{"ev": "end", "id": 14, "cpu_s": 0.103027766, "rc": 0, "killed": null, "wall_s": 0.154, "t": 1796833446.231181}
+{"ev": "begin", "id": 15, "limit_s": 48.27246207000002, "what": "cd /work && python3 - <<'EOF'\ns=open('/work/sa3.c').read()\n# build lahc from sa3 pieces: keep helpers, replace main loop\ni=s.index('int main(')\nhead=s[:i]\nmain=r'''\n#define LMAX 20000\nstatic double hi", "t": 1796833508.7324595}
+{"ev": "end", "id": 15, "cpu_s": 0.224485146, "rc": 0, "killed": null, "wall_s": 0.272, "t": 1796833509.0048077}
+{"ev": "begin", "id": 16, "limit_s": 48.04797692400001, "what": "cd /work && cp solution.txt seed.txt && time ./lahc 40 3000 5 && cp best.txt solution.txt && python3 verify.py solution.txt", "t": 1796833512.7572255}
+{"ev": "end", "id": 16, "cpu_s": 40.027750879, "rc": 0, "killed": null, "wall_s": 40.156, "t": 1796833552.915025}
+{"ev": "begin", "id": 17, "limit_s": 8.020226045000015, "what": "cd /work && python3 verify.py solution.txt && wc -l solution.txt && awk 'NR==1{print NF}' solution.txt", "t": 1796833558.6390164}
+{"ev": "end", "id": 17, "cpu_s": 0.023555123, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1796833558.7081742}

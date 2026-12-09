@@ -1,0 +1,22 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1796834529.6761773}
+{"ev": "end", "id": 0, "cpu_s": 0.010836852, "rc": 0, "killed": null, "wall_s": 0.046, "t": 1796834529.7231085}
+{"ev": "begin", "id": 1, "limit_s": 239.989163148, "what": "cd /work && python3 -c \"import numpy; print(numpy.__version__)\"; ls; nproc; gcc --version | head -1", "t": 1796834638.1130154}
+{"ev": "end", "id": 1, "cpu_s": 0.083614256, "rc": 0, "killed": null, "wall_s": 0.125, "t": 1796834638.2391644}
+{"ev": "begin", "id": 2, "limit_s": 239.905548892, "what": "cd /work && cat > ev.py <<'EOF'\nimport numpy as np\nN=650\ndef E(x):\n    tot=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d,N+1,d):\n            t+=x[i-1]\n            tot+=t*t\n    retu", "t": 1796834644.573233}
+{"ev": "end", "id": 2, "cpu_s": 0.082384753, "rc": 1, "killed": null, "wall_s": 0.121, "t": 1796834644.694599}
+{"ev": "begin", "id": 3, "limit_s": 239.823164139, "what": "cd /work && cat > ev2.py <<'EOF'\nimport numpy as np\nN=650\ndef E(x):\n    tot=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d,N+1,d):\n            t+=x[i-1]\n            tot+=t*t\n    ret", "t": 1796834679.9978943}
+{"ev": "end", "id": 3, "cpu_s": 0.113369221, "rc": 0, "killed": null, "wall_s": 0.164, "t": 1796834680.1627674}
+{"ev": "begin", "id": 4, "limit_s": 239.709794918, "what": "cd /work && cat > cm.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define N 650\nint primes[200], np=0, spf[N+1];\nint sign[700];      /* sign per prime value *", "t": 1796834706.919651}
+{"ev": "end", "id": 4, "cpu_s": 99.63375082, "rc": 0, "killed": null, "wall_s": 100.113, "t": 1796834807.0339859}
+{"ev": "begin", "id": 5, "limit_s": 140.076044098, "what": "cd /work && time timeout 20 ./cm 3 2>&1 | tail", "t": 1796834815.2682836}
+{"ev": "end", "id": 5, "cpu_s": 19.887573053, "rc": 0, "killed": null, "wall_s": 20.06, "t": 1796834835.3301325}
+{"ev": "begin", "id": 6, "limit_s": 120.188471045, "what": "cd /work && sed -i 's|long long E=evalE();|long long E=evalE(); fprintf(stderr,\"it %d start E=%lld\\\\n\",it,E);|' cm.c && gcc -O2 -o cm cm.c -lm && timeout 5 ./cm 2 2>&1 | head -20", "t": 1796834844.652792}
+{"ev": "end", "id": 6, "cpu_s": 5.039375328, "rc": 0, "killed": null, "wall_s": 5.125, "t": 1796834849.7784462}
+{"ev": "begin", "id": 7, "limit_s": 115.149095717, "what": "cd /work && python3 -c \"\nN=650;p=89\nn=range(1,N+1)\nx=[1 if (i%p and pow(i%p,(p-1)//2,p)==1) else (-1 if i%p else 1) for i in n]\nopen('solution.txt','w').write(''.join('+' if v>0 else '-' for v in x)+'", "t": 1796834929.6298807}
+{"ev": "end", "id": 7, "cpu_s": 30.274646177, "rc": 0, "killed": null, "wall_s": 30.424, "t": 1796834960.0552108}
+{"ev": "begin", "id": 8, "limit_s": 84.87444954, "what": "cd /work && cp solution.txt cm4371.txt && timeout 60 ./gen 45 solution.txt", "t": 1796834966.2143373}
+{"ev": "end", "id": 8, "cpu_s": 45.013998964, "rc": 0, "killed": null, "wall_s": 45.339, "t": 1796835011.5546806}
+{"ev": "begin", "id": 9, "limit_s": 39.860450576000005, "what": "cd /work && cp solution.txt seed4371.txt && gcc -O2 -o cm4 cm4.c -lm && timeout 40 ./cm4 28 seed4371.txt; python3 verify.py solution.txt", "t": 1796835030.449307}
+{"ev": "end", "id": 9, "cpu_s": 28.127775407, "rc": 0, "killed": null, "wall_s": 28.412, "t": 1796835058.862694}
+{"ev": "begin", "id": 10, "limit_s": 11.732675169000004, "what": "cd /work && cp solution.txt seed4211.txt && timeout 11 ./cm4 9 seed4211.txt; python3 verify.py solution.txt", "t": 1796835061.5632458}
+{"ev": "end", "id": 10, "cpu_s": 9.036471803, "rc": 0, "killed": null, "wall_s": 9.147, "t": 1796835070.7108061}

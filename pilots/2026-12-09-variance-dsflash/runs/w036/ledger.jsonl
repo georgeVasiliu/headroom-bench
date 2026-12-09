@@ -1,0 +1,42 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && ls -la && cat problem.md", "t": 1796833567.3160331}
+{"ev": "end", "id": 0, "cpu_s": 0.009055424, "rc": 0, "killed": null, "wall_s": 0.073, "t": 1796833567.3897216}
+{"ev": "begin", "id": 1, "limit_s": 239.990944576, "what": "cd /work && cat verify.py && echo ---- && cat solution.txt", "t": 1796833567.3901393}
+{"ev": "end", "id": 1, "cpu_s": 0.010146073, "rc": 0, "killed": null, "wall_s": 0.032, "t": 1796833567.4230018}
+{"ev": "begin", "id": 2, "limit_s": 239.980798503, "what": "cd /work && gcc -O2 -o brute brute.c -lm && ./brute 3 && ./brute 4 && time ./brute 5", "t": 1796833776.8169055}
+{"ev": "end", "id": 2, "cpu_s": 0.405368878, "rc": 0, "killed": null, "wall_s": 0.452, "t": 1796833777.2698016}
+{"ev": "begin", "id": 3, "limit_s": 239.575429625, "what": "cd /work && gcc -O2 -o sa sa.c -lm && time ./sa 6 1 200000 1.0 0.01 \"\" 5 && time ./sa 7 2 400000 1.0 0.01 \"\" 5", "t": 1796833803.4134834}
+{"ev": "end", "id": 3, "cpu_s": 0.117086007, "rc": 139, "killed": null, "wall_s": 0.17, "t": 1796833803.5838065}
+{"ev": "begin", "id": 4, "limit_s": 239.458343618, "what": "cd /work && sed -i 's/if(outpath) save_best(outpath);/if(outpath \\&\\& outpath[0]) save_best(outpath);/' sa.c && gcc -O2 -o sa sa.c -lm && time ./sa 6 1 200000 1.0 0.01 \"\" 5 && time ./sa 7 2 400000 1.0", "t": 1796833807.124125}
+{"ev": "end", "id": 4, "cpu_s": 0.4067901, "rc": 0, "killed": null, "wall_s": 0.45, "t": 1796833807.5753944}
+{"ev": "begin", "id": 5, "limit_s": 239.051553518, "what": "cd /work && for n in 7 8 9 10; do echo \"== n=$n\"; ./sa $n 7 2000000 1.5 0.02 \"\" 8 | head -1; done", "t": 1796833811.6278222}
+{"ev": "end", "id": 5, "cpu_s": 8.52856985, "rc": 0, "killed": null, "wall_s": 8.634, "t": 1796833820.2623944}
+{"ev": "begin", "id": 6, "limit_s": 230.522983668, "what": "cd /work && for n in 7 9; do echo \"== n=$n\"; for s in 11 12 13; do ./sa $n $s 20000000 2.0 0.005 \"\" 1 | head -1; done; done", "t": 1796833843.7846277}
+{"ev": "end", "id": 6, "cpu_s": 13.444529418, "rc": 0, "killed": null, "wall_s": 13.568, "t": 1796833857.3532052}
+{"ev": "begin", "id": 7, "limit_s": 217.07845425, "what": "cd /work && gcc -O2 -o ils ils.c -lm && for n in 5 6 7 8 9 10; do echo -n \"n=$n: \"; ./ils $n 3 300000 \"\" 3 12; done", "t": 1796833919.5490441}
+{"ev": "end", "id": 7, "cpu_s": 1.845835314, "rc": 0, "killed": null, "wall_s": 1.874, "t": 1796833921.4234352}
+{"ev": "begin", "id": 8, "limit_s": 215.232618936, "what": "cd /work && for n in 9 10; do echo \"== n=$n\"; for s in 1 2 3; do ./ils $n $s 3000000 \"\" 2 20; done; done", "t": 1796833925.901448}
+{"ev": "end", "id": 8, "cpu_s": 22.974734889, "rc": 0, "killed": null, "wall_s": 23.17, "t": 1796833949.0717704}
+{"ev": "begin", "id": 9, "limit_s": 192.257884047, "what": "cd /work && ./ils 9 3 3000000 /work/m9.txt 2 20 && cat m9.txt && python3 verify.py m9.txt", "t": 1796833953.139851}
+{"ev": "end", "id": 9, "cpu_s": 3.353085035, "rc": 0, "killed": null, "wall_s": 3.392, "t": 1796833956.532404}
+{"ev": "begin", "id": 10, "limit_s": 188.904799012, "what": "cd /work && cat > detchk.py <<'EOF'\nimport sys\ndef det(M):\n    n=len(M); M=[r[:] for r in M]; sign=1; prev=1\n    for k in range(n-1):\n        if M[k][k]==0:\n            piv=-1\n            for i in ran", "t": 1796833961.97102}
+{"ev": "end", "id": 10, "cpu_s": 0.02837034, "rc": 0, "killed": null, "wall_s": 0.069, "t": 1796833962.0403893}
+{"ev": "begin", "id": 11, "limit_s": 188.876428672, "what": "cd /work && gcc -O2 -o ils ils.c -lm && for n in 5 6 7 8 9 10; do echo -n \"n=$n: \"; ./ils $n 3 2000000 /work/t.txt 2 20; done", "t": 1796833998.908957}
+{"ev": "end", "id": 11, "cpu_s": 13.081213498, "rc": 0, "killed": null, "wall_s": 13.167, "t": 1796834012.0761647}
+{"ev": "begin", "id": 12, "limit_s": 175.79521517400002, "what": "cd /work && gcc -O2 -o gram gram.c -lm && for n in 5 7 9 11 13; do for s in 1 2 3; do ./gram $n 30 $s; done; done", "t": 1796834042.805327}
+{"ev": "end", "id": 12, "cpu_s": 0.182757116, "rc": 0, "killed": null, "wall_s": 0.221, "t": 1796834043.0272439}
+{"ev": "begin", "id": 13, "limit_s": 175.61245805800002, "what": "cd /work && ./ils 9 5 3000000 /work/m9.txt 2 20 && cat m9.txt && python3 detchk.py m9.txt && ./ils 7 5 3000000 /work/m7.txt 2 20 && cat m7.txt && python3 detchk.py m7.txt", "t": 1796834091.166715}
+{"ev": "end", "id": 13, "cpu_s": 7.109009312, "rc": 0, "killed": null, "wall_s": 7.253, "t": 1796834098.420318}
+{"ev": "begin", "id": 14, "limit_s": 168.503448746, "what": "cd /work && gcc -O2 -o tabu tabu.c -lm && for n in 5 7 9 11; do echo -n \"n=$n: \"; ./tabu $n 1 3000000 /work/t$n.txt 5 15; done", "t": 1796834194.983725}
+{"ev": "end", "id": 14, "cpu_s": 5.585062485, "rc": 0, "killed": null, "wall_s": 5.654, "t": 1796834200.6387331}
+{"ev": "begin", "id": 15, "limit_s": 162.91838626100002, "what": "cd /work && for n in 13 15 17 19 21 23; do echo -n \"n=$n: \"; ./tabu $n 1 1000000 /work/t$n.txt 5 15; done", "t": 1796834208.3638315}
+{"ev": "end", "id": 15, "cpu_s": 14.90050895, "rc": 0, "killed": null, "wall_s": 15.137, "t": 1796834223.5016155}
+{"ev": "begin", "id": 16, "limit_s": 148.017877311, "what": "cd /work && time ./tabu 23 1 10000000 /work/b23.txt 5 15 && for s in 2 3; do time ./tabu 23 $s 10000000 \"\" 5 15; done", "t": 1796834248.5625508}
+{"ev": "end", "id": 16, "cpu_s": 121.175857511, "rc": 0, "killed": null, "wall_s": 121.598, "t": 1796834370.1620588}
+{"ev": "begin", "id": 17, "limit_s": 26.842019800000003, "what": "cd /work && head -2 b23.txt && timeout 24 ./tabu 23 3 7000000 /work/solution.txt 5 15 ; echo done", "t": 1796834381.1834447}
+{"ev": "end", "id": 17, "cpu_s": 23.890255257, "rc": 0, "killed": null, "wall_s": 24.055, "t": 1796834405.2392414}
+{"ev": "begin", "id": 18, "limit_s": 2.951764542999996, "what": "cd /work && cp b23.txt solution.txt && echo copied", "t": 1796834425.9120588}
+{"ev": "end", "id": 18, "cpu_s": 0.007185195, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1796834425.9742854}
+{"ev": "begin", "id": 19, "limit_s": 2.9445793479999907, "what": "cd /work && gcc -O2 -o pol pol.c -lm 2>&1 | head -5 && timeout 1.8 ./pol solution.txt pol.txt 300000 ; echo rc=$? ; ls -l pol.txt 2>/dev/null", "t": 1796834442.3721025}
+{"ev": "end", "id": 19, "cpu_s": 1.244146662, "rc": 2, "killed": null, "wall_s": 1.288, "t": 1796834443.6608424}
+{"ev": "begin", "id": 20, "limit_s": 1.7004326859999992, "what": "cd /work && timeout 1.5 ./pol solution.txt pol.txt 4000000 ; echo rc=$?; ls -l pol.txt 2>/dev/null || echo nopol", "t": 1796834451.68478}
+{"ev": "end", "id": 20, "cpu_s": 1.502710944, "rc": 0, "killed": null, "wall_s": 1.549, "t": 1796834453.234498}

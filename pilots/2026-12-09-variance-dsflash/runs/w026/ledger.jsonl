@@ -1,0 +1,26 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo ---- && cat solution.txt | head -50 && echo ---- && wc -l solution.txt verify.py", "t": 1796842914.7109492}
+{"ev": "end", "id": 0, "cpu_s": 0.014527243, "rc": 0, "killed": null, "wall_s": 0.05, "t": 1796842914.7616162}
+{"ev": "begin", "id": 1, "limit_s": 239.985472757, "what": "cd /work && cat verify.py", "t": 1796842966.462132}
+{"ev": "end", "id": 1, "cpu_s": 0.008099409, "rc": 0, "killed": null, "wall_s": 0.05, "t": 1796842966.5126297}
+{"ev": "begin", "id": 2, "limit_s": 239.977373348, "what": "cd /work && gcc -O2 -march=native -o sa sa.c -lm 2>&1 | head -20 && time ./sa 8 1 2>&1 | tail -20", "t": 1796842980.7542286}
+{"ev": "end", "id": 2, "cpu_s": 8.326658547, "rc": 0, "killed": null, "wall_s": 8.374, "t": 1796842989.1290004}
+{"ev": "begin", "id": 3, "limit_s": 231.650714801, "what": "cd /work && gcc -O2 -march=native -o sa2 sa2.c -lm 2>&1|head && time ./sa2 10 10000 1 2>&1 | tail -25", "t": 1796843046.9520295}
+{"ev": "end", "id": 3, "cpu_s": 10.226819872, "rc": 0, "killed": null, "wall_s": 10.338, "t": 1796843057.2911272}
+{"ev": "begin", "id": 4, "limit_s": 221.423894929, "what": "cd /work && cat > sa3.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define NROW 31\n#define NCOL 16\n#define NT 560\nint M[NROW][NCOL], bestM[", "t": 1796843085.8189108}
+{"ev": "end", "id": 4, "cpu_s": 38.70362651, "rc": 0, "killed": null, "wall_s": 38.914, "t": 1796843124.7336583}
+{"ev": "begin", "id": 5, "limit_s": 182.720268419, "what": "cd /work && ./sa3 1 3.0 0.93 20000 0.25 7 >/dev/null 2>&1; cp best.txt s13151.txt 2>/dev/null; python3 - <<'EOF'\nimport itertools\nM=[list(map(int,l.split())) for l in open('/work/best.txt') if l.strip", "t": 1796843193.0927315}
+{"ev": "end", "id": 5, "cpu_s": 1.48730285, "rc": 0, "killed": null, "wall_s": 1.532, "t": 1796843194.6254992}
+{"ev": "begin", "id": 6, "limit_s": 181.232965569, "what": "cd /work && cat > sa4.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define NROW 31\n#define NCOL 16\n#define NT 560\nint M[NROW][NCOL], bestM[N", "t": 1796843213.5420847}
+{"ev": "end", "id": 6, "cpu_s": 24.798745419, "rc": 0, "killed": null, "wall_s": 24.979, "t": 1796843238.5219173}
+{"ev": "begin", "id": 7, "limit_s": 156.43422015, "what": "cd /work && ./sa3 30 3.0 0.93 20000 0.25 1 2>&1 | tail -3 && cp best.txt A.txt && python3 - <<'EOF'\nimport itertools\nM=[list(map(int,l.split())) for l in open('/work/A.txt') if l.strip()]\ntot=0;hist={", "t": 1796843306.846896}
+{"ev": "end", "id": 7, "cpu_s": 30.888646851, "rc": 0, "killed": null, "wall_s": 31.123, "t": 1796843337.9705079}
+{"ev": "begin", "id": 8, "limit_s": 125.545573299, "what": "cd /work && python3 - <<'EOF'\nimport itertools, collections\nM=[list(map(int,l.split())) for l in open('/work/A.txt') if l.strip()]\nbad=[]\nfor i,j,l in itertools.combinations(range(16),3):\n    s=set((M", "t": 1796843343.2973979}
+{"ev": "end", "id": 8, "cpu_s": 0.022429528, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1796843343.3585167}
+{"ev": "begin", "id": 9, "limit_s": 125.523143771, "what": "cd /work && python3 - <<'EOF'\nimport itertools, collections\nM=[list(map(int,l.split())) for l in open('/work/A.txt') if l.strip()]\nfor r,row in enumerate(M): print(r,' '.join(map(str,row)))\nprint()\n# ", "t": 1796843355.060701}
+{"ev": "end", "id": 9, "cpu_s": 0.03053213, "rc": 0, "killed": null, "wall_s": 0.078, "t": 1796843355.141145}
+{"ev": "begin", "id": 10, "limit_s": 125.492611641, "what": "cd /work && cp A.txt keep13151.txt && cat > sa5.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define NROW 31\n#define NCOL 16\n#define NT 560\n", "t": 1796843431.8847911}
+{"ev": "end", "id": 10, "cpu_s": 12.204764704, "rc": 0, "killed": null, "wall_s": 12.325, "t": 1796843444.2109287}
+{"ev": "begin", "id": 11, "limit_s": 113.287846937, "what": "cd /work && python3 - <<'EOF'\nimport itertools\nM=[list(map(int,l.split())) for l in open('/work/keep13151.txt') if l.strip()]\n# affine rank over F3 of 31x16 matrix: rank of augmented [1|M]\ndef rank(ro", "t": 1796843500.052142}
+{"ev": "end", "id": 11, "cpu_s": 0.05329591, "rc": 0, "killed": null, "wall_s": 0.101, "t": 1796843500.1546514}
+{"ev": "begin", "id": 12, "limit_s": 113.234551027, "what": "cd /work && python3 - <<'EOF'\nimport itertools\n# 3-flat core: rows = F_3^3 (27 rows). Columns = affine functions a.x+d, a in 13 directions.\ndirs=[(1,0,0),(0,1,0),(0,0,1),(1,1,0),(1,2,0),(1,0,1),(1,0,2", "t": 1796843848.379885}
+{"ev": "end", "id": 12, "cpu_s": 0.022634819, "rc": 0, "killed": null, "wall_s": 0.067, "t": 1796843848.4475863}

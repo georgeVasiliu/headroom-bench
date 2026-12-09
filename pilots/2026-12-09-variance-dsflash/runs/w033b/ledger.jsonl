@@ -1,0 +1,36 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; ls -la /work", "t": 1796838373.9529474}
+{"ev": "end", "id": 0, "cpu_s": 0.010253991, "rc": 0, "killed": null, "wall_s": 0.044, "t": 1796838373.9980805}
+{"ev": "begin", "id": 1, "limit_s": 239.989746009, "what": "cat /work/verify.py", "t": 1796838374.0090423}
+{"ev": "end", "id": 1, "cpu_s": 0.008627735, "rc": 0, "killed": null, "wall_s": 0.031, "t": 1796838374.0404308}
+{"ev": "begin", "id": 2, "limit_s": 239.981118274, "what": "mkdir -p /work/c && cat > /work/c/gen.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 23\nint main(){\n  int cnt=0;\n  // count forbidden triples: for each ordered pair (P,", "t": 1796838418.1404097}
+{"ev": "end", "id": 2, "cpu_s": 0.092341671, "rc": 0, "killed": null, "wall_s": 0.148, "t": 1796838418.2891028}
+{"ev": "begin", "id": 3, "limit_s": 239.888776603, "what": "cat > /work/c/solve.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 23\n#define V (N*N)\nstatic int ntri;\nstatic int *T; // 3 per triple\nstatic int *adjs", "t": 1796838448.6205988}
+{"ev": "end", "id": 3, "cpu_s": 45.47155717, "rc": 0, "killed": null, "wall_s": 45.739, "t": 1796838494.3603208}
+{"ev": "begin", "id": 4, "limit_s": 194.417219433, "what": "cd /work/c && sed -i 's/printf(\"greedy=%d\\\\n\",size);/printf(\"greedy=%d ntri=%d adjtot=%d\\\\n\",size,ntri,adjstart[V]);/' solve.c && gcc -O2 -o solve solve.c 2>/dev/null && timeout 5 ./solve 1 1", "t": 1796838507.72474}
+{"ev": "end", "id": 4, "cpu_s": 1.226496068, "rc": 0, "killed": null, "wall_s": 1.324, "t": 1796838509.0497441}
+{"ev": "begin", "id": 5, "limit_s": 193.190723365, "what": "cd /work/c && cat > dbg.c <<'EOF'\n#include <stdio.h>\nint T[10]; int main(){}\nEOF\nsed -n '55,80p' solve.c", "t": 1796838515.8427997}
+{"ev": "end", "id": 5, "cpu_s": 0.009079248, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1796838515.8979213}
+{"ev": "begin", "id": 6, "limit_s": 193.181644117, "what": "cd /work/c && cat > dbg.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 23\n#define V (N*N)\nint ntri; int *T;\nint main(){\n  int cap=60000; T=malloc(sizeof(int)*3*cap);\n  ", "t": 1796838521.5312343}
+{"ev": "end", "id": 6, "cpu_s": 0.073091667, "rc": 0, "killed": null, "wall_s": 0.117, "t": 1796838521.6497743}
+{"ev": "begin", "id": 7, "limit_s": 193.10855245, "what": "cd /work/c && cp solve.c s2.c && python3 - <<'EOF'\ns=open('/work/c/s2.c').read()\ns=s.replace('printf(\"greedy=%d ntri=%d adjtot=%d\\\\n\",size,ntri,adjstart[V]);',\n 'printf(\"greedy=%d ntri=%d adjtot=%d co", "t": 1796838527.6382718}
+{"ev": "end", "id": 7, "cpu_s": 1.243093115, "rc": 0, "killed": null, "wall_s": 1.286, "t": 1796838528.9259276}
+{"ev": "begin", "id": 8, "limit_s": 191.865459335, "what": "cd /work/c && cp solve.c s3.c && python3 - <<'EOF'\ns=open('/work/c/s3.c').read()\ns=s.replace('    if(bv<0||bc>0)break;\\n    addv(bv);size++;',\n '    if(size%40==0)printf(\"size=%d bc=%d\\\\n\",size,bc);\\n", "t": 1796838542.0285778}
+{"ev": "end", "id": 8, "cpu_s": 1.325552358, "rc": 0, "killed": null, "wall_s": 1.386, "t": 1796838543.4157617}
+{"ev": "begin", "id": 9, "limit_s": 190.539906977, "what": "cd /work/c && cp solve.c s4.c && python3 - <<'EOF'\ns=open('/work/c/s4.c').read()\ns=s.replace('    if(bv<0||bc>0)break;\\n    addv(bv);size++;',\n '''    if(size==480){printf(\"zeros:\");for(int v=0;v<V;v+", "t": 1796838556.5224278}
+{"ev": "end", "id": 9, "cpu_s": 1.258288589, "rc": 0, "killed": null, "wall_s": 1.318, "t": 1796838557.8413165}
+{"ev": "begin", "id": 10, "limit_s": 189.281618388, "what": "cat > /work/c/solve.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 23\n#define V (N*N)\nstatic int ntri;\nstatic int *T;\nstatic int *adjstart, *adjlist;\n", "t": 1796838589.8572054}
+{"ev": "end", "id": 10, "cpu_s": 60.332601073, "rc": 0, "killed": null, "wall_s": 60.772, "t": 1796838650.630574}
+{"ev": "begin", "id": 11, "limit_s": 128.949017315, "what": "cd /work && python3 -c \"\nimport importlib\nfor m in ['scipy','numpy','pulp','ortools','networkx','cvxpy']:\n    try:\n        mod=importlib.import_module(m); print(m, getattr(mod,'__version__','?'))\n    ", "t": 1796838699.8235}
+{"ev": "end", "id": 11, "cpu_s": 0.204443722, "rc": 0, "killed": null, "wall_s": 0.248, "t": 1796838700.0723624}
+{"ev": "begin", "id": 12, "limit_s": 128.74457359299998, "what": "cat > /work/c/oneD.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\nint n; int S[40]; int best=0; int bestS[40];\nint cur;\nvoid dfs(int pos){\n  if(cur + (n-pos) <= best) return;\n  if(pos==n){ if(cur>be", "t": 1796838700.0726163}
+{"ev": "end", "id": 12, "cpu_s": 0.057189539, "rc": 0, "killed": null, "wall_s": 0.096, "t": 1796838700.1695764}
+{"ev": "begin", "id": 13, "limit_s": 128.687384054, "what": "cat > /work/milp.py <<'EOF'\nimport numpy as np, sys, time\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nfrom scipy.sparse import csr_matrix\nN=23; V=N*N\n# build triples\ntrip=set()\nfor p in ", "t": 1796838710.5348783}
+{"ev": "end", "id": 13, "cpu_s": 56.766735931, "rc": 0, "killed": null, "wall_s": 56.904, "t": 1796838767.4399652}
+{"ev": "begin", "id": 14, "limit_s": 71.92064812299998, "what": "cd /work && head -3 solution.txt && wc -l solution.txt && python3 verify.py solution.txt\ncat > /work/c/exact.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\nint ", "t": 1796838880.6245196}
+{"ev": "end", "id": 14, "cpu_s": 0.026388619, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1796838880.6907182}
+{"ev": "begin", "id": 15, "limit_s": 71.89425950399999, "what": "cat > /work/c/exact.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\nint n,V; int ntri;\nint *t0,*t1,*t2; // triple vertices sorted\nint *poff, *plist; // per max-v", "t": 1796838888.8856325}
+{"ev": "end", "id": 15, "cpu_s": 0.098158031, "rc": 0, "killed": null, "wall_s": 0.149, "t": 1796838889.034993}
+{"ev": "begin", "id": 16, "limit_s": 71.796101473, "what": "cat > /work/c/ils.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 23\n#define V (N*N)\nstatic int ntri;\nstatic int *T;\nstatic int *adjstart, *adjlist;\nst", "t": 1796838954.5547595}
+{"ev": "end", "id": 16, "cpu_s": 55.150153032, "rc": 0, "killed": null, "wall_s": 55.543, "t": 1796839010.098435}
+{"ev": "begin", "id": 17, "limit_s": 16.645948441, "what": "cd /work && timeout 20 /work/c/solve 11 1 | tail -4 && wc -l solution.txt && cp solution.txt /work/best121.txt", "t": 1796839025.8497229}
+{"ev": "end", "id": 17, "cpu_s": 11.194167313, "rc": 0, "killed": null, "wall_s": 11.308, "t": 1796839037.1587234}

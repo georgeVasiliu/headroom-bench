@@ -1,0 +1,34 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/verify.py; echo ===; cat /work/solution.txt", "t": 1796839446.5066187}
+{"ev": "end", "id": 0, "cpu_s": 0.010061526, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1796839446.562442}
+{"ev": "begin", "id": 1, "limit_s": 239.989938474, "what": "cd /work && ls && nproc && gcc --version | head -1 && python3 -c \"print('ok')\"", "t": 1796839499.3966107}
+{"ev": "end", "id": 1, "cpu_s": 0.027277826, "rc": 0, "killed": null, "wall_s": 0.069, "t": 1796839499.466653}
+{"ev": "begin", "id": 2, "limit_s": 239.962660648, "what": "cd /work && gcc -O2 -march=native -o sa sa.c -lm && time ./sa 20000000 2.0 0.05 1 t1.txt", "t": 1796839514.7695282}
+{"ev": "end", "id": 2, "cpu_s": 6.258115635, "rc": 0, "killed": null, "wall_s": 6.316, "t": 1796839521.0861297}
+{"ev": "begin", "id": 3, "limit_s": 233.704545013, "what": "cd /work && ./sa 20000000 1.0 0.05 7 t2.txt && ./sa 20000000 3.0 0.05 7 t3.txt && ./sa 20000000 2.0 0.02 11 t4.txt", "t": 1796839525.1250033}
+{"ev": "end", "id": 3, "cpu_s": 17.197557374, "rc": 0, "killed": null, "wall_s": 17.302, "t": 1796839542.4282484}
+{"ev": "begin", "id": 4, "limit_s": 216.506987639, "what": "cd /work && ./sa 20000000 6.0 0.05 7 t5.txt && ./sa 20000000 10.0 0.05 7 t6.txt && ./sa 20000000 4.5 0.03 3 t7.txt", "t": 1796839545.2986703}
+{"ev": "end", "id": 4, "cpu_s": 17.095603767, "rc": 0, "killed": null, "wall_s": 17.229, "t": 1796839562.528944}
+{"ev": "begin", "id": 5, "limit_s": 199.411383872, "what": "cd /work && python3 -c \"\nM=[[int(x) for x in l.split()] for l in open('t3.txt')]\nK=16;R=31\nfrom collections import Counter\ncnts=[]\nfor i in range(K):\n  for j in range(i+1,K):\n    for l in range(j+1,K)", "t": 1796839587.9589288}
+{"ev": "end", "id": 5, "cpu_s": 0.030534473, "rc": 0, "killed": null, "wall_s": 0.088, "t": 1796839588.0479085}
+{"ev": "begin", "id": 6, "limit_s": 199.380849399, "what": "cd /work && python3 -c \"\nM=[[int(x) for x in l.split()] for l in open('t3.txt')]\nK=16;R=31\nfrom collections import Counter\nsc={}\nfor i in range(K):\n  for j in range(i+1,K):\n    for l in range(j+1,K):\n", "t": 1796839597.2395196}
+{"ev": "end", "id": 6, "cpu_s": 0.030914872, "rc": 0, "killed": null, "wall_s": 0.083, "t": 1796839597.323004}
+{"ev": "begin", "id": 7, "limit_s": 199.34993452700002, "what": "cd /work && ./sa 60000000 4.0 0.02 21 a1.txt && ./sa 60000000 8.0 0.02 22 a2.txt", "t": 1796839626.854032}
+{"ev": "end", "id": 7, "cpu_s": 35.677072219, "rc": 0, "killed": null, "wall_s": 35.949, "t": 1796839662.804087}
+{"ev": "begin", "id": 8, "limit_s": 163.672862308, "what": "cd /work && python3 -c \"\nM=[tuple(int(x) for x in l.split()) for l in open('t3.txt')]\nfrom itertools import combinations\ns=set(M)\nprint('distinct rows',len(s))\n# check affine closure: for u,v in rows,", "t": 1796839771.9328425}
+{"ev": "end", "id": 8, "cpu_s": 0.024046907, "rc": 0, "killed": null, "wall_s": 0.063, "t": 1796839771.996363}
+{"ev": "begin", "id": 9, "limit_s": 163.64881540099998, "what": "cd /work && python3 -c \"\nimport itertools, random\n# PG(2,3) directions: 1-dim subspaces of F_3^3\ndirs=[]\nfor v in itertools.product(range(3),repeat=3):\n    if v==(0,0,0): continue\n    # canonical: fir", "t": 1796839789.662193}
+{"ev": "end", "id": 9, "cpu_s": 0.034533414, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1796839789.7344773}
+{"ev": "begin", "id": 10, "limit_s": 163.614281987, "what": "cd /work && python3 -c \"\nimport itertools\ndirs=[]\nfor v in itertools.product(range(3),repeat=3):\n    if v==(0,0,0): continue\n    for i in range(3):\n        if v[i]!=0:\n            if v[i]==1: dirs.app", "t": 1796839804.7886446}
+{"ev": "end", "id": 10, "cpu_s": 0.02169264, "rc": 0, "killed": null, "wall_s": 0.052, "t": 1796839804.8418415}
+{"ev": "begin", "id": 11, "limit_s": 163.592589347, "what": "cd /work && python3 -c \"\nimport itertools\ndirs=[]\nfor v in itertools.product(range(3),repeat=3):\n    if v==(0,0,0): continue\n    for i in range(3):\n        if v[i]!=0:\n            if v[i]==1: dirs.app", "t": 1796839813.4458783}
+{"ev": "end", "id": 11, "cpu_s": 0.020724941, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1796839813.5048604}
+{"ev": "begin", "id": 12, "limit_s": 163.571864406, "what": "cd /work && python3 -c \"\ndef rank(a,b,c):\n    Mx=[list(a),list(b),list(c)]\n    r=0\n    for col in range(3):\n        piv=None\n        for i in range(r,3):\n            if Mx[i][col]%3: piv=i;break\n     ", "t": 1796839818.3395011}
+{"ev": "end", "id": 12, "cpu_s": 0.018604499, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1796839818.4068542}
+{"ev": "begin", "id": 13, "limit_s": 163.55325990699998, "what": "cd /work && python3 -c \"\nimport itertools, random\ndirs=[]\nfor v in itertools.product(range(3),repeat=3):\n    if v==(0,0,0): continue\n    for i in range(3):\n        if v[i]!=0:\n            if v[i]==1: ", "t": 1796839839.6974292}
+{"ev": "end", "id": 13, "cpu_s": 0.042665281, "rc": 1, "killed": null, "wall_s": 0.08, "t": 1796839839.7787662}
+{"ev": "begin", "id": 14, "limit_s": 163.510594626, "what": "cd /work && python3 -c \"\nimport itertools, random\ndirs=[]\nfor v in itertools.product(range(3),repeat=3):\n    if v==(0,0,0): continue\n    for i in range(3):\n        if v[i]!=0:\n            if v[i]==1: ", "t": 1796839843.756918}
+{"ev": "end", "id": 14, "cpu_s": 0.708609441, "rc": 0, "killed": null, "wall_s": 0.781, "t": 1796839844.5391915}
+{"ev": "begin", "id": 15, "limit_s": 162.801985185, "what": "cd /work && cat > lay.py <<'EOF'\nimport itertools, random\n# a-vectors in F3^2, one representative per direction\nA=[(1,0),(0,1),(1,1),(1,2)]\ndef rel(t):\n    # find nonzero c with sum c_k A[t_k] = 0 mod", "t": 1796839970.8718967}
+{"ev": "end", "id": 15, "cpu_s": 119.382935392, "rc": 124, "killed": null, "wall_s": 120.043, "t": 1796840090.915508}
+{"ev": "begin", "id": 16, "limit_s": 43.419049793, "what": "cd /work && cp t3.txt solution.txt && gcc -O2 -o lay lay.c && time ./lay", "t": 1796840255.3680947}
+{"ev": "end", "id": 16, "cpu_s": 43.431557501, "rc": -9, "killed": "cpu", "wall_s": 43.784, "t": 1796840299.1535583}

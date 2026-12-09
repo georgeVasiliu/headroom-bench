@@ -1,0 +1,28 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt | head -50", "t": 1796835500.557735}
+{"ev": "end", "id": 0, "cpu_s": 0.011259915, "rc": 0, "killed": null, "wall_s": 0.051, "t": 1796835500.6102297}
+{"ev": "begin", "id": 1, "limit_s": 239.988740085, "what": "cd /work && gcc -O2 -o zdet zdet.c -lm && ./zdet 20 1 2>&1 | tail -20", "t": 1796835787.5876334}
+{"ev": "end", "id": 1, "cpu_s": 20.141041626, "rc": 0, "killed": null, "wall_s": 20.34, "t": 1796835807.9287503}
+{"ev": "begin", "id": 2, "limit_s": 219.84769845900001, "what": "cd /work && python3 -c \"\nimport itertools, numpy as np\nn=23; d=22\nbest=0; arg=None\nfor a in [-3,-1,1,3,5]:\n  for b in [-3,-1,1,3,5]:\n    for n1 in range(0,n+1):\n      n2=n-n1\n      if n1>0 and n2>0:\n ", "t": 1796835835.3047683}
+{"ev": "end", "id": 2, "cpu_s": 0.111225412, "rc": 1, "killed": null, "wall_s": 0.213, "t": 1796835835.5191932}
+{"ev": "begin", "id": 3, "limit_s": 219.736473047, "what": "cd /work && python3 -c \"\nimport math, numpy as np\nn=23; d=22\nres=[]\nfor a in [-3,-1,1,3,5]:\n  for b in [-3,-1,1,3,5]:\n    for n1 in range(0,n+1):\n      n2=n-n1\n      if n1>0 and n2>0:\n        M=np.arr", "t": 1796835838.5700538}
+{"ev": "end", "id": 3, "cpu_s": 0.100849105, "rc": 0, "killed": null, "wall_s": 0.143, "t": 1796835838.714132}
+{"ev": "begin", "id": 4, "limit_s": 219.635623942, "what": "cd /work && python3 -c \"\nimport math, numpy as np\nn=23; d=22\nres=[]\nvals=[-5,-3,-1,1,3,5]\nfor a in vals:\n  for b in vals:\n    for n1 in range(0,n+1):\n      n2=n-n1\n      if n1>0 and n2>0:\n        M=np", "t": 1796835847.855882}
+{"ev": "end", "id": 4, "cpu_s": 0.103088944, "rc": 0, "killed": null, "wall_s": 0.158, "t": 1796835848.0149686}
+{"ev": "begin", "id": 5, "limit_s": 219.53253499800002, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && python3 -c \"\nimport itertools\nM=[list(map(int,l.split())) for l in open('best.txt')]\nn=23\nimport numpy as np\nA=np.array(M,dtyp", "t": 1796835869.4718604}
+{"ev": "end", "id": 5, "cpu_s": 0.114976559, "rc": 0, "killed": null, "wall_s": 0.149, "t": 1796835869.6217723}
+{"ev": "begin", "id": 6, "limit_s": 219.417558439, "what": "cd /work && sed -i 's/for(int i=0;i<N;i++){ for(int j=0;j<N;j++){ if(j) fprintf(f,\" \"); fprintf(f,\"%d\",A\\[i\\]\\[j\\]); } fprintf(f,\"\\\\n\"); }/for(int i=0;i<N;i++){ for(int j=0;j<N;j++){ if(j) fprintf(f,\"", "t": 1796835877.0349276}
+{"ev": "end", "id": 6, "cpu_s": 0.009823565, "rc": 0, "killed": null, "wall_s": 0.05, "t": 1796835877.08599}
+{"ev": "begin", "id": 7, "limit_s": 219.407734874, "what": "cd /work && python3 - <<'EOF'\nimport re\nsrc=open('zdet.c').read()\nmain_start=src.index('int main(')\nnew_main = '''int main(int argc,char**argv){\n  double T = argc>1?atof(argv[1]):30.0;\n  s_state = (ar", "t": 1796835887.4685657}
+{"ev": "end", "id": 7, "cpu_s": 60.188468276, "rc": 0, "killed": null, "wall_s": 60.367, "t": 1796835947.8364246}
+{"ev": "begin", "id": 8, "limit_s": 159.219266598, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && python3 -c \"\nimport numpy as np\nfrom collections import Counter\nM=[list(map(int,l.split())) for l in open('best.txt')]\nA=np.ar", "t": 1796835997.9162128}
+{"ev": "end", "id": 8, "cpu_s": 0.118873622, "rc": 0, "killed": null, "wall_s": 0.16, "t": 1796835998.0778296}
+{"ev": "begin", "id": 9, "limit_s": 159.10039297600002, "what": "cd /work && sed -i 's/memcpy(A,bmat,sizeof(A)); invert(&det);/memcpy(A,Bmat,sizeof(A)); invert(\\&det);/; s/int bmat\\[N\\]\\[N\\]; memcpy(bmat,A,sizeof(A));//' zdet2.c && sed -i 's/double lp = 0;//' zdet2", "t": 1796836021.0738785}
+{"ev": "end", "id": 9, "cpu_s": 15.149525986, "rc": 0, "killed": null, "wall_s": 15.387, "t": 1796836036.4614494}
+{"ev": "begin", "id": 10, "limit_s": 143.95086699, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt", "t": 1796836039.9081373}
+{"ev": "end", "id": 10, "cpu_s": 0.036654103, "rc": 0, "killed": null, "wall_s": 0.086, "t": 1796836039.9956055}
+{"ev": "begin", "id": 11, "limit_s": 143.91421288700002, "what": "cd /work && sed -i 's|double Tm = argc>5?atof(argv\\[5\\]):0.004;|double Tm = argc>5?atof(argv[5]):0.004;\\n  double cool = argc>6?atof(argv[6]):0.999995;\\n  double prand = argc>7?atof(argv[7]):0.05;|' z", "t": 1796836047.6550117}
+{"ev": "end", "id": 11, "cpu_s": 24.17743743, "rc": 0, "killed": null, "wall_s": 24.48, "t": 1796836072.13612}
+{"ev": "begin", "id": 12, "limit_s": 119.73677545700001, "what": "cd /work && python3 - <<'EOF'\ns=open('/work/zdet2.c').read()\ns=s.replace(\"\"\"  randomize();\n  double det=0;\n  while(!invert(&det)) randomize();\"\"\",\"\"\"  if(argc>8){\n    FILE*f=fopen(argv[8],\"r\");\n    if", "t": 1796836090.0699856}
+{"ev": "end", "id": 12, "cpu_s": 105.196832819, "rc": 0, "killed": null, "wall_s": 106.014, "t": 1796836196.0848315}
+{"ev": "begin", "id": 13, "limit_s": 14.539942638000014, "what": "cd /work && ./zdet2 11 1 99 0.25 0.003 0.999998 0.15 > /tmp/o.txt 2>&1; cat /tmp/o.txt; python3 -c \"\nimport sys\ndef val(p):\n    return int(open(p).read().split()[0])*2**64+int(open(p).read().split()[1", "t": 1796836207.095424}
+{"ev": "end", "id": 13, "cpu_s": 11.044459651, "rc": 0, "killed": null, "wall_s": 11.243, "t": 1796836218.33925}

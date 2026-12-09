@@ -1,0 +1,66 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1796840454.0959237}
+{"ev": "end", "id": 0, "cpu_s": 0.009434741, "rc": 0, "killed": null, "wall_s": 0.04, "t": 1796840454.1372547}
+{"ev": "begin", "id": 1, "limit_s": 239.990565259, "what": "cd /work && ls -la && nproc && gcc --version | head -1 && python3 -c \"print('py ok')\"", "t": 1796840537.8013713}
+{"ev": "end", "id": 1, "cpu_s": 0.031887813, "rc": 0, "killed": null, "wall_s": 0.085, "t": 1796840537.8869324}
+{"ev": "begin", "id": 2, "limit_s": 239.958677446, "what": "cd /work && gcc -O2 -o search search.cpp && time ./search 20 1 2>&1 | tail -20 && python3 verify.py best.txt", "t": 1796840547.5924492}
+{"ev": "end", "id": 2, "cpu_s": 0.456395964, "rc": 1, "killed": null, "wall_s": 0.491, "t": 1796840548.0846937}
+{"ev": "begin", "id": 3, "limit_s": 239.502281482, "what": "cd /work && (g++ -O2 -o search search.cpp 2>&1 | tail -3 || gcc -O2 -o search search.cpp -lstdc++) && ls -la search", "t": 1796840549.3578627}
+{"ev": "end", "id": 3, "cpu_s": 0.489647409, "rc": 0, "killed": null, "wall_s": 0.528, "t": 1796840549.8867123}
+{"ev": "begin", "id": 4, "limit_s": 239.012634073, "what": "cd /work && time ./search 20 1 2>&1 | tail -20 && python3 verify.py best.txt", "t": 1796840551.3289194}
+{"ev": "end", "id": 4, "cpu_s": 19.941332351, "rc": 0, "killed": null, "wall_s": 20.075, "t": 1796840571.4043236}
+{"ev": "begin", "id": 5, "limit_s": 219.071301722, "what": "cd /work && cat > pg.py <<'EOF'\nimport itertools, sys\ndef build(q, use_orth=True):\n    pts=[(a,b,c) for a in range(q) for b in range(q) for c in range(q) if (a,b,c)!=(0,0,0)]\n    # normalize\n    def n", "t": 1796840601.9083617}
+{"ev": "end", "id": 5, "cpu_s": 0.026884014, "rc": 0, "killed": null, "wall_s": 0.07, "t": 1796840601.9789212}
+{"ev": "begin", "id": 6, "limit_s": 219.044417708, "what": "cd /work && sed -i 's/if(++CN\\[v\\]\\[x\\]==2) conf4++;/if(++CN[v][x]>=2) conf4++;/; s/if(++CN\\[u\\]\\[y\\]==2) conf4++;/if(++CN[u][y]>=2) conf4++;/; s/if(--CN\\[v\\]\\[x\\]==1) conf4--;/if(--CN[v][x]>=1) conf4", "t": 1796840770.6749647}
+{"ev": "end", "id": 6, "cpu_s": 0.554471304, "rc": 0, "killed": null, "wall_s": 0.596, "t": 1796840771.2721145}
+{"ev": "begin", "id": 7, "limit_s": 218.489946404, "what": "cd /work && time ./sa 15 1 5 2>&1 | tail -15 && python3 verify.py best.txt", "t": 1796840775.872995}
+{"ev": "end", "id": 7, "cpu_s": 14.886258412, "rc": 0, "killed": null, "wall_s": 15.111, "t": 1796840790.9853978}
+{"ev": "begin", "id": 8, "limit_s": 203.603687992, "what": "cd /work && sed -i 's|c5 += count5(u,v)/2;|c5 += count5(u,v);|; s|c5 -= count5(u,v)/2;|c5 -= count5(u,v);|; s|if(v<u) continue; tot+=count5(u,v)/2;|if(v<u) continue; tot+=count5(u,v);|' sa.cpp && grep", "t": 1796840810.051579}
+{"ev": "end", "id": 8, "cpu_s": 5.546778022, "rc": 0, "killed": null, "wall_s": 5.672, "t": 1796840815.7250202}
+{"ev": "begin", "id": 9, "limit_s": 198.05690997, "what": "cd /work && python3 - <<'PY'\ns=open('sa.cpp').read()\n# create test harness: include everything up to main\nhead = s.split('int main(')[0]\ntest = head + '''\nint main(){\n  rng.seed(7);\n  memset(A,0,sizeo", "t": 1796840834.1061893}
+{"ev": "end", "id": 9, "cpu_s": 0.455900604, "rc": 1, "killed": null, "wall_s": 0.501, "t": 1796840834.6080835}
+{"ev": "begin", "id": 10, "limit_s": 197.601009366, "what": "cd /work && python3 - <<'PY'\ns=open('sa.cpp').read()\ns=s.replace(\"  c5=tot;\",\"  c5=tot/5;\")\nopen('sa.cpp','w').write(s)\nt=open('test.cpp').read()\nt=t.replace(\"  c5=tot;\",\"  c5=tot/5;\")\nopen('test.cpp'", "t": 1796840842.9567888}
+{"ev": "end", "id": 10, "cpu_s": 0.504116881, "rc": 1, "killed": null, "wall_s": 0.546, "t": 1796840843.50361}
+{"ev": "begin", "id": 11, "limit_s": 197.096892485, "what": "cd /work && python3 - <<'PY'\ns=open('test.cpp').read()\ns=s.replace('''    if(mc5!=c5||mconf!=conf4||mm!=m){''','''    static int saved[77][77];\n    if(it==0) memset(saved,0,sizeof saved);\n    if(mc5!=", "t": 1796840859.4632003}
+{"ev": "end", "id": 11, "cpu_s": 0.33574814, "rc": 1, "killed": null, "wall_s": 0.373, "t": 1796840859.8370543}
+{"ev": "begin", "id": 12, "limit_s": 196.761144345, "what": "cd /work && python3 - <<'PY'\ns=open('sa.cpp').read()\nhead = s.split('int main(')[0]\ntest = head + '''\nstatic int saved[77][77];\nint main(){\n  rng.seed(7);\n  memset(A,0,sizeof(A)); rebuildCN();\n  memcp", "t": 1796840863.2049422}
+{"ev": "end", "id": 12, "cpu_s": 0.632485069, "rc": 1, "killed": null, "wall_s": 0.674, "t": 1796840863.879484}
+{"ev": "begin", "id": 13, "limit_s": 196.128659276, "what": "cd /work && python3 - <<'PY'\ns=open('sa.cpp').read()\nhead = s.split('int main(')[0]\ntest = head + '''\nstatic int saved[77][77];\nint main(){\n  rng.seed(7);\n  memset(A,0,sizeof(A)); rebuildCN();\n  for(i", "t": 1796840885.6154048}
+{"ev": "end", "id": 13, "cpu_s": 0.587411686, "rc": 1, "killed": null, "wall_s": 0.647, "t": 1796840886.262978}
+{"ev": "begin", "id": 14, "limit_s": 195.54124759, "what": "cd /work && python3 - <<'PY'\ns=open('sa.cpp').read()\nold='''  for(int u=0;u<N;u++) for(int w=0;w<2;w++){ uint64_t mu=A[u][w];\n    while(mu){ int b=__builtin_ctzll(mu); mu&=mu-1; int x=w*64+b; CN[u][x]", "t": 1796840891.886653}
+{"ev": "end", "id": 14, "cpu_s": 0.530603064, "rc": 1, "killed": null, "wall_s": 0.608, "t": 1796840892.4956095}
+{"ev": "begin", "id": 15, "limit_s": 195.01064452600002, "what": "cd /work && python3 - <<'PY'\ns=open('sa.cpp').read()\nhead = s.split('int main(')[0]\ntest = head + '''\nint main(){\n  rng.seed(7);\n  memset(A,0,sizeof(A)); rebuildCN();\n  for(int it=0;it<2000;it++){\n   ", "t": 1796840912.7906213}
+{"ev": "end", "id": 15, "cpu_s": 0.511011337, "rc": 1, "killed": null, "wall_s": 0.544, "t": 1796840913.3353596}
+{"ev": "begin", "id": 16, "limit_s": 194.499633189, "what": "cd /work && python3 - <<'PY'\nE=\"0-58 1-2 1-68 2-28 2-64 3-37 4-7 5-13 5-43 7-12 7-13 7-24 8-27 8-65 8-67 9-25 9-43 9-58 9-67 9-73 13-54 13-55 17-32 18-22 19-75 19-76 20-62 20-69 22-41 22-76 25-46 27-6", "t": 1796840927.4812937}
+{"ev": "end", "id": 16, "cpu_s": 0.022669683, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1796840927.5483093}
+{"ev": "begin", "id": 17, "limit_s": 194.476963506, "what": "cd /work && python3 - <<'PY'\nE=\"0-58 1-2 1-68 2-28 2-64 3-37 4-7 5-13 5-43 7-12 7-13 7-24 8-27 8-65 8-67 9-25 9-43 9-58 9-67 9-73 13-54 13-55 17-32 18-22 19-75 19-76 20-62 20-69 22-41 22-76 25-46 27-6", "t": 1796840947.3234007}
+{"ev": "end", "id": 17, "cpu_s": 0.022003343, "rc": 0, "killed": null, "wall_s": 0.078, "t": 1796840947.4020672}
+{"ev": "begin", "id": 18, "limit_s": 194.454960163, "what": "cd /work && sed -n '20,90p' sa.cpp", "t": 1796840953.7505553}
+{"ev": "end", "id": 18, "cpu_s": 0.011944613, "rc": 0, "killed": null, "wall_s": 0.052, "t": 1796840953.8043773}
+{"ev": "begin", "id": 19, "limit_s": 194.44301555, "what": "cd /work && python3 - <<'PY'\ns=open('sa.cpp').read()\nhead = s.split('int main(')[0]\ntest = head + '''\nint main(){\n  memset(A,0,sizeof(A));\n  const char* E=\"0-58 1-2 1-68 2-28 2-64 3-37 4-7 5-13 5-43 7", "t": 1796840958.8691804}
+{"ev": "end", "id": 19, "cpu_s": 0.663018118, "rc": 0, "killed": null, "wall_s": 0.723, "t": 1796840959.5927222}
+{"ev": "begin", "id": 20, "limit_s": 193.77999743200002, "what": "cd /work && python3 - <<'PY'\ns=open('sa.cpp').read()\nhead = s.split('int main(')[0]\ntest = head + '''\nint main(){\n  memset(A,0,sizeof(A));\n  const char* E=\"0-58 1-2 1-68 2-28 2-64 3-37 4-7 5-13 5-43 7", "t": 1796840969.5479348}
+{"ev": "end", "id": 20, "cpu_s": 0.484915262, "rc": 0, "killed": null, "wall_s": 0.557, "t": 1796840970.1057339}
+{"ev": "begin", "id": 21, "limit_s": 193.29508217, "what": "cd /work && python3 - <<'PY'\ns=open('sa.cpp').read()\nhead = s.split('int main(')[0]\nhead = head.replace('if(b!=u&&b!=v) tot++;','if(b!=u&&b!=v){ tot++; printf(\"  triple a=%d b=%d c=%d (u=%d v=%d)\\\\n\",", "t": 1796840978.4663787}
+{"ev": "end", "id": 21, "cpu_s": 0.445694308, "rc": 0, "killed": null, "wall_s": 0.482, "t": 1796840978.9489548}
+{"ev": "begin", "id": 22, "limit_s": 192.84938786200001, "what": "cd /work && python3 - <<'PY'\ns=open('sa.cpp').read()\ns=s.replace('while(t1){ int b=__builtin_ctzll(t1); t1&=t1-1; if(b!=u&&b!=v) tot++; }',\n            'while(t1){ int b=64+__builtin_ctzll(t1); t1&=t1", "t": 1796840986.377544}
+{"ev": "end", "id": 22, "cpu_s": 11.885434329, "rc": 0, "killed": null, "wall_s": 11.976, "t": 1796840998.3548048}
+{"ev": "begin", "id": 23, "limit_s": 180.96395353300002, "what": "cd /work && g++ -O2 -o sa sa.cpp && time ./sa 20 1 5 2>&1 | tail -8 && python3 verify.py best.txt", "t": 1796841000.8940628}
+{"ev": "end", "id": 23, "cpu_s": 20.488971333, "rc": 0, "killed": null, "wall_s": 20.628, "t": 1796841021.5226934}
+{"ev": "begin", "id": 24, "limit_s": 160.4749822, "what": "cd /work && cat > analyze.py <<'EOF'\nimport sys\ndef load(fn):\n    adj={}\n    E=[]\n    for ln in open(fn):\n        t=ln.split()\n        if len(t)!=2: continue\n        a,b=int(t[0]),int(t[1])\n        ad", "t": 1796841084.2378776}
+{"ev": "end", "id": 24, "cpu_s": 0.028449592, "rc": 0, "killed": null, "wall_s": 0.078, "t": 1796841084.316379}
+{"ev": "begin", "id": 25, "limit_s": 160.446532608, "what": "cd /work && g++ -O2 -o packing packing.cpp && for v in 35 38 41 44 47 50; do ./packing $v 0 3000 2; done", "t": 1796841210.4384956}
+{"ev": "end", "id": 25, "cpu_s": 0.605218081, "rc": 0, "killed": null, "wall_s": 0.647, "t": 1796841211.0861466}
+{"ev": "begin", "id": 26, "limit_s": 159.841314527, "what": "cd /work && for v in 35 38 41 44 47 50; do for T in 5 6 7 8 9 10 12; do ./packing $v $T 800 1.5; done; done 2>&1 | sort -t= -k5 -n | tail -20", "t": 1796841213.1355052}
+{"ev": "end", "id": 26, "cpu_s": 0.639355311, "rc": 0, "killed": null, "wall_s": 0.68, "t": 1796841213.8166285}
+{"ev": "begin", "id": 27, "limit_s": 159.201959216, "what": "cd /work && g++ -O2 -o search2 search2.cpp && ./packing 41 7 3000 3 >/dev/null && cp design.txt design216.txt && python3 verify.py design216.txt && ./search2 40 5 design216.txt 2>&1 | tail -5 && pytho", "t": 1796841237.0387378}
+{"ev": "end", "id": 27, "cpu_s": 40.423540735, "rc": 0, "killed": null, "wall_s": 40.699, "t": 1796841277.7384715}
+{"ev": "begin", "id": 28, "limit_s": 118.778418481, "what": "cd /work && g++ -O2 -o search3 search3.cpp 2>&1|head -3 && ./search3 25 7 design216.txt 2>&1|tail -3 && python3 verify.py best.txt", "t": 1796841320.440465}
+{"ev": "end", "id": 28, "cpu_s": 25.658457733, "rc": 0, "killed": null, "wall_s": 25.893, "t": 1796841346.3346448}
+{"ev": "begin", "id": 29, "limit_s": 93.11996074800001, "what": "cd /work && ./search2 30 11 design216.txt 2>&1|tail -2 && python3 verify.py best.txt && cp best.txt b1.txt", "t": 1796841354.4958925}
+{"ev": "end", "id": 29, "cpu_s": 29.831625967, "rc": 0, "killed": null, "wall_s": 30.08, "t": 1796841384.5769906}
+{"ev": "begin", "id": 30, "limit_s": 63.288334781, "what": "cd /work && cp b1.txt solution.txt && ./search2 28 12 b1.txt 2>&1|tail -2 && python3 verify.py best.txt && cp best.txt b2.txt", "t": 1796841387.6742828}
+{"ev": "end", "id": 30, "cpu_s": 27.885200583, "rc": 0, "killed": null, "wall_s": 28.083, "t": 1796841415.7587185}
+{"ev": "begin", "id": 31, "limit_s": 35.403134198000004, "what": "cd /work && ./search2 30 21 design216.txt 2>&1|tail -2 && python3 verify.py best.txt", "t": 1796841418.895811}
+{"ev": "end", "id": 31, "cpu_s": 29.839775245, "rc": 0, "killed": null, "wall_s": 30.078, "t": 1796841448.9744785}
+{"ev": "begin", "id": 32, "limit_s": 5.563358953000005, "what": "cd /work && cp best.txt solution.txt && wc -l solution.txt", "t": 1796841451.7522688}
+{"ev": "end", "id": 32, "cpu_s": 0.009973565, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1796841451.810702}

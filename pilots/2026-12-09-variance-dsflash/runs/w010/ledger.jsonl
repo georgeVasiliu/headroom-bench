@@ -1,0 +1,36 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1796839047.0774207}
+{"ev": "end", "id": 0, "cpu_s": 0.013240728, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1796839047.1335213}
+{"ev": "begin", "id": 1, "limit_s": 239.986759272, "what": "mkdir -p /work/x && cd /work/x && cat > er.py <<'EOF'\nimport itertools, sys\n# GF(8) = F2[x]/(x^3+x+1)\ndef mul(a,b):\n    r=0\n    for i in range(3):\n        if (b>>i)&1: r^=a<<i\n    # reduce\n    for i i", "t": 1796839159.7356913}
+{"ev": "end", "id": 1, "cpu_s": 0.052439375, "rc": 0, "killed": null, "wall_s": 0.105, "t": 1796839159.841389}
+{"ev": "begin", "id": 2, "limit_s": 239.934319897, "what": "cd /work/x && cat > g1.py <<'EOF'\nimport random\nN=77\ndef load(fn):\n    E=set()\n    for ln in open(fn):\n        t=ln.split()\n        if len(t)==2:\n            u,v=int(t[0]),int(t[1]); E.add((min(u,v),m", "t": 1796839171.1803954}
+{"ev": "end", "id": 2, "cpu_s": 1.128532037, "rc": 0, "killed": null, "wall_s": 1.181, "t": 1796839172.362638}
+{"ev": "begin", "id": 3, "limit_s": 238.80578786, "what": "cd /work/x && gcc -O2 -o ls ls.c && ./ls 15 /work/x/t1.txt 1 2>&1 | tail -20 && python3 /work/verify.py /work/x/t1.txt", "t": 1796839209.6021013}
+{"ev": "end", "id": 3, "cpu_s": 15.166214095, "rc": 0, "killed": null, "wall_s": 15.417, "t": 1796839225.02}
+{"ev": "begin", "id": 4, "limit_s": 223.639573765, "what": "cd /work/x && cat > dbg.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 77\ntypedef unsigned long long u64;\nstatic u64 adj[N][2];\nstatic signed char cnm[N][N];\nstatic int", "t": 1796839260.9259753}
+{"ev": "end", "id": 4, "cpu_s": 0.196903926, "rc": 0, "killed": null, "wall_s": 0.242, "t": 1796839261.169072}
+{"ev": "begin", "id": 5, "limit_s": 223.442669839, "what": "cd /work/x && cat > core.h <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 77\ntypedef unsigned long long u64;\nstatic u64 adj[N][2];\nstatic signed char cnm[N][N];\nstatic in", "t": 1796839300.7942026}
+{"ev": "end", "id": 5, "cpu_s": 7.560694989, "rc": 0, "killed": null, "wall_s": 7.636, "t": 1796839308.4307117}
+{"ev": "begin", "id": 6, "limit_s": 215.88197485, "what": "cd /work/x && cat > ls2.c <<'EOF'\n#include \"core.h\"\n#include <time.h>\nstatic int beu[3001], bev[3001], bne;\nstatic double tlimit;\nstatic int pairs[N*(N-1)/2][2], npairs, perm[N*(N-1)/2];\nstatic void i", "t": 1796839322.3430142}
+{"ev": "end", "id": 6, "cpu_s": 25.183195444, "rc": 0, "killed": null, "wall_s": 25.369, "t": 1796839347.7127104}
+{"ev": "begin", "id": 7, "limit_s": 190.698779406, "what": "cd /work/x && cat > ls3.c <<'EOF'\n#include \"core.h\"\n#include <time.h>\nstatic int beu[3001], bev[3001], bne;\nstatic double tlimit;\nstatic int pairs[N*(N-1)/2][2], npairs, perm[N*(N-1)/2];\nstatic void i", "t": 1796839437.4812245}
+{"ev": "end", "id": 7, "cpu_s": 20.197904318, "rc": 0, "killed": null, "wall_s": 20.343, "t": 1796839457.8257766}
+{"ev": "begin", "id": 8, "limit_s": 170.500875088, "what": "cd /work/x && cat > g2.py <<'EOF'\nimport itertools\nfrom collections import Counter\nN=77\nE=set()\nfor ln in open('er8.txt'):\n    u,v=map(int,ln.split()); E.add((min(u,v),max(u,v)))\nadj={i:set() for i in", "t": 1796839494.5694075}
+{"ev": "end", "id": 8, "cpu_s": 0.06418668, "rc": 0, "killed": null, "wall_s": 0.119, "t": 1796839494.6892068}
+{"ev": "begin", "id": 9, "limit_s": 170.436688408, "what": "cd /work/x && cat > an.py <<'EOF'\nimport sys\nfrom collections import Counter\nE=set()\nfor ln in open(sys.argv[1]):\n    t=ln.split()\n    if len(t)==2: u,v=int(t[0]),int(t[1]); E.add((min(u,v),max(u,v)))", "t": 1796839578.9328263}
+{"ev": "end", "id": 9, "cpu_s": 0.025117261, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1796839578.9979541}
+{"ev": "begin", "id": 10, "limit_s": 170.411571147, "what": "cd /work/x && cat > sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 77\ntypedef unsigned long long u64;\nstatic u64 adj[N][2];\nstati", "t": 1796839685.1720474}
+{"ev": "end", "id": 10, "cpu_s": 30.208404945, "rc": 0, "killed": null, "wall_s": 30.524, "t": 1796839715.697598}
+{"ev": "begin", "id": 11, "limit_s": 140.20316620199998, "what": "cd /work/x && cat > sa2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 77\ntypedef unsigned long long u64;\nstatic int nbr[N][80], deg", "t": 1796839744.482291}
+{"ev": "end", "id": 11, "cpu_s": 40.230941009, "rc": 0, "killed": null, "wall_s": 40.502, "t": 1796839784.985461}
+{"ev": "begin", "id": 12, "limit_s": 99.97222519299999, "what": "cd /work/x && cat > bsa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 77\ntypedef unsigned long long u64;\nstatic int M;             ", "t": 1796839839.5923164}
+{"ev": "end", "id": 12, "cpu_s": 18.134395735, "rc": 0, "killed": null, "wall_s": 18.307, "t": 1796839857.9006069}
+{"ev": "begin", "id": 13, "limit_s": 81.83782945799999, "what": "cd /work/x && python3 - <<'EOF'\ns=open('bsa.c').read()\nold_add=\"\"\"        { u64 t=mA; while(t){ int y=__builtin_ctzll(t); t&=t-1; if(cntB[b][y]==1) V++; cntB[b][y]++; cntB[y][b]=cntB[b][y]; } }\n      ", "t": 1796839871.8404179}
+{"ev": "end", "id": 13, "cpu_s": 15.240726413, "rc": 0, "killed": null, "wall_s": 15.367, "t": 1796839887.2083206}
+{"ev": "begin", "id": 14, "limit_s": 66.59710304499998, "what": "cd /work/x && cat > ilsb.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 77\ntypedef unsigned long long u64;\nstatic int M,NB;\nstatic u64 adjA[N],adjB[N]", "t": 1796839946.9038725}
+{"ev": "end", "id": 14, "cpu_s": 38.170799376, "rc": 0, "killed": null, "wall_s": 38.53, "t": 1796839985.4344506}
+{"ev": "begin", "id": 15, "limit_s": 28.426303668999992, "what": "cd /work/x && cp ib.txt /work/solution.txt && python3 /work/verify.py /work/solution.txt && sed -i 's/int mlist\\[16\\]={35,36,37,38,39,40,41,34,33,42,32,43,31,44,30,45};/int mlist[16]={38,39,37,40,36,4", "t": 1796840006.7153707}
+{"ev": "end", "id": 15, "cpu_s": 21.221394884, "rc": 0, "killed": null, "wall_s": 21.428, "t": 1796840028.1452482}
+{"ev": "begin", "id": 16, "limit_s": 7.204908784999986, "what": "cd /work/x && sed -i 's/int mlist\\[16\\]={38,39,37,40,36,41,35,42,34,43,33,44,32,45,31,46};/int mlist[16]={35,36,34,37,38,39,33,40,32,41,31,42,30,43,29,44};/' ilsb.c && sed -i 's/int k=1+rndi(3);/int k", "t": 1796840036.3103676}
+{"ev": "end", "id": 16, "cpu_s": 5.39044427, "rc": 0, "killed": null, "wall_s": 5.482, "t": 1796840041.7928274}
+{"ev": "begin", "id": 17, "limit_s": 1.8144645149999974, "what": "cd /work/x && cp ib.txt /work/solution.txt && python3 /work/verify.py /work/solution.txt", "t": 1796840045.0920873}
+{"ev": "end", "id": 17, "cpu_s": 0.03066379, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1796840045.1644597}

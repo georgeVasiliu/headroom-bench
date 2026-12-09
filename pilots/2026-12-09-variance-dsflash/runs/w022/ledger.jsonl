@@ -1,0 +1,36 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1796833820.4206884}
+{"ev": "end", "id": 0, "cpu_s": 0.011427169, "rc": 0, "killed": null, "wall_s": 0.063, "t": 1796833820.4846811}
+{"ev": "begin", "id": 1, "limit_s": 239.988572831, "what": "cd /work && gcc -O2 -o labs labs.c && ./labs 1 10 8 22 6000 /work/best1.txt 0 2>&1 | tail -5 && cat best1.txt", "t": 1796833879.5243433}
+{"ev": "end", "id": 1, "cpu_s": 10.095156812, "rc": 0, "killed": null, "wall_s": 10.174, "t": 1796833889.699807}
+{"ev": "begin", "id": 2, "limit_s": 229.893416019, "what": "cd /work && cat > val.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#define N 178\nstatic int a[N],C[N]; static long long E;\nstatic long long computeE(void){long long e=0;for(int k=1;k<N;k++){long l", "t": 1796833907.0954654}
+{"ev": "end", "id": 2, "cpu_s": 0.259915531, "rc": 0, "killed": null, "wall_s": 0.3, "t": 1796833907.396319}
+{"ev": "begin", "id": 3, "limit_s": 229.633500488, "what": "cd /work && (./labs 1 18 8 22 100000000 /work/b_long.txt 0 2>&1 | tail -8) & (./labs 2 18 2 6 100000000 /work/b_short.txt 0 2>&1 | tail -4) & wait", "t": 1796833925.767497}
+{"ev": "end", "id": 3, "cpu_s": 35.787527687, "rc": 0, "killed": null, "wall_s": 18.062, "t": 1796833943.830762}
+{"ev": "begin", "id": 4, "limit_s": 193.84597280100002, "what": "cd /work && cat > leg.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#define N 178\nint main(){\n  int p=179; int chi[179];\n  for(int i=0;i<p;i++)chi[i]=-1;\n  for(long long x=1;x<p;x++)chi[(x*x)%p]=1;", "t": 1796833974.0930748}
+{"ev": "end", "id": 4, "cpu_s": 0.062558685, "rc": 0, "killed": null, "wall_s": 0.101, "t": 1796833974.1953552}
+{"ev": "begin", "id": 5, "limit_s": 193.78341411600002, "what": "cd /work && cat > gen.c <<'EOF'\n#include <stdio.h>\n#define N 178\nint main(){int p=179;int chi[179];for(int i=0;i<p;i++)chi[i]=-1;for(long long x=1;x<p;x++)chi[(x*x)%p]=1;\n long long bestE=1LL<<60;int ", "t": 1796834021.7441669}
+{"ev": "end", "id": 5, "cpu_s": 0.058208752, "rc": 0, "killed": null, "wall_s": 0.105, "t": 1796834021.8500404}
+{"ev": "begin", "id": 6, "limit_s": 193.725205364, "what": "cd /work && sed -i '/placeholder/d' s2.c && grep -n \"placeholder\\|int r = pmin\" s2.c && gcc -O3 -march=native -o s2 s2.c && echo compiled", "t": 1796834042.8741875}
+{"ev": "end", "id": 6, "cpu_s": 0.182062764, "rc": 0, "killed": null, "wall_s": 0.224, "t": 1796834043.0988796}
+{"ev": "begin", "id": 7, "limit_s": 193.5431426, "what": "cd /work && for cfg in \"1 12 8 22 20000 A\" \"2 12 20 50 20000 B\" \"3 12 8 22 20000 C\"; do set -- $cfg; done; \n(./s2 1 12 8 22 20000 /work/oA.txt - 2 8 1 2>/dev/null) & \n(./s2 2 12 20 50 20000 /work/oB.t", "t": 1796834047.8248487}
+{"ev": "end", "id": 7, "cpu_s": 35.81158712, "rc": 0, "killed": null, "wall_s": 12.114, "t": 1796834059.9401407}
+{"ev": "begin", "id": 8, "limit_s": 157.73155548, "what": "cd /work && (./s2 11 12 40 80 50000 /work/t1.txt - 2 8 1 >/dev/null 2>&1) & (./s2 12 12 80 150 50000 /work/t2.txt - 2 8 1 >/dev/null 2>&1) & (./s2 13 12 150 300 50000 /work/t3.txt - 2 8 1 >/dev/null 2", "t": 1796834087.1013463}
+{"ev": "end", "id": 8, "cpu_s": 28.578733229, "rc": 0, "killed": null, "wall_s": 12.085, "t": 1796834099.187084}
+{"ev": "begin", "id": 9, "limit_s": 129.152822251, "what": "cd /work && cat > bf.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#ifndef NN\n#define NN 20\n#endif\n#define N NN\nint a[N];\nint main(){\n  long long bestE=1LL<<60; int besta[N];\n  unsigned long long t", "t": 1796834110.1375132}
+{"ev": "end", "id": 9, "cpu_s": 10.700859329, "rc": 0, "killed": null, "wall_s": 10.798, "t": 1796834120.93622}
+{"ev": "begin", "id": 10, "limit_s": 118.451962922, "what": "cd /work && cat oC.txt && cp oC.txt solution.txt && python3 verify.py solution.txt", "t": 1796834206.4430962}
+{"ev": "end", "id": 10, "cpu_s": 0.037656583, "rc": 0, "killed": null, "wall_s": 0.092, "t": 1796834206.5359135}
+{"ev": "begin", "id": 11, "limit_s": 118.414306339, "what": "cd /work && gcc -O3 -march=native -o s3 s3.c && ./s3 7 14 8 22 1500 /work/m1.txt /work/oC.txt 4000 2>&1 | tail -12", "t": 1796834229.8978314}
+{"ev": "end", "id": 11, "cpu_s": 14.142775543, "rc": 0, "killed": null, "wall_s": 14.285, "t": 1796834244.1840057}
+{"ev": "begin", "id": 12, "limit_s": 104.27153079600001, "what": "cd /work && for n in 60 100; do gcc -O3 -march=native -DNN=$n -o s2_$n s2.c; done\n(./s2_60 5 5 6 18 20000 /work/y60.txt - 2 6 1 >/dev/null 2>&1) & (./s2_100 5 5 6 18 20000 /work/y100.txt - 2 6 1 >/dev", "t": 1796834303.933244}
+{"ev": "end", "id": 12, "cpu_s": 10.322041285, "rc": 0, "killed": null, "wall_s": 5.4, "t": 1796834309.3343644}
+{"ev": "begin", "id": 13, "limit_s": 93.949489511, "what": "cd /work && gcc -O3 -march=native -o s4 s4.c -lm && (./s4 1 10 0 5000 0 0 /work/h1.txt - 2>/dev/null) & (./s4 2 10 0 50000 0 0 /work/h2.txt - 2>/dev/null) & (./s4 3 10 1 0 400 1 /work/h3.txt - 2>/dev/", "t": 1796834363.6896992}
+{"ev": "end", "id": 13, "cpu_s": 10.183428792, "rc": 0, "killed": null, "wall_s": 10.216, "t": 1796834373.915825}
+{"ev": "begin", "id": 14, "limit_s": 83.766060719, "what": "cd /work && gcc -O3 -march=native -o s5 s5.c && echo ok", "t": 1796834415.8318248}
+{"ev": "end", "id": 14, "cpu_s": 0.217856313, "rc": 0, "killed": null, "wall_s": 0.25, "t": 1796834416.0829592}
+{"ev": "begin", "id": 15, "limit_s": 83.548204406, "what": "cd /work && (./s5 21 15 6 16 40000 /work/p1.txt /work/oC.txt 2 8 1 0 >/dev/null 2>&1) & (./s5 22 15 8 22 40000 /work/p2.txt /work/oC.txt 2 8 3 0 >/dev/null 2>&1) & (./s5 23 15 8 22 40000 /work/p3.txt ", "t": 1796834418.420771}
+{"ev": "end", "id": 15, "cpu_s": 59.129278495, "rc": 0, "killed": null, "wall_s": 15.065, "t": 1796834433.4868426}
+{"ev": "begin", "id": 16, "limit_s": 24.418925911000002, "what": "cd /work && gcc -O3 -march=native -o s6 s6.c && ./s6 1 5 10 /dev/null /work/oC.txt 3 12 1", "t": 1796834501.4624388}
+{"ev": "end", "id": 16, "cpu_s": 0.474038308, "rc": 0, "killed": null, "wall_s": 0.496, "t": 1796834501.9596593}
+{"ev": "begin", "id": 17, "limit_s": 23.944887603000012, "what": "cd /work && (./s6 31 10 8 /work/v1.txt /work/oC.txt 3 10 0 >/dev/null 2>&1) & (./s6 32 10 20 /work/v2.txt /work/oC.txt 4 14 0 >/dev/null 2>&1) & wait; echo \"v1=$(cat v1.txt)\"; echo \"v2=$(cat v2.txt)\"", "t": 1796834507.3545537}
+{"ev": "end", "id": 17, "cpu_s": 19.98865986, "rc": 0, "killed": null, "wall_s": 10.064, "t": 1796834517.4195607}

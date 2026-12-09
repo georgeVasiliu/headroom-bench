@@ -1,0 +1,52 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; wc -l /work/verify.py", "t": 1796831952.6825082}
+{"ev": "end", "id": 0, "cpu_s": 0.010522451, "rc": 0, "killed": null, "wall_s": 0.043, "t": 1796831952.7266517}
+{"ev": "begin", "id": 1, "limit_s": 239.989477549, "what": "cat /work/verify.py", "t": 1796831954.0306184}
+{"ev": "end", "id": 1, "cpu_s": 0.007102597, "rc": 0, "killed": null, "wall_s": 0.047, "t": 1796831954.0790858}
+{"ev": "begin", "id": 2, "limit_s": 239.982374952, "what": "cd /work && cat > t1.py <<'EOF'\nimport itertools\nn=23\n# 1D forbidden triples: {x,x+e,x+3e}\n# find max subset of range(n) with no such triple\nbest=[0]\ndef dfs(i,mask,cur):\n    if i==n:\n        if cur>b", "t": 1796831992.2221665}
+{"ev": "end", "id": 2, "cpu_s": 0.038813847, "rc": 0, "killed": null, "wall_s": 0.1, "t": 1796831992.323009}
+{"ev": "begin", "id": 3, "limit_s": 239.943561105, "what": "cd /work && python3 -c \"\nimport sys\nprint(sys.version)\ntry:\n    import numpy; print('numpy',numpy.__version__)\nexcept Exception as e: print(e)\ntry:\n    import scipy; print('scipy',scipy.__version__)\ne", "t": 1796832020.4480102}
+{"ev": "end", "id": 3, "cpu_s": 0.119317734, "rc": 0, "killed": null, "wall_s": 0.181, "t": 1796832020.629798}
+{"ev": "begin", "id": 4, "limit_s": 239.824243371, "what": "cd /work && cat > gen.py <<'EOF'\nimport numpy as np, pickle\nn=23\ntrip=set()\nfor ex in range(-22,23):\n    for ey in range(-22,23):\n        if ex==0 and ey==0: continue\n        for tx in range(n):\n     ", "t": 1796832029.2594469}
+{"ev": "end", "id": 4, "cpu_s": 0.347417344, "rc": 0, "killed": null, "wall_s": 0.39, "t": 1796832029.650222}
+{"ev": "begin", "id": 5, "limit_s": 239.476826027, "what": "cd /work && cat > ls.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define N 23\n#define V (N*N)\n#define MAXT 40000\n\nstatic int tri[MAXT][3];\nstatic int ntri=0", "t": 1796832059.7420127}
+{"ev": "end", "id": 5, "cpu_s": 5.199455294, "rc": 0, "killed": null, "wall_s": 5.252, "t": 1796832064.9948633}
+{"ev": "begin", "id": 6, "limit_s": 234.277370733, "what": "cd /work && cat > small.py <<'EOF'\nimport numpy as np\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nfrom scipy.sparse import csr_matrix\ndef solve(n, tlim=30):\n    trip=[]\n    for ex in ran", "t": 1796832094.172159}
+{"ev": "end", "id": 6, "cpu_s": 46.179210337, "rc": 0, "killed": null, "wall_s": 45.54, "t": 1796832139.7129285}
+{"ev": "begin", "id": 7, "limit_s": 188.098160396, "what": "cd /work && cat > sls.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define NMAX 23\nstatic int N;\nstatic int V,ntri;\nstatic int (*tri)[3];\nstatic int *tstart,*", "t": 1796832171.7727866}
+{"ev": "end", "id": 7, "cpu_s": 12.161032317, "rc": 0, "killed": null, "wall_s": 12.24, "t": 1796832184.0134518}
+{"ev": "begin", "id": 8, "limit_s": 175.937128079, "what": "cd /work && for s in 1 2 3; do ./sls 23 3 $s | head -1; done", "t": 1796832195.385798}
+{"ev": "end", "id": 8, "cpu_s": 9.020321536, "rc": 0, "killed": null, "wall_s": 9.089, "t": 1796832204.4762468}
+{"ev": "begin", "id": 9, "limit_s": 166.916806543, "what": "cd /work && cat > lp.py <<'EOF'\nimport numpy as np, pickle\nfrom scipy.optimize import linprog\nfrom scipy.sparse import csr_matrix\ntrip=pickle.load(open('triples.pkl','rb'))\nm=len(trip); V=529\nrows=np.", "t": 1796832216.1406264}
+{"ev": "end", "id": 9, "cpu_s": 1.243933988, "rc": 0, "killed": null, "wall_s": 1.305, "t": 1796832217.4464364}
+{"ev": "begin", "id": 10, "limit_s": 165.672872555, "what": "cd /work && cat > sls2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\nstatic int N,V,ntri;\nstatic int (*tri)[3];\nstatic int *tstart,*tadj;\nstatic int *inS,*nsat", "t": 1796832240.53339}
+{"ev": "end", "id": 10, "cpu_s": 9.157870744, "rc": 0, "killed": null, "wall_s": 9.227, "t": 1796832249.7608516}
+{"ev": "begin", "id": 11, "limit_s": 156.515001811, "what": "cd /work && cat > m1.py <<'EOF'\nimport sys\ndef m1(n):\n    best=[0,0]\n    def dfs(i,mask,cur):\n        if i==n:\n            if cur>best[0]: best[0]=cur; best[1]=mask\n            return\n        if cur+(", "t": 1796832292.0763047}
+{"ev": "end", "id": 11, "cpu_s": 0.050062637, "rc": 0, "killed": null, "wall_s": 0.085, "t": 1796832292.1620047}
+{"ev": "begin", "id": 12, "limit_s": 156.464939174, "what": "cd /work && python3 -c \"\nA=[0,2,3,4]\npts=[(x,y) for x in A for y in A]\nopen('prod5.txt','w').write('\\n'.join('%d %d'%p for p in pts)+'\\n')\n\" && python3 verify.py prod5.txt", "t": 1796832319.0171416}
+{"ev": "end", "id": 12, "cpu_s": 0.036798794, "rc": 0, "killed": null, "wall_s": 0.095, "t": 1796832319.1130352}
+{"ev": "begin", "id": 13, "limit_s": 156.42814038, "what": "cd /work && cat > m1b.py <<'EOF'\ndef m1(n):\n    best=[0,0]\n    def ok(mask,i):\n        # adding i; check all pairs a<b<i with gaps ratio 1:2\n        idx=[x for x in range(i) if mask>>x&1]\n        for ", "t": 1796832338.4168825}
+{"ev": "end", "id": 13, "cpu_s": 0.086196019, "rc": 0, "killed": null, "wall_s": 0.113, "t": 1796832338.5303514}
+{"ev": "begin", "id": 14, "limit_s": 156.341944361, "what": "cd /work && cat > linelp.py <<'EOF'\nimport numpy as np\nfrom scipy.optimize import linprog\nfrom scipy.sparse import csr_matrix\nN=23\nM1={}\ndef m1(n):\n    best=[0,0]\n    def ok(mask,i):\n        idx=[x fo", "t": 1796832382.8950238}
+{"ev": "end", "id": 14, "cpu_s": 1.828020084, "rc": 0, "killed": null, "wall_s": 1.873, "t": 1796832384.7685528}
+{"ev": "begin", "id": 15, "limit_s": 154.513924277, "what": "cd /work && cat > sm2.py <<'EOF'\nimport numpy as np\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nfrom scipy.sparse import csr_matrix\ndef solve(n, tlim=60):\n    trip=[]\n    for ex in range", "t": 1796832426.025271}
+{"ev": "end", "id": 15, "cpu_s": 30.726092442, "rc": 0, "killed": null, "wall_s": 30.256, "t": 1796832456.2819097}
+{"ev": "begin", "id": 16, "limit_s": 123.78783183499999, "what": "cd /work && tail -n +2 s1.txt > cand107.txt && python3 verify.py cand107.txt && cp cand107.txt solution.txt && python3 verify.py solution.txt", "t": 1796832523.2283196}
+{"ev": "end", "id": 16, "cpu_s": 0.04495211, "rc": 0, "killed": null, "wall_s": 0.097, "t": 1796832523.325668}
+{"ev": "begin", "id": 17, "limit_s": 123.742879725, "what": "cd /work && cat > s3.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\nstatic int N,V,ntri;\nstatic int (*tri)[3];\nstatic int *tstart,*tadj;\nstatic int *inS,*nsat,*", "t": 1796832547.8018148}
+{"ev": "end", "id": 17, "cpu_s": 12.146597102, "rc": 0, "killed": null, "wall_s": 12.28, "t": 1796832560.0824423}
+{"ev": "begin", "id": 18, "limit_s": 111.59628262300001, "what": "cd /work && timeout 100 ./s3 23 55 1 > s3_23.txt 2> s3_23.log; head -1 s3_23.txt; tail -3 s3_23.log; grep -c best s3_23.log", "t": 1796832563.5225103}
+{"ev": "end", "id": 18, "cpu_s": 55.014498035, "rc": 0, "killed": null, "wall_s": 55.297, "t": 1796832618.8199224}
+{"ev": "begin", "id": 19, "limit_s": 56.581784588000005, "what": "cd /work && sed -i 's/int lim=3-b;/int lim=2-b;/' lns.c && gcc -O2 -o lns lns.c && timeout 20 ./lns 8 2 2>&1 | tail -4", "t": 1796832733.6814508}
+{"ev": "end", "id": 19, "cpu_s": 8.217367571, "rc": 0, "killed": null, "wall_s": 8.324, "t": 1796832742.0062785}
+{"ev": "begin", "id": 20, "limit_s": 48.364417016999994, "what": "cd /work && timeout 40 ./lns 25 1 cand107.txt > lns23.txt 2> lns23.log; head -1 lns23.txt; grep best lns23.log | tail -3; tail -2 lns23.log", "t": 1796832749.166278}
+{"ev": "end", "id": 20, "cpu_s": 25.018502781, "rc": 0, "killed": null, "wall_s": 25.156, "t": 1796832774.3233762}
+{"ev": "begin", "id": 21, "limit_s": 23.345914236, "what": "cd /work && tail -n +2 lns23.txt > c170.txt && python3 verify.py c170.txt && cp c170.txt solution.txt && python3 verify.py solution.txt", "t": 1796832779.7235448}
+{"ev": "end", "id": 21, "cpu_s": 0.046228973, "rc": 0, "killed": null, "wall_s": 0.141, "t": 1796832779.8653433}
+{"ev": "begin", "id": 22, "limit_s": 23.299685262999986, "what": "cd /work && python3 - <<'EOF'\ns=open('lns.c').read()\nold=\"int v=a*N+b; if(!inS[v]) addPoint(v);\"\nnew=\"int v=a*N+b; if(!inS[v]){int ok=1;for(int q=tstart[v];q<tstart[v+1];q++)if(cnt[tadj[q]]==2){ok=0;b", "t": 1796832792.0287561}
+{"ev": "end", "id": 22, "cpu_s": 18.272080945, "rc": 0, "killed": null, "wall_s": 18.364, "t": 1796832810.394924}
+{"ev": "begin", "id": 23, "limit_s": 5.027604317999987, "what": "cd /work && python3 - <<'EOF'\ns=open('lns.c').read()\nold=\"    if(argc>3){\\n        FILE*f=fopen\"\nnew=\"    if(argc>3){\\n        size=0; memset(inS,0,V*sizeof(int)); memset(cnt,0,ntri*sizeof(int));\\n   ", "t": 1796832822.2705657}
+{"ev": "end", "id": 23, "cpu_s": 3.727111208, "rc": 0, "killed": null, "wall_s": 3.787, "t": 1796832826.0591774}
+{"ev": "begin", "id": 24, "limit_s": 1.3004931099999908, "what": "cd /work && cp cand107.txt solution.txt && python3 verify.py solution.txt", "t": 1796832830.8864267}
+{"ev": "end", "id": 24, "cpu_s": 0.037281311, "rc": 0, "killed": null, "wall_s": 0.123, "t": 1796832831.0099063}
+{"ev": "begin", "id": 25, "limit_s": 1.263211799000004, "what": "cd /work && tail -n +2 s3_23.txt > c119.txt && python3 verify.py c119.txt && cp c119.txt solution.txt && python3 verify.py solution.txt", "t": 1796832835.9564135}
+{"ev": "end", "id": 25, "cpu_s": 0.067808275, "rc": 0, "killed": null, "wall_s": 0.111, "t": 1796832836.0684884}

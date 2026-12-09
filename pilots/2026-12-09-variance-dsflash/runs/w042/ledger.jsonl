@@ -1,0 +1,26 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && ls -la && cat problem.md", "t": 1796835077.9096491}
+{"ev": "end", "id": 0, "cpu_s": 0.009078582, "rc": 0, "killed": null, "wall_s": 0.047, "t": 1796835077.9573045}
+{"ev": "begin", "id": 1, "limit_s": 239.990921418, "what": "cd /work && cat verify.py && echo ---- && cat solution.txt", "t": 1796835077.9576557}
+{"ev": "end", "id": 1, "cpu_s": 0.007808908, "rc": 0, "killed": null, "wall_s": 0.042, "t": 1796835077.9997954}
+{"ev": "begin", "id": 2, "limit_s": 239.98311251, "what": "cd /work && nproc && gcc --version | head -1 && python3 -c \"print(1)\"", "t": 1796835106.0396943}
+{"ev": "end", "id": 2, "cpu_s": 0.021308642, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1796835106.1003659}
+{"ev": "begin", "id": 3, "limit_s": 239.961803868, "what": "cd /work && gcc -O2 -o labs labs.c -lm && time ./labs 10 12345 1500 0.995 best.txt", "t": 1796835116.8947136}
+{"ev": "end", "id": 3, "cpu_s": 10.118838516, "rc": 0, "killed": null, "wall_s": 10.219, "t": 1796835127.1144493}
+{"ev": "begin", "id": 4, "limit_s": 229.842965352, "what": "cd /work && gcc -O3 -march=native -o labs2 labs2.c && time ./labs2 10 12345 12 2000 b2.txt && cat b2.txt", "t": 1796835163.2504177}
+{"ev": "end", "id": 4, "cpu_s": 66.718048983, "rc": 0, "killed": null, "wall_s": 67.035, "t": 1796835230.2860198}
+{"ev": "begin", "id": 5, "limit_s": 163.124916369, "what": "cd /work && python3 verify.py b2.txt && python3 -c \"\ns=open('b2.txt').read().strip()\nprint(len(s))\na=[1 if c=='+' else -1 for c in s]\nE=sum(sum(a[i]*a[i+k] for i in range(len(a)-k))**2 for k in range(", "t": 1796835271.5409687}
+{"ev": "end", "id": 5, "cpu_s": 0.038577165, "rc": 0, "killed": null, "wall_s": 0.085, "t": 1796835271.6267123}
+{"ev": "begin", "id": 6, "limit_s": 163.086339204, "what": "cd /work && gcc -O3 -march=native -o labs4 labs4.c && for cfg in \"10 10000 8 0 A\" \"10 40000 15 0 B\" \"18 10000 8 30 C\"; do set -- $cfg; ./labs4 7 987654321 $1 $2 $3 $4 t$5.txt; done", "t": 1796835307.9005399}
+{"ev": "end", "id": 6, "cpu_s": 21.160908726, "rc": 0, "killed": null, "wall_s": 21.299, "t": 1796835329.2007535}
+{"ev": "begin", "id": 7, "limit_s": 141.925430478, "what": "cd /work && gcc -O3 -march=native -o labs5 labs5.c -lm && ./labs5 10 111 mode1.txt 1 && ./labs5 10 111 mode2.txt 2", "t": 1796835364.4450393}
+{"ev": "end", "id": 7, "cpu_s": 20.244353824, "rc": 0, "killed": null, "wall_s": 20.457, "t": 1796835384.9032488}
+{"ev": "begin", "id": 8, "limit_s": 121.681076654, "what": "cd /work && gcc -O3 -march=native -o labs6 labs6.c && ./labs6 12 555 16 m6.txt", "t": 1796835418.0932832}
+{"ev": "end", "id": 8, "cpu_s": 12.193949486, "rc": 0, "killed": null, "wall_s": 12.261, "t": 1796835430.3564243}
+{"ev": "begin", "id": 9, "limit_s": 109.487127168, "what": "cd /work && sed -i 's/else if(mode==1) run_walk(tlim,20,2000);/else if(mode==1) run_walk(tlim, argc>5?atoi(argv[5]):20, argc>6?atoll(argv[6]):200000);/' labs5.c && gcc -O3 -march=native -o labs5 labs5", "t": 1796835439.1171238}
+{"ev": "end", "id": 9, "cpu_s": 16.370773701, "rc": 0, "killed": null, "wall_s": 16.539, "t": 1796835455.6571183}
+{"ev": "begin", "id": 10, "limit_s": 93.11635346700001, "what": "cd /work && cp b2.txt solution.txt && python3 verify.py solution.txt", "t": 1796835478.1338851}
+{"ev": "end", "id": 10, "cpu_s": 0.024200262, "rc": 0, "killed": null, "wall_s": 0.063, "t": 1796835478.1976113}
+{"ev": "begin", "id": 11, "limit_s": 93.09215320500002, "what": "cd /work && sed -i 's/memcpy(cur,a,sizeof(cur)?a:a); memcpy(cur,a,sizeof(a));/memcpy(cur,a,sizeof(a));/' labs7.c && gcc -O3 -march=native -o labs7 labs7.c && ./labs7 80 424242 20 m7.txt solution.txt 3", "t": 1796835495.6361678}
+{"ev": "end", "id": 11, "cpu_s": 80.044425941, "rc": 0, "killed": null, "wall_s": 80.3, "t": 1796835575.9374576}
+{"ev": "begin", "id": 12, "limit_s": 13.047727264000002, "what": "cd /work && gcc -O3 -march=native -o labs8 labs8.c && ./labs8 9 2024 solution.txt best8.txt 12 && python3 verify.py best8.txt", "t": 1796835593.7591448}
+{"ev": "end", "id": 12, "cpu_s": 9.215557884, "rc": 0, "killed": null, "wall_s": 9.282, "t": 1796835603.0422025}

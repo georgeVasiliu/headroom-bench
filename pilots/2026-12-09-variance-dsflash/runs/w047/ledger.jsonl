@@ -1,0 +1,6 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt | head -50", "t": 1796836160.8440049}
+{"ev": "end", "id": 0, "cpu_s": 0.013066706, "rc": 0, "killed": null, "wall_s": 0.047, "t": 1796836160.8923256}
+{"ev": "begin", "id": 1, "limit_s": 239.986933294, "what": "cd /work && cat > lib.py << 'EOF'\nimport itertools, random\n\nN=20\n\ndef score(L):\n    n=len(L); cnt=0\n    for r1 in range(n):\n        a=L[r1]\n        for r2 in range(r1+1,n):\n            b=L[r2]\n       ", "t": 1796837082.623766}
+{"ev": "end", "id": 1, "cpu_s": 0.022609889, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1796837082.679633}
+{"ev": "begin", "id": 2, "limit_s": 239.964323405, "what": "cd /work && python3 -c \"\nexec(open('lib.py').read().split('L=dihedral')[0])\nL=dihedral(20); write(L)\n\" && python3 verify.py solution.txt", "t": 1796837085.8895805}
+{"ev": "end", "id": 2, "cpu_s": 0.036283497, "rc": 0, "killed": null, "wall_s": 0.086, "t": 1796837085.9766045}

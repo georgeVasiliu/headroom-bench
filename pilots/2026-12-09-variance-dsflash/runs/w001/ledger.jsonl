@@ -1,0 +1,44 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo ---- && cat verify.py && echo ---- && cat solution.txt", "t": 1796832163.7303393}
+{"ev": "end", "id": 0, "cpu_s": 0.011599366, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1796832163.7878695}
+{"ev": "begin", "id": 1, "limit_s": 239.988400634, "what": "cd /work && python3 -c \"\ndef obj(A):\n    n=len(A)\n    s=set(); p=set()\n    for i in range(n):\n        for j in range(i,n):\n            s.add(A[i]+A[j]); p.add(A[i]*A[j])\n    return len(s),len(p),len(s", "t": 1796832231.8428757}
+{"ev": "end", "id": 1, "cpu_s": 0.020860023, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1796832231.901164}
+{"ev": "begin", "id": 2, "limit_s": 239.967540611, "what": "cd /work && gcc -O2 -march=native -o sa sa.c -lm && timeout 20 ./sa 8 1 0 b1.txt && cat b1.txt | tr '\\n' ' '", "t": 1796832273.2189026}
+{"ev": "end", "id": 2, "cpu_s": 8.356089713, "rc": 0, "killed": null, "wall_s": 8.559, "t": 1796832281.7785316}
+{"ev": "begin", "id": 3, "limit_s": 231.611450898, "what": "cd /work && python3 -c \"\nA=[int(x) for x in open('b1.txt')]\nprint(len(A),len(set(A)),max(A))\ns=set();p=set()\nfor i in range(100):\n  for j in range(i,100):\n    s.add(A[i]+A[j]); p.add(A[i]*A[j])\nprint(", "t": 1796832288.3609424}
+{"ev": "end", "id": 3, "cpu_s": 0.026705553, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1796832288.422656}
+{"ev": "begin", "id": 4, "limit_s": 231.584745345, "what": "cd /work && cat > t.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\n#include <string.h>\nstatic uint64_t rngstate=99;\nstatic inline uint64_t rnd64(void){ uint64_t z=(rngstate+=0x9", "t": 1796832312.785744}
+{"ev": "end", "id": 4, "cpu_s": 0.128115644, "rc": 0, "killed": null, "wall_s": 0.163, "t": 1796832312.949167}
+{"ev": "begin", "id": 5, "limit_s": 231.456629701, "what": "cd /work && python3 - << 'EOF'\nimport re\nsrc=open('t.c').read()\nsrc=src.replace('''    if((it%997)==0){ int64_t s0=nsum,p0=nprod; full_recompute(); if(s0!=nsum||p0!=nprod){ printf(\"DRIFT at %ld: %lld/", "t": 1796832325.4939778}
+{"ev": "end", "id": 5, "cpu_s": 0.293433088, "rc": 0, "killed": null, "wall_s": 0.337, "t": 1796832325.8315938}
+{"ev": "begin", "id": 6, "limit_s": 231.163196613, "what": "cd /work && python3 - << 'EOF'\nsrc=open('t2.c').read()\nsrc=src.replace('printf(\"DRIFT at %ld acc=%d i=%d old=%lld v=%lld: %lld/%lld vs %lld/%lld\\\\n\",it,acc,i,(long long)old,(long long)v,(long long)s0,", "t": 1796832348.8349032}
+{"ev": "end", "id": 6, "cpu_s": 0.206544205, "rc": 0, "killed": null, "wall_s": 0.255, "t": 1796832349.0903308}
+{"ev": "begin", "id": 7, "limit_s": 230.956652408, "what": "cd /work && python3 - << 'EOF'\nsrc=open('sa.c').read()\nsrc=src.replace(\"static inline int map_add(Map*m, uint64_t key, int delta){\\n  uint64_t h=hsh(key)&m->mask;\",\n                \"static inline int ", "t": 1796832362.817657}
+{"ev": "end", "id": 7, "cpu_s": 12.39134022, "rc": 0, "killed": null, "wall_s": 12.48, "t": 1796832375.298066}
+{"ev": "begin", "id": 8, "limit_s": 218.565312188, "what": "cd /work && python3 - << 'EOF'\nsrc=open('sa2.c').read()\n# replace move generation with richer set + add rounds\nold_move = src[src.index(\"    iters++;\"):src.index(\"    if(v<1||v>LIMIT) continue;\")]\nnew", "t": 1796832399.9675367}
+{"ev": "end", "id": 8, "cpu_s": 15.365191932, "rc": 0, "killed": null, "wall_s": 15.486, "t": 1796832415.454804}
+{"ev": "begin", "id": 9, "limit_s": 203.200120256, "what": "cd /work && gcc -O2 -march=native -o sa4 sa4.c -lm && for s in 1 2 3 4; do (timeout 40 ./sa4 25 $s 0 b4_$s.txt 5 > /dev/null 2>log4_$s.txt &) ; done; sleep 42; for s in 1 2 3 4; do echo \"seed $s: $(ca", "t": 1796832463.6996193}
+{"ev": "end", "id": 9, "cpu_s": 94.726760646, "rc": 0, "killed": null, "wall_s": 42.447, "t": 1796832506.1474922}
+{"ev": "begin", "id": 10, "limit_s": 108.47335960999999, "what": "cd /work && python3 - << 'EOF'\nsrc=open('lns.c').read()\n# replace pool_has-based add with no-dedupe\nsrc=src.replace('static int pool_has(int64_t v){ for(int i=0;i<npool;i++) if(pool[i]==v) return 1; r", "t": 1796832563.405524}
+{"ev": "end", "id": 10, "cpu_s": 12.607595034, "rc": 0, "killed": null, "wall_s": 12.795, "t": 1796832576.2015274}
+{"ev": "begin", "id": 11, "limit_s": 95.865764576, "what": "cd /work && sed 's/if((iters & 63)==0) full_recompute();/if(1){ int64_t s0=nsum,p0=nprod; full_recompute(); if(s0!=nsum||p0!=nprod){ fprintf(stderr,\"DRIFT it=%ld k=%d %lld\\/%lld vs %lld\\/%lld\\\\n\",iter", "t": 1796832599.5682244}
+{"ev": "end", "id": 11, "cpu_s": 1.442689162, "rc": 2, "killed": null, "wall_s": 1.527, "t": 1796832601.0957737}
+{"ev": "begin", "id": 12, "limit_s": 94.42307541400001, "what": "cd /work && python3 - << 'EOF'\nsrc=open('lns2.c').read()\nsrc=src.replace('''  for(int j=0;j<N;j++){ if(j==i) continue; int64_t y=A[j];\n    nsum += map_add(&S,(uint64_t)(x+y),-1);''','''  for(int j=0;j", "t": 1796832624.7031288}
+{"ev": "end", "id": 12, "cpu_s": 5.39942447, "rc": 2, "killed": null, "wall_s": 5.468, "t": 1796832630.1717267}
+{"ev": "begin", "id": 13, "limit_s": 89.023650944, "what": "cd /work && grep -n \"y==0\" lns3.c; echo ---; sed -n '/static inline void rem_val/,/^}/p' lns3.c; echo ---; sed -n '/int k=(int)(2+rndi/,/^    int64_t now/p' lns3.c", "t": 1796832653.8843598}
+{"ev": "end", "id": 13, "cpu_s": 0.011998177, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1796832653.9399824}
+{"ev": "begin", "id": 14, "limit_s": 89.01165276699999, "what": "cd /work && python3 - << 'EOF'\nsrc=open('lns3.c').read()\nsrc=src.replace('static int64_t A[N];','static int64_t A[N];\\nstatic const char* stage=\"?\";\\nstatic void chk(long it){ int64_t s0=nsum,p0=nprod", "t": 1796832672.027224}
+{"ev": "end", "id": 14, "cpu_s": 0.239724516, "rc": 0, "killed": null, "wall_s": 0.293, "t": 1796832672.3208067}
+{"ev": "begin", "id": 15, "limit_s": 88.77192825099999, "what": "cd /work && cat > tf.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\n#include <string.h>\ntypedef struct { uint64_t *keys; uint32_t *cnt; uint64_t mask; uint64_t live, used; } Map", "t": 1796832690.5797172}
+{"ev": "end", "id": 15, "cpu_s": 0.089597929, "rc": 0, "killed": null, "wall_s": 0.13, "t": 1796832690.7100914}
+{"ev": "begin", "id": 16, "limit_s": 88.68233032199998, "what": "cd /work && sed 's/if((iters & 127)==0) full_recompute();/full_recompute();/' lns3.c > lns4.c && gcc -O2 -march=native -o lns4 lns4.c -lm && cp b4_2.txt cur.txt && time timeout 25 ./lns4 20 11 cur.txt", "t": 1796832714.8587735}
+{"ev": "end", "id": 16, "cpu_s": 20.284662706, "rc": 0, "killed": null, "wall_s": 20.396, "t": 1796832735.2555244}
+{"ev": "begin", "id": 17, "limit_s": 68.39766761599998, "what": "cd /work && python3 - << 'EOF'\nsrc=open('sa4.c').read()\nsrc=src.replace('''  else { for(int i=0;i<N;i++) A[i]=(int64_t)(rnd64()%200)+1;''','''  else if(init==3){ FILE*fi=fopen(argv[6],\"r\"); for(int i=", "t": 1796832767.916837}
+{"ev": "end", "id": 17, "cpu_s": 45.671468535, "rc": 0, "killed": null, "wall_s": 14.587, "t": 1796832782.5060003}
+{"ev": "begin", "id": 18, "limit_s": 22.726199080999976, "what": "cd /work && cat b4_2.txt | tr '\\n' ' ' && echo && python3 -c \"\nimport itertools\ndef obj(A):\n    s=set();p=set()\n    for i in range(len(A)):\n        for j in range(i,len(A)):\n            s.add(A[i]+A[j", "t": 1796832824.2488766}
+{"ev": "end", "id": 18, "cpu_s": 0.172686906, "rc": 0, "killed": null, "wall_s": 0.211, "t": 1796832824.4609497}
+{"ev": "begin", "id": 19, "limit_s": 22.55351217499998, "what": "cd /work && python3 -c \"\nps=[2,3,5,7,11,13,17,19]\ndef obj(A):\n    s=set();p=set()\n    for i in range(len(A)):\n        for j in range(i,len(A)):\n            s.add(A[i]+A[j]); p.add(A[i]*A[j])\n    retur", "t": 1796832832.4164162}
+{"ev": "end", "id": 19, "cpu_s": 0.590627077, "rc": 0, "killed": null, "wall_s": 0.635, "t": 1796832833.0523944}
+{"ev": "begin", "id": 20, "limit_s": 21.962885097999987, "what": "cd /work && cat struct.txt | tr '\\n' ' ' && echo && timeout 11 ./lns4 10 31 struct.txt s6.txt 400 && cat s6.txt | tr '\\n' ' '", "t": 1796832843.023187}
+{"ev": "end", "id": 20, "cpu_s": 10.176926075, "rc": 0, "killed": null, "wall_s": 10.319, "t": 1796832853.3431304}
+{"ev": "begin", "id": 21, "limit_s": 11.785959022999975, "what": "cd /work && timeout 9 ./lns4 8 77 s6.txt s7.txt 450; cat s7.txt | tr '\\n' ' '", "t": 1796832864.311866}
+{"ev": "end", "id": 21, "cpu_s": 8.313634529, "rc": 0, "killed": null, "wall_s": 8.36, "t": 1796832872.6725948}

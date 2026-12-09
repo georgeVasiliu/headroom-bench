@@ -1,0 +1,32 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/verify.py; echo ===; cat /work/solution.txt", "t": 1796838373.7083647}
+{"ev": "end", "id": 0, "cpu_s": 0.010585524, "rc": 0, "killed": null, "wall_s": 0.069, "t": 1796838373.7786362}
+{"ev": "begin", "id": 1, "limit_s": 239.989414476, "what": "cd /work && cat > sa.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 178\nstatic int a[N], C[N];\nstatic long long E;\nstatic unsigned ", "t": 1796838401.2331257}
+{"ev": "end", "id": 1, "cpu_s": 20.082060838, "rc": 0, "killed": null, "wall_s": 20.228, "t": 1796838421.4623656}
+{"ev": "begin", "id": 2, "limit_s": 219.907353638, "what": "cd /work && cat > s2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 178\nstatic int a[N], C[N];\nstatic long long E;\nstatic unsigned ", "t": 1796838468.877305}
+{"ev": "end", "id": 2, "cpu_s": 15.530077635, "rc": 0, "killed": null, "wall_s": 15.682, "t": 1796838484.5597246}
+{"ev": "begin", "id": 3, "limit_s": 204.377276003, "what": "cd /work && cat > dbg.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n#define N 178\nstatic int a[N],C[N]; static long long E;\nstatic void compute(){ for(int k=1;k<N;k++){int c=0; f", "t": 1796838502.5630147}
+{"ev": "end", "id": 3, "cpu_s": 0.120557275, "rc": 0, "killed": null, "wall_s": 0.165, "t": 1796838502.728528}
+{"ev": "begin", "id": 4, "limit_s": 204.256718728, "what": "cd /work && sed 's|T\\*=decay;|T*=decay;\\n      if((it%1000000)==999999){ long long Es=E; compute(); if(Es!=E) fprintf(stderr,\"MISMATCH it=%lld Es=%lld recomputed=%lld\\\\n\",it,Es,E); E=Es; }|' s2.c > s2", "t": 1796838514.2549634}
+{"ev": "end", "id": 4, "cpu_s": 5.096643146, "rc": 0, "killed": null, "wall_s": 5.155, "t": 1796838519.411204}
+{"ev": "begin", "id": 5, "limit_s": 199.160075582, "what": "cd /work && cat > dbg2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n#define N 178\nstatic int a[N],C[N]; static long long E;\nstatic unsigned long long st;\nstatic inline unsigned ", "t": 1796838532.581665}
+{"ev": "end", "id": 5, "cpu_s": 1.307226294, "rc": 0, "killed": null, "wall_s": 1.357, "t": 1796838533.9398425}
+{"ev": "begin", "id": 6, "limit_s": 197.852849288, "what": "cd /work && sed -n '25,75p' s2.c", "t": 1796838541.6407537}
+{"ev": "end", "id": 6, "cpu_s": 0.007977807, "rc": 0, "killed": null, "wall_s": 0.048, "t": 1796838541.6890018}
+{"ev": "begin", "id": 7, "limit_s": 197.84487148099998, "what": "cd /work && sed 's|T\\*=decay;|T*=decay;\\n      if(it<5000){ long long Es=E; compute(); if(Es!=E){fprintf(stderr,\"MM it=%lld acc? dE=%lld Es=%lld rec=%lld j=%d i2=%d\\\\n\",it,dE,Es,E,j,i2); return 1;} E=", "t": 1796838547.758796}
+{"ev": "end", "id": 7, "cpu_s": 5.374039503, "rc": 0, "killed": null, "wall_s": 5.459, "t": 1796838553.2182238}
+{"ev": "begin", "id": 8, "limit_s": 192.47083197799998, "what": "cd /work && cat > s2f.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 178\nstatic int a[N], C[N];\nstatic long long E;\nstatic unsigned", "t": 1796838570.5788517}
+{"ev": "end", "id": 8, "cpu_s": 0.110751713, "rc": 0, "killed": null, "wall_s": 0.164, "t": 1796838570.7441862}
+{"ev": "begin", "id": 9, "limit_s": 192.360080265, "what": "cd /work && cat > s3.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 178\nstatic int a[N], C[N];\nstatic long long E;\nstatic unsigned ", "t": 1796838582.6695373}
+{"ev": "end", "id": 9, "cpu_s": 20.257817079, "rc": 0, "killed": null, "wall_s": 20.439, "t": 1796838603.10943}
+{"ev": "begin", "id": 10, "limit_s": 172.102263186, "what": "cd /work && cat > ils.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 178\nstatic int a[N], C[N];\nstatic long long E;\nstatic unsigned", "t": 1796838664.5574331}
+{"ev": "end", "id": 10, "cpu_s": 25.075874571, "rc": 0, "killed": null, "wall_s": 25.23, "t": 1796838689.787944}
+{"ev": "begin", "id": 11, "limit_s": 147.02638861499997, "what": "cd /work && python3 -c \"\ns=open('b_skew.txt').read().strip()\na=[1 if c=='+' else -1 for c in s]\nprint(len(a))\nprint('skewrel', all(a[177-j]==((-1)**j)*a[j] for j in range(89)))\nC=[sum(a[i]*a[i+k] for ", "t": 1796838696.8062515}
+{"ev": "end", "id": 11, "cpu_s": 0.020046773, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1796838696.8642159}
+{"ev": "begin", "id": 12, "limit_s": 147.00634184199998, "what": "cd /work && ./ils 22 5 178 /work/b_full.txt 2 2>&1 | tail -4; echo ---; python3 -c \"\ns=open('/work/b_full.txt').read().strip();a=[1 if c=='+' else -1 for c in s]\nC=[sum(a[i]*a[i+k] for i in range(178-", "t": 1796838713.0840855}
+{"ev": "end", "id": 12, "cpu_s": 21.871661458, "rc": 0, "killed": null, "wall_s": 22.079, "t": 1796838735.164441}
+{"ev": "begin", "id": 13, "limit_s": 125.13468038399998, "what": "cd /work && cat > ts.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 178\nstatic int a[N], C[N];\nstatic long long E;\nstatic unsigned ", "t": 1796838768.2655127}
+{"ev": "end", "id": 13, "cpu_s": 20.052129227, "rc": 0, "killed": null, "wall_s": 20.24, "t": 1796838788.5065534}
+{"ev": "begin", "id": 14, "limit_s": 105.08255115699998, "what": "cd /work && python3 -c \"\ndef legendre(p):\n    L=[0]*p\n    for i in range(1,p): L[(i*i)%p]=1\n    for i in range(1,p):\n        L[i]= 1 if L[i]==1 else -1\n    L[0]=1\n    return L\ndef E(a):\n    n=len(a); ", "t": 1796838805.780997}
+{"ev": "end", "id": 14, "cpu_s": 0.267515373, "rc": 0, "killed": null, "wall_s": 0.322, "t": 1796838806.1037283}
+{"ev": "begin", "id": 15, "limit_s": 104.81503578399997, "what": "cd /work && python3 -c \"\ndef E(a):\n    n=len(a); return sum(sum(a[i]*a[i+k] for i in range(n-k))**2 for k in range(1,n))\ndef isprime(x):\n    if x<2: return False\n    i=2\n    while i*i<=x:\n        if x", "t": 1796838822.9643276}
+{"ev": "end", "id": 15, "cpu_s": 104.825484681, "rc": -9, "killed": "cpu", "wall_s": 105.193, "t": 1796838928.158585}

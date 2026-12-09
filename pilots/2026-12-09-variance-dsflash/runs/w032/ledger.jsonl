@@ -1,0 +1,36 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/verify.py; echo ===; cat /work/solution.txt", "t": 1796841668.9180088}
+{"ev": "end", "id": 0, "cpu_s": 0.012656909, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1796841668.978477}
+{"ev": "begin", "id": 1, "limit_s": 239.987343091, "what": "cd /work && python3 -c \"\nimport numpy as np, time\ndef ev(A):\n    A=np.asarray(A,dtype=np.int64)\n    s=np.unique(A[:,None]+A[None,:])\n    p=np.unique(A[:,None]*A[None,:])\n    return len(s),len(p)\nt=tim", "t": 1796841774.9985702}
+{"ev": "end", "id": 1, "cpu_s": 0.241563761, "rc": 0, "killed": null, "wall_s": 0.288, "t": 1796841775.2871852}
+{"ev": "begin", "id": 2, "limit_s": 239.74577933, "what": "cd /work && cat > ev.py <<'EOF'\nimport numpy as np\ndef ev(A):\n    A=np.asarray(A,dtype=np.int64)\n    s=np.unique(A[:,None]+A[None,:])\n    p=np.unique(A[:,None]*A[None,:])\n    return len(s),len(p)\ndef ", "t": 1796841779.18617}
+{"ev": "end", "id": 2, "cpu_s": 0.080138175, "rc": 1, "killed": null, "wall_s": 0.122, "t": 1796841779.3092208}
+{"ev": "begin", "id": 3, "limit_s": 239.665641155, "what": "cd /work && python3 -c \"\nimport sys; sys.path.insert(0,'/work')\nfrom ev import ev\ndef show(name,A):\n    A=sorted(set(A))\n    if len(A)==100 and max(A)<=10**9: print(name,ev(A),flush=True)\n    else: pr", "t": 1796841781.907757}
+{"ev": "end", "id": 3, "cpu_s": 0.107789852, "rc": 0, "killed": null, "wall_s": 0.15, "t": 1796841782.0591114}
+{"ev": "begin", "id": 4, "limit_s": 239.557851303, "what": "cd /work && python3 -c \"\nimport sys; sys.path.insert(0,'/work')\nfrom ev import ev\ndef show(name,A):\n    A=sorted(set(A))\n    print(name,'n',len(A),'max',max(A),ev(A) if len(A)==100 else '',flush=True)", "t": 1796841784.829236}
+{"ev": "end", "id": 4, "cpu_s": 0.090522174, "rc": 0, "killed": null, "wall_s": 0.125, "t": 1796841784.9546037}
+{"ev": "begin", "id": 5, "limit_s": 239.467329129, "what": "cd /work && python3 -c \"\nimport sys; sys.path.insert(0,'/work')\nfrom ev import ev\nbest=[]\ndef show(name,A):\n    A=sorted(set(A))\n    if len(A)!=100 or max(A)>10**9: return\n    s,p=ev(A); best.append((", "t": 1796841803.751204}
+{"ev": "end", "id": 5, "cpu_s": 0.283433512, "rc": 0, "killed": null, "wall_s": 0.328, "t": 1796841804.0811405}
+{"ev": "begin", "id": 6, "limit_s": 239.183895617, "what": "mkdir -p /work/c && cat > /work/c/anneal.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define N 100\n#define HBITS 22\n#d", "t": 1796841837.9851596}
+{"ev": "end", "id": 6, "cpu_s": 0.134547109, "rc": 0, "killed": null, "wall_s": 0.181, "t": 1796841838.1672053}
+{"ev": "begin", "id": 7, "limit_s": 239.049348508, "what": "cd /work/c && python3 - <<'EOF'\ns=open('anneal.c').read()\ns=s.replace(\"\"\"        int cur=ds+dp;\n        int accept = (cur<=best) ;\n        if(!accept){\n            double d=(double)(cur-best);\n       ", "t": 1796841842.4188209}
+{"ev": "end", "id": 7, "cpu_s": 59.832454904, "rc": 0, "killed": null, "wall_s": 60.274, "t": 1796841902.6937833}
+{"ev": "begin", "id": 8, "limit_s": 179.216893604, "what": "cd /work/c && sort -n best_c.txt | tr '\\n' ' '; echo; cp best_c.txt seed.txt; ./anneal 7 3 0.02 2000000 800 | tail -3", "t": 1796841905.6538873}
+{"ev": "end", "id": 8, "cpu_s": 4.446952527, "rc": 0, "killed": null, "wall_s": 4.487, "t": 1796841910.1418676}
+{"ev": "begin", "id": 9, "limit_s": 174.769941077, "what": "cd /work/c && cp best_c.txt seed.txt && timeout 110 ./anneal 11 2.0 0.01 15000000 900 | tail -6; cp best_c.txt best2.txt; sort -n best2.txt|tr '\\n' ' '", "t": 1796841918.63312}
+{"ev": "end", "id": 9, "cpu_s": 35.764662908, "rc": 0, "killed": null, "wall_s": 36.008, "t": 1796841954.6419156}
+{"ev": "begin", "id": 10, "limit_s": 139.005278169, "what": "cd /work/c && python3 -c \"\nimport sys; sys.path.insert(0,'/work')\nfrom ev import ev\nimport heapq\ndef smooth_first(P,count,limit=10**9):\n    h=[1]; seen={1}; out=[]\n    while len(out)<count:\n        x=", "t": 1796841965.4068885}
+{"ev": "end", "id": 10, "cpu_s": 0.095953841, "rc": 0, "killed": null, "wall_s": 0.142, "t": 1796841965.5500708}
+{"ev": "begin", "id": 11, "limit_s": 138.90932432800003, "what": "cd /work/c && python3 -c \"\nimport sys; sys.path.insert(0,'/work')\nfrom ev import ev\nimport heapq\ndef smooth_first(P,count,limit=10**9):\n    h=[1]; seen={1}; out=[]\n    while len(out)<count:\n        x=", "t": 1796841968.820757}
+{"ev": "end", "id": 11, "cpu_s": 0.106125114, "rc": 0, "killed": null, "wall_s": 0.149, "t": 1796841968.9704764}
+{"ev": "begin", "id": 12, "limit_s": 138.80319921400002, "what": "cd /work/c && python3 - <<'EOF'\ns=open('anneal.c').read()\ns=s.replace(\"\"\"        if(mode<35){ v=1+(i64)(xs()%(u64)Rmax); }\"\"\",\"\"\"        if(mode<25){ v=1+(i64)(xs()%(u64)Rmax); }\n        else if(mode<", "t": 1796841977.929204}
+{"ev": "end", "id": 12, "cpu_s": 60.866243261, "rc": 0, "killed": null, "wall_s": 61.155, "t": 1796842039.0849333}
+{"ev": "begin", "id": 13, "limit_s": 77.93695595300002, "what": "cd /work/c && python3 -c \"\nimport sys; sys.path.insert(0,'/work')\nfrom ev import ev\nP=[2,3,5,7,11,13,17,19,23,29,31]\nbest=[]\ndef smoothset(primes,X):\n    s=[1]\n    for p in primes:\n        ns=[]\n     ", "t": 1796842052.0583608}
+{"ev": "end", "id": 13, "cpu_s": 0.605266333, "rc": 0, "killed": null, "wall_s": 0.659, "t": 1796842052.7180836}
+{"ev": "begin", "id": 14, "limit_s": 77.33168962000002, "what": "cd /work/c && python3 - <<'EOF'\ns=open('anneal.c').read()\ns=s.replace(\"\"\"        else { long long d=(long long)(xs()%(u64)(2*Rmax+1))-Rmax; v=old+d; }\"\"\",\n\"\"\"        else if(mode<95){ long long d=(lon", "t": 1796842082.2581637}
+{"ev": "end", "id": 14, "cpu_s": 54.985074892, "rc": 0, "killed": null, "wall_s": 55.237, "t": 1796842137.4956703}
+{"ev": "begin", "id": 15, "limit_s": 22.34661472800002, "what": "cd /work/c && cp best_c.txt /work/solution.txt && wc -l /work/solution.txt && python3 /work/verify.py /work/solution.txt", "t": 1796842140.6162443}
+{"ev": "end", "id": 15, "cpu_s": 0.032407196, "rc": 0, "killed": null, "wall_s": 0.076, "t": 1796842140.6928573}
+{"ev": "begin", "id": 16, "limit_s": 22.31420753200001, "what": "cd /work/c && sed -e 's/^int main(/int main_anneal(/' anneal.c > sweep.c && cat >> sweep.c <<'EOF'\nint main(int argc,char**argv){\n    rngstate=1;\n    skey=malloc(HSZ*sizeof(u64)); pkey=malloc(HSZ*size", "t": 1796842153.2600965}
+{"ev": "end", "id": 16, "cpu_s": 4.117045528, "rc": 0, "killed": null, "wall_s": 4.182, "t": 1796842157.4429553}
+{"ev": "begin", "id": 17, "limit_s": 18.197162004000006, "what": "cd /work/c && python3 -c \"\nimport heapq\nP=[2,3,5,7]; h=[1]; seen={1}; out=[]\nwhile len(out)<100:\n    x=heapq.heappop(h); out.append(x)\n    for p in P:\n        y=x*p\n        if y not in seen: seen.add(", "t": 1796842161.5071437}
+{"ev": "end", "id": 17, "cpu_s": 14.953789207, "rc": 0, "killed": null, "wall_s": 15.065, "t": 1796842176.5732582}

@@ -1,0 +1,48 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo ---- && cat solution.txt && echo ---- && ls -la", "t": 1796843244.5740063}
+{"ev": "end", "id": 0, "cpu_s": 0.009084954, "rc": 0, "killed": null, "wall_s": 0.046, "t": 1796843244.6210506}
+{"ev": "begin", "id": 1, "limit_s": 239.990915046, "what": "cd /work && cat verify.py", "t": 1796843244.6213634}
+{"ev": "end", "id": 1, "cpu_s": 0.009510123, "rc": 0, "killed": null, "wall_s": 0.027, "t": 1796843244.6493394}
+{"ev": "begin", "id": 2, "limit_s": 239.981404923, "what": "cd /work && python3 gen.py && for f in d10 d10z2 d20; do echo -n \"$f: \"; python3 verify.py $f.txt; done && gcc -O2 -o anneal anneal.c -lm && echo compiled", "t": 1796843612.0394785}
+{"ev": "end", "id": 2, "cpu_s": 0.210803917, "rc": 0, "killed": null, "wall_s": 0.254, "t": 1796843612.2948167}
+{"ev": "begin", "id": 3, "limit_s": 239.770601006, "what": "cd /work && timeout 20 ./anneal 10 1 8 /work/d10.txt /work/b10.txt 2>&1 | tail -20 && python3 verify.py b10.txt", "t": 1796843619.8053498}
+{"ev": "end", "id": 3, "cpu_s": 8.03346502, "rc": 0, "killed": null, "wall_s": 8.116, "t": 1796843627.922218}
+{"ev": "begin", "id": 4, "limit_s": 231.737135986, "what": "cd /work && sed -i 's|double cycle=1.0; /\\* seconds per anneal cycle \\*/|double cycle=(argc>6)?atof(argv[6]):1.0; int pk=(argc>7)?atoi(argv[7]):(N/2+2);|' anneal.c && sed -i 's|int k=3+ri(N/2+2);|int ", "t": 1796843650.8881567}
+{"ev": "end", "id": 4, "cpu_s": 0.135321052, "rc": 0, "killed": null, "wall_s": 0.162, "t": 1796843651.050583}
+{"ev": "begin", "id": 5, "limit_s": 231.601814934, "what": "cd /work && ./anneal 20 7 45 /work/d10z2.txt /work/b20.txt 1.5 12 2>&1 | tail -8 && python3 verify.py b20.txt", "t": 1796843652.9771829}
+{"ev": "end", "id": 5, "cpu_s": 45.042089587, "rc": 0, "killed": null, "wall_s": 45.185, "t": 1796843698.163529}
+{"ev": "begin", "id": 6, "limit_s": 186.55972534699998, "what": "cd /work && gcc -O2 -o probe probe.c && ./probe 20 d10z2.txt && echo ==== && ./probe 20 b20.txt", "t": 1796843717.5520675}
+{"ev": "end", "id": 6, "cpu_s": 0.196082355, "rc": 0, "killed": null, "wall_s": 0.239, "t": 1796843717.792628}
+{"ev": "begin", "id": 7, "limit_s": 186.363642992, "what": "cd /work && sed -i 's|double T0=1.6, T1=0.02;|double T0=(argc>8)?atof(argv[8]):1.6; double T1=(argc>9)?atof(argv[9]):0.02;|' anneal.c && gcc -O2 -o anneal anneal.c -lm && echo ok && ./probe 10 d10.txt", "t": 1796843771.454029}
+{"ev": "end", "id": 7, "cpu_s": 0.132732642, "rc": 0, "killed": null, "wall_s": 0.181, "t": 1796843771.6361194}
+{"ev": "begin", "id": 8, "limit_s": 186.23091035, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('anneal.c').read()\ns=s.replace('''  if(strcmp(init,\"-\")!=0){ if(!loadfile(init)){fprintf(stderr,\"load fail\\\\n\");return 1;} }\n  else { for(int i=0;i<N;i++", "t": 1796843777.7899537}
+{"ev": "end", "id": 8, "cpu_s": 18.167623547, "rc": 0, "killed": null, "wall_s": 18.32, "t": 1796843796.1104872}
+{"ev": "begin", "id": 9, "limit_s": 168.06328680299998, "what": "cd /work && cat > double.py <<'EOF'\nimport sys\ndef double(src,dst):\n    A=[[int(x) for x in l.split()] for l in open(src) if l.strip()]\n    m=len(A)\n    out=[]\n    for i in range(m):\n        for a in ", "t": 1796843819.7181733}
+{"ev": "end", "id": 9, "cpu_s": 0.080920711, "rc": 0, "killed": null, "wall_s": 0.119, "t": 1796843819.8379607}
+{"ev": "begin", "id": 10, "limit_s": 167.982366092, "what": "cd /work && python3 double.py d10.txt dbl.txt && python3 verify.py dbl.txt; head -2 t10_1.txt; python3 - <<'EOF'\nA=[[int(x) for x in l.split()] for l in open('/work/t10_1.txt') if l.strip()]\nprint(len", "t": 1796843827.437125}
+{"ev": "end", "id": 10, "cpu_s": 0.05613008, "rc": 0, "killed": null, "wall_s": 0.102, "t": 1796843827.5401936}
+{"ev": "begin", "id": 11, "limit_s": 167.926236012, "what": "cd /work && python3 - <<'EOF'\nfor f in ['b10.txt','t10_2.txt','t10_3.txt']:\n    A=[[int(x) for x in l.split()] for l in open('/work/'+f) if l.strip()]\n    print(f, len(A), [len(set(r)) for r in A][:3]", "t": 1796843838.451781}
+{"ev": "end", "id": 11, "cpu_s": 0.024949601, "rc": 0, "killed": null, "wall_s": 0.076, "t": 1796843838.5292716}
+{"ev": "begin", "id": 12, "limit_s": 167.901286411, "what": "cd /work && sed -n '55,120p' anneal.c", "t": 1796843849.3930976}
+{"ev": "end", "id": 12, "cpu_s": 0.010382587, "rc": 0, "killed": null, "wall_s": 0.049, "t": 1796843849.4430444}
+{"ev": "begin", "id": 13, "limit_s": 167.890903824, "what": "cd /work && cat > dbg.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nint main(){\n  FILE*f=fopen(\"/work/b10.txt\",\"r\");\n  int L[10][10];\n  for(int i=0;i<10;i++)for(int j=0;j<10;j++", "t": 1796843858.3615446}
+{"ev": "end", "id": 13, "cpu_s": 0.050020914, "rc": 0, "killed": null, "wall_s": 0.092, "t": 1796843858.4540458}
+{"ev": "begin", "id": 14, "limit_s": 167.84088291, "what": "cd /work && sed -n '38,56p' anneal.c && gcc -O2 -g -fsanitize=address,undefined -o anneal_dbg anneal.c -lm && ./anneal_dbg 10 1 0.5 /work/d10.txt /work/x10.txt 0.5 7 20 0.05 2>&1 | head -40", "t": 1796843868.474294}
+{"ev": "end", "id": 14, "cpu_s": 0.932635423, "rc": 0, "killed": null, "wall_s": 1.061, "t": 1796843869.5363038}
+{"ev": "begin", "id": 15, "limit_s": 166.90824748699998, "what": "cd /work && python3 - <<'EOF'\nA=[[int(x) for x in l.split()] for l in open('/work/x10.txt') if l.strip()]\nprint([len(set(r)) for r in A]); print([len(set(A[i][j] for i in range(10))) for j in range(10", "t": 1796843873.3613827}
+{"ev": "end", "id": 15, "cpu_s": 0.020076033, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1796843873.42815}
+{"ev": "begin", "id": 16, "limit_s": 166.888171454, "what": "cd /work && python3 - <<'EOF'\ns=open('anneal.c').read()\ns=s.replace('''      if(acc){\n        score+=delta;''','''      if(acc){\n        score+=delta;\n        if(iter<200000){ /* verify latinness */\n ", "t": 1796843901.4227843}
+{"ev": "end", "id": 16, "cpu_s": 0.170136681, "rc": 0, "killed": null, "wall_s": 0.209, "t": 1796843901.6328025}
+{"ev": "begin", "id": 17, "limit_s": 166.718034773, "what": "cd /work && python3 - <<'EOF'\ns=open('anneal2.c').read()\ns=s.replace('''          if(bad){ fprintf(stderr,\"CORRUPT at iter %lld move r1=%d r2=%d c1=%d c2=%d delta=%lld\\\\n\",iter,r1,r2,c1,c2,delta); ret", "t": 1796843910.1305711}
+{"ev": "end", "id": 17, "cpu_s": 0.173810002, "rc": 0, "killed": null, "wall_s": 0.218, "t": 1796843910.3488567}
+{"ev": "begin", "id": 18, "limit_s": 166.54422477100002, "what": "cd /work && gcc -O2 -o kempe kempe.c -lm && ./kempe 10 1 2 R2000 /work/k10.txt 0.5 3 0.05 4 2>&1 | tail -5 && python3 - <<'EOF'\nA=[[int(x) for x in l.split()] for l in open('/work/k10.txt') if l.strip", "t": 1796844059.2007296}
+{"ev": "end", "id": 18, "cpu_s": 2.220191842, "rc": 0, "killed": null, "wall_s": 2.328, "t": 1796844061.5292897}
+{"ev": "begin", "id": 19, "limit_s": 164.324032929, "what": "cd /work && ./kempe 20 11 12 /work/d10z2.txt /work/k20.txt 1.0 4 0.05 4 2>&1 | tail -6 && ./kempe 10 5 12 R4000 /work/k10b.txt 1.0 3 0.05 4 2>&1 | tail -4", "t": 1796844067.6239781}
+{"ev": "end", "id": 19, "cpu_s": 24.021174647, "rc": 0, "killed": null, "wall_s": 24.116, "t": 1796844091.7412567}
+{"ev": "begin", "id": 20, "limit_s": 140.302858282, "what": "cd /work && for n in 6 8 10 12; do echo -n \"n=$n \"; ./kempe $n 3 4 R3000 /work/s$n.txt 1.0 8 0.02 4 2>/dev/null; done", "t": 1796844145.543396}
+{"ev": "end", "id": 20, "cpu_s": 16.01668649, "rc": 0, "killed": null, "wall_s": 16.143, "t": 1796844161.6874073}
+{"ev": "begin", "id": 21, "limit_s": 124.286171792, "what": "cd /work && ./kempe 10 21 22 R5000 /work/k10c.txt 1.5 12 0.02 5 2>&1 | tail -3 && ./kempe 20 31 20 R5000 /work/k20r.txt 1.5 10 0.02 5 2>&1 | tail -3", "t": 1796844169.627553}
+{"ev": "end", "id": 21, "cpu_s": 43.533187343, "rc": 0, "killed": null, "wall_s": 43.875, "t": 1796844213.5033953}
+{"ev": "begin", "id": 22, "limit_s": 80.752984449, "what": "cd /work && cp d10z2.txt solution.txt && python3 verify.py solution.txt && python3 - <<'EOF'\nA=[[int(x) for x in l.split()] for l in open('/work/s12.txt') if l.strip()]\nn=len(A)\n# row pair intercalate", "t": 1796844254.0059721}
+{"ev": "end", "id": 22, "cpu_s": 0.040237015, "rc": 0, "killed": null, "wall_s": 0.083, "t": 1796844254.0895646}
+{"ev": "begin", "id": 23, "limit_s": 80.712747434, "what": "cd /work && (./kempe 20 101 34 /work/d10z2.txt /work/kA.txt 2.5 12 0.03 10 2>&1 | tail -2) && (./kempe 20 202 32 R3000 /work/kB.txt 2.5 10 0.03 8 2>&1 | tail -2) && for f in kA kB; do echo -n \"$f \"; p", "t": 1796844321.4176445}
+{"ev": "end", "id": 23, "cpu_s": 67.576466256, "rc": 0, "killed": null, "wall_s": 68.039, "t": 1796844389.457061}

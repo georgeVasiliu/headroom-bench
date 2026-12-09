@@ -1,0 +1,6 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1796832348.1999185}
+{"ev": "end", "id": 0, "cpu_s": 0.008581887, "rc": 0, "killed": null, "wall_s": 0.035, "t": 1796832348.236354}
+{"ev": "begin", "id": 1, "limit_s": 239.991418113, "what": "cd /work && ls && python3 -c \"import numpy; print(numpy.__version__)\" 2>&1 | head -2; gcc --version | head -1; nproc", "t": 1796832450.1654592}
+{"ev": "end", "id": 1, "cpu_s": 0.081338372, "rc": 0, "killed": null, "wall_s": 0.113, "t": 1796832450.2798092}
+{"ev": "begin", "id": 2, "limit_s": 239.910079741, "what": "cd /work && python3 - <<'EOF'\ns=open('search.c').read()\ns=s.replace('''  fprintf(stderr,\"bestlog=%Lf exp=%Lg\\\\n\",bestlog,expl(bestlog));\n  save(\"best.txt\");''','''  fprintf(stderr,\"bestlog=%Lf exp=%Lg", "t": 1796832465.3184335}
+{"ev": "end", "id": 2, "cpu_s": 239.922809227, "rc": -9, "killed": "cpu", "wall_s": 241.59, "t": 1796832706.9094718}

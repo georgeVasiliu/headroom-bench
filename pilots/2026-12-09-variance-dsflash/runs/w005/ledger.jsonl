@@ -1,0 +1,24 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/solution.txt; echo ===; cat /work/verify.py", "t": 1796833797.7628407}
+{"ev": "end", "id": 0, "cpu_s": 0.010826927, "rc": 0, "killed": null, "wall_s": 0.051, "t": 1796833797.8148308}
+{"ev": "begin", "id": 1, "limit_s": 239.989173073, "what": "mkdir -p /work && cat > /work/search.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define N 23\nstatic int S[N][N];\nstatic double inv[N][N]", "t": 1796834005.8350158}
+{"ev": "end", "id": 1, "cpu_s": 8.154288605, "rc": 0, "killed": null, "wall_s": 8.253, "t": 1796834014.088821}
+{"ev": "begin", "id": 2, "limit_s": 231.834884468, "what": "cd /work && python3 verify.py best.txt && python3 -c \"\nfrom fractions import Fraction\nM=[[int(x) for x in l.split()] for l in open('best.txt') if l.strip()]\nn=23\n# Gram\nG=[[sum(M[i][k]*M[j][k] for k i", "t": 1796834018.7189019}
+{"ev": "end", "id": 2, "cpu_s": 0.03919674, "rc": 0, "killed": null, "wall_s": 0.104, "t": 1796834018.8233137}
+{"ev": "begin", "id": 3, "limit_s": 231.795687728, "what": "cd /work && cat > /work/s2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define N 23\nstatic int S[N][N];\nstatic double inv[N][N];\nstatic d", "t": 1796834078.0883543}
+{"ev": "end", "id": 3, "cpu_s": 25.16636181, "rc": 0, "killed": null, "wall_s": 25.389, "t": 1796834103.4785154}
+{"ev": "begin", "id": 4, "limit_s": 206.629325918, "what": "cd /work && python3 -c \"\nimport numpy as np\nM=np.array([[int(x) for x in l.split()] for l in open('best.txt') if l.strip()],dtype=float)\nG=M@M.T\nw=np.linalg.eigvalsh(G)\nprint('eig G', np.sort(w))\nprin", "t": 1796834218.477653}
+{"ev": "end", "id": 4, "cpu_s": 0.102887447, "rc": 0, "killed": null, "wall_s": 0.154, "t": 1796834218.63221}
+{"ev": "begin", "id": 5, "limit_s": 206.526438471, "what": "cd /work && cat > /work/s3.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 23\nstatic int S[N][N]; static double inv[N][N]; static do", "t": 1796834252.8082786}
+{"ev": "end", "id": 5, "cpu_s": 20.14061681, "rc": 0, "killed": null, "wall_s": 20.258, "t": 1796834273.0675197}
+{"ev": "begin", "id": 6, "limit_s": 186.385821661, "what": "cd /work && cat > /work/s4.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 23\nstatic int S[N][N]; static double inv[N][N]; static do", "t": 1796834462.2839124}
+{"ev": "end", "id": 6, "cpu_s": 20.221946438, "rc": 0, "killed": null, "wall_s": 20.268, "t": 1796834482.5532362}
+{"ev": "begin", "id": 7, "limit_s": 166.163875223, "what": "cd /work && timeout 100 /work/s4 100 1 2 && python3 verify.py solution.txt", "t": 1796834487.6337504}
+{"ev": "end", "id": 7, "cpu_s": 0.026090688, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1796834487.706028}
+{"ev": "begin", "id": 8, "limit_s": 166.13778453499998, "what": "cd /work && python3 - << 'EOF'\ns=open('s4.c').read()\ns=s.replace('int K=400000; double T=0.05, dec=pow(0.0015/0.05,1.0/K);',\n 'int K=getenv(\"K\")?atoi(getenv(\"K\")):400000; double T0=getenv(\"T0\")?atof(g", "t": 1796834501.4133172}
+{"ev": "end", "id": 8, "cpu_s": 44.226357618, "rc": 0, "killed": null, "wall_s": 44.37, "t": 1796834545.7849686}
+{"ev": "begin", "id": 9, "limit_s": 121.911426917, "what": "cd /work && for cfg in \"600000 0.06 0.002 16\" \"600000 0.06 0.002 8\" \"600000 0.05 0.001 25\"; do set -- $cfg; echo \"cfg KS=$4\"; K=$1 T0=$2 T1=$3 KS=$4 /work/s4 24 $RANDOM 0 2>&1 | tail -2; done; python3", "t": 1796834550.6530015}
+{"ev": "end", "id": 9, "cpu_s": 72.030604294, "rc": 0, "killed": null, "wall_s": 72.356, "t": 1796834623.0097406}
+{"ev": "begin", "id": 10, "limit_s": 49.880822623, "what": "cd /work && python3 - << 'EOF'\ns=open('s4.c').read()\nold=\"\"\"            } else { /* pair in row i */\n                int l=xr()%N; if(l==i||l==j) continue;\n                double s1=(double)S[i][j], s", "t": 1796834640.4288669}
+{"ev": "end", "id": 10, "cpu_s": 30.223314172, "rc": 0, "killed": null, "wall_s": 30.367, "t": 1796834670.7964032}
+{"ev": "begin", "id": 11, "limit_s": 19.657508451000012, "what": "cd /work && K=600000 T0=0.06 T1=0.002 KS=10 /work/s4 13 $RANDOM 0 2>&1 | tail -2 && /work/s4 60 1 2 | tail -1 && python3 verify.py solution.txt", "t": 1796834674.2541316}
+{"ev": "end", "id": 11, "cpu_s": 13.034891062, "rc": 0, "killed": null, "wall_s": 13.123, "t": 1796834687.3794737}

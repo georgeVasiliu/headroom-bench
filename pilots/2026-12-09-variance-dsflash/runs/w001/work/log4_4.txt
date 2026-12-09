@@ -1,0 +1,4 @@
+round 0 done best=1609 iters=2232320
+round 1 done best=1608 iters=4397568
+round 2 done best=1605 iters=6640640
+round 3 done best=1605 iters=8928768

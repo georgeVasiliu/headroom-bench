@@ -1,0 +1,36 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; cat /work/verify.py; echo \"-----\"; cat /work/solution.txt", "t": 1796838373.742858}
+{"ev": "end", "id": 0, "cpu_s": 0.012740792, "rc": 0, "killed": null, "wall_s": 0.033, "t": 1796838373.8006206}
+{"ev": "begin", "id": 1, "limit_s": 239.987259208, "what": "cd /work && cat > rect.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\nint W,H;\nint occ[64][64];\nint ori[8][7][2]; int nori=0;\nint best[400][7][2]; int nsol=0;", "t": 1796838416.596737}
+{"ev": "end", "id": 1, "cpu_s": 0.164584504, "rc": 0, "killed": null, "wall_s": 0.208, "t": 1796838416.8054194}
+{"ev": "begin", "id": 2, "limit_s": 239.822674704, "what": "cd /work && for sz in \"7 7\" \"7 5\" \"7 6\" \"7 9\" \"7 10\" \"7 11\" \"7 12\" \"7 13\" \"7 14\"; do echo \"== $sz\"; timeout 20 ./rect $sz 1 | sed -n '1,2p;4p'; done", "t": 1796838419.5989723}
+{"ev": "end", "id": 2, "cpu_s": 0.034709748, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1796838419.6647327}
+{"ev": "begin", "id": 3, "limit_s": 239.787964956, "what": "cd /work && for W in 4 5 6 7 8 9 10 11 12 13 14 15; do for H in 4 5 6 7 8 9 10 11 12 13 14 15; do if [ $((W*H%7)) -eq 0 ] && [ $W -le $H ]; then r=$(timeout 10 ./rect $W $H 1 2>/dev/null | grep soluti", "t": 1796838424.6442828}
+{"ev": "end", "id": 3, "cpu_s": 0.106664154, "rc": 0, "killed": null, "wall_s": 0.101, "t": 1796838424.7459934}
+{"ev": "begin", "id": 4, "limit_s": 239.681300802, "what": "cd /work && cat > inv.py <<'EOF'\nimport cmath, itertools\nbase=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef orients():\n    res=set()\n    cur=list(base)\n    for r in range(4):\n        cur=[(y,-x) for", "t": 1796838450.8325894}
+{"ev": "end", "id": 4, "cpu_s": 0.030251736, "rc": 0, "killed": null, "wall_s": 0.082, "t": 1796838450.9158}
+{"ev": "begin", "id": 5, "limit_s": 239.651049066, "what": "cd /work && cat > sanity.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nint W,H;\nint occ[64][64];\nint base[7][2]; int nb;\nint ori[8][7][2]; int nori=0;\nint (*pl)[7][2]; int listh", "t": 1796838471.809205}
+{"ev": "end", "id": 5, "cpu_s": 0.152569731, "rc": 0, "killed": null, "wall_s": 0.213, "t": 1796838472.0234685}
+{"ev": "begin", "id": 6, "limit_s": 239.498479335, "what": "cd /work && cat > inv2.py <<'EOF'\nimport cmath\nbase=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef orients():\n    res=set(); cur=list(base)\n    for r in range(4):\n        cur=[(y,-x) for (x,y) in cur", "t": 1796838486.8654428}
+{"ev": "end", "id": 6, "cpu_s": 1.014110918, "rc": 0, "killed": null, "wall_s": 1.066, "t": 1796838487.9321973}
+{"ev": "begin", "id": 7, "limit_s": 238.484368417, "what": "cd /work && cat > pack.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#define N 47\n#define CELLS (N*N)\nstatic int ori[8][7][2]; static int n", "t": 1796838527.7711549}
+{"ev": "end", "id": 7, "cpu_s": 55.160539433, "rc": 0, "killed": null, "wall_s": 55.543, "t": 1796838583.3155117}
+{"ev": "begin", "id": 8, "limit_s": 183.323828984, "what": "cd /work && for hb in 11 18 25; do echo \"HOLEB=$hb\"; timeout 25 ./pack 7 $hb 316 300000 2>/dev/null; done", "t": 1796838602.7313933}
+{"ev": "end", "id": 8, "cpu_s": 74.648975827, "rc": 124, "killed": null, "wall_s": 75.066, "t": 1796838677.7980359}
+{"ev": "begin", "id": 9, "limit_s": 108.674853157, "what": "cd /work && cat > torus.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nint P,Q;\nint occ[64][64];\nint ori[8][7][2]; int nori;\nint base[7][2]={{0,0},{0,1},{0,2},{0,3},{1,1},{2,0},{", "t": 1796838706.4212494}
+{"ev": "end", "id": 9, "cpu_s": 0.498785814, "rc": 0, "killed": null, "wall_s": 0.543, "t": 1796838706.965312}
+{"ev": "begin", "id": 10, "limit_s": 108.176067343, "what": "cd /work && cat > ls.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#define N 47\n#define CELLS (N*N)\n#define MAXP 400\ntypedef struct { uint6", "t": 1796838767.93004}
+{"ev": "end", "id": 10, "cpu_s": 0.175196479, "rc": 1, "killed": null, "wall_s": 0.205, "t": 1796838768.1359005}
+{"ev": "begin", "id": 11, "limit_s": 108.000870864, "what": "cd /work && cat > pack2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#define N 47\n#define CELLS (N*N)\ntypedef struct { uint64_t rowmask[7]", "t": 1796838788.2603304}
+{"ev": "end", "id": 11, "cpu_s": 15.360930286, "rc": 0, "killed": null, "wall_s": 15.479, "t": 1796838803.7403975}
+{"ev": "begin", "id": 12, "limit_s": 92.639940578, "what": "cd /work && cat > solver.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#define N 47\n#define CELLS (N*N)\n#define MAXP 340\ntypedef struct { u", "t": 1796838879.2882094}
+{"ev": "end", "id": 12, "cpu_s": 30.203856084, "rc": 0, "killed": null, "wall_s": 30.43, "t": 1796838909.7193167}
+{"ev": "begin", "id": 13, "limit_s": 62.436084494, "what": "cd /work && cat > mrv.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#define N 47\n#define CELLS (N*N)\n#define MAXP 400\ntypedef struct { uint", "t": 1796838976.1532886}
+{"ev": "end", "id": 13, "cpu_s": 12.132008226, "rc": 0, "killed": null, "wall_s": 12.191, "t": 1796838988.345467}
+{"ev": "begin", "id": 14, "limit_s": 50.30407626799999, "what": "cd /work && cat > final.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#define N 47\n#define CELLS (N*N)\n#define MAXP 340\ntypedef struct { ui", "t": 1796839048.6297863}
+{"ev": "end", "id": 14, "cpu_s": 0.044675283, "rc": 127, "killed": null, "wall_s": 0.085, "t": 1796839048.7160625}
+{"ev": "begin", "id": 15, "limit_s": 50.259400984999985, "what": "cd /work && sed -i 's/^static int rbest,rbestcnt,rbestsel\\[80\\];/static int rstop; static int rbest,rbestcnt,rbestsel[80];/' final.c && sed -i 's/^static int rstop;$//' final.c && sed -i 's/^static in", "t": 1796839051.3588421}
+{"ev": "end", "id": 15, "cpu_s": 20.252903301, "rc": 0, "killed": null, "wall_s": 20.383, "t": 1796839071.7423089}
+{"ev": "begin", "id": 16, "limit_s": 30.00649768399998, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('final.c').read()\nold=\"\"\"  for(int i=0;i<npieces;i++){\n    int hit=0;\n    for(int j=0;j<7;j++){int x=px[i][j],y=py[i][j]; if(x>=wx0&&x<=wx1&&y>=wy0&&y<=w", "t": 1796839084.8169224}
+{"ev": "end", "id": 16, "cpu_s": 24.238434604, "rc": 0, "killed": null, "wall_s": 24.403, "t": 1796839109.220647}
+{"ev": "begin", "id": 17, "limit_s": 5.76806307999999, "what": "cd /work && python3 - <<'PY'\ns=open('final.c').read()\na=\" while(i<nfrees){int c=frees[i];if((occ[c/N]>>(c%N))&1ULL){i++;unc--;}else break;}\"\nb=\" while(i<nfrees){int c=frees[i];if((occ[c/N]>>(c%N))&1UL", "t": 1796839135.9003043}
+{"ev": "end", "id": 17, "cpu_s": 5.787686029, "rc": -9, "killed": "cpu", "wall_s": 5.838, "t": 1796839141.7391746}

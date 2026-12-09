@@ -1,0 +1,32 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1796832183.1940415}
+{"ev": "end", "id": 0, "cpu_s": 0.010514346, "rc": 0, "killed": null, "wall_s": 0.051, "t": 1796832183.2467074}
+{"ev": "begin", "id": 1, "limit_s": 239.989485654, "what": "cd /work && cat > gen.py << 'EOF'\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(p[0] for p in c); my=min(p[1] for p in c)\n    return tuple(sorted((p[0]-mx,p[1]-my) for p in c))", "t": 1796832198.9828937}
+{"ev": "end", "id": 1, "cpu_s": 0.024196445, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1796832199.0446942}
+{"ev": "begin", "id": 2, "limit_s": 239.965289209, "what": "cd /work && cat > rect.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\nint W,H;\nint shapes[8][7][2];\nint ns=8;\nint grid[64][64];\nint sol[4096][3]; int nsol=0;\nl", "t": 1796832211.8101718}
+{"ev": "end", "id": 2, "cpu_s": 0.112905278, "rc": 0, "killed": null, "wall_s": 0.143, "t": 1796832211.9535322}
+{"ev": "begin", "id": 3, "limit_s": 239.852383931, "what": "cd /work && cat > p2.c << 'EOF'\n#include <stdio.h>\n#include <string.h>\nint shapes[8][7][2]; int ns=8;\nint main(){\n int P[7][2]={{0,0},{0,1},{0,2},{0,3},{1,1},{2,0},{2,1}};\n int cur[7][2]; memcpy(cur,P", "t": 1796832222.7273974}
+{"ev": "end", "id": 3, "cpu_s": 0.066266655, "rc": 0, "killed": null, "wall_s": 0.106, "t": 1796832222.834583}
+{"ev": "begin", "id": 4, "limit_s": 239.786117276, "what": "cd /work && sed -i 's/^int ns=8;/int ns=0;/' rect.c && gcc -O2 -o rect rect.c && for wh in \"7 1\" \"1 7\" \"7 7\" \"5 7\" \"4 7\" \"2 7\" \"3 7\" \"6 7\" \"8 7\" \"9 7\" \"10 7\" \"5 14\" \"3 14\" \"6 14\"; do timeout 10 ./rect", "t": 1796832233.2547326}
+{"ev": "end", "id": 4, "cpu_s": 0.133385831, "rc": 0, "killed": null, "wall_s": 0.158, "t": 1796832233.4139173}
+{"ev": "begin", "id": 5, "limit_s": 239.652731445, "what": "cd /work && for w in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28; do for h in $(seq $w 28); do if [ $(( (w*h)%7 )) -eq 0 ]; then r=$(timeout 3 ./rect $w $h | head -1); e", "t": 1796832240.86913}
+{"ev": "end", "id": 5, "cpu_s": 0.465675213, "rc": 0, "killed": null, "wall_s": 0.382, "t": 1796832241.2518675}
+{"ev": "begin", "id": 6, "limit_s": 239.187056232, "what": "cd /work && python3 -c \"import numpy; print(numpy.__version__)\"; python3 -c \"import scipy; print(scipy.__version__)\"; nproc; gcc --version|head -1", "t": 1796832265.7308896}
+{"ev": "end", "id": 6, "cpu_s": 0.197727906, "rc": 0, "killed": null, "wall_s": 0.243, "t": 1796832265.9749296}
+{"ev": "begin", "id": 7, "limit_s": 238.989328326, "what": "cd /work && cat > lp.py << 'EOF'\nimport numpy as np\nfrom scipy.optimize import linprog\nfrom scipy.sparse import lil_matrix, csr_matrix\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx", "t": 1796832274.5926814}
+{"ev": "end", "id": 7, "cpu_s": 4.898429704, "rc": 0, "killed": null, "wall_s": 4.961, "t": 1796832279.5541203}
+{"ev": "begin", "id": 8, "limit_s": 234.090898622, "what": "cd /work && cat > pack.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 47\n#define NC (N*N)\nint shapes[8][7][2]; int ns=0;\nint pl[20000][7];      // pl", "t": 1796832306.007501}
+{"ev": "end", "id": 8, "cpu_s": 20.098111773, "rc": 0, "killed": null, "wall_s": 20.223, "t": 1796832326.2316275}
+{"ev": "begin", "id": 9, "limit_s": 213.992786849, "what": "cd /work && sed -i 's/int pl\\[20000\\]\\[7\\];/int pl[20000][10];/' pack.c && gcc -O2 -o pack pack.c 2>&1|grep -c warning; timeout 40 ./pack 15 12345 2>&1 | tail -8", "t": 1796832328.3862853}
+{"ev": "end", "id": 9, "cpu_s": 15.126502976, "rc": 0, "killed": null, "wall_s": 15.249, "t": 1796832343.6364193}
+{"ev": "begin", "id": 10, "limit_s": 198.866283873, "what": "cd /work && cat > pack2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 47\n#define NC (N*N)\nint shapes[8][7][2]; int ns=0;\nint pl[20000][10]; int np=0", "t": 1796832371.675219}
+{"ev": "end", "id": 10, "cpu_s": 0.34851581, "rc": 0, "killed": null, "wall_s": 0.447, "t": 1796832372.1229227}
+{"ev": "begin", "id": 11, "limit_s": 198.517768063, "what": "cd /work && python3 - << 'EOF'\ns=open('pack2.c').read()\ns=s.replace(\"int removed[3000],nrem=0, added[3000],nadd=0;\",\n            \"int removed[3000],nrem=0, added[3000],nadd=0;\\nint rdat[3000][3];\")\ns=", "t": 1796832379.588371}
+{"ev": "end", "id": 11, "cpu_s": 40.17906474, "rc": 0, "killed": null, "wall_s": 40.584, "t": 1796832420.1727173}
+{"ev": "begin", "id": 12, "limit_s": 158.338703323, "what": "cd /work && cat > conv.py << 'EOF'\nimport sys\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\nshapes={}\ndef norm(c):\n    mx=min(p[0] for p in c); my=min(p[1] for p in c)\n    return tuple(sorted((p[0]-mx", "t": 1796832425.6783037}
+{"ev": "end", "id": 12, "cpu_s": 0.044565087, "rc": 0, "killed": null, "wall_s": 0.09, "t": 1796832425.768894}
+{"ev": "begin", "id": 13, "limit_s": 158.294138236, "what": "cd /work && python3 - << 'EOF'\ns=open('pack2.c').read()\n# add best-solution memory, restore-on-stagnation, direct solution output\ns=s.replace('int ordbuf[NC];','int ordbuf[NC];\\nint bestSol[400][3]; i", "t": 1796832446.221856}
+{"ev": "end", "id": 13, "cpu_s": 42.271449179, "rc": 0, "killed": null, "wall_s": 42.458, "t": 1796832488.680521}
+{"ev": "begin", "id": 14, "limit_s": 116.02268905700001, "what": "cd /work && sed -i 's/int winlo=6,winhi=14;/int winlo=argc>3?atoi(argv[3]):6,winhi=argc>4?atoi(argv[4]):14;/' pack2.c && gcc -O2 -o pack2 pack2.c && (timeout 33 ./pack2 30 111 5 12 2>&1|tail -1; cp be", "t": 1796832502.0225227}
+{"ev": "end", "id": 14, "cpu_s": 90.202730764, "rc": 0, "killed": null, "wall_s": 90.794, "t": 1796832592.8171074}
+{"ev": "begin", "id": 15, "limit_s": 25.819958293000013, "what": "cd /work && python3 conv.py b1.txt solution.txt && python3 verify.py solution.txt && cp solution.txt sol276.txt", "t": 1796832595.1059048}
+{"ev": "end", "id": 15, "cpu_s": 0.039013518, "rc": 0, "killed": null, "wall_s": 0.076, "t": 1796832595.183202}

@@ -1,0 +1,24 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo ---- && cat solution.txt && echo ---- && wc -l verify.py", "t": 1796840052.6243}
+{"ev": "end", "id": 0, "cpu_s": 0.012362607, "rc": 0, "killed": null, "wall_s": 0.051, "t": 1796840052.6792555}
+{"ev": "begin", "id": 1, "limit_s": 239.987637393, "what": "cd /work && cat verify.py", "t": 1796840069.3380797}
+{"ev": "end", "id": 1, "cpu_s": 0.008970212, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1796840069.394944}
+{"ev": "begin", "id": 2, "limit_s": 239.978667181, "what": "mkdir -p /work/s && cat > /work/s/search.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n\n#define N 77\ntypedef unsigned __int128 u128;\nstatic", "t": 1796840184.0763752}
+{"ev": "end", "id": 2, "cpu_s": 25.097191038, "rc": 0, "killed": null, "wall_s": 25.288, "t": 1796840209.3649168}
+{"ev": "begin", "id": 3, "limit_s": 214.881476143, "what": "cd /work/s && cat > pol.py <<'EOF'\nimport itertools, sys\n\ndef pg2(q):\n    # points of PG(2,q): normalized triples\n    pts=[]\n    def norm(v):\n        # make first nonzero coord 1\n        for c in v:\n ", "t": 1796840252.2953334}
+{"ev": "end", "id": 3, "cpu_s": 0.028168828, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1796840252.3644278}
+{"ev": "begin", "id": 4, "limit_s": 214.853307315, "what": "cat > /work/s/s2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n\n#define N 77\ntypedef unsigned __int128 u128;\nstatic u128 adj[N];\nstatic int", "t": 1796840302.476822}
+{"ev": "end", "id": 4, "cpu_s": 25.127240466, "rc": 0, "killed": null, "wall_s": 25.295, "t": 1796840327.7722497}
+{"ev": "begin", "id": 5, "limit_s": 189.726066849, "what": "cat > /work/s/s3.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n\n#define N 77\ntypedef unsigned __int128 u128;\nstatic u128 adj[N], snap[N];\ns", "t": 1796840389.4002378}
+{"ev": "end", "id": 5, "cpu_s": 30.113506974, "rc": 0, "killed": null, "wall_s": 30.294, "t": 1796840419.6954293}
+{"ev": "begin", "id": 6, "limit_s": 159.612559875, "what": "cd /work/s && cat > al.py <<'EOF'\nimport itertools\n\ndef check(n, adj):\n    adj=[set(a) for a in adj]\n    cn={}\n    for w in range(n):\n        nb=sorted(adj[w])\n        for i in range(len(nb)):\n       ", "t": 1796840482.8670268}
+{"ev": "end", "id": 6, "cpu_s": 0.030387402, "rc": 0, "killed": null, "wall_s": 0.073, "t": 1796840482.9413247}
+{"ev": "begin", "id": 7, "limit_s": 159.582172473, "what": "cd /work/s && cat > bound.py <<'EOF'\nn=77\nimport math\nbest_overall=0\nfor D in range(6,77):\n    # constraint: sum_u d_u(d_u-1) <= sum_v C(d_v),  C(d)= D*(n-1-d)/(d-2+D) + 2*(d//2)\n    def C(d):\n       ", "t": 1796840638.223535}
+{"ev": "end", "id": 7, "cpu_s": 0.077138655, "rc": 0, "killed": null, "wall_s": 0.117, "t": 1796840638.3414786}
+{"ev": "begin", "id": 8, "limit_s": 159.50503381800002, "what": "cat > /work/s/sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <math.h>\n#include <time.h>\n\n#define N 77\ntypedef unsigned __int128 u128;\nstatic u128 ", "t": 1796840694.5736432}
+{"ev": "end", "id": 8, "cpu_s": 55.175823289, "rc": 0, "killed": null, "wall_s": 55.392, "t": 1796840749.9661965}
+{"ev": "begin", "id": 9, "limit_s": 104.329210529, "what": "cd /work/s && timeout 40 ./search 30 1 2>/dev/null; wc -l best.txt; cp best.txt /work/s/sol231.txt; python3 -c \"\nimport collections\nadj=collections.defaultdict(set)\nfor ln in open('/work/s/sol231.txt'", "t": 1796840816.2865305}
+{"ev": "end", "id": 9, "cpu_s": 30.04618843, "rc": 0, "killed": null, "wall_s": 30.313, "t": 1796840846.6009858}
+{"ev": "begin", "id": 10, "limit_s": 74.283022099, "what": "cat > /work/s/s4.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#define N 77\ntypedef unsigned __int128 u128;\nstatic u128 adj[N]; static int ", "t": 1796840926.1292148}
+{"ev": "end", "id": 10, "cpu_s": 5.098869478, "rc": 0, "killed": null, "wall_s": 5.192, "t": 1796840931.321852}
+{"ev": "begin", "id": 11, "limit_s": 69.18415262099998, "what": "cd /work/s && timeout 62 ./search 58 9 2>&1 | tail -4; wc -l best.txt", "t": 1796840935.8018537}
+{"ev": "end", "id": 11, "cpu_s": 58.014571785, "rc": 0, "killed": null, "wall_s": 58.461, "t": 1796840994.2633262}

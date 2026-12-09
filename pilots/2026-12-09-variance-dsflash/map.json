@@ -1,0 +1,427 @@
+{
+ "map": {
+  "w001": {
+   "arm": "P",
+   "block": "sumprod/1",
+   "rep": 1,
+   "task": "sumprod"
+  },
+  "w002": {
+   "arm": "P",
+   "block": "apdisc/0",
+   "rep": 0,
+   "task": "apdisc"
+  },
+  "w003": {
+   "arm": "P",
+   "block": "apdisc/4",
+   "rep": 4,
+   "task": "apdisc"
+  },
+  "w004": {
+   "arm": "P",
+   "block": "polypack/5",
+   "rep": 5,
+   "task": "polypack"
+  },
+  "w005": {
+   "arm": "P",
+   "block": "zdet/1",
+   "rep": 1,
+   "task": "zdet"
+  },
+  "w006": {
+   "arm": "P",
+   "block": "polypack/4",
+   "rep": 4,
+   "task": "polypack"
+  },
+  "w007": {
+   "arm": "P",
+   "block": "tricover/1",
+   "rep": 1,
+   "task": "tricover"
+  },
+  "w008": {
+   "arm": "P",
+   "block": "polypack/0",
+   "rep": 0,
+   "task": "polypack"
+  },
+  "w009": {
+   "arm": "P",
+   "block": "polypack/2",
+   "rep": 2,
+   "task": "polypack"
+  },
+  "w010": {
+   "arm": "P",
+   "block": "c45free/4",
+   "rep": 4,
+   "task": "c45free"
+  },
+  "w011": {
+   "arm": "P",
+   "block": "tricover/5",
+   "rep": 5,
+   "task": "tricover"
+  },
+  "w012": {
+   "arm": "P",
+   "block": "acorr/5",
+   "rep": 5,
+   "task": "acorr"
+  },
+  "w013": {
+   "arm": "P",
+   "block": "c45free/3",
+   "rep": 3,
+   "task": "c45free"
+  },
+  "w014": {
+   "arm": "P",
+   "block": "trisect/0",
+   "rep": 0,
+   "task": "trisect"
+  },
+  "w015": {
+   "arm": "P",
+   "block": "intercal/4",
+   "rep": 4,
+   "task": "intercal"
+  },
+  "w016": {
+   "arm": "P",
+   "block": "snake/2",
+   "rep": 2,
+   "task": "snake"
+  },
+  "w017": {
+   "arm": "P",
+   "block": "c45free/0",
+   "rep": 0,
+   "task": "c45free"
+  },
+  "w018": {
+   "arm": "P",
+   "block": "trisect/2",
+   "rep": 2,
+   "task": "trisect"
+  },
+  "w019": {
+   "arm": "P",
+   "block": "intercal/0",
+   "rep": 0,
+   "task": "intercal"
+  },
+  "w020": {
+   "arm": "P",
+   "block": "sumprod/2",
+   "rep": 2,
+   "task": "sumprod"
+  },
+  "w021": {
+   "arm": "P",
+   "block": "zdet/5",
+   "rep": 5,
+   "task": "zdet"
+  },
+  "w022": {
+   "arm": "P",
+   "block": "acorr/0",
+   "rep": 0,
+   "task": "acorr"
+  },
+  "w023": {
+   "arm": "P",
+   "block": "apdisc/5",
+   "rep": 5,
+   "task": "apdisc"
+  },
+  "w024": {
+   "arm": "P",
+   "block": "c45free/1",
+   "rep": 1,
+   "task": "c45free"
+  },
+  "w025": {
+   "arm": "P",
+   "block": "tricover/4",
+   "rep": 4,
+   "task": "tricover"
+  },
+  "w026": {
+   "arm": "P",
+   "block": "tricover/3",
+   "rep": 3,
+   "task": "tricover"
+  },
+  "w027": {
+   "arm": "P",
+   "block": "snake/5",
+   "rep": 5,
+   "task": "snake"
+  },
+  "w028": {
+   "arm": "P",
+   "block": "trisect/4",
+   "rep": 4,
+   "task": "trisect"
+  },
+  "w029": {
+   "arm": "P",
+   "block": "intercal/1",
+   "rep": 1,
+   "task": "intercal"
+  },
+  "w030": {
+   "arm": "P",
+   "block": "polypack/1",
+   "rep": 1,
+   "task": "polypack"
+  },
+  "w031": {
+   "arm": "P",
+   "block": "zdet/0",
+   "rep": 0,
+   "task": "zdet"
+  },
+  "w032": {
+   "arm": "P",
+   "block": "sumprod/4",
+   "rep": 4,
+   "task": "sumprod"
+  },
+  "w033": {
+   "arm": "P",
+   "block": "trisect/3",
+   "rep": 3,
+   "task": "trisect"
+  },
+  "w034": {
+   "arm": "P",
+   "block": "tricover/0",
+   "rep": 0,
+   "task": "tricover"
+  },
+  "w035": {
+   "arm": "P",
+   "block": "zdet/4",
+   "rep": 4,
+   "task": "zdet"
+  },
+  "w036": {
+   "arm": "P",
+   "block": "zdet/3",
+   "rep": 3,
+   "task": "zdet"
+  },
+  "w037": {
+   "arm": "P",
+   "block": "polypack/3",
+   "rep": 3,
+   "task": "polypack"
+  },
+  "w038": {
+   "arm": "P",
+   "block": "c45free/5",
+   "rep": 5,
+   "task": "c45free"
+  },
+  "w039": {
+   "arm": "P",
+   "block": "zdet/2",
+   "rep": 2,
+   "task": "zdet"
+  },
+  "w040": {
+   "arm": "P",
+   "block": "apdisc/3",
+   "rep": 3,
+   "task": "apdisc"
+  },
+  "w041": {
+   "arm": "P",
+   "block": "sumprod/3",
+   "rep": 3,
+   "task": "sumprod"
+  },
+  "w042": {
+   "arm": "P",
+   "block": "acorr/3",
+   "rep": 3,
+   "task": "acorr"
+  },
+  "w043": {
+   "arm": "P",
+   "block": "apdisc/2",
+   "rep": 2,
+   "task": "apdisc"
+  },
+  "w044": {
+   "arm": "P",
+   "block": "sumprod/5",
+   "rep": 5,
+   "task": "sumprod"
+  },
+  "w045": {
+   "arm": "P",
+   "block": "intercal/5",
+   "rep": 5,
+   "task": "intercal"
+  },
+  "w046": {
+   "arm": "P",
+   "block": "snake/4",
+   "rep": 4,
+   "task": "snake"
+  },
+  "w047": {
+   "arm": "P",
+   "block": "intercal/2",
+   "rep": 2,
+   "task": "intercal"
+  },
+  "w048": {
+   "arm": "P",
+   "block": "intercal/3",
+   "rep": 3,
+   "task": "intercal"
+  },
+  "w049": {
+   "arm": "P",
+   "block": "trisect/1",
+   "rep": 1,
+   "task": "trisect"
+  },
+  "w050": {
+   "arm": "P",
+   "block": "snake/0",
+   "rep": 0,
+   "task": "snake"
+  },
+  "w051": {
+   "arm": "P",
+   "block": "apdisc/1",
+   "rep": 1,
+   "task": "apdisc"
+  },
+  "w052": {
+   "arm": "P",
+   "block": "acorr/2",
+   "rep": 2,
+   "task": "acorr"
+  },
+  "w053": {
+   "arm": "P",
+   "block": "c45free/2",
+   "rep": 2,
+   "task": "c45free"
+  },
+  "w054": {
+   "arm": "P",
+   "block": "trisect/5",
+   "rep": 5,
+   "task": "trisect"
+  },
+  "w055": {
+   "arm": "P",
+   "block": "sumprod/0",
+   "rep": 0,
+   "task": "sumprod"
+  },
+  "w056": {
+   "arm": "P",
+   "block": "acorr/1",
+   "rep": 1,
+   "task": "acorr"
+  },
+  "w057": {
+   "arm": "P",
+   "block": "snake/1",
+   "rep": 1,
+   "task": "snake"
+  },
+  "w058": {
+   "arm": "P",
+   "block": "acorr/4",
+   "rep": 4,
+   "task": "acorr"
+  },
+  "w059": {
+   "arm": "P",
+   "block": "tricover/2",
+   "rep": 2,
+   "task": "tricover"
+  },
+  "w060": {
+   "arm": "P",
+   "block": "snake/3",
+   "rep": 3,
+   "task": "snake"
+  }
+ },
+ "order": [
+  "w012",
+  "w014",
+  "w006",
+  "w057",
+  "w054",
+  "w001",
+  "w008",
+  "w031",
+  "w039",
+  "w004",
+  "w016",
+  "w027",
+  "w036",
+  "w005",
+  "w022",
+  "w040",
+  "w034",
+  "w002",
+  "w029",
+  "w042",
+  "w028",
+  "w015",
+  "w021",
+  "w044",
+  "w058",
+  "w047",
+  "w060",
+  "w050",
+  "w051",
+  "w043",
+  "w024",
+  "w020",
+  "w055",
+  "w030",
+  "w033",
+  "w052",
+  "w037",
+  "w023",
+  "w010",
+  "w003",
+  "w059",
+  "w053",
+  "w025",
+  "w017",
+  "w013",
+  "w056",
+  "w007",
+  "w048",
+  "w041",
+  "w018",
+  "w032",
+  "w038",
+  "w011",
+  "w046",
+  "w009",
+  "w045",
+  "w026",
+  "w035",
+  "w049",
+  "w019"
+ ],
+ "spec_sha256": "d6020faab06ad22685d0014a12f88d227c4b3539c30f618c94fae2e8cc34f9f6"
+}

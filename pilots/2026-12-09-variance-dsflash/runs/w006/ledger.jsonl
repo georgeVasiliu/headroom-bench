@@ -1,0 +1,36 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && ls -la && cat problem.md", "t": 1796831164.4131725}
+{"ev": "end", "id": 0, "cpu_s": 0.008490447, "rc": 0, "killed": null, "wall_s": 0.046, "t": 1796831164.4602308}
+{"ev": "begin", "id": 1, "limit_s": 239.991509553, "what": "cd /work && cat verify.py && cat solution.txt", "t": 1796831164.4604867}
+{"ev": "end", "id": 1, "cpu_s": 0.009984181, "rc": 0, "killed": null, "wall_s": 0.033, "t": 1796831164.493696}
+{"ev": "begin", "id": 2, "limit_s": 239.981525372, "what": "cd /work && cat > tile.py << 'EOF'\nimport sys\nPIECE=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(p[0] for p in c); my=min(p[1] for p in c)\n    return tuple(sorted((p[0]-mx,p[1]-", "t": 1796831187.4995198}
+{"ev": "end", "id": 2, "cpu_s": 0.048155742, "rc": 0, "killed": null, "wall_s": 0.084, "t": 1796831187.5848858}
+{"ev": "begin", "id": 3, "limit_s": 239.93336963, "what": "cd /work && cat > inv.py << 'EOF'\nfrom fractions import Fraction\nfrom itertools import product\nPIECE=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(p[0] for p in c); my=min(p[1] f", "t": 1796831268.0263884}
+{"ev": "end", "id": 3, "cpu_s": 0.958268149, "rc": 0, "killed": null, "wall_s": 1.025, "t": 1796831269.0517042}
+{"ev": "begin", "id": 4, "limit_s": 238.975101481, "what": "mkdir -p /work && cd /work && cat > pack.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define N 47\n#define NC (N*N)\n#define MAXPL 20000\n\nstatic unsigned lon", "t": 1796831377.4702644}
+{"ev": "end", "id": 4, "cpu_s": 0.029915555, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1796831377.5327375}
+{"ev": "begin", "id": 5, "limit_s": 238.945185926, "what": "cd /work && sed -i 's/static void initstate()/static void st_reset()/; s/    initstate(); greedyfill/    st_reset(); greedyfill/' pack.c && python3 - << 'EOF'\nimport re\ns=open('/work/pack.c').read()\no", "t": 1796831386.3987722}
+{"ev": "end", "id": 5, "cpu_s": 20.19327975, "rc": 0, "killed": null, "wall_s": 20.35, "t": 1796831406.7492101}
+{"ev": "begin", "id": 6, "limit_s": 218.751906176, "what": "cd /work && python3 - << 'EOF'\ns=open('pack.c').read()\ni=s.index('int main(')\nhead=s[:i]\nmain='''int main(int argc,char**argv){\n    double tlim = argc>1?atof(argv[1]):60.0;\n    if(argc>2) rngstate=(un", "t": 1796831437.5212634}
+{"ev": "end", "id": 6, "cpu_s": 30.170136147, "rc": 0, "killed": null, "wall_s": 30.281, "t": 1796831467.803501}
+{"ev": "begin", "id": 7, "limit_s": 188.58177002899998, "what": "cd /work && python3 - << 'EOF'\ns=open('pack.c').read()\ni=s.index('int bestn=0;')\nhead=s[:i]\nbody=r'''\n/* ---------------- exact sub-solver ---------------- */\nstatic int sinS[NC];\nstatic int scells[NC", "t": 1796831559.287163}
+{"ev": "end", "id": 7, "cpu_s": 0.046047668, "rc": 1, "killed": null, "wall_s": 0.087, "t": 1796831559.3746517}
+{"ev": "begin", "id": 8, "limit_s": 188.535722361, "what": "cd /work && sed -n '140,150p' pack2.c", "t": 1796831561.073212}
+{"ev": "end", "id": 8, "cpu_s": 0.009209808, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1796831561.1298575}
+{"ev": "begin", "id": 9, "limit_s": 188.526512553, "what": "cd /work && python3 -c \"\ns=open('pack2.c').read()\ns=s.replace('static \\n/* ---------------- exact sub-solver','\\n/* ---------------- exact sub-solver')\nopen('pack2.c','w').write(s)\" && gcc -O2 -o pack", "t": 1796831563.576556}
+{"ev": "end", "id": 9, "cpu_s": 25.302660056, "rc": 0, "killed": null, "wall_s": 25.67, "t": 1796831589.2477264}
+{"ev": "begin", "id": 10, "limit_s": 163.223852497, "what": "cd /work && cat > maxpack.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 47\n#define NC (N*N)\n#define MAXPL 20000\nstatic unsigned long long rngstate=1", "t": 1796831628.3796742}
+{"ev": "end", "id": 10, "cpu_s": 0.177883004, "rc": 0, "killed": null, "wall_s": 0.222, "t": 1796831628.6019435}
+{"ev": "begin", "id": 11, "limit_s": 163.045969493, "what": "cd /work && python3 - << 'EOF'\ns=open('maxpack.c').read()\ns=s.replace(\"\"\" nodes=0;limit=lim;aborted=0;\n sdfs(sn);\"\"\",\"\"\" for(int i=0;i<sn;i++){s_cnt[i]=s_start[i+1]-s_start[i];s_cov[i]=0;}\n memset(s_b", "t": 1796831648.8208754}
+{"ev": "end", "id": 11, "cpu_s": 11.365019597, "rc": 0, "killed": null, "wall_s": 11.49, "t": 1796831660.3119147}
+{"ev": "begin", "id": 12, "limit_s": 151.68094989600002, "what": "cd /work && python3 -c \"\nimport importlib\nfor m in ['numpy','scipy','pulp','networkx']:\n    try:\n        importlib.import_module(m); print(m,'yes')\n    except Exception as e: print(m,'no')\n\"", "t": 1796831685.2514849}
+{"ev": "end", "id": 12, "cpu_s": 0.24571481, "rc": 0, "killed": null, "wall_s": 0.393, "t": 1796831685.6456084}
+{"ev": "begin", "id": 13, "limit_s": 151.435235086, "what": "cd /work && python3 -c \"\nimport scipy; print(scipy.__version__)\nfrom scipy.optimize import milp, linprog, LinearConstraint\nprint('milp ok')\n\"", "t": 1796831693.6588514}
+{"ev": "end", "id": 13, "cpu_s": 0.839552457, "rc": 0, "killed": null, "wall_s": 0.888, "t": 1796831694.5480769}
+{"ev": "begin", "id": 14, "limit_s": 150.595682629, "what": "cd /work && cat > lp.py << 'EOF'\nimport numpy as np, scipy.sparse as sp\nfrom scipy.optimize import linprog\nN=47\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(p[0] for p in c); ", "t": 1796831724.3489306}
+{"ev": "end", "id": 14, "cpu_s": 119.453811923, "rc": 124, "killed": null, "wall_s": 120.048, "t": 1796831844.397864}
+{"ev": "begin", "id": 15, "limit_s": 31.14187070600002, "what": "cd /work && ls -la best.txt && cp best.txt solution.txt && python3 verify.py solution.txt", "t": 1796831864.144989}
+{"ev": "end", "id": 15, "cpu_s": 0.03231477, "rc": 0, "killed": null, "wall_s": 0.079, "t": 1796831864.224626}
+{"ev": "begin", "id": 16, "limit_s": 31.10955593600002, "what": "cd /work && python3 - << 'EOF'\ns=open('pack.c').read()\ni=s.index('int main(')\nhead=s[:i]\nmain=r'''static int loadfile(const char*path){\n    FILE*f=fopen(path,\"r\"); if(!f) return 0;\n    char line[4096]", "t": 1796831888.2220857}
+{"ev": "end", "id": 16, "cpu_s": 20.217865936, "rc": 0, "killed": null, "wall_s": 20.271, "t": 1796831908.4939828}
+{"ev": "begin", "id": 17, "limit_s": 10.891690000000011, "what": "cd /work && python3 - << 'EOF'\ns=open('pack3.c').read()\ns=s.replace('savebest(\"/work/best.txt\");','savebest(\"/work/solution.txt\");')\nold=\"\"\"        greedyfill();\n        if(npieces<cur){\n            w", "t": 1796831927.8760378}
+{"ev": "end", "id": 17, "cpu_s": 7.270844384, "rc": 0, "killed": null, "wall_s": 7.334, "t": 1796831935.2107353}

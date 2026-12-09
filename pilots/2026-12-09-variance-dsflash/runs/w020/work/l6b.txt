@@ -1,0 +1,10 @@
+start 1658 pool 851
+best 1657 s=411 p=1246 it=2
+best 1655 s=410 p=1245 it=15
+best 1638 s=418 p=1220 it=21
+best 1635 s=426 p=1209 it=22
+best 1622 s=431 p=1191 it=146
+best 1616 s=441 p=1175 it=1389
+best 1615 s=452 p=1163 it=1403
+best 1613 s=449 p=1164 it=1434
+final 1613 iters 5879

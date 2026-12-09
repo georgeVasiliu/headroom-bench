@@ -1,0 +1,38 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1796842970.7475474}
+{"ev": "end", "id": 0, "cpu_s": 0.011251268, "rc": 0, "killed": null, "wall_s": 0.051, "t": 1796842970.799311}
+{"ev": "begin", "id": 1, "limit_s": 239.988748732, "what": "cd /work && ls -la && python3 -c \"print(44**0.5*21**11, 22**11.5)\" && nproc", "t": 1796843186.5954995}
+{"ev": "end", "id": 1, "cpu_s": 0.031611432, "rc": 0, "killed": null, "wall_s": 0.085, "t": 1796843186.6811988}
+{"ev": "begin", "id": 2, "limit_s": 239.9571373, "what": "cd /work && gcc -O2 -o s s.c -lm && for k in 3 4 5 6 7; do ./s $k 1 300 3000 7 0 b$k.txt; done", "t": 1796843205.187747}
+{"ev": "end", "id": 2, "cpu_s": 0.028106158, "rc": 1, "killed": null, "wall_s": 0.084, "t": 1796843205.2728436}
+{"ev": "begin", "id": 3, "limit_s": 239.929031142, "what": "cd /work && sed -i 's/\\blogf\\b/lgf/g' s.c && gcc -O2 -o s s.c -lm && for k in 3 4 5 6 7; do ./s $k 1 200 3000 7 0 b$k.txt; done", "t": 1796843206.671781}
+{"ev": "end", "id": 3, "cpu_s": 0.475290242, "rc": 0, "killed": null, "wall_s": 0.517, "t": 1796843207.1894042}
+{"ev": "begin", "id": 4, "limit_s": 239.4537409, "what": "cd /work && cat b4.txt && python3 - <<'EOF'\nimport itertools, numpy as np\nM=[[int(x) for x in l.split()] for l in open('/work/b4.txt')]\nM=np.array(M)\nprint(np.dot(M,M.T))\nEOF", "t": 1796843221.203776}
+{"ev": "end", "id": 4, "cpu_s": 0.102201634, "rc": 0, "killed": null, "wall_s": 0.141, "t": 1796843221.3455312}
+{"ev": "begin", "id": 5, "limit_s": 239.351539266, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('s.c').read()\ns=s.replace(\"\"\"    rebuild_inv();\n    if(logdet<-1e299) continue;\"\"\",\"\"\"    rebuild_inv();\n    if(logdet<-1e299) continue;\n    if(logdet>be", "t": 1796843225.2187157}
+{"ev": "end", "id": 5, "cpu_s": 2.946250498, "rc": 0, "killed": null, "wall_s": 3.023, "t": 1796843228.242945}
+{"ev": "begin", "id": 6, "limit_s": 236.405288768, "what": "cd /work && time ./s 10 7 2000 20000 7 0 b10.txt; time ./s 10 7 2000 20000 3 0 b10b.txt", "t": 1796843239.1526573}
+{"ev": "end", "id": 6, "cpu_s": 6.521050554, "rc": 0, "killed": null, "wall_s": 6.573, "t": 1796843245.7273598}
+{"ev": "begin", "id": 7, "limit_s": 229.884238214, "what": "cd /work && python3 - <<'EOF'\n# Paley conference matrix order q+1 for q=9 (GF(9)), q=5, q=13\ndef gf9_mul(a,b):\n    a0,a1=a; b0,b1=b\n    # (a0+a1 x)(b0+b1 x), x^2=-1=2\n    c0=(a0*b0 - a1*b1)%3\n    c1=(", "t": 1796843269.7243063}
+{"ev": "end", "id": 7, "cpu_s": 0.028235267, "rc": 0, "killed": null, "wall_s": 0.067, "t": 1796843269.7924166}
+{"ev": "begin", "id": 8, "limit_s": 229.856002947, "what": "cd /work && gcc -O2 -o s s.c -lm && time ./s 10 1 200 20000 9 1 b10.txt && time ./s 10 5 200 20000 9 0 b10c.txt", "t": 1796843356.6889007}
+{"ev": "end", "id": 8, "cpu_s": 6.052891233, "rc": 0, "killed": null, "wall_s": 6.104, "t": 1796843362.7935512}
+{"ev": "begin", "id": 9, "limit_s": 223.803111714, "what": "cd /work && for t in 3 9 20; do for d in 0 1; do echo -n \"tenure=$t dbl=$d: \"; timeout 60 ./s 10 1 1 2000000 $t $d b10.txt; done; done", "t": 1796843432.1050818}
+{"ev": "end", "id": 9, "cpu_s": 8.652474152, "rc": 0, "killed": null, "wall_s": 8.743, "t": 1796843440.8488188}
+{"ev": "begin", "id": 10, "limit_s": 215.150637562, "what": "cd /work && python3 - <<'EOF'\nimport itertools\n# Paley Hadamard order 24 from q=23\nq=23\nchi=[0]*q\nfor a in range(1,q):\n    chi[a]= 1 if pow(a,(q-1)//2,q)==1 else -1\ndef jac(i,j): \n    return chi[(i-j)", "t": 1796843509.888423}
+{"ev": "end", "id": 10, "cpu_s": 1.961337772, "rc": 0, "killed": null, "wall_s": 2.009, "t": 1796843511.8978348}
+{"ev": "begin", "id": 11, "limit_s": 213.18929979, "what": "cd /work && python3 - <<'EOF'\nimport fractions\ndef det_int(M):\n    M=[r[:] for r in M]; nn=len(M); s=1\n    for k in range(nn):\n        p=None\n        for i in range(k,nn):\n            if M[i][k]!=0: p", "t": 1796843528.824564}
+{"ev": "end", "id": 11, "cpu_s": 4.386214288, "rc": 0, "killed": null, "wall_s": 4.456, "t": 1796843533.282024}
+{"ev": "begin", "id": 12, "limit_s": 208.803085502, "what": "cd /work && gcc -O3 -o sa sa.c -lm && time ./sa 10 1 3 3000000 0.4 0.0005 \"\" b10sa.txt && time ./sa 12 1 3 3000000 0.4 0.0005 \"\" b12sa.txt", "t": 1796843602.0053957}
+{"ev": "end", "id": 12, "cpu_s": 1.112964775, "rc": 0, "killed": null, "wall_s": 1.166, "t": 1796843603.1723197}
+{"ev": "begin", "id": 13, "limit_s": 207.690120727, "what": "cd /work && python3 - <<'EOF'\nimport fractions\ndef det_int(M):\n    M=[[fractions.Fraction(x) for x in r] for r in M]; nn=len(M); s=1\n    for k in range(nn):\n        p=None\n        for i in range(k,nn)", "t": 1796843709.236241}
+{"ev": "end", "id": 13, "cpu_s": 0.09730419, "rc": 0, "killed": null, "wall_s": 0.133, "t": 1796843709.369519}
+{"ev": "begin", "id": 14, "limit_s": 207.592816537, "what": "cd /work && python3 - <<'EOF'\nimport fractions\ndef det_int(M):\n    M=[[fractions.Fraction(x) for x in r] for r in M]; nn=len(M); s=1\n    for k in range(nn):\n        p=None\n        for i in range(k,nn)", "t": 1796843726.9724045}
+{"ev": "end", "id": 14, "cpu_s": 1.802885618, "rc": 0, "killed": null, "wall_s": 1.843, "t": 1796843728.8167188}
+{"ev": "begin", "id": 15, "limit_s": 205.789930919, "what": "cd /work && time ./sa 23 1 1 20000000 0.15 0.0002 /work/seed_had.txt b23a.txt", "t": 1796843733.0302804}
+{"ev": "end", "id": 15, "cpu_s": 1.339046261, "rc": 0, "killed": null, "wall_s": 1.41, "t": 1796843734.4416015}
+{"ev": "begin", "id": 16, "limit_s": 204.450884658, "what": "cd /work && time ./sa 23 7 20 5000000 0.3 0.005 \"\" b23r.txt && time ./sa 23 11 20 5000000 0.1 0.001 \"\" b23r2.txt && time ./sa 23 13 1 20000000 0.4 0.0005 seed_had.txt b23s.txt", "t": 1796843777.0763245}
+{"ev": "end", "id": 16, "cpu_s": 18.820030146, "rc": 0, "killed": null, "wall_s": 18.999, "t": 1796843796.0762284}
+{"ev": "begin", "id": 17, "limit_s": 185.63085451199998, "what": "cd /work && python3 - <<'EOF'\nimport numpy as np\nfrom collections import Counter\nS=np.array([[int(x) for x in l.split()] for l in open('b23r.txt')])\nprint(\"det\",round(np.linalg.det(S.astype(float))), ", "t": 1796843802.628647}
+{"ev": "end", "id": 17, "cpu_s": 0.136780447, "rc": 0, "killed": null, "wall_s": 0.193, "t": 1796843802.8230085}
+{"ev": "begin", "id": 18, "limit_s": 185.494074065, "what": "cd /work && python3 - <<'EOF'\nimport fractions, itertools\ndef det_int(M):\n    M=[[fractions.Fraction(x) for x in r] for r in M]; nn=len(M); s=1\n    for k in range(nn):\n        p=None\n        for i in ", "t": 1796843869.5144064}
+{"ev": "end", "id": 18, "cpu_s": 0.027305355, "rc": 0, "killed": null, "wall_s": 0.073, "t": 1796843869.5881279}

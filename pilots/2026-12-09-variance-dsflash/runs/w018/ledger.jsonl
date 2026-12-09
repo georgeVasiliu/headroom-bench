@@ -1,0 +1,36 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo \"=== SOLUTION ===\" && cat solution.txt && echo \"=== FILES ===\" && ls -la", "t": 1796841457.715434}
+{"ev": "end", "id": 0, "cpu_s": 0.010252058, "rc": 0, "killed": null, "wall_s": 0.05, "t": 1796841457.7662916}
+{"ev": "begin", "id": 1, "limit_s": 239.989747942, "what": "cd /work && cat verify.py", "t": 1796841458.5616677}
+{"ev": "end", "id": 1, "cpu_s": 0.008018845, "rc": 0, "killed": null, "wall_s": 0.05, "t": 1796841458.6123617}
+{"ev": "begin", "id": 2, "limit_s": 239.981729097, "what": "cd /work && python3 -c \"\nimport scipy; print('scipy', scipy.__version__)\n\" 2>&1 | head -5; python3 -c \"import pulp\" 2>&1|head -2; which gcc; nproc", "t": 1796841498.0199006}
+{"ev": "end", "id": 2, "cpu_s": 0.1156, "rc": 0, "killed": null, "wall_s": 0.141, "t": 1796841498.1617446}
+{"ev": "begin", "id": 3, "limit_s": 239.866129097, "what": "cd /work && python3 -c \"\nN=23\ntriples=[]\nfor qx in range(N):\n for qy in range(N):\n  for vx in range(-7,8):\n   for vy in range(-7,8):\n    if vx==0 and vy==0: continue\n    px,qy2=qx+3*vx, qy+3*vy\n    if", "t": 1796841502.361692}
+{"ev": "end", "id": 3, "cpu_s": 0.062519745, "rc": 0, "killed": null, "wall_s": 0.111, "t": 1796841502.474625}
+{"ev": "begin", "id": 4, "limit_s": 239.803609352, "what": "cd /work && python3 -c \"\nimport numpy as np, time\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nfrom scipy.sparse import csr_matrix\nN=23\nidx=lambda x,y: x*N+y\ntriples=[]\nfor qx in range(N)", "t": 1796841507.4699051}
+{"ev": "end", "id": 4, "cpu_s": 1.297956684, "rc": 0, "killed": null, "wall_s": 1.324, "t": 1796841508.7949722}
+{"ev": "begin", "id": 5, "limit_s": 238.505652668, "what": "cd /work && timeout 120 python3 -c \"\nimport numpy as np, time\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nfrom scipy.sparse import csr_matrix\nN=23\nidx=lambda x,y: x*N+y\ntriples=[]\nfor qx", "t": 1796841512.7774816}
+{"ev": "end", "id": 5, "cpu_s": 65.643734176, "rc": 0, "killed": null, "wall_s": 65.758, "t": 1796841578.536081}
+{"ev": "begin", "id": 6, "limit_s": 172.861918492, "what": "cd /work && python3 -c \"\nimport numpy as np\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nfrom scipy.sparse import csr_matrix\ndef oned(n):\n    triples=[]\n    for a in range(n):\n        for", "t": 1796841606.5438473}
+{"ev": "end", "id": 6, "cpu_s": 1.472134355, "rc": 0, "killed": null, "wall_s": 1.283, "t": 1796841607.828006}
+{"ev": "begin", "id": 7, "limit_s": 171.389784137, "what": "cd /work && gcc -O2 -o ls ls.c -lm && ./ls 1 12 30 2>&1 | tail -8", "t": 1796841648.523401}
+{"ev": "end", "id": 7, "cpu_s": 12.196240905, "rc": 0, "killed": null, "wall_s": 12.323, "t": 1796841660.8468282}
+{"ev": "begin", "id": 8, "limit_s": 159.19354323200002, "what": "cd /work && python3 -c \"\nimport numpy as np\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nfrom scipy.sparse import csr_matrix\ndef solve(n,tl=20):\n    idx=lambda x,y:x*n+y\n    tr=[]\n    for", "t": 1796841682.1453643}
+{"ev": "end", "id": 8, "cpu_s": 86.716772644, "rc": 0, "killed": null, "wall_s": 86.05, "t": 1796841768.195806}
+{"ev": "begin", "id": 9, "limit_s": 72.47677058800002, "what": "cd /work && timeout 40 python3 fold.py 1 8 1 && python3 verify.py cand.txt", "t": 1796841858.01918}
+{"ev": "end", "id": 9, "cpu_s": 1.762389157, "rc": 0, "killed": null, "wall_s": 1.812, "t": 1796841859.8319025}
+{"ev": "begin", "id": 10, "limit_s": 70.71438143100002, "what": "cd /work && sed -i 's/static void sa(double steps,double T0,double T1,double Wv){/static void sa(double steps,double T0,double T1,double Wv,int reset){/; s/^    for(int i=0;i<NV;i++) inS\\[i\\]=1;\\n    ", "t": 1796841930.1856046}
+{"ev": "end", "id": 10, "cpu_s": 1.878187313, "rc": 0, "killed": null, "wall_s": 1.925, "t": 1796841932.1112256}
+{"ev": "begin", "id": 11, "limit_s": 68.83619411800001, "what": "cd /work && sed -i 's/memcpy(cur,foldS,sizeof(cur))/memcpy(cur,foldS,sizeof(int)*NP)/; s/memcpy(inS,cur,sizeof(inS))/memcpy(inS,cur,sizeof(int)*NP)/' fold2.c && gcc -O2 -o fold2 fold2.c -lm 2>&1|grep ", "t": 1796841951.708587}
+{"ev": "end", "id": 11, "cpu_s": 0.952679189, "rc": 0, "killed": null, "wall_s": 0.956, "t": 1796841952.66593}
+{"ev": "begin", "id": 12, "limit_s": 67.883514929, "what": "cd /work && gcc -O2 -o s2 s2.c -lm && cp best.txt seed.txt && wc -l seed.txt && ./s2 7 28 2>&1 | tail -15 && python3 verify.py best.txt", "t": 1796842031.2924554}
+{"ev": "end", "id": 12, "cpu_s": 28.209062736, "rc": 0, "killed": null, "wall_s": 28.428, "t": 1796842059.7212186}
+{"ev": "begin", "id": 13, "limit_s": 39.67445219300001, "what": "cd /work && python3 -c \"\nimport numpy as np\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nfrom scipy.sparse import csr_matrix\nfrom math import gcd\nf={}\ndef oned(n):\n    if n in f: return f", "t": 1796842080.4348981}
+{"ev": "end", "id": 13, "cpu_s": 1.564961878, "rc": 0, "killed": null, "wall_s": 1.309, "t": 1796842081.7445025}
+{"ev": "begin", "id": 14, "limit_s": 38.109490315000016, "what": "cd /work && cp best.txt sol108.txt && sed -i 's/^#define N 23$/#ifndef N\\n#define N 23\\n#endif/' s2.c && head -12 s2.c | tail -5 && mkdir -p cal && cd cal && for n in 8 10 12; do gcc -O2 -DN=$n -o s2_", "t": 1796842115.0405056}
+{"ev": "end", "id": 14, "cpu_s": 9.506013557, "rc": 0, "killed": null, "wall_s": 9.582, "t": 1796842124.6236875}
+{"ev": "begin", "id": 15, "limit_s": 28.603476758000028, "what": "cd /work && python3 - <<'EOF'\ns=open('/work/s2.c').read()\ns=s.replace(\"\"\"        if(rndd()<0.72){\n            int k=1+rndi(28);\"\"\",\"\"\"        double mv=rndd();\n        if(mv<0.42){\n            /* wind", "t": 1796842137.4336636}
+{"ev": "end", "id": 15, "cpu_s": 0.367051847, "rc": 0, "killed": null, "wall_s": 0.414, "t": 1796842137.8486974}
+{"ev": "begin", "id": 16, "limit_s": 28.23642491100003, "what": "cd /work && sed -i 's/int w=5+rndi(8);/int w=5+rndi(8); if(w>N)w=N;/' s2.c && gcc -O2 -o s3 s2.c -lm && (cd cal && gcc -O2 -DN=8 -o s3_8 ../s2.c -lm && ./s3_8 5 2 2>&1|tail -1) && cp sol108.txt seed.t", "t": 1796842146.518182}
+{"ev": "end", "id": 16, "cpu_s": 21.418879842, "rc": 0, "killed": null, "wall_s": 21.596, "t": 1796842168.1155105}
+{"ev": "begin", "id": 17, "limit_s": 6.817545069000033, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && ./s3 77 4 2>&1|tail -2 && python3 verify.py best.txt && cp best.txt solution.txt && python3 verify.py solution.txt && wc -l so", "t": 1796842173.1660252}
+{"ev": "end", "id": 17, "cpu_s": 4.073989019, "rc": 0, "killed": null, "wall_s": 4.119, "t": 1796842177.2853916}

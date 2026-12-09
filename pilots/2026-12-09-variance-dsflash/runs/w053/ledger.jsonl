@@ -1,0 +1,30 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; cat /work/verify.py; echo \"-----\"; cat /work/solution.txt", "t": 1796839607.9843907}
+{"ev": "end", "id": 0, "cpu_s": 0.011467787, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1796839608.0395138}
+{"ev": "begin", "id": 1, "limit_s": 239.988532213, "what": "cd /work && python3 - <<'EOF'\nimport re\nsrc=open('search.c').read()\nmain_start=src.index('int main(int argc')\nnew_main=r'''\nstatic int su[2048], sv[2048], sm;\nstatic void snapshot(void){ sm=m; memcpy(", "t": 1796839857.3400195}
+{"ev": "end", "id": 1, "cpu_s": 30.084898442, "rc": 0, "killed": null, "wall_s": 30.205, "t": 1796839887.545687}
+{"ev": "begin", "id": 2, "limit_s": 209.903633771, "what": "cd /work && wc -l best.txt && python3 verify.py best.txt", "t": 1796839889.440973}
+{"ev": "end", "id": 2, "cpu_s": 0.04008856, "rc": 0, "killed": null, "wall_s": 0.091, "t": 1796839889.5334704}
+{"ev": "begin", "id": 3, "limit_s": 209.863545211, "what": "mkdir -p /work && cd /work && cat > cay.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\n#include <stdint.h>\n#define N 77\nstatic int adj[N][N];\nstatic int cn[N][N];\n// full check: returns 1 if valid\ns", "t": 1796839985.1183226}
+{"ev": "end", "id": 3, "cpu_s": 0.105204018, "rc": 0, "killed": null, "wall_s": 0.142, "t": 1796839985.261855}
+{"ev": "begin", "id": 4, "limit_s": 209.758341193, "what": "cd /work && gcc -O2 -o s2 s2.c && timeout 40 ./s2 30 7 /work/best2.txt 2>&1 | tail -8 ; python3 verify.py best2.txt", "t": 1796840044.1882105}
+{"ev": "end", "id": 4, "cpu_s": 30.212456467, "rc": 0, "killed": null, "wall_s": 30.426, "t": 1796840074.6149914}
+{"ev": "begin", "id": 5, "limit_s": 179.545884726, "what": "cd /work && cat > s3.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#define N 77\n#define W 2\ntypedef uint64_t u64;\nstatic u64 adj[N][W], cns", "t": 1796840149.8037114}
+{"ev": "end", "id": 5, "cpu_s": 45.099398966, "rc": 0, "killed": null, "wall_s": 45.496, "t": 1796840195.3003912}
+{"ev": "begin", "id": 6, "limit_s": 134.44648576, "what": "cd /work && gcc -O2 -o s4 s4.c && timeout 70 ./s4 55 11 /work/best4.txt 2>&1 | tail -6; python3 verify.py best4.txt", "t": 1796840264.272312}
+{"ev": "end", "id": 6, "cpu_s": 55.158862732, "rc": 0, "killed": null, "wall_s": 55.499, "t": 1796840319.7725039}
+{"ev": "begin", "id": 7, "limit_s": 79.28762302799998, "what": "cd /work && python3 -c \"\nd=[0]*77; E=[]\nfor ln in open('best4.txt'):\n    u,v=map(int,ln.split()); E.append((u,v)); d[u]+=1; d[v]+=1\nprint('m',len(E)); print('degs',sorted(d,reverse=True))\nimport colle", "t": 1796840349.8120956}
+{"ev": "end", "id": 7, "cpu_s": 0.019744897, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1796840349.8677843}
+{"ev": "begin", "id": 8, "limit_s": 79.26787813099997, "what": "cd /work && sed -e 's/int pu\\[3000\\],pv\\[3000\\],npairs;/int pu[3000],pv[3000],npairs,SPLIT=38;/' \\\n -e 's|static void initpairs(void){npairs=0;for(int u=0;u<N;u++)for(int v=u+1;v<N;v++){pu\\[npairs\\]=u", "t": 1796840434.489341}
+{"ev": "end", "id": 8, "cpu_s": 0.013279767, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1796840434.5484445}
+{"ev": "begin", "id": 9, "limit_s": 79.25459836399997, "what": "cd /work && sed -i 's|  initpairs();|  if(argc>4) SPLIT=atoi(argv[4]);\\n  initpairs();|' s5.c && gcc -O2 -o s5 s5.c && for s in 34 36 38 40 42; do timeout 20 ./s5 3 5 /work/bip_$s.txt $s 2>&1 | tail -", "t": 1796840437.9470139}
+{"ev": "end", "id": 9, "cpu_s": 15.263713264, "rc": 0, "killed": null, "wall_s": 15.348, "t": 1796840453.296107}
+{"ev": "begin", "id": 10, "limit_s": 63.990885099999986, "what": "cd /work && cp best4.txt solution.txt && python3 verify.py solution.txt && python3 -c \"\n# GF(8) mult tables\nexp=[1,2,4,3,6,7,5]\nlog={1:0,2:1,4:2,3:3,6:4,7:5,5:6}\ndef mul(a,b):\n    if a==0 or b==0: ret", "t": 1796840500.9817753}
+{"ev": "end", "id": 10, "cpu_s": 0.109035211, "rc": 0, "killed": null, "wall_s": 0.147, "t": 1796840501.1297736}
+{"ev": "begin", "id": 11, "limit_s": 63.881849888999994, "what": "cd /work && python3 - <<'EOF'\ns=open('s4.c').read()\ns=s.replace(\"int pu[3000],pv[3000],npairs;\",\"int pu[3000],pv[3000],npairs,SPLIT=0;\")\ns=s.replace(\"static void initpairs(void){npairs=0;for(int u=0;u", "t": 1796840515.52903}
+{"ev": "end", "id": 11, "cpu_s": 2.181852034, "rc": 0, "killed": null, "wall_s": 2.233, "t": 1796840517.7636223}
+{"ev": "begin", "id": 12, "limit_s": 61.69999785499999, "what": "cd /work && (./s6 20 5 /work/b1.txt 38 /work/bip_38.txt 2>&1 | tail -1) && (./s6 20 77 /work/b2.txt 38 /work/b1.txt 2>&1 | tail -1) && for f in b1 b2 best4; do echo -n \"$f: \"; python3 verify.py $f.txt", "t": 1796840523.8139043}
+{"ev": "end", "id": 12, "cpu_s": 40.070242605, "rc": 0, "killed": null, "wall_s": 40.38, "t": 1796840564.1947362}
+{"ev": "begin", "id": 13, "limit_s": 21.629755249999988, "what": "cd /work && cp b2.txt solution.txt && python3 verify.py solution.txt && ./s6 15 424242 /work/g1.txt 0 /work/b2.txt 2>&1 | tail -1 && python3 verify.py g1.txt && n=$(python3 verify.py g1.txt | awk '{pr", "t": 1796840569.3913548}
+{"ev": "end", "id": 13, "cpu_s": 15.084978385, "rc": 0, "killed": null, "wall_s": 15.177, "t": 1796840584.5689738}
+{"ev": "begin", "id": 14, "limit_s": 6.544776864999989, "what": "cd /work && ./s6 4 987654 /work/b3.txt 38 /work/b2.txt 2>&1 | tail -1; n=$(python3 verify.py b3.txt | awk '{print $2}'); echo \"b3=$n\"; if [ \"$n\" -gt 229 ]; then cp b3.txt solution.txt; echo improved; ", "t": 1796840588.6107986}
+{"ev": "end", "id": 14, "cpu_s": 4.054265103, "rc": 0, "killed": null, "wall_s": 4.111, "t": 1796840592.7274122}

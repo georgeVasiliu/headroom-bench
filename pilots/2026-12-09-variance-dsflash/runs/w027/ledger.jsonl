@@ -1,0 +1,44 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---- ; cat /work/solution.txt; echo ----; cat /work/verify.py", "t": 1796833479.5706086}
+{"ev": "end", "id": 0, "cpu_s": 0.016991294, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1796833479.6335194}
+{"ev": "begin", "id": 1, "limit_s": 239.983008706, "what": "mkdir -p /work/s && cd /work/s && cat > g.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#define N 504\nint X=7,Y=8,Z=9;\nint adj[N][6], deg[N];\nstatic inline i", "t": 1796833512.2914479}
+{"ev": "end", "id": 1, "cpu_s": 0.235384041, "rc": 0, "killed": null, "wall_s": 0.284, "t": 1796833512.576885}
+{"ev": "begin", "id": 2, "limit_s": 239.747624665, "what": "cd /work/s && cat > h.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <setjmp.h>\n#define N 504\nint X=7,Y=8,Z=9;\nint adj[N][6];\nstatic inline int vid(int x,int y,int z){re", "t": 1796833537.1476014}
+{"ev": "end", "id": 2, "cpu_s": 0.855089551, "rc": 0, "killed": null, "wall_s": 0.902, "t": 1796833538.0502872}
+{"ev": "begin", "id": 3, "limit_s": 238.892535114, "what": "cd /work/s && cat > k.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <setjmp.h>\n#include <stdint.h>\n#define N 504\n#define W 8\nint X=7,Y=8,Z=9;\nint adj[N][6];\nuint64_t ad", "t": 1796833558.8973503}
+{"ev": "end", "id": 3, "cpu_s": 1.430501787, "rc": 0, "killed": null, "wall_s": 1.474, "t": 1796833560.3717968}
+{"ev": "begin", "id": 4, "limit_s": 237.462033327, "what": "cd /work/s && sed -i 's/for(int it=0;it<200000;it++){/for(int it=0;it<20000;it++){/' k.c && gcc -O2 -o k k.c && for cfg in \"20000 2000 20 1 0\" \"20000 2000 60 2 0\" \"20000 8000 40 3 0\" \"20000 2000 120 4", "t": 1796833585.6271274}
+{"ev": "end", "id": 4, "cpu_s": 5.090216042, "rc": 0, "killed": null, "wall_s": 5.157, "t": 1796833590.7849264}
+{"ev": "begin", "id": 5, "limit_s": 232.371817285, "what": "cd /work/s && cat > m.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <setjmp.h>\n#define N 504\nint X=7,Y=8,Z=9;\nint adj[N][6];\nstatic inline int vid(int x,int y,int z){re", "t": 1796833615.8478746}
+{"ev": "end", "id": 5, "cpu_s": 6.301154724, "rc": 0, "killed": null, "wall_s": 6.39, "t": 1796833622.2387495}
+{"ev": "begin", "id": 6, "limit_s": 226.070662561, "what": "cd /work/s && for cfg in \"30000 4000 100 21\" \"30000 4000 150 22\" \"30000 4000 60 23\"; do set -- $cfg; echo \"== $cfg\"; ./m $1 $2 $3 $4 | tail -2; done", "t": 1796833626.995562}
+{"ev": "end", "id": 6, "cpu_s": 14.136358319, "rc": 0, "killed": null, "wall_s": 14.303, "t": 1796833641.2998316}
+{"ev": "begin", "id": 7, "limit_s": 211.934304242, "what": "cd /work/s && cat > gen.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <setjmp.h>\nint X=7,Y=8,Z=9,N;\nint *adj; /* N*6 */\nstatic inline int vid(int x,int y,int z){return ", "t": 1796833673.9525602}
+{"ev": "end", "id": 7, "cpu_s": 5.94061563, "rc": 0, "killed": null, "wall_s": 6.109, "t": 1796833680.0624127}
+{"ev": "begin", "id": 8, "limit_s": 205.993688612, "what": "cd /work/s && cat > n.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <setjmp.h>\n#define N 504\nint X=7,Y=8,Z=9;\nint adj[N][6];\nstatic inline int vid(int x,int y,int z){re", "t": 1796833729.2834678}
+{"ev": "end", "id": 8, "cpu_s": 14.193934237, "rc": 0, "killed": null, "wall_s": 14.313, "t": 1796833743.5968103}
+{"ev": "begin", "id": 9, "limit_s": 191.799754375, "what": "cd /work/s && cp best.txt /work/solution.txt && python3 /work/verify.py /work/solution.txt", "t": 1796833745.7573466}
+{"ev": "end", "id": 9, "cpu_s": 0.025608004, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1796833745.8218021}
+{"ev": "begin", "id": 10, "limit_s": 191.774146371, "what": "cd /work/s && python3 - <<'EOF'\nlines=[l.split() for l in open('best.txt') if l.strip()]\nV=[(int(a),int(b),int(c)) for a,b,c in lines]\nprint(len(V))\n# print per-layer counts\nfrom collections import Co", "t": 1796833750.624476}
+{"ev": "end", "id": 10, "cpu_s": 0.01889023, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1796833750.682829}
+{"ev": "begin", "id": 11, "limit_s": 191.75525614100002, "what": "cd /work/s && sed -e 's/#define N 504/int N;/' -e 's/int adj\\[N\\]\\[6\\];/int *adj;int *inpath,*adjcnt,*dq,*gbest,*base,*runb;/' -e 's/int inpath\\[N\\], adjcnt\\[N\\], free0;/int free0;/' -e 's/int dq\\[N\\]", "t": 1796833774.3796334}
+{"ev": "end", "id": 11, "cpu_s": 0.080761758, "rc": 0, "killed": null, "wall_s": 0.134, "t": 1796833774.514318}
+{"ev": "begin", "id": 12, "limit_s": 191.674494383, "what": "cd /work/s && sed -i 's/adj\\[e\\[w\\]\\]\\[i\\]/adj[e[w]*6+i]/g' p.c && gcc -O2 -o p p.c && for k in 3 4 5 6; do ./p 7 8 $k 20000 3000 40 7 1 | tail -1; done", "t": 1796833776.5465446}
+{"ev": "end", "id": 12, "cpu_s": 5.866117751, "rc": 0, "killed": null, "wall_s": 6.038, "t": 1796833782.5854201}
+{"ev": "begin", "id": 13, "limit_s": 185.808376632, "what": "cd /work/s && cat > b.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#define N 504\nint X=7,Y=8,Z=9;\nint adj[N][6];\nstatic inline int vid(int x,int y,int z){re", "t": 1796833904.8667934}
+{"ev": "end", "id": 13, "cpu_s": 0.128553068, "rc": 0, "killed": null, "wall_s": 0.188, "t": 1796833905.055504}
+{"ev": "begin", "id": 14, "limit_s": 185.679823564, "what": "cd /work/s && sed -i 's/adj\\[e\\[w\\]\\*6+i\\]/adj[e[w]][i]/g; s/adj\\[e\\*6+i\\]/adj[e][i]/g' b.c && gcc -O2 -o b b.c 2>&1|head -3; time ./b 100 1 1 | tail -3", "t": 1796833907.7849078}
+{"ev": "end", "id": 14, "cpu_s": 0.525801657, "rc": 0, "killed": null, "wall_s": 0.574, "t": 1796833908.359809}
+{"ev": "begin", "id": 15, "limit_s": 185.15402190700001, "what": "cd /work/s && for B in 400 1000; do echo \"B=$B\"; ( time ./b $B 1 7 | tail -2 ) 2>&1 | grep -E 'final|real'; done", "t": 1796833912.818694}
+{"ev": "end", "id": 15, "cpu_s": 6.408248749, "rc": 0, "killed": null, "wall_s": 6.524, "t": 1796833919.343829}
+{"ev": "begin", "id": 16, "limit_s": 178.745773158, "what": "cd /work/s && cat > pat.py <<'EOF'\nX,Y=7,8\nrows={0:[0,1,2],1:[2,3,4,5],2:[5,6,0],3:[0,1,2,3],4:[3,4,5],5:[5,6,0,1],6:[1,2,3],7:[3,4,5,6]}\nP=set((x,y) for y,xs in rows.items() for x in xs)\nprint(len(P)", "t": 1796834113.7194405}
+{"ev": "end", "id": 16, "cpu_s": 0.033817127, "rc": 0, "killed": null, "wall_s": 0.074, "t": 1796834113.7943444}
+{"ev": "begin", "id": 17, "limit_s": 178.711956031, "what": "cd /work/s && cat > chain.py <<'EOF'\nimport itertools,sys\nX,Y=7,8\nV=[(x,y) for y in range(Y) for x in range(X)]\ndef nbrs(p):\n    x,y=p\n    return [((x+1)%X,y),((x-1)%X,y),(x,(y+1)%Y),(x,(y-1)%Y)]\nNS={", "t": 1796834254.1686795}
+{"ev": "end", "id": 17, "cpu_s": 0.022447974, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1796834254.2279065}
+{"ev": "begin", "id": 18, "limit_s": 178.689508057, "what": "cd /work/s && cat > chain2.py <<'EOF'\nimport sys\nsys.setrecursionlimit(10000)\nX,Y=7,8\nV=[(x,y) for y in range(Y) for x in range(X)]\ndef nbrs(p):\n    x,y=p\n    return [((x+1)%X,y),((x-1)%X,y),(x,(y+1)%", "t": 1796834266.8660731}
+{"ev": "end", "id": 18, "cpu_s": 0.020749539, "rc": 0, "killed": null, "wall_s": 0.07, "t": 1796834266.936846}
+{"ev": "begin", "id": 19, "limit_s": 178.668758518, "what": "cd /work/s && cat > lay.py <<'EOF'\nimport sys\nsys.setrecursionlimit(100000)\nX,Y=7,8\nV=[(x,y) for y in range(Y) for x in range(X)]\ndef nb(p):\n    x,y=p\n    return [((x+1)%X,y),((x-1)%X,y),(x,(y+1)%Y),(", "t": 1796834363.6662867}
+{"ev": "end", "id": 19, "cpu_s": 0.078738211, "rc": 0, "killed": null, "wall_s": 0.113, "t": 1796834363.7796948}
+{"ev": "begin", "id": 20, "limit_s": 178.590020307, "what": "cd /work/s && cat > lb.py <<'PY' >/dev/null\nimport random,sys\nrandom.seed(1)\nX,Y=7,8\nV=[(x,y) for y in range(Y) for x in range(X)]\ndef nb(p):\n    x,y=p;return [((x+1)%X,y),((x-1)%X,y),(x,(y+1)%Y),(x,(", "t": 1796834412.4467359}
+{"ev": "end", "id": 20, "cpu_s": 0.044990632, "rc": 0, "killed": null, "wall_s": 0.088, "t": 1796834412.5359838}
+{"ev": "begin", "id": 21, "limit_s": 178.545029675, "what": "cd /work && python3 verify.py solution.txt", "t": 1796834416.17113}
+{"ev": "end", "id": 21, "cpu_s": 0.024233201, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1796834416.2402248}

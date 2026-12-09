@@ -1,0 +1,26 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1796840745.254766}
+{"ev": "end", "id": 0, "cpu_s": 0.013271077, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1796840745.3092678}
+{"ev": "begin", "id": 1, "limit_s": 239.986728923, "what": "mkdir -p /work && cat > /work/sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define R 31\n#define K 16\n#define NT 560\nstatic unsigned char", "t": 1796840810.1282117}
+{"ev": "end", "id": 1, "cpu_s": 5.134906454, "rc": 0, "killed": null, "wall_s": 5.235, "t": 1796840815.3637192}
+{"ev": "begin", "id": 2, "limit_s": 234.851822469, "what": "cat > /work/sa2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define R 31\n#define K 16\n#define NT 560\nstatic unsigned char M[R][K];\nstatic ", "t": 1796840906.1183732}
+{"ev": "end", "id": 2, "cpu_s": 0.142711537, "rc": 0, "killed": null, "wall_s": 0.178, "t": 1796840906.2976248}
+{"ev": "begin", "id": 3, "limit_s": 234.709110932, "what": "cat > /work/sa3.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define R 31\n#define K 16\n#define NT 560\nstatic unsigned char M[R][K];\nstatic ", "t": 1796840919.3343797}
+{"ev": "end", "id": 3, "cpu_s": 20.152733953, "rc": 0, "killed": null, "wall_s": 20.326, "t": 1796840939.661445}
+{"ev": "begin", "id": 4, "limit_s": 214.556376979, "what": "cd /work && python3 verify.py b1.txt && python3 - <<'EOF'\nM=[list(map(int,l.split())) for l in open('/work/b1.txt')]\nR=31;K=16\n# pair cell sizes\nbad=0\nfor i in range(K):\n    for j in range(i+1,K):\n   ", "t": 1796840987.6979735}
+{"ev": "end", "id": 4, "cpu_s": 0.051223886, "rc": 0, "killed": null, "wall_s": 0.098, "t": 1796840987.7993236}
+{"ev": "begin", "id": 5, "limit_s": 214.505153093, "what": "cat > /work/cyc.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define R 31\n#define K 16\n#define NT 560\nstatic int f[R];\nstatic int sh[K];\nsta", "t": 1796841070.811757}
+{"ev": "end", "id": 5, "cpu_s": 20.092491965, "rc": 0, "killed": null, "wall_s": 20.211, "t": 1796841091.0235386}
+{"ev": "begin", "id": 6, "limit_s": 194.412661128, "what": "cat > /work/lns.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define R 31\n#define K 16\n#define NT 560\nstatic unsigned char M[R][K];\nstatic i", "t": 1796841159.0060205}
+{"ev": "end", "id": 6, "cpu_s": 30.152509942, "rc": 0, "killed": null, "wall_s": 30.346, "t": 1796841189.3532069}
+{"ev": "begin", "id": 7, "limit_s": 164.260151186, "what": "cat > /work/col.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define R 31\n#define K 16\n#define NT 560\nstatic unsigned char M[R][K];\nstatic i", "t": 1796841420.653415}
+{"ev": "end", "id": 7, "cpu_s": 40.168378418, "rc": 0, "killed": null, "wall_s": 40.345, "t": 1796841460.9991388}
+{"ev": "begin", "id": 8, "limit_s": 124.091772768, "what": "cd /work && python3 - <<'EOF'\nimport random\nrandom.seed(5)\npts=[(1,0,0),(0,1,0),(0,0,1),(1,1,0),(1,2,0),(1,0,1),(1,0,2),(0,1,1),(0,1,2),(1,1,1),(1,1,2),(1,2,1),(1,2,2)]\nrows=[]\nfor x in range(3):\n  fo", "t": 1796841493.2788155}
+{"ev": "end", "id": 8, "cpu_s": 0.039650752, "rc": 0, "killed": null, "wall_s": 0.072, "t": 1796841493.351662}
+{"ev": "begin", "id": 9, "limit_s": 124.052122016, "what": "cd /work && python3 - <<'EOF'\nimport random\nrandom.seed(5)\npts=[(1,0,0),(0,1,0),(0,0,1),(1,1,0),(1,2,0),(1,0,1),(1,0,2),(0,1,1),(0,1,2),(1,1,1),(1,1,2),(1,2,1),(1,2,2)]\nrows=[]\nfor x in range(3):\n  fo", "t": 1796841495.831024}
+{"ev": "end", "id": 9, "cpu_s": 30.070376393, "rc": 0, "killed": null, "wall_s": 30.183, "t": 1796841526.014707}
+{"ev": "begin", "id": 10, "limit_s": 93.981745623, "what": "cat > /work/mix.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define R 31\n#define K 16\n#define NT 560\nstatic unsigned char M[R][K];\nstatic i", "t": 1796841542.9800277}
+{"ev": "end", "id": 10, "cpu_s": 60.247933584, "rc": 0, "killed": null, "wall_s": 60.565, "t": 1796841603.5458286}
+{"ev": "begin", "id": 11, "limit_s": 33.733812038999986, "what": "cd /work && python3 verify.py m1.txt && sed 's/static int opt_col(int c,int moves,double T0){/static int opt_col2(int c1,int c2,int moves,double T0){\\n  int base=score; double T=T0;\\n  for(int m=0;m<m", "t": 1796841627.94694}
+{"ev": "end", "id": 11, "cpu_s": 30.255517861, "rc": 0, "killed": null, "wall_s": 30.444, "t": 1796841658.3921738}
+{"ev": "begin", "id": 12, "limit_s": 3.4782941779999987, "what": "cd /work && cp m1.txt solution.txt && python3 verify.py solution.txt", "t": 1796841661.2750795}
+{"ev": "end", "id": 12, "cpu_s": 0.027007576, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1796841661.3396242}

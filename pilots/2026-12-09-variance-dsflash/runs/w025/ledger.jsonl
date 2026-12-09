@@ -1,0 +1,14 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1796839719.5958316}
+{"ev": "end", "id": 0, "cpu_s": 0.009761768, "rc": 0, "killed": null, "wall_s": 0.046, "t": 1796839719.6426852}
+{"ev": "begin", "id": 1, "limit_s": 239.990238232, "what": "cd /work && gcc -O2 -o sa sa.c -lm && time ./sa 1 1 5 /tmp/t1.txt 1000 && python3 verify.py /tmp/t1.txt", "t": 1796839811.2981126}
+{"ev": "end", "id": 1, "cpu_s": 5.179176644, "rc": 0, "killed": null, "wall_s": 5.266, "t": 1796839816.5649571}
+{"ev": "begin", "id": 2, "limit_s": 234.811061588, "what": "cd /work && cat > dbg.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define ROWS 31\n#define COLS 16\n#define NT 560\nstatic int M[ROWS][COLS];\nstatic int cnt[NT][27];\nstatic int ", "t": 1796839835.7622242}
+{"ev": "end", "id": 2, "cpu_s": 0.089002288, "rc": 1, "killed": null, "wall_s": 0.131, "t": 1796839835.8942997}
+{"ev": "begin", "id": 3, "limit_s": 234.7220593, "what": "cd /work && sed -i 's/(cnt\\[tt\\]\\[nw\\]==0)-(cnt\\[tt\\]\\[old\\]==0)/(cnt[tt][nw]==0)-(cnt[tt][old]==1)/' dbg.c && gcc -O2 -o dbg dbg.c && ./dbg", "t": 1796839841.8541348}
+{"ev": "end", "id": 3, "cpu_s": 0.436538183, "rc": 0, "killed": null, "wall_s": 0.486, "t": 1796839842.3410923}
+{"ev": "begin", "id": 4, "limit_s": 234.285521117, "what": "cd /work && sed -i 's/delta += (cnt\\[tt\\]\\[nw\\]==0) - (cnt\\[tt\\]\\[old\\]==0);/delta += (cnt[tt][nw]==0) - (cnt[tt][old]==1);/' sa.c && grep -n \"delta +=\" sa.c && gcc -O2 -o sa sa.c -lm && for i in 1 2 ", "t": 1796839845.2489817}
+{"ev": "end", "id": 4, "cpu_s": 12.173066946, "rc": 0, "killed": null, "wall_s": 12.254, "t": 1796839857.504918}
+{"ev": "begin", "id": 5, "limit_s": 222.112454171, "what": "cd /work && gcc -O2 -o sa2 sa2.c -lm && for m in 0 30 70; do ./sa2 7 0 4 /tmp/b$m.txt 2000 $m; done", "t": 1796839943.7714584}
+{"ev": "end", "id": 5, "cpu_s": 12.188130858, "rc": 0, "killed": null, "wall_s": 12.281, "t": 1796839956.053417}
+{"ev": "begin", "id": 6, "limit_s": 209.924323313, "what": "cd /work && gcc -O2 -o greedy greedy.c && time ./greedy 1 /tmp/g1.txt 200 20 2>&1 | tail -5", "t": 1796840011.1941557}
+{"ev": "end", "id": 6, "cpu_s": 209.939214353, "rc": -9, "killed": "cpu", "wall_s": 210.889, "t": 1796840222.0845811}

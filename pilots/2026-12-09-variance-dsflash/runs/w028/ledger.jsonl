@@ -1,0 +1,46 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1796835129.9790695}
+{"ev": "end", "id": 0, "cpu_s": 0.011401612, "rc": 0, "killed": null, "wall_s": 0.048, "t": 1796835130.0279574}
+{"ev": "begin", "id": 1, "limit_s": 239.988598388, "what": "cd /work && cat > count.py << 'EOF'\nimport itertools, sys\nN=23\npts=[(x,y) for x in range(N) for y in range(N)]\nS=set(pts)\nedges=[]\nfor P in pts:\n    for Q in pts:\n        if P==Q: continue\n        sx=", "t": 1796835179.147393}
+{"ev": "end", "id": 1, "cpu_s": 0.10861026, "rc": 0, "killed": null, "wall_s": 0.149, "t": 1796835179.2968414}
+{"ev": "begin", "id": 2, "limit_s": 239.879988128, "what": "cd /work && cat > one_d.py << 'EOF'\n# max subset A of {0..22} with no distinct p,q,r: p+2q=3r\nn=23\n# forbidden triples\ntri=[]\nfor p in range(n):\n    for q in range(n):\n        if p==q: continue\n      ", "t": 1796835184.4330542}
+{"ev": "end", "id": 2, "cpu_s": 0.037820891, "rc": 0, "killed": null, "wall_s": 0.076, "t": 1796835184.5103152}
+{"ev": "begin", "id": 3, "limit_s": 239.842167237, "what": "cd /work && python3 -c \"\nimport importlib\nfor m in ['pulp','ortools','networkx','numpy','scipy']:\n    try:\n        importlib.import_module(m); print(m,'yes')\n    except Exception as e: print(m,'no')\n\"", "t": 1796835200.420404}
+{"ev": "end", "id": 3, "cpu_s": 0.208322521, "rc": 0, "killed": null, "wall_s": 0.256, "t": 1796835200.676748}
+{"ev": "begin", "id": 4, "limit_s": 239.633844716, "what": "cd /work && cat > greedy.py << 'EOF'\nimport random\nN=23\npts=[(x,y) for x in range(N) for y in range(N)]\nidx={p:i for i,p in enumerate(pts)}\nedges=[]\nfor P in pts:\n    for Q in pts:\n        if P==Q: co", "t": 1796835214.5271032}
+{"ev": "end", "id": 4, "cpu_s": 2.245537976, "rc": 0, "killed": null, "wall_s": 2.311, "t": 1796835216.8393672}
+{"ev": "begin", "id": 5, "limit_s": 237.38830674, "what": "cd /work && cat > gen_edges.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\nint main(){\n    FILE*f=fopen(\"edges.txt\",\"w\");\n    int N=23;\n    for(int qx=0;qx<N;qx++)for(int qy=0;qy<N;qy++)\n    for(in", "t": 1796835250.8404331}
+{"ev": "end", "id": 5, "cpu_s": 0.071103937, "rc": 0, "killed": null, "wall_s": 0.11, "t": 1796835250.9510682}
+{"ev": "begin", "id": 6, "limit_s": 237.317202803, "what": "cd /work && cat > sa.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define NV 529\n#define NE 30800\nstatic int e0[NE],e1[NE],e2[NE];\nstatic i", "t": 1796835263.9663458}
+{"ev": "end", "id": 6, "cpu_s": 0.030382183, "rc": 0, "killed": null, "wall_s": 0.074, "t": 1796835264.0413365}
+{"ev": "begin", "id": 7, "limit_s": 237.28682062, "what": "cd /work && python3 - << 'EOF'\nimport re\ns=open('sa.c').read()\ns=s.replace(\"        for(int i=0;i<NV;i++)addV(order[i])==0?0:0; // will fix below\\n\",\"\")\nopen('sa.c','w').write(s)\nEOF\ngcc -O3 -o sa sa.", "t": 1796835267.8955882}
+{"ev": "end", "id": 7, "cpu_s": 18.156080034, "rc": 0, "killed": null, "wall_s": 18.273, "t": 1796835286.1691246}
+{"ev": "begin", "id": 8, "limit_s": 219.130740586, "what": "cd /work && cp best.txt sol108.txt && python3 verify.py sol108.txt && python3 -c \"\ng=[[0]*23 for _ in range(23)]\nfor l in open('sol108.txt'):\n    a,b=map(int,l.split()); g[b][a]=1\nfor r in g: print(''", "t": 1796835317.210177}
+{"ev": "end", "id": 8, "cpu_s": 0.035968798, "rc": 0, "killed": null, "wall_s": 0.069, "t": 1796835317.280907}
+{"ev": "begin", "id": 9, "limit_s": 219.094771788, "what": "cd /work && cat > ls.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define NV 529\n#define NE 30800\nstatic int e0[NE],e1[NE],e2[NE];\nstatic int incStart[NV+1],", "t": 1796835347.05415}
+{"ev": "end", "id": 9, "cpu_s": 0.009207767, "rc": 0, "killed": null, "wall_s": 0.052, "t": 1796835347.1069555}
+{"ev": "begin", "id": 10, "limit_s": 219.085564021, "what": "cd /work && python3 - << 'EOF'\ns=open('ls.c').read()\nold=s[s.index('/* greedy add pass'):s.index('int main(')]\nnew='''/* greedy add pass over random order */\nstatic void greedyFill(){\n    int tmp[NV];", "t": 1796835363.6016793}
+{"ev": "end", "id": 10, "cpu_s": 0.170730128, "rc": 0, "killed": null, "wall_s": 0.208, "t": 1796835363.8102841}
+{"ev": "begin", "id": 11, "limit_s": 218.914833893, "what": "cd /work && sed -i 's|        swaps(2000,0.6,0.15);|        swaps(2000,0.6,0.15);\\n        if(round<3)printf(\"after swaps sz=%d viol=%d nout=%d\\\\n\",sz,viol,nout);|' ls.c && gcc -O3 -o ls ls.c -lm && c", "t": 1796835379.0333521}
+{"ev": "end", "id": 11, "cpu_s": 0.158766532, "rc": 0, "killed": null, "wall_s": 0.2, "t": 1796835379.2344146}
+{"ev": "begin", "id": 12, "limit_s": 218.756067361, "what": "cd /work && sed -n '40,80p' ls.c", "t": 1796835385.1894934}
+{"ev": "end", "id": 12, "cpu_s": 0.008523708, "rc": 0, "killed": null, "wall_s": 0.051, "t": 1796835385.2414396}
+{"ev": "begin", "id": 13, "limit_s": 218.747543653, "what": "cd /work && sed -i 's|    int p=inPos\\[v\\], last=inList\\[--sz\\];|    int p=inPos[v], last=inList[sz];|' ls.c && sed -i '/after swaps sz=/d' ls.c && gcc -O3 -o ls ls.c -lm && cp sol108.txt best.txt && ", "t": 1796835388.6615245}
+{"ev": "end", "id": 13, "cpu_s": 25.186920929, "rc": 0, "killed": null, "wall_s": 25.256, "t": 1796835413.918691}
+{"ev": "begin", "id": 14, "limit_s": 193.560622724, "what": "cd /work && cat > sa2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define NV 529\n#define NE 30800\nstatic int e0[NE],e1[NE],e2[NE];\nstatic ", "t": 1796835466.670356}
+{"ev": "end", "id": 14, "cpu_s": 30.137625362, "rc": 0, "killed": null, "wall_s": 30.351, "t": 1796835497.0218415}
+{"ev": "begin", "id": 15, "limit_s": 163.422997362, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt", "t": 1796835499.108556}
+{"ev": "end", "id": 15, "cpu_s": 0.028399199, "rc": 0, "killed": null, "wall_s": 0.067, "t": 1796835499.1767159}
+{"ev": "begin", "id": 16, "limit_s": 163.394598163, "what": "cd /work && python3 -c \"\ng=[[0]*23 for _ in range(23)]\nfor l in open('solution.txt'):\n    a,b=map(int,l.split()); g[b][a]=1\nfor y in range(22,-1,-1): print('%2d '%y+''.join('#' if g[y][x] else '.' for", "t": 1796835504.86921}
+{"ev": "end", "id": 16, "cpu_s": 0.019884706, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1796835504.9409127}
+{"ev": "begin", "id": 17, "limit_s": 163.37471345699998, "what": "cd /work && gcc -O3 -o torus torus.c -lm 2>&1|head -5; for m in 5 7 8 11; do timeout 30 ./torus $m 4; done; ls -la seed_*.txt; for m in 5 7 8 11; do echo -n \"seed $m: \"; python3 verify.py seed_$m.txt;", "t": 1796835570.789962}
+{"ev": "end", "id": 17, "cpu_s": 12.230841722, "rc": 0, "killed": null, "wall_s": 12.314, "t": 1796835583.1046817}
+{"ev": "begin", "id": 18, "limit_s": 151.143871735, "what": "cd /work && python3 - << 'EOF'\ns=open('sa2.c').read()\ns=s.replace('''    loadBestInto(); record();''','''    if(argc>3){ clearAll(); FILE*sf=fopen(argv[3],\"r\"); int a,b; while(fscanf(sf,\"%d %d\",&a,&b)", "t": 1796835590.4205408}
+{"ev": "end", "id": 18, "cpu_s": 30.142135879, "rc": 0, "killed": null, "wall_s": 30.27, "t": 1796835620.6914291}
+{"ev": "begin", "id": 19, "limit_s": 121.00173585600001, "what": "cd /work && python3 - << 'EOF'\ns=open('ils.c').read()\ns=s.replace('''            if(sz<bestSz-3){ /* restore best */\n                loadFile(\"best.txt\");\n            }''','''            if(sz<bestSz-", "t": 1796835664.3637052}
+{"ev": "end", "id": 19, "cpu_s": 30.225074443, "rc": 0, "killed": null, "wall_s": 30.43, "t": 1796835694.7949522}
+{"ev": "begin", "id": 20, "limit_s": 90.776661413, "what": "cd /work && python3 - << 'EOF'\ns=open('sa2.c').read()\ns=s.replace('''    if(argc>3){ clearAll(); FILE*sf=fopen(argv[3],\"r\"); int a,b; while(fscanf(sf,\"%d %d\",&a,&b)==2){int v=a*23+b; if(!in[v])addV(v)", "t": 1796835726.824517}
+{"ev": "end", "id": 20, "cpu_s": 45.198703964, "rc": 0, "killed": null, "wall_s": 45.408, "t": 1796835772.233231}
+{"ev": "begin", "id": 21, "limit_s": 45.577957448999996, "what": "cd /work && python3 -c \"\nimport random\nrandom.seed(5)\npts=random.sample([(x,y) for x in range(23) for y in range(23)],30)\nopen('rand.txt','w').write('\\n'.join('%d %d'%p for p in pts)+'\\n')\n\" && cp sol", "t": 1796835796.1013882}
+{"ev": "end", "id": 21, "cpu_s": 36.113929357, "rc": 0, "killed": null, "wall_s": 36.351, "t": 1796835832.453243}
+{"ev": "begin", "id": 22, "limit_s": 9.464028091999978, "what": "cd /work && python3 - << 'EOF'\ns=open('ils.c').read()\ns=s.replace('''    loadFile(argc>3?argv[3]:\"best.txt\");\n    if(viol==0&&sz>bestSz){bestSz=sz;memcpy(bestIn,in,NV);}''','''    { FILE*bf=fopen(\"bes", "t": 1796835848.0190437}
+{"ev": "end", "id": 22, "cpu_s": 6.243135222, "rc": 0, "killed": null, "wall_s": 6.285, "t": 1796835854.3054159}

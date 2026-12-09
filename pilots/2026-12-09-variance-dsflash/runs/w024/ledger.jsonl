@@ -1,0 +1,28 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo \"=== VERIFY ===\" && cat verify.py && echo \"=== SOL ===\" && cat solution.txt", "t": 1796837090.5707152}
+{"ev": "end", "id": 0, "cpu_s": 0.010289346, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1796837090.6263309}
+{"ev": "begin", "id": 1, "limit_s": 239.989710654, "what": "cd /work && cat > gen.py << 'EOF'\nimport itertools, sys\n# PG(2,5): points = 1-dim subspaces of F_5^3\nq=5\npts=[]\nfor v in itertools.product(range(q),repeat=3):\n    if v==(0,0,0): continue\n    # normali", "t": 1796837353.8401787}
+{"ev": "end", "id": 1, "cpu_s": 0.04769865, "rc": 0, "killed": null, "wall_s": 0.086, "t": 1796837353.927686}
+{"ev": "begin", "id": 2, "limit_s": 239.942012004, "what": "cd /work && cat > gen2.py << 'EOF'\nimport itertools, sys\nq=5\npts=[]\nfor v in itertools.product(range(q),repeat=3):\n    if v==(0,0,0): continue\n    for c in v:\n        if c!=0:\n            inv=pow(c,-1", "t": 1796837362.0269806}
+{"ev": "end", "id": 2, "cpu_s": 0.058912795, "rc": 0, "killed": null, "wall_s": 0.104, "t": 1796837362.1316113}
+{"ev": "begin", "id": 3, "limit_s": 239.883099209, "what": "cd /work && gcc -O2 -march=native -o search search.c && timeout 20 ./search 8 gen1.txt 12345 && wc -l gen1.txt && python3 verify.py gen1.txt", "t": 1796837399.1448817}
+{"ev": "end", "id": 3, "cpu_s": 8.138153837, "rc": 0, "killed": null, "wall_s": 8.196, "t": 1796837407.3417983}
+{"ev": "begin", "id": 4, "limit_s": 231.744945372, "what": "cd /work && gcc -O2 -march=native -o bip bip.c && timeout 25 ./bip 20 biptest.txt 987 30 46 ; wc -l biptest.txt; python3 verify.py biptest.txt", "t": 1796837434.917877}
+{"ev": "end", "id": 4, "cpu_s": 20.178002692, "rc": 0, "killed": null, "wall_s": 20.309, "t": 1796837455.2277544}
+{"ev": "begin", "id": 5, "limit_s": 211.56694268, "what": "cd /work && gcc -O2 -march=native -o bip2 bip2.c -lm && timeout 70 ./bip2 60 bip2out.txt 4242 36 44 ; wc -l bip2out.txt; python3 verify.py bip2out.txt", "t": 1796837496.383403}
+{"ev": "end", "id": 5, "cpu_s": 60.148408613, "rc": 0, "killed": null, "wall_s": 60.492, "t": 1796837556.8759356}
+{"ev": "begin", "id": 6, "limit_s": 151.418534067, "what": "cd /work && python3 -c \"\nfrom math import comb\nN=77\ndef maxsum(cnt, lim):\n    # max sum of parts over cnt parts, each part>=0 integer, sum C(part,2)<=lim\n    # greedy: take largest k such that C(k,2)<", "t": 1796837580.9867952}
+{"ev": "end", "id": 6, "cpu_s": 1.195449487, "rc": 0, "killed": null, "wall_s": 1.254, "t": 1796837582.2419076}
+{"ev": "begin", "id": 7, "limit_s": 150.22308457999998, "what": "cd /work && gcc -O2 -march=native -o bip3 bip3.c && cp bip2out.txt keep233.txt && timeout 45 ./bip3 40 bip3out.txt 777 38 ; wc -l bip3out.txt; python3 verify.py bip3out.txt", "t": 1796837617.5229366}
+{"ev": "end", "id": 7, "cpu_s": 40.160346731, "rc": 0, "killed": null, "wall_s": 40.29, "t": 1796837657.813491}
+{"ev": "begin", "id": 8, "limit_s": 110.062737849, "what": "cd /work && gcc -O2 -march=native -o gen3 gen3.c && cp bip3out.txt keep235.txt && (timeout 30 ./bip3 28 bip3b.txt 31415 39; wc -l bip3b.txt) && (timeout 30 ./gen3 28 keep235.txt gen3out.txt 999; wc -l", "t": 1796837696.1348617}
+{"ev": "end", "id": 8, "cpu_s": 56.157055266, "rc": 0, "killed": null, "wall_s": 56.41, "t": 1796837752.5454211}
+{"ev": "begin", "id": 9, "limit_s": 53.90568258299999, "what": "cd /work && python3 -c \"\nfrom collections import Counter\nE=[tuple(map(int,l.split())) for l in open('bip3out.txt') if l.strip()]\nprint('edges',len(E))\ndeg=Counter()\nfor a,b in E: deg[a]+=1; deg[b]+=1\n", "t": 1796837782.2058635}
+{"ev": "end", "id": 9, "cpu_s": 0.01906946, "rc": 0, "killed": null, "wall_s": 0.052, "t": 1796837782.259205}
+{"ev": "begin", "id": 10, "limit_s": 53.88661312299999, "what": "cd /work && (timeout 24 ./bip3 22 bip3c.txt 111 38; wc -l bip3c.txt) && (timeout 22 ./bip3 20 bip3d.txt 222 39; wc -l bip3d.txt); for f in bip3c.txt bip3d.txt; do python3 verify.py $f; done", "t": 1796837805.6734314}
+{"ev": "end", "id": 10, "cpu_s": 42.051822776, "rc": 0, "killed": null, "wall_s": 42.565, "t": 1796837848.2394898}
+{"ev": "begin", "id": 11, "limit_s": 11.834790346999995, "what": "cd /work && cp bip3c.txt solution.txt && wc -l solution.txt", "t": 1796837852.8259528}
+{"ev": "end", "id": 11, "cpu_s": 0.009959681, "rc": 0, "killed": null, "wall_s": 0.047, "t": 1796837852.8743317}
+{"ev": "begin", "id": 12, "limit_s": 11.824830665999997, "what": "cd /work && timeout 10 ./bip3 9 last.txt 8888 38; wc -l last.txt", "t": 1796837859.0127137}
+{"ev": "end", "id": 12, "cpu_s": 9.01075883, "rc": 0, "killed": null, "wall_s": 9.11, "t": 1796837868.12387}
+{"ev": "begin", "id": 13, "limit_s": 2.8140718359999823, "what": "cd /work && cp last.txt solution.txt && wc -l solution.txt", "t": 1796837869.6636686}
+{"ev": "end", "id": 13, "cpu_s": 0.009170949, "rc": 0, "killed": null, "wall_s": 0.041, "t": 1796837869.7053194}

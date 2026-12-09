@@ -1,0 +1,2 @@
+cap=450 smb=7 pool=100
+iters=0 best=1608

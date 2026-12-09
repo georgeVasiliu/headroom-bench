@@ -1,0 +1,36 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; cat /work/verify.py; echo \"-----\"; cat /work/solution.txt", "t": 1796832880.2328458}
+{"ev": "end", "id": 0, "cpu_s": 0.010125341, "rc": 0, "killed": null, "wall_s": 0.049, "t": 1796832880.2830303}
+{"ev": "begin", "id": 1, "limit_s": 239.989874659, "what": "cd /work && ls -la && python3 -c \"print(7*8*9)\" && gcc --version | head -1", "t": 1796832938.65571}
+{"ev": "end", "id": 1, "cpu_s": 0.03383612, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1796832938.7282531}
+{"ev": "begin", "id": 2, "limit_s": 239.956038539, "what": "cd /work && gcc -O2 -o snake snake.c && ./snake 10 12345 2>&1 | tail -5 && python3 verify.py best.txt", "t": 1796832954.8096974}
+{"ev": "end", "id": 2, "cpu_s": 10.207475871, "rc": 0, "killed": null, "wall_s": 10.275, "t": 1796832965.0856123}
+{"ev": "begin", "id": 3, "limit_s": 229.748562668, "what": "cd /work && python3 -c \"\nDIMS=(7,8,9)\nP=[tuple(map(int,l.split())) for l in open('best.txt') if l.strip()]\nS=set(P)\ndef nbrs(v):\n    out=[]\n    for k in range(3):\n        for d in (1,-1):\n            ", "t": 1796832975.4001248}
+{"ev": "end", "id": 3, "cpu_s": 0.025412793, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1796832975.4695003}
+{"ev": "begin", "id": 4, "limit_s": 229.723149875, "what": "cd /work && python3 -c \"\nDIMS=(7,8,9)\nP=[tuple(map(int,l.split())) for l in open('best.txt') if l.strip()]\nS=set(P)\ndef nbrs(v):\n    out=set()\n    for k in range(3):\n        for d in (1,-1):\n         ", "t": 1796832981.1479976}
+{"ev": "end", "id": 4, "cpu_s": 0.017847248, "rc": 0, "killed": null, "wall_s": 0.045, "t": 1796832981.1938756}
+{"ev": "begin", "id": 5, "limit_s": 229.705302627, "what": "cd /work && python3 -c \"\nDIMS=(7,8,9)\nP=[tuple(map(int,l.split())) for l in open('best.txt') if l.strip()]\nS=set(P)\ndef nbrs(v):\n    out=set()\n    for k in range(3):\n        for d in (1,-1):\n         ", "t": 1796832986.8387504}
+{"ev": "end", "id": 5, "cpu_s": 0.01906611, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1796832986.8953052}
+{"ev": "begin", "id": 6, "limit_s": 229.686236517, "what": "cd /work && gcc -O2 -o snake2 snake2.c && for s in 1 2 3; do ./snake2 6 $s 6 20 2>&1 | tail -3; done", "t": 1796833019.6032114}
+{"ev": "end", "id": 6, "cpu_s": 18.15684586, "rc": 0, "killed": null, "wall_s": 18.314, "t": 1796833037.9176118}
+{"ev": "begin", "id": 7, "limit_s": 211.529390657, "what": "cd /work && gcc -O2 -o snake3 snake3.c && ./snake3 6 7 20000 2>&1 | tail -4 && ./snake3 6 7 200000 2>&1 | tail -4", "t": 1796833066.5756254}
+{"ev": "end", "id": 7, "cpu_s": 12.114201921, "rc": 0, "killed": null, "wall_s": 12.21, "t": 1796833078.7860596}
+{"ev": "begin", "id": 8, "limit_s": 199.415188736, "what": "cd /work && python3 -c \"\nDIMS=(7,8,9)\nP=[tuple(map(int,l.split())) for l in open('best.txt') if l.strip()]\nprint(len(P))\n# step directions\nfrom collections import Counter\nc=Counter()\nfor i in range(le", "t": 1796833119.9142463}
+{"ev": "end", "id": 8, "cpu_s": 0.024893569, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1796833119.9687304}
+{"ev": "begin", "id": 9, "limit_s": 199.390295167, "what": "cd /work && gcc -O2 -o snake4 snake4.c && ./snake4 8 3 5000 5 2>&1 | tail -4 && ./snake4 8 5 20000 5 2>&1 | tail -4", "t": 1796833173.7078679}
+{"ev": "end", "id": 9, "cpu_s": 16.129347577, "rc": 0, "killed": null, "wall_s": 16.304, "t": 1796833190.013078}
+{"ev": "begin", "id": 10, "limit_s": 183.26094759, "what": "cd /work && python3 -c \"\nP=[tuple(map(int,l.split())) for l in open('best.txt') if l.strip()]\nprint('len',len(P))\nidx={v:i for i,v in enumerate(P)}\nfor z in range(9):\n    print('z=',z)\n    for y in ra", "t": 1796833211.029237}
+{"ev": "end", "id": 10, "cpu_s": 0.019473393, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1796833211.0901575}
+{"ev": "begin", "id": 11, "limit_s": 183.241474197, "what": "cd /work && python3 -c \"\nDIMS=(7,8,9)\nP=[tuple(map(int,l.split())) for l in open('best.txt') if l.strip()]\npos={v:i for i,v in enumerate(P)}\ndef nbrs(v):\n    out=[]\n    for k in range(3):\n        for ", "t": 1796833247.7296436}
+{"ev": "end", "id": 11, "cpu_s": 0.018844073, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1796833247.7868998}
+{"ev": "begin", "id": 12, "limit_s": 183.222630124, "what": "cd /work && gcc -O2 -o snake5 snake5.c && ./snake5 12 11 5000 5 2>&1 | tail -4 && python3 verify.py best.txt", "t": 1796833313.6276777}
+{"ev": "end", "id": 12, "cpu_s": 12.160954305, "rc": 0, "killed": null, "wall_s": 12.285, "t": 1796833325.9134686}
+{"ev": "begin", "id": 13, "limit_s": 171.06167581900002, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt", "t": 1796833643.6357195}
+{"ev": "end", "id": 13, "cpu_s": 0.029527011, "rc": 0, "killed": null, "wall_s": 0.075, "t": 1796833643.7123055}
+{"ev": "begin", "id": 14, "limit_s": 171.032148808, "what": "cd /work && cp best.txt b0.txt && (./snake5 60 777 5000 5 2>log1.txt; cp best.txt b1.txt) & (./snake5 60 424242 20000 3 2>log2.txt; cp best.txt b2.txt) & wait; tail -2 log1.txt; tail -2 log2.txt; ls -", "t": 1796833649.8192086}
+{"ev": "end", "id": 14, "cpu_s": 120.019634226, "rc": 0, "killed": null, "wall_s": 60.484, "t": 1796833710.3037224}
+{"ev": "begin", "id": 15, "limit_s": 51.012514581999994, "what": "cd /work && python3 - <<'EOF'\ns=open('snake5.c').read()\ns=s.replace('static long nodesleft;','static int SB=0;\\nstatic int SBdir(int u,int v){ for(int k=0;k<3;k++)for(int t=0;t<2;t++) if(nbr[v][2*k+t]", "t": 1796833734.6344092}
+{"ev": "end", "id": 15, "cpu_s": 18.174492987, "rc": 0, "killed": null, "wall_s": 18.29, "t": 1796833752.9257128}
+{"ev": "begin", "id": 16, "limit_s": 32.83802159499999, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && cp best.txt keep187.txt && ./snake6 30 1234 5000 5 1 2>l3.txt; tail -1 l3.txt; python3 verify.py best.txt", "t": 1796833758.2120624}
+{"ev": "end", "id": 16, "cpu_s": 30.052762624, "rc": 0, "killed": null, "wall_s": 30.22, "t": 1796833788.4332185}
+{"ev": "begin", "id": 17, "limit_s": 2.7852589709999904, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt", "t": 1796833792.2399564}
+{"ev": "end", "id": 17, "cpu_s": 0.02533225, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1796833792.301619}

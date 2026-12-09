@@ -1,0 +1,28 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ----; ls -la /work; echo ----; cat /work/solution.txt | head -50", "t": 1796834461.6457717}
+{"ev": "end", "id": 0, "cpu_s": 0.01191326, "rc": 0, "killed": null, "wall_s": 0.052, "t": 1796834461.6988957}
+{"ev": "begin", "id": 1, "limit_s": 239.98808674, "what": "cat /work/verify.py", "t": 1796834461.6991985}
+{"ev": "end", "id": 1, "cpu_s": 0.008982253, "rc": 0, "killed": null, "wall_s": 0.029, "t": 1796834461.7289062}
+{"ev": "begin", "id": 2, "limit_s": 239.979104487, "what": "mkdir -p /work/c && cat > /work/c/ann.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define R 31\n#define K 16\n#define NT 560\n\nstatic unsigned char M[R][K];\nst", "t": 1796834726.5006795}
+{"ev": "end", "id": 2, "cpu_s": 20.132650778, "rc": 0, "killed": null, "wall_s": 20.269, "t": 1796834746.7708066}
+{"ev": "begin", "id": 3, "limit_s": 219.846453709, "what": "cat > /work/c/ann2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define RMAX 40\n#define K 15\nstatic int N;\nstatic unsigned char M[RMAX][K];\nstatic unsigned ch", "t": 1796834761.9943864}
+{"ev": "end", "id": 3, "cpu_s": 56.111266185, "rc": 0, "killed": null, "wall_s": 56.373, "t": 1796834818.3685157}
+{"ev": "begin", "id": 4, "limit_s": 163.735187524, "what": "cd /work/c && python3 - <<'EOF'\nM=[[int(x) for x in l.split()] for l in open('b1.txt') if l.strip()]\nR=len(M);K=len(M[0])\ntot=0\ninfo=[]\nfor l in range(K):\n    for v in range(3):\n        rows=[r for r ", "t": 1796834826.7762895}
+{"ev": "end", "id": 4, "cpu_s": 0.029502508, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1796834826.8433976}
+{"ev": "begin", "id": 5, "limit_s": 163.70568501600002, "what": "cat > /work/c/ann3.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define R 31\n#define K 16\n#define NT 560\nstatic unsigned char M[R][K];\nstatic unsigned char cn", "t": 1796834850.754081}
+{"ev": "end", "id": 5, "cpu_s": 45.134722433, "rc": 0, "killed": null, "wall_s": 45.485, "t": 1796834896.2404041}
+{"ev": "begin", "id": 6, "limit_s": 118.57096258300001, "what": "cd /work/c && python3 - <<'EOF'\nM=[[int(x) for x in l.split()] for l in open('b1.txt') if l.strip()]\nR=len(M);K=len(M[0])\nimport collections\nh=collections.Counter()\npaircnt=collections.Counter()\nfor i", "t": 1796834932.4316378}
+{"ev": "end", "id": 6, "cpu_s": 0.035171961, "rc": 0, "killed": null, "wall_s": 0.082, "t": 1796834932.5149627}
+{"ev": "begin", "id": 7, "limit_s": 118.53579062200001, "what": "cd /work/c && ./ann3 3 35 /work/c/b3.txt 10000 /work/c/b1.txt 15 2000000 ; ./ann3 4 25 /work/c/b4.txt 8000 /work/c/b1.txt 40 1500000", "t": 1796834960.6231427}
+{"ev": "end", "id": 7, "cpu_s": 60.009979612, "rc": 0, "killed": null, "wall_s": 60.323, "t": 1796835020.94694}
+{"ev": "begin", "id": 8, "limit_s": 58.52581101000001, "what": "cd /work/c && cp b3.txt /work/solution.txt && python3 /work/verify.py /work/solution.txt && python3 - <<'EOF'\nM=[[int(x) for x in l.split()] for l in open('/work/solution.txt') if l.strip()]\nR=len(M);", "t": 1796835026.0487103}
+{"ev": "end", "id": 8, "cpu_s": 0.049851642, "rc": 0, "killed": null, "wall_s": 0.085, "t": 1796835026.1348574}
+{"ev": "begin", "id": 9, "limit_s": 58.47595936800002, "what": "cd /work/c && python3 - <<'EOF'\nM=[[int(x) for x in l.split()] for l in open('/work/solution.txt') if l.strip()]\nR=len(M);K=len(M[0])\nimport collections\nbad=collections.Counter(); colbad=collections.C", "t": 1796835034.4482665}
+{"ev": "end", "id": 9, "cpu_s": 0.024856184, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1796835034.5058424}
+{"ev": "begin", "id": 10, "limit_s": 58.45110318400003, "what": "cd /work/c && ./ann3 5 27 /work/c/b5.txt 10000 /work/c/b3.txt 15 1500000 && ./ann3 6 27 /work/c/b6.txt 10000 /work/c/b5.txt 15 1500000", "t": 1796835046.0119658}
+{"ev": "end", "id": 10, "cpu_s": 54.009085839, "rc": 0, "killed": null, "wall_s": 54.23, "t": 1796835100.2431252}
+{"ev": "begin", "id": 11, "limit_s": 4.442017345000039, "what": "cp /work/c/b6.txt /work/solution.txt; echo ok", "t": 1796835103.4995627}
+{"ev": "end", "id": 11, "cpu_s": 0.008934769, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1796835103.5539606}
+{"ev": "begin", "id": 12, "limit_s": 4.433082576000032, "what": "cd /work/c && ./ann3 11 3.0 /work/c/b7.txt 10000 /work/c/b6.txt 18 800000; cp /work/c/b7.txt /work/solution.txt; echo copied", "t": 1796835115.1022635}
+{"ev": "end", "id": 12, "cpu_s": 3.010344623, "rc": 0, "killed": null, "wall_s": 3.08, "t": 1796835118.1832075}
+{"ev": "begin", "id": 13, "limit_s": 1.4227379530000235, "what": "cd /work/c && ./ann3 17 1.0 /work/c/b8.txt 10000 /work/solution.txt 18 400000; cp /work/c/b8.txt /work/solution.txt; echo done", "t": 1796835121.9998026}
+{"ev": "end", "id": 13, "cpu_s": 1.009974089, "rc": 0, "killed": null, "wall_s": 1.044, "t": 1796835123.0447977}

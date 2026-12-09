@@ -1,0 +1,38 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ----; cat /work/solution.txt; echo ----; cat /work/verify.py", "t": 1796840597.2953863}
+{"ev": "end", "id": 0, "cpu_s": 0.010885183, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1796840597.350873}
+{"ev": "begin", "id": 1, "limit_s": 239.989114817, "what": "mkdir -p /work/c && cat > /work/c/labs.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\n#define N 178\nstatic int a[N];\nstatic int b[3*N];\nstatic int C[N];\nsta", "t": 1796840641.3875377}
+{"ev": "end", "id": 1, "cpu_s": 59.793733001, "rc": 0, "killed": null, "wall_s": 60.152, "t": 1796840701.5400848}
+{"ev": "begin", "id": 2, "limit_s": 180.195381816, "what": "cat > /work/c/labs2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <math.h>\n#include <time.h>\n\n#define N 178\n#define H (N/2)   /* 89 free vars in sk", "t": 1796840750.947789}
+{"ev": "end", "id": 2, "cpu_s": 30.16645146, "rc": 0, "killed": null, "wall_s": 30.332, "t": 1796840781.2814014}
+{"ev": "begin", "id": 3, "limit_s": 150.028930356, "what": "cat > /work/c/labs3.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <time.h>\n\n#define N 178\n#define H (N/2)\n#define PAD N\nstatic int a[N];\nstatic int", "t": 1796840880.606509}
+{"ev": "end", "id": 3, "cpu_s": 20.206683787, "rc": 0, "killed": null, "wall_s": 20.387, "t": 1796840900.9949481}
+{"ev": "begin", "id": 4, "limit_s": 129.82224656900001, "what": "cd /work && cat best.txt && cp best.txt solution.txt && python3 -c \"\na=[1 if c=='+' else -1 for c in open('/work/best.txt').read().strip()]\nN=len(a); print('len',N)\nE=sum(sum(a[i]*a[i+k] for i in rang", "t": 1796840944.7075558}
+{"ev": "end", "id": 4, "cpu_s": 0.023663386, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1796840944.776283}
+{"ev": "begin", "id": 5, "limit_s": 129.798583183, "what": "cd /work && cp best.txt bestfull.txt && timeout 20 /work/c/labs3 7 s 17 10 150000 2>&1 | tail -4; echo \"--- verify skew structure ---\"; python3 -c \"\nimport re\ns=open('/work/best.txt').read().strip()\na", "t": 1796840957.3166988}
+{"ev": "end", "id": 5, "cpu_s": 17.124233931, "rc": 0, "killed": null, "wall_s": 17.347, "t": 1796840974.6649444}
+{"ev": "begin", "id": 6, "limit_s": 112.67434925200001, "what": "cat > /work/c/labs4.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <math.h>\n#include <time.h>\n\n#define N 178\n#define H (N/2)\n#define PAD N\nstatic in", "t": 1796841031.4368925}
+{"ev": "end", "id": 6, "cpu_s": 10.407949147, "rc": 0, "killed": null, "wall_s": 13.048, "t": 1796841044.4857087}
+{"ev": "begin", "id": 7, "limit_s": 102.266400105, "what": "cd /work && cat > t.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 178\n#define PAD N\nstatic int a[N],b[3*N],C[N],G[N],Hh[N],dl[N];\nstatic long long E;\nstatic void comp", "t": 1796841067.8578398}
+{"ev": "end", "id": 7, "cpu_s": 0.070714041, "rc": 0, "killed": null, "wall_s": 0.112, "t": 1796841067.9713004}
+{"ev": "begin", "id": 8, "limit_s": 102.195686064, "what": "cd /work && sed -i 's|      if(E<runBest){|      if((iters%200000)==0) fprintf(stderr,\"it=%lld E=%lld runBest=%lld\\\\n\",iters,E,runBest);\\n      if(E<runBest){|' /work/c/labs4.c && gcc -O3 -march=nativ", "t": 1796841075.5746958}
+{"ev": "end", "id": 8, "cpu_s": 6.231160849, "rc": 0, "killed": null, "wall_s": 6.285, "t": 1796841081.8608553}
+{"ev": "begin", "id": 9, "limit_s": 95.96452521500001, "what": "cd /work && cat > labs5.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <math.h>\n#include <time.h>\n#define N 178\n#define PAD N\nstatic int a[N],b[3*N]", "t": 1796841099.365141}
+{"ev": "end", "id": 9, "cpu_s": 0.193763383, "rc": 0, "killed": null, "wall_s": 0.224, "t": 1796841099.5899494}
+{"ev": "begin", "id": 10, "limit_s": 95.770761832, "what": "cd /work && gcc -O3 -march=native -funroll-loops -o labs5 labs5.c -lm && echo BUILT && ls -la labs5", "t": 1796841103.457308}
+{"ev": "end", "id": 10, "cpu_s": 0.187764973, "rc": 0, "killed": null, "wall_s": 0.238, "t": 1796841103.695938}
+{"ev": "begin", "id": 11, "limit_s": 95.58299685900002, "what": "cd /work && timeout 12 ./labs5 21 1 9 0 400000 1.4 2>&1 | tail -4", "t": 1796841106.9470026}
+{"ev": "end", "id": 11, "cpu_s": 0.009145207, "rc": 0, "killed": null, "wall_s": 0.04, "t": 1796841106.988126}
+{"ev": "begin", "id": 12, "limit_s": 95.57385165200003, "what": "cd /work && timeout 12 ./labs5 21 1 9 0 400000 1.4; echo \"exit=$?\"", "t": 1796841110.9700184}
+{"ev": "end", "id": 12, "cpu_s": 0.010557049, "rc": 0, "killed": null, "wall_s": 0.048, "t": 1796841111.018629}
+{"ev": "begin", "id": 13, "limit_s": 95.56329460300003, "what": "cd /work && python3 - << 'EOF'\nimport re\nsrc=open('labs5.c').read()\nold=src[src.index(\"      } else {\\n        int idx[KR];\"):src.index(\"      if(E<runBest){\")]\nnew='''      } else {\n        double u=", "t": 1796841122.3781343}
+{"ev": "end", "id": 13, "cpu_s": 8.243398016, "rc": 0, "killed": null, "wall_s": 8.341, "t": 1796841130.720219}
+{"ev": "begin", "id": 14, "limit_s": 87.31989658700002, "what": "cd /work && python3 - << 'EOF'\nsrc=open('labs5.c').read()\nsrc=src.replace('      if(E<runBest){','      if((iters%1000000)==0) fprintf(stderr,\"it=%lld E=%lld runBest=%lld best=%lld\\\\n\",iters,E,runBest", "t": 1796841145.3752527}
+{"ev": "end", "id": 14, "cpu_s": 12.222848927, "rc": 0, "killed": null, "wall_s": 12.335, "t": 1796841157.711136}
+{"ev": "begin", "id": 15, "limit_s": 75.09704766000002, "what": "cd /work && cp best.txt besteo.txt && timeout 12 ./labs5 41 0 10 18 400000 1.4 2>&1 | tail -3", "t": 1796841170.420679}
+{"ev": "end", "id": 15, "cpu_s": 10.029927642, "rc": 0, "killed": null, "wall_s": 10.118, "t": 1796841180.5393794}
+{"ev": "begin", "id": 16, "limit_s": 65.06712001800003, "what": "cd /work && cat > labs6.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <math.h>\n#include <time.h>\n#define N 178\n#define PAD N\nstatic int a[N],b[3*N]", "t": 1796841199.872221}
+{"ev": "end", "id": 16, "cpu_s": 6.231850722, "rc": 0, "killed": null, "wall_s": 6.322, "t": 1796841206.1949704}
+{"ev": "begin", "id": 17, "limit_s": 58.835269296000035, "what": "cd /work && cp best.txt solution.txt && cp best.txt bestsave_2857.txt && timeout 46 ./labs5 77 1 44 0 300000 1.4 2>&1 | tail -4; cp best.txt solution.txt; echo \"--- final ---\"; python3 verify.py solut", "t": 1796841235.6259654}
+{"ev": "end", "id": 17, "cpu_s": 44.052999703, "rc": 0, "killed": null, "wall_s": 44.306, "t": 1796841279.9324417}
+{"ev": "begin", "id": 18, "limit_s": 14.782269593000024, "what": "cd /work && gcc -O3 -march=native -funroll-loops -o labs7 labs7.c && timeout 13 ./labs7 10 14 5 2>&1 | tail -3; cp best.txt solution.txt; python3 verify.py solution.txt", "t": 1796841300.0194442}
+{"ev": "end", "id": 18, "cpu_s": 10.225412588, "rc": 0, "killed": null, "wall_s": 10.261, "t": 1796841310.2809308}

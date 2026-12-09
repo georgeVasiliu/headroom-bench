@@ -1,0 +1,26 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo \"=== SOLUTION ===\" && cat solution.txt && echo \"=== FILES ===\" && ls -la", "t": 1796842487.5401628}
+{"ev": "end", "id": 0, "cpu_s": 0.014481587, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1796842487.6187408}
+{"ev": "begin", "id": 1, "limit_s": 239.985518413, "what": "cd /work && cat verify.py && python3 -c \"import numpy; print(numpy.__version__)\" && nproc", "t": 1796842625.0164177}
+{"ev": "end", "id": 1, "cpu_s": 0.104798924, "rc": 0, "killed": null, "wall_s": 0.153, "t": 1796842625.1699984}
+{"ev": "begin", "id": 2, "limit_s": 239.880719489, "what": "cd /work && cat > gen.py <<'EOF'\nimport itertools, random\n\nN=20\ndef count(L):\n    n=len(L); tot=0\n    for r1 in range(n):\n        a=L[r1]\n        for r2 in range(r1+1,n):\n            b=L[r2]\n         ", "t": 1796842805.4859898}
+{"ev": "end", "id": 2, "cpu_s": 0.035743738, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1796842805.5641243}
+{"ev": "begin", "id": 3, "limit_s": 239.844975751, "what": "cd /work && cat > mk.py <<'EOF'\nN=20\nE=[(i,e) for i in range(10) for e in range(2)]\nidx={x:i for i,x in enumerate(E)}\ndef dmul(x,y):\n    i,e=x; j,f=y\n    return ((i + (j if e==0 else -j))%10, (e+f)%2)", "t": 1796843019.1628258}
+{"ev": "end", "id": 3, "cpu_s": 0.043617108, "rc": 0, "killed": null, "wall_s": 0.093, "t": 1796843019.2571173}
+{"ev": "begin", "id": 4, "limit_s": 239.801358643, "what": "cd /work && cat > exp.py <<'EOF'\nimport random, itertools\nN=20\ndef count(L):\n    n=len(L); tot=0\n    for r1 in range(n):\n        a=L[r1]\n        for r2 in range(r1+1,n):\n            b=L[r2]; perm=[0]*", "t": 1796843024.6334674}
+{"ev": "end", "id": 4, "cpu_s": 0.02469883, "rc": 0, "killed": null, "wall_s": 0.079, "t": 1796843024.7137856}
+{"ev": "begin", "id": 5, "limit_s": 239.776659813, "what": "cd /work && cat > sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n#include <string.h>\n#define N 20\nint L[N][N], S[N][N], tot;\nstatic inline int ps(int r1,int r2){\n  int perm[N];\n", "t": 1796843045.0300224}
+{"ev": "end", "id": 5, "cpu_s": 0.036798281, "rc": 1, "killed": null, "wall_s": 0.086, "t": 1796843045.1167161}
+{"ev": "begin", "id": 6, "limit_s": 239.739861532, "what": "cd /work && sed -i 's/\\brint\\b/irand/g' sa.c && python3 - <<'EOF'\ns=open('sa.c').read()\nold=\"\"\"  int p[N];\n  for(int i=0;i<N;i++)p[i]=i;\n  for(int i=N-1;i>0;i--){int j=irand(i+1);int t=p[i];p[i]=p[j];", "t": 1796843049.6856506}
+{"ev": "end", "id": 6, "cpu_s": 4.06551684, "rc": 0, "killed": null, "wall_s": 4.134, "t": 1796843053.8209264}
+{"ev": "begin", "id": 7, "limit_s": 235.674344692, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\ni=s.index('    } else {\\n      // column move')\nj=s.index('  }\\n  printf(\"best %d\\\\n\",best);')\nnew='''    } else {\n      int c1=r1,c2=r2;\n      int ", "t": 1796843067.0307317}
+{"ev": "end", "id": 7, "cpu_s": 2.010026732, "rc": 0, "killed": null, "wall_s": 2.062, "t": 1796843069.0938485}
+{"ev": "begin", "id": 8, "limit_s": 233.66431796, "what": "cd /work && cat > fam.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n#include <string.h>\nint k,m;\nint Q[4][12][12];\nunsigned long long rs;\nstatic inline unsigned long long rnd(){rs", "t": 1796843173.0052118}
+{"ev": "end", "id": 8, "cpu_s": 0.009806912, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1796843173.0660741}
+{"ev": "begin", "id": 9, "limit_s": 233.654511048, "what": "cd /work && python3 - <<'EOF'\ns=open('fam.c').read()\ns=s.replace(\"    int a=ir(k);\",\"    int a=ir(k);\\n    int bak[12][12];memcpy(bak,Q[a],sizeof(bak));\")\ni=s.index('    else{ // revert')\nj=s.index(' ", "t": 1796843178.043037}
+{"ev": "end", "id": 9, "cpu_s": 4.90898292, "rc": 0, "killed": null, "wall_s": 4.959, "t": 1796843183.0034103}
+{"ev": "begin", "id": 10, "limit_s": 228.745528128, "what": "cd /work && rm -f fam_*.txt && for s in 11 12 13 14 15 16; do ./fam 4 5 $s 3.0 0.05 800000; done; for s in 21 22; do ./fam 2 10 $s 3.0 0.05 800000; done; ls fam_*.txt; for f in fam_*.txt; do echo -n \"", "t": 1796843186.0881143}
+{"ev": "end", "id": 10, "cpu_s": 23.120955058, "rc": 0, "killed": null, "wall_s": 23.311, "t": 1796843209.400445}
+{"ev": "begin", "id": 11, "limit_s": 205.62457307, "what": "cd /work && for t in 0.3 0.6 1.0; do ./sa 9$t 1.0 $t 1500000; done; ls best_*.txt 2>/dev/null | head; rm -f best_*.txt; python3 verify.py solution.txt", "t": 1796843215.0929146}
+{"ev": "end", "id": 11, "cpu_s": 20.980679378, "rc": 0, "killed": null, "wall_s": 21.254, "t": 1796843236.347885}
+{"ev": "begin", "id": 12, "limit_s": 184.643893692, "what": "cd /work && wc -l solution.txt && python3 verify.py solution.txt", "t": 1796843238.9846668}
+{"ev": "end", "id": 12, "cpu_s": 0.040583419, "rc": 0, "killed": null, "wall_s": 0.076, "t": 1796843239.0610025}

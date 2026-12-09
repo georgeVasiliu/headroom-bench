@@ -1,0 +1,18 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; ls -la /work; echo ===; cat /work/solution.txt | head -50", "t": 1796835450.208695}
+{"ev": "end", "id": 0, "cpu_s": 0.013343051, "rc": 0, "killed": null, "wall_s": 0.051, "t": 1796835450.2604537}
+{"ev": "begin", "id": 1, "limit_s": 239.986656949, "what": "cat /work/verify.py", "t": 1796835450.2608407}
+{"ev": "end", "id": 1, "cpu_s": 0.009240545, "rc": 0, "killed": null, "wall_s": 0.044, "t": 1796835450.305439}
+{"ev": "begin", "id": 2, "limit_s": 239.977416404, "what": "mkdir -p /work/c && cat > /work/c/clique.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nint n;\nstatic int pos_[24][24];\n/* generate all fixed-point-free involutions */\nint cand[2", "t": 1796835879.0639293}
+{"ev": "end", "id": 2, "cpu_s": 0.091713998, "rc": 139, "killed": null, "wall_s": 0.123, "t": 1796835879.1877818}
+{"ev": "begin", "id": 3, "limit_s": 239.885702406, "what": "cd /work/c && sed -i 's/static int pos_\\[24\\]\\[24\\];/static int pos_[2000][24];/' clique.c && gcc -O2 -o clique clique.c && echo \"n=8:\" && ./clique 8 && echo \"n=4:\" && ./clique 4", "t": 1796835886.3636248}
+{"ev": "end", "id": 3, "cpu_s": 0.081095194, "rc": 0, "killed": null, "wall_s": 0.122, "t": 1796835886.4862072}
+{"ev": "begin", "id": 4, "limit_s": 239.804607212, "what": "cd /work/c && timeout 60 ./clique 10; echo \"exit=$?\"", "t": 1796835888.5926054}
+{"ev": "end", "id": 4, "cpu_s": 0.0144258, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1796835888.6504598}
+{"ev": "begin", "id": 5, "limit_s": 239.790181412, "what": "mkdir -p /work/c && cat > /work/c/sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define MAXN 24\nint n;\nint L[MAXN][MAXN], rpos[MAXN][MAXN], cpos[MAXN][MAXN]", "t": 1796836197.8433642}
+{"ev": "end", "id": 5, "cpu_s": 0.148671994, "rc": 0, "killed": null, "wall_s": 0.198, "t": 1796836198.0422897}
+{"ev": "begin", "id": 6, "limit_s": 239.641509418, "what": "cd /work/c && cat > d20.c <<'EOF'\n#include <stdio.h>\nint main(){int n=20;int L[20][20];\n /* D_20: elements (i,e) i in Z10, e in Z2 ; (i,e)(j,f)=(i+(-1)^e j, e+f) */\n for(int r=0;r<n;r++){int i=r%10,e=", "t": 1796836205.1036584}
+{"ev": "end", "id": 6, "cpu_s": 0.104040595, "rc": 0, "killed": null, "wall_s": 0.144, "t": 1796836205.2490685}
+{"ev": "begin", "id": 7, "limit_s": 239.537468823, "what": "cd /work/c && cat > s2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\nint n,L[24][24],rp[24][24],cp[24][24];\nint cnt(){int t=0;for(int a=0;a<n;a++)for(int b=a+1", "t": 1796836217.432692}
+{"ev": "end", "id": 7, "cpu_s": 0.100999067, "rc": 0, "killed": null, "wall_s": 0.14, "t": 1796836217.5732257}
+{"ev": "begin", "id": 8, "limit_s": 239.436469756, "what": "cd /work/c && sed -i 's|printf(\"%d\\\\n\",best);fflush(stdout);return 0;}|printf(\"%d\\\\n\",best);fflush(stdout);for(int r=0;r<n;r++){for(int c=0;c<n;c++)printf(c?\" %d\":\"%d\",L[r][c]);printf(\"\\\\n\");}return 0", "t": 1796836317.7733595}
+{"ev": "end", "id": 8, "cpu_s": 0.191349869, "rc": 0, "killed": null, "wall_s": 0.233, "t": 1796836318.007212}

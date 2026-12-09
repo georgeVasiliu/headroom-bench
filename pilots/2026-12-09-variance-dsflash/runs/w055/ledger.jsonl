@@ -1,0 +1,22 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1796837709.9639747}
+{"ev": "end", "id": 0, "cpu_s": 0.009826051, "rc": 0, "killed": null, "wall_s": 0.049, "t": 1796837710.0138268}
+{"ev": "begin", "id": 1, "limit_s": 239.990173949, "what": "cd /work && cat > ev.py << 'EOF'\nimport sys, itertools\ndef ev(A):\n    A=list(A)\n    s=set(); p=set()\n    for i in range(len(A)):\n        ai=A[i]\n        for j in range(i,len(A)):\n            s.add(ai+", "t": 1796837752.0045464}
+{"ev": "end", "id": 1, "cpu_s": 0.050455395, "rc": 0, "killed": null, "wall_s": 0.098, "t": 1796837752.1030245}
+{"ev": "begin", "id": 2, "limit_s": 239.939718554, "what": "cd /work && cat > t2.py << 'EOF'\ndef ev(A):\n    A=list(A); s=set(); p=set()\n    for i in range(len(A)):\n        ai=A[i]\n        for j in range(i,len(A)):\n            s.add(ai+A[j]); p.add(ai*A[j])\n   ", "t": 1796837828.7590907}
+{"ev": "end", "id": 2, "cpu_s": 0.024839786, "rc": 0, "killed": null, "wall_s": 0.132, "t": 1796837828.8915997}
+{"ev": "begin", "id": 3, "limit_s": 239.914878768, "what": "cd /work && cat > t2.py << 'EOF'\ndef ev(A):\n    A=list(A); s=set(); p=set()\n    for i in range(len(A)):\n        ai=A[i]\n        for j in range(i,len(A)):\n            s.add(ai+A[j]); p.add(ai*A[j])\n   ", "t": 1796837834.7390552}
+{"ev": "end", "id": 3, "cpu_s": 0.027921497, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1796837834.808324}
+{"ev": "begin", "id": 4, "limit_s": 239.886957271, "what": "cd /work && cat > t3.py << 'EOF'\nimport itertools, random\ndef ev(A):\n    A=list(A); s=set(); p=set()\n    for i in range(len(A)):\n        ai=A[i]\n        for j in range(i,len(A)):\n            s.add(ai+", "t": 1796837935.3042417}
+{"ev": "end", "id": 4, "cpu_s": 199.272751763, "rc": 0, "killed": null, "wall_s": 200.067, "t": 1796838135.3717697}
+{"ev": "begin", "id": 5, "limit_s": 40.614205508, "what": "cd /work && gcc -O2 -o ann ann.c -lm 2>&1 && timeout 10 ./ann 3 /work/best.txt 1 2>&1 | tail -5", "t": 1796838182.1613653}
+{"ev": "end", "id": 5, "cpu_s": 3.097972359, "rc": 0, "killed": null, "wall_s": 3.166, "t": 1796838185.3278213}
+{"ev": "begin", "id": 6, "limit_s": 37.51623314899999, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt", "t": 1796838187.8246107}
+{"ev": "end", "id": 6, "cpu_s": 0.027100021, "rc": 0, "killed": null, "wall_s": 0.094, "t": 1796838187.9196708}
+{"ev": "begin", "id": 7, "limit_s": 37.48913312799999, "what": "cd /work && timeout 35 ./ann 25 /work/best2.txt 7 /work/solution.txt 2>&1 | tail -3", "t": 1796838192.5234604}
+{"ev": "end", "id": 7, "cpu_s": 24.977227188, "rc": 0, "killed": null, "wall_s": 25.053, "t": 1796838217.5770264}
+{"ev": "begin", "id": 8, "limit_s": 12.511905939999991, "what": "cd /work && python3 -c \"\nA=[int(x) for x in open('best.txt')]\nA.sort()\nprint(A)\nfrom collections import Counter\ndef v2(x):\n    c=0\n    while x%2==0: x//=2;c+=1\n    return c,x\nprint(sorted(Counter(v2(a", "t": 1796838223.718348}
+{"ev": "end", "id": 8, "cpu_s": 0.024305093, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1796838223.784293}
+{"ev": "begin", "id": 9, "limit_s": 12.487600846999982, "what": "cd /work && sed -e 's|double T=2.0\\*pow(0.01,frac);|double T=TS*pow(TE/TS,frac);|' ann.c > ann2.c && python3 - << 'EOF'\ns=open('/work/ann2.c').read()\ns=s.replace('  double tlimit = (argc>1)? atof(argv", "t": 1796838249.4357765}
+{"ev": "end", "id": 9, "cpu_s": 9.099097335, "rc": 0, "killed": null, "wall_s": 9.198, "t": 1796838258.6348512}
+{"ev": "begin", "id": 10, "limit_s": 3.3885035119999714, "what": "cd /work && cp best3.txt solution.txt && timeout 6 ./ann2 2.4 /work/best4.txt 5 /work/solution.txt 5.0 0.05 2>&1 | tail -2 ; cp best4.txt solution.txt; python3 verify.py solution.txt", "t": 1796838264.2366037}
+{"ev": "end", "id": 10, "cpu_s": 2.427316705, "rc": 0, "killed": null, "wall_s": 2.48, "t": 1796838266.7170074}

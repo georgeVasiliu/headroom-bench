@@ -1,0 +1,32 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/solution.txt; echo ===; cat /work/verify.py", "t": 1796838374.3304532}
+{"ev": "end", "id": 0, "cpu_s": 0.010063841, "rc": 0, "killed": null, "wall_s": 0.046, "t": 1796838374.3781335}
+{"ev": "begin", "id": 1, "limit_s": 239.989936159, "what": "mkdir -p /work && cd /work && cat > gen.py << 'EOF'\nimport sys\nPIECE=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cells):\n    mx=min(c[0] for c in cells); my=min(c[1] for c in cells)\n    retur", "t": 1796838383.157945}
+{"ev": "end", "id": 1, "cpu_s": 0.02222625, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1796838383.226569}
+{"ev": "begin", "id": 2, "limit_s": 239.967709909, "what": "cd /work && cat > tile.py << 'EOF'\nimport sys, time\nPIECE=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cells):\n    mx=min(c[0] for c in cells); my=min(c[1] for c in cells)\n    return tuple(sor", "t": 1796838390.4582453}
+{"ev": "end", "id": 2, "cpu_s": 0.176101595, "rc": 0, "killed": null, "wall_s": 0.208, "t": 1796838390.667383}
+{"ev": "begin", "id": 3, "limit_s": 239.791608314, "what": "cd /work && for d in \"7 8\" \"7 9\" \"7 10\" \"7 11\" \"7 12\" \"7 13\" \"7 14\" \"8 7\" \"9 7\" \"10 7\" \"11 7\" \"12 7\" \"13 7\" \"14 7\"; do timeout 30 python3 tile.py $d 10 | head -1; done", "t": 1796838393.850033}
+{"ev": "end", "id": 3, "cpu_s": 0.249152449, "rc": 0, "killed": null, "wall_s": 0.295, "t": 1796838394.1462414}
+{"ev": "begin", "id": 4, "limit_s": 239.542455865, "what": "cd /work && python3 -c \"\nfrom tile import shapes\nH=W=7\ncnt=0\nfor s in shapes:\n    mh=max(c[1] for c in s); mw=max(c[0] for c in s)\n    for r in range(H-mh):\n        for c in range(W-mw):\n            c", "t": 1796838399.8308396}
+{"ev": "end", "id": 4, "cpu_s": 0.021184075, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1796838399.897283}
+{"ev": "begin", "id": 5, "limit_s": 239.52127179, "what": "cd /work && python3 -c \"\nimport tile\nimport sys\nH,W=7,7\nN=H*W\nplacements=[]\nfor s in tile.shapes:\n    mh=max(c[1] for c in s); mw=max(c[0] for c in s)\n    for r in range(H-mh):\n        for c in range(", "t": 1796838408.2037265}
+{"ev": "end", "id": 5, "cpu_s": 0.024083661, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1796838408.2601357}
+{"ev": "begin", "id": 6, "limit_s": 239.497188129, "what": "cd /work && cat > torus.py << 'EOF'\nimport sys, time\nPIECE=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cells):\n    mx=min(c[0] for c in cells); my=min(c[1] for c in cells)\n    return tuple(so", "t": 1796838422.529966}
+{"ev": "end", "id": 6, "cpu_s": 60.167303617, "rc": 0, "killed": null, "wall_s": 60.46, "t": 1796838482.9908686}
+{"ev": "begin", "id": 7, "limit_s": 179.329884512, "what": "cd /work && python3 -c \"\nimport importlib\nfor m in ['numpy','sympy','scipy','pulp','ortools','networkx']:\n    try:\n        importlib.import_module(m); print(m,'yes')\n    except Exception as e: print(m", "t": 1796838524.727673}
+{"ev": "end", "id": 7, "cpu_s": 0.299021707, "rc": 0, "killed": null, "wall_s": 0.353, "t": 1796838525.0821636}
+{"ev": "begin", "id": 8, "limit_s": 179.030862805, "what": "cd /work && cat > ilp.py << 'EOF'\nimport sys, time, numpy as np, scipy.sparse as sp\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nPIECE=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\nN=47\ndef", "t": 1796838538.4344785}
+{"ev": "end", "id": 8, "cpu_s": 90.760944606, "rc": 0, "killed": null, "wall_s": 90.842, "t": 1796838629.2776701}
+{"ev": "begin", "id": 9, "limit_s": 88.26991819900002, "what": "cd /work && timeout 20 python3 greedy.py 8 g1.txt 2>&1 | tail -12", "t": 1796838674.5338678}
+{"ev": "end", "id": 9, "cpu_s": 8.032262999, "rc": 0, "killed": null, "wall_s": 8.108, "t": 1796838682.6425238}
+{"ev": "begin", "id": 10, "limit_s": 80.2376552, "what": "cd /work && timeout 15 python3 ls.py 5 t1.txt 2>&1 | tail -8 && python3 verify.py t1.txt", "t": 1796838715.4012704}
+{"ev": "end", "id": 10, "cpu_s": 5.087168018, "rc": 0, "killed": null, "wall_s": 5.154, "t": 1796838720.5565534}
+{"ev": "begin", "id": 11, "limit_s": 75.150487182, "what": "cd /work && for h in 3 4; do timeout 40 python3 strip.py $h 47; done", "t": 1796838780.5624826}
+{"ev": "end", "id": 11, "cpu_s": 0.036991734, "rc": 0, "killed": null, "wall_s": 0.07, "t": 1796838780.633002}
+{"ev": "begin", "id": 12, "limit_s": 75.11349544800001, "what": "cd /work && for h in 5 6 7; do timeout 25 python3 strip.py $h 47 v 2>&1 | tail -2; done", "t": 1796838805.4710538}
+{"ev": "end", "id": 12, "cpu_s": 0.507653342, "rc": 0, "killed": null, "wall_s": 0.545, "t": 1796838806.0170343}
+{"ev": "begin", "id": 13, "limit_s": 74.60584210600001, "what": "cd /work && for h in 8 9 10 11 12; do timeout 30 python3 strip.py $h 47 2>&1 | tail -1; done", "t": 1796838813.903853}
+{"ev": "end", "id": 13, "cpu_s": 40.376088489, "rc": 0, "killed": "mem", "wall_s": 40.78, "t": 1796838854.684699}
+{"ev": "begin", "id": 14, "limit_s": 34.22975361700003, "what": "cd /work && python3 assemble.py && python3 verify.py sol_strips.txt", "t": 1796838876.011134}
+{"ev": "end", "id": 14, "cpu_s": 0.038224704, "rc": 0, "killed": null, "wall_s": 0.074, "t": 1796838876.086202}
+{"ev": "begin", "id": 15, "limit_s": 34.19152891300004, "what": "cd /work && cp sol_strips.txt solution.txt && timeout 30 python3 ls2.py sol_strips.txt 22 sol_ls.txt 7 2>&1 | tail -8; python3 verify.py sol_ls.txt; cp sol_strips.txt solution.txt; python3 verify.py s", "t": 1796838890.3624682}
+{"ev": "end", "id": 15, "cpu_s": 22.036557066, "rc": 0, "killed": null, "wall_s": 22.226, "t": 1796838912.588913}

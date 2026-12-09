@@ -1,0 +1,54 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ----; cat /work/solution.txt; echo ----; sed -n 1,200p /work/verify.py", "t": 1796843042.1498878}
+{"ev": "end", "id": 0, "cpu_s": 0.013443465, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1796843042.2054157}
+{"ev": "begin", "id": 1, "limit_s": 239.986556535, "what": "python3 - << 'EOF'\nimport importlib\nfor m in ['numpy','scipy','networkx','pulp','ortools','z3','numba']:\n    try:\n        mod=importlib.import_module(m); print(m, getattr(mod,'__version__','ok'))\n    ", "t": 1796843057.3527079}
+{"ev": "end", "id": 1, "cpu_s": 0.221228217, "rc": 0, "killed": null, "wall_s": 0.267, "t": 1796843057.6210232}
+{"ev": "begin", "id": 2, "limit_s": 239.765328318, "what": "cat > /work/gen.py << 'EOF'\nN=23\ntrip=set()\nfor ax in range(N):\n for ay in range(N):\n  for dx in range(-N+1,N):\n   for dy in range(-N+1,N):\n    if dx==0 and dy==0: continue\n    bx=ax+dx; by=ay+dy\n    ", "t": 1796843061.9090414}
+{"ev": "end", "id": 2, "cpu_s": 0.382717242, "rc": 0, "killed": null, "wall_s": 0.423, "t": 1796843062.3330212}
+{"ev": "begin", "id": 3, "limit_s": 239.382611076, "what": "cat > /work/solve_milp.py << 'EOF'\nimport pickle, numpy as np, scipy.sparse as sp\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nimport sys,time\ntl=float(sys.argv[1]) if len(sys.argv)>1 els", "t": 1796843069.246679}
+{"ev": "end", "id": 3, "cpu_s": 31.042407042, "rc": 0, "killed": null, "wall_s": 31.083, "t": 1796843100.3307486}
+{"ev": "begin", "id": 4, "limit_s": 208.340204034, "what": "python3 - << 'EOF'\nimport numpy as np, scipy.sparse as sp\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nn=23\ntrip=[]\nfor a in range(n):\n for d in range(1,n):\n  if a+2*d<n: trip.append((a,a", "t": 1796843108.5646193}
+{"ev": "end", "id": 4, "cpu_s": 0.902397763, "rc": 0, "killed": null, "wall_s": 0.892, "t": 1796843109.4570124}
+{"ev": "begin", "id": 5, "limit_s": 207.437806271, "what": "cat > /work/greedy.py << 'EOF'\nimport pickle, random, time, sys\ntrip=list(pickle.load(open('/work/trip.pkl','rb')))\nN=23\ntri_by_v=[[] for _ in range(N*N)]\nfor t in trip:\n    ids=[x*N+y for x,y in t]\n ", "t": 1796843147.8722718}
+{"ev": "end", "id": 5, "cpu_s": 29.841191033, "rc": 124, "killed": null, "wall_s": 30.062, "t": 1796843177.9350734}
+{"ev": "begin", "id": 6, "limit_s": 177.596615238, "what": "sed -i 's/print(/print(flush=True,/; s/print(flush=True, /print(flush=True, /' /work/greedy.py\n# fix syntax: print(flush=True, ...) valid? print(*objects) keyword first invalid. use python -u instead\n", "t": 1796843180.3378198}
+{"ev": "end", "id": 6, "cpu_s": 19.889820919, "rc": 124, "killed": null, "wall_s": 20.053, "t": 1796843200.3915937}
+{"ev": "begin", "id": 7, "limit_s": 157.70679431899998, "what": "python3 -m pip list 2>/dev/null | head -50; ls /usr/bin | grep -i -E 'sat|glucose|minisat|cbc|glpk|scip|highs' | head", "t": 1796843226.6879222}
+{"ev": "end", "id": 7, "cpu_s": 0.481672408, "rc": 0, "killed": null, "wall_s": 0.598, "t": 1796843227.2863061}
+{"ev": "begin", "id": 8, "limit_s": 157.225121911, "what": "cat > /work/ls.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n\n#define N 23\n#define V (N*N)\n#define MAXT 40000\n#define MAXD 600\n\nint T;\nint", "t": 1796843262.8857923}
+{"ev": "end", "id": 8, "cpu_s": 5.054968829, "rc": 0, "killed": null, "wall_s": 5.12, "t": 1796843268.0060124}
+{"ev": "begin", "id": 9, "limit_s": 152.170153082, "what": "cat > /work/ls2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n\n#define N 23\n#define V (N*N)\n#define MAXT 40000\n#define MAXD 600\n#define MA", "t": 1796843300.2631068}
+{"ev": "end", "id": 9, "cpu_s": 9.641870475, "rc": 0, "killed": null, "wall_s": 9.743, "t": 1796843310.0070002}
+{"ev": "begin", "id": 10, "limit_s": 142.528282607, "what": "/work/ls 20 999 2>&1 | tail -5", "t": 1796843314.2190757}
+{"ev": "end", "id": 10, "cpu_s": 19.659153777, "rc": 0, "killed": null, "wall_s": 19.786, "t": 1796843334.0062099}
+{"ev": "begin", "id": 11, "limit_s": 122.86912883, "what": "python3 - << 'EOF'\npts=[tuple(map(int,l.split())) for l in open('/work/ls_best.txt')]\nS=set(pts)\nfor y in range(22,-1,-1):\n print(''.join('#' if (x,y) in S else '.' for x in range(23)))\nprint(len(pts)", "t": 1796843336.689726}
+{"ev": "end", "id": 11, "cpu_s": 0.02104383, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1796843336.7489364}
+{"ev": "begin", "id": 12, "limit_s": 122.848085, "what": "python3 - << 'EOF'\nimport numpy as np, scipy.sparse as sp\nfrom scipy.optimize import milp, LinearConstraint, Bounds\np=23\ntrip=set()\nfor b in range(p):\n for d in range(1,p):\n  a=(b-d)%p;c=(b+d)%p\n  tri", "t": 1796843348.3985534}
+{"ev": "end", "id": 12, "cpu_s": 0.98267064, "rc": 0, "killed": null, "wall_s": 0.945, "t": 1796843349.3440876}
+{"ev": "begin", "id": 13, "limit_s": 121.86541436, "what": "cat > /work/check1.py << 'EOF'\nimport pickle\ntrip=list(pickle.load(open('/work/trip.pkl','rb')))\nN=23\nV=N*N\ntbv=[[] for _ in range(V)]\nfor i,t in enumerate(trip):\n    ids=[x*N+y for x,y in t]\n    for ", "t": 1796843364.3955014}
+{"ev": "end", "id": 13, "cpu_s": 0.83786475, "rc": 0, "killed": null, "wall_s": 0.872, "t": 1796843365.2681994}
+{"ev": "begin", "id": 14, "limit_s": 121.02754961000001, "what": "cat > /work/anneal.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <math.h>\n#include <time.h>\n#define N 23\n#define V (N*N)\n#define MAXT 40000\n#define", "t": 1796843384.2245011}
+{"ev": "end", "id": 14, "cpu_s": 14.621345203, "rc": 0, "killed": null, "wall_s": 14.779, "t": 1796843399.0068417}
+{"ev": "begin", "id": 15, "limit_s": 106.40620440700002, "what": "python3 - << 'EOF'\nimport numpy as np, scipy.sparse as sp, itertools\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nfor n in range(2,9):\n V=n*n; trip=set()\n for x in range(n):\n  for y in ra", "t": 1796843415.840151}
+{"ev": "end", "id": 15, "cpu_s": 11.279296946, "rc": 0, "killed": null, "wall_s": 11.225, "t": 1796843427.0658221}
+{"ev": "begin", "id": 16, "limit_s": 95.12690746100003, "what": "python3 - << 'EOF'\nimport numpy as np, scipy.sparse as sp\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nfor n in range(9,13):\n V=n*n; trip=set()\n for x in range(n):\n  for y in range(n):\n  ", "t": 1796843432.8318615}
+{"ev": "end", "id": 16, "cpu_s": 33.574585023, "rc": 0, "killed": null, "wall_s": 32.857, "t": 1796843465.689271}
+{"ev": "begin", "id": 17, "limit_s": 61.55232243800003, "what": "python3 - << 'EOF'\nimport numpy as np, scipy.sparse as sp\nfrom scipy.optimize import milp, LinearConstraint, Bounds\ndef solve(n):\n V=n*n; trip=set()\n for x in range(n):\n  for y in range(n):\n   for dx ", "t": 1796843472.5347054}
+{"ev": "end", "id": 17, "cpu_s": 0.82425358, "rc": 1, "killed": null, "wall_s": 0.853, "t": 1796843473.3883708}
+{"ev": "begin", "id": 18, "limit_s": 60.72806885800003, "what": "python3 - << 'EOF'\nimport numpy as np, scipy.sparse as sp\nfrom scipy.optimize import milp, LinearConstraint, Bounds\ndef solve(n,tl=10):\n V=n*n; trip=set()\n for x in range(n):\n  for y in range(n):\n   f", "t": 1796843479.1656687}
+{"ev": "end", "id": 18, "cpu_s": 13.160246353, "rc": 0, "killed": null, "wall_s": 12.871, "t": 1796843492.0382028}
+{"ev": "begin", "id": 19, "limit_s": 47.56782250500004, "what": "cp /work/ls_best.txt /work/solution.txt\npython3 - << 'EOF'\nimport numpy as np, scipy.sparse as sp\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nfrom functools import lru_cache\nN=23\n# get m", "t": 1796843725.693288}
+{"ev": "end", "id": 19, "cpu_s": 23.921771781, "rc": 0, "killed": null, "wall_s": 23.575, "t": 1796843749.268922}
+{"ev": "begin", "id": 20, "limit_s": 23.646050724000048, "what": "/work/ls 18 424242 2>&1 | tail -3; wc -l /work/ls_best.txt", "t": 1796843755.822472}
+{"ev": "end", "id": 20, "cpu_s": 17.034981519, "rc": 0, "killed": null, "wall_s": 17.185, "t": 1796843773.007908}
+{"ev": "begin", "id": 21, "limit_s": 6.611069205000035, "what": "gcc -O3 -march=native -o /work/ls3 /work/ls3.c && /work/ls3 5 12345 2>&1 | tail -4; wc -l /work/ls3_best.txt", "t": 1796843813.3706887}
+{"ev": "end", "id": 21, "cpu_s": 4.572254893, "rc": 0, "killed": null, "wall_s": 4.636, "t": 1796843818.0075896}
+{"ev": "begin", "id": 22, "limit_s": 2.038814312000028, "what": "cp /work/ls3_best.txt /work/solution.txt; wc -l /work/solution.txt", "t": 1796843819.9485626}
+{"ev": "end", "id": 22, "cpu_s": 0.012873536, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1796843820.0061975}
+{"ev": "begin", "id": 23, "limit_s": 2.025940776000027, "what": "sed -i '/dx>0||/d' /work/ls3.c && gcc -O3 -march=native -o /work/ls3 /work/ls3.c && /work/ls3 1 777 2>&1 | tail -3; wc -l /work/ls3_best.txt; cp /work/ls3_best.txt /work/solution.txt", "t": 1796843852.4302123}
+{"ev": "end", "id": 23, "cpu_s": 0.542775761, "rc": 0, "killed": null, "wall_s": 0.579, "t": 1796843853.0101538}
+{"ev": "begin", "id": 24, "limit_s": 1.4831650150000257, "what": "/work/ls3 1 2024 2>&1 | tail -2; n=$(wc -l < /work/ls3_best.txt); echo N=$n; if [ \"$n\" -gt 109 ]; then cp /work/ls3_best.txt /work/solution.txt; fi; wc -l /work/solution.txt", "t": 1796843859.3384638}
+{"ev": "end", "id": 24, "cpu_s": 0.617184464, "rc": 0, "killed": null, "wall_s": 0.673, "t": 1796843860.0117517}
+{"ev": "begin", "id": 25, "limit_s": 0.8659805510000353, "what": "/work/ls3 1 555 2>&1 | tail -1; n=$(wc -l < /work/ls3_best.txt); echo N=$n; if [ \"$n\" -gt 110 ]; then cp /work/ls3_best.txt /work/solution.txt; fi; wc -l /work/solution.txt", "t": 1796843865.8212893}
+{"ev": "end", "id": 25, "cpu_s": 0.149545607, "rc": 0, "killed": null, "wall_s": 0.189, "t": 1796843866.0114584}
+{"ev": "begin", "id": 26, "limit_s": 0.7164349440000422, "what": "/work/ls3 1 9999 2>&1 | tail -1; n=$(wc -l < /work/ls3_best.txt); echo N=$n; if [ \"$n\" -gt 110 ]; then cp /work/ls3_best.txt /work/solution.txt; fi; wc -l /work/solution.txt", "t": 1796843868.9881496}
+{"ev": "end", "id": 26, "cpu_s": 0.737594441, "rc": -9, "killed": "cpu", "wall_s": 0.788, "t": 1796843869.7769904}

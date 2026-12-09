@@ -1,0 +1,30 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo ==== && cat solution.txt && echo ==== && cat verify.py", "t": 1796842182.604162}
+{"ev": "end", "id": 0, "cpu_s": 0.011572659, "rc": 0, "killed": null, "wall_s": 0.05, "t": 1796842182.6554434}
+{"ev": "begin", "id": 1, "limit_s": 239.988427341, "what": "cd /work && cat > snake.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n#define NX 7\n#define NY 8\n#define NZ 9\n#define N (NX*NY*NZ)\n#define MAXL 600\n\nint adj[N][6];\nint pos[N], ", "t": 1796842219.4818585}
+{"ev": "end", "id": 1, "cpu_s": 0.259692702, "rc": 0, "killed": null, "wall_s": 0.302, "t": 1796842219.7851374}
+{"ev": "begin", "id": 2, "limit_s": 239.728734639, "what": "cd /work && cat > greedy.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define NX 7\n#define NY 8\n#define NZ 9\n#define N (NX*NY*NZ)\n#define MAXL 600\nint adj[N][6];\nint pos[N], p", "t": 1796842230.8947399}
+{"ev": "end", "id": 2, "cpu_s": 4.091014418, "rc": 0, "killed": null, "wall_s": 4.138, "t": 1796842235.0338295}
+{"ev": "begin", "id": 3, "limit_s": 235.637720221, "what": "cd /work && cat > s2d.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define NX 7\n#define NY 8\n#define N (NX*NY)\n#define MAXL 100\nint adj[N][4];\nint pos[N], path[MAXL], best[MAX", "t": 1796842283.1453483}
+{"ev": "end", "id": 3, "cpu_s": 0.527109257, "rc": 0, "killed": null, "wall_s": 0.582, "t": 1796842283.7288744}
+{"ev": "begin", "id": 4, "limit_s": 235.110610964, "what": "cd /work && cat > g2d.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define NX 7\n#define NY 8\n#define N (NX*NY)\n#define MAXL 100\nint adj[N][4];\nint pos[N],path[MAXL],best[MAXL]", "t": 1796842293.419565}
+{"ev": "end", "id": 4, "cpu_s": 1.287797022, "rc": 0, "killed": null, "wall_s": 1.348, "t": 1796842294.768329}
+{"ev": "begin", "id": 5, "limit_s": 233.822813942, "what": "cd /work && cat > ils.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define NX 7\n#define NY 8\n#define NZ 9\n#define N (NX*NY*NZ)\n#define MAXL 600\nint adj[N][6]", "t": 1796842350.1555715}
+{"ev": "end", "id": 5, "cpu_s": 40.111617902, "rc": 0, "killed": null, "wall_s": 40.411, "t": 1796842390.5675035}
+{"ev": "begin", "id": 6, "limit_s": 193.71119604, "what": "cd /work && cat > lay.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define NX 7\n#define NY 8\n#define NZ 9\n#define N (NX*NY*NZ)\n#define MAXL 600\nint adj[N][6]", "t": 1796842713.7347462}
+{"ev": "end", "id": 6, "cpu_s": 24.089647211, "rc": 0, "killed": null, "wall_s": 24.219, "t": 1796842737.9544115}
+{"ev": "begin", "id": 7, "limit_s": 169.621548829, "what": "cd /work && cat > lay3.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define NX 7\n#define NY 8\n#define NZ 9\n#define N (NX*NY*NZ)\n#define MAXL 600\nint adj[N][6", "t": 1796842775.4774647}
+{"ev": "end", "id": 7, "cpu_s": 28.126943067, "rc": 0, "killed": null, "wall_s": 28.335, "t": 1796842803.8136098}
+{"ev": "begin", "id": 8, "limit_s": 141.494605762, "what": "cd /work && sed -i 's/mintgt\\[i\\]=maxtgt\\[i\\]-4;/mintgt[i]=maxtgt[i]-3;/; s/for(int i=0;i<9;i++){maxtgt\\[i\\]=atoi(argv\\[5+i\\]);mintgt\\[i\\]=maxtgt\\[i\\]-3;}/for(int i=0;i<9;i++){maxtgt[i]=atoi(argv[5+i]", "t": 1796842819.1077816}
+{"ev": "end", "id": 8, "cpu_s": 44.130504834, "rc": 0, "killed": null, "wall_s": 44.386, "t": 1796842863.4951136}
+{"ev": "begin", "id": 9, "limit_s": 97.364100928, "what": "cd /work && python3 -c \"\nimport collections\nP=[tuple(map(int,l.split())) for l in open('lx.txt') if l.strip()]\nprint('len',len(P))\nc=collections.Counter(v[2] for v in P)\nprint('per-layer',[c[z] for z ", "t": 1796842890.4547262}
+{"ev": "end", "id": 9, "cpu_s": 0.022605982, "rc": 0, "killed": null, "wall_s": 0.063, "t": 1796842890.5189595}
+{"ev": "begin", "id": 10, "limit_s": 97.34149494600001, "what": "cd /work && sed -i 's/maxtgt\\[8\\]=56;mintgt\\[8\\]=1;/maxtgt[8]=atoi(argv[14]);mintgt[8]=atoi(argv[15]);/' lay.c && gcc -O2 -o lay lay.c && ./lay 8 80000 11 s1.txt 20 21 22 23 24 25 26 27 56 1 && ./lay ", "t": 1796842924.4393883}
+{"ev": "end", "id": 10, "cpu_s": 0.137896144, "rc": 139, "killed": null, "wall_s": 0.178, "t": 1796842924.6187124}
+{"ev": "begin", "id": 11, "limit_s": 97.20359880200002, "what": "cd /work && ./lay 7 80000 11 s1.txt 20 21 22 23 24 25 26 27 56 1 56; ./lay 7 80000 12 s2.txt 22 23 24 25 26 27 28 29 56 1 56; ./lay 7 80000 13 s3.txt 24 24 24 24 24 24 24 24 56 1 56; ./lay 7 80000 14 ", "t": 1796842931.0071828}
+{"ev": "end", "id": 11, "cpu_s": 28.025861976, "rc": 0, "killed": null, "wall_s": 28.13, "t": 1796842959.1377742}
+{"ev": "begin", "id": 12, "limit_s": 69.177736826, "what": "cd /work && ./lay 18 20000 21 f1.txt 25 26 25 26 25 26 25 26 56 22 1; ./lay 18 20000 22 f2.txt 26 27 26 27 26 27 26 27 56 23 1; ./lay 18 20000 23 f3.txt 27 26 27 26 27 26 27 26 56 23 1; wc -l f1.txt f", "t": 1796842965.5078595}
+{"ev": "end", "id": 12, "cpu_s": 54.015155748, "rc": 0, "killed": null, "wall_s": 54.172, "t": 1796843019.6811748}
+{"ev": "begin", "id": 13, "limit_s": 15.162581078000017, "what": "cd /work && cp f3.txt solution.txt && python3 verify.py solution.txt", "t": 1796843021.367639}
+{"ev": "end", "id": 13, "cpu_s": 0.031290092, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1796843021.4330168}
+{"ev": "begin", "id": 14, "limit_s": 15.13129098600001, "what": "cd /work && ./lay 13 15000 777 f4.txt 27 26 27 26 27 26 27 26 56 23 1; n=$(wc -l < f4.txt); echo \"new=$n old=$(wc -l < solution.txt)\"; if [ \"$n\" -gt \"$(wc -l < solution.txt)\" ]; then cp f4.txt solutio", "t": 1796843023.9049752}
+{"ev": "end", "id": 14, "cpu_s": 13.037923994, "rc": 0, "killed": null, "wall_s": 13.138, "t": 1796843037.0442164}

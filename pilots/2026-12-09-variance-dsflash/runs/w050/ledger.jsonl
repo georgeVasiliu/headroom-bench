@@ -1,0 +1,44 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1796836319.3036625}
+{"ev": "end", "id": 0, "cpu_s": 0.013635055, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1796836319.365503}
+{"ev": "begin", "id": 1, "limit_s": 239.986364945, "what": "cd /work && cat > snake.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <math.h>\n\n#define DX 7\n#define DY 8\n#define DZ 9\n#define N (DX*DY*DZ)\n\nstatic i", "t": 1796836373.148025}
+{"ev": "end", "id": 1, "cpu_s": 5.105073651, "rc": 0, "killed": null, "wall_s": 5.176, "t": 1796836378.3242316}
+{"ev": "begin", "id": 2, "limit_s": 234.881291294, "what": "cd /work && python3 verify.py best.txt && cp best.txt solution.txt && echo ok", "t": 1796836380.4166396}
+{"ev": "end", "id": 2, "cpu_s": 0.033277278, "rc": 0, "killed": null, "wall_s": 0.08, "t": 1796836380.4977095}
+{"ev": "begin", "id": 3, "limit_s": 234.848014016, "what": "cd /work && cat > snake2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <math.h>\n\n#define DX 7\n#define DY 8\n#define DZ 9\n#define N (DX*DY*DZ)\n\nstatic ", "t": 1796836415.439702}
+{"ev": "end", "id": 3, "cpu_s": 20.135380473, "rc": 0, "killed": null, "wall_s": 20.201, "t": 1796836435.6414564}
+{"ev": "begin", "id": 4, "limit_s": 214.712633543, "what": "cd /work && for f in /tmp/b0.txt /tmp/b1.txt /tmp/b2.txt /tmp/b3.txt; do echo -n \"$f \"; python3 verify.py $f; done", "t": 1796836438.8528643}
+{"ev": "end", "id": 4, "cpu_s": 0.086687813, "rc": 0, "killed": null, "wall_s": 0.113, "t": 1796836438.9666762}
+{"ev": "begin", "id": 5, "limit_s": 214.62594573, "what": "cd /work && ls -la /tmp | head; ./snake2 2 /work/t1.txt 30 && python3 verify.py /work/t1.txt", "t": 1796836440.6637187}
+{"ev": "end", "id": 5, "cpu_s": 2.029140856, "rc": 0, "killed": null, "wall_s": 2.066, "t": 1796836442.7302074}
+{"ev": "begin", "id": 6, "limit_s": 212.596804874, "what": "cd /work && sed -i 's/for(int t=0;t<a;t++) bestseq\\[t\\]=path_\\[base+t\\];/for(int t=0;t<a;t++) bestseq[base+t]=path_[base+t];/; s/for(int t=0;t<bestadd;t++) addv(bestseq\\[t\\]);/for(int t=0;t<bestadd;t+", "t": 1796836451.0486963}
+{"ev": "end", "id": 6, "cpu_s": 6.174310858, "rc": 0, "killed": null, "wall_s": 6.256, "t": 1796836457.30582}
+{"ev": "begin", "id": 7, "limit_s": 206.422494016, "what": "cd /work && python3 - << 'EOF'\ns=open('snake2.c').read()\ns=s.replace(\"\"\"      for(int i=0;i<k;i++) suffix[i]=path_[L-k+i];\n      rollback(L-k);\"\"\",\"\"\"      memcpy(cur_,path_,sizeof(int)*L);\n      roll", "t": 1796836468.6165113}
+{"ev": "end", "id": 7, "cpu_s": 9.188733494, "rc": 0, "killed": null, "wall_s": 9.271, "t": 1796836477.8883023}
+{"ev": "begin", "id": 8, "limit_s": 197.233760522, "what": "cd /work && python3 - << 'EOF'\ns=open('snake2.c').read()\ns=s.replace(\"\"\"static void write_best(const char*fn){\"\"\",\"\"\"static int validate(){\n  int seen[N]; for(int i=0;i<N;i++) seen[i]=0;\n  for(int i=0", "t": 1796836502.0743866}
+{"ev": "end", "id": 8, "cpu_s": 0.146573226, "rc": 1, "killed": null, "wall_s": 0.187, "t": 1796836502.262495}
+{"ev": "begin", "id": 9, "limit_s": 197.087187296, "what": "cd /work && python3 - << 'EOF'\ns=open('snake2.c').read()\nold=s[s.index(\"static int dfs_budget;\"):s.index(\"static int extend_dfs(int budget){\")]\nnew='''static int dfs_budget;\nstatic int seqbuf[600][600", "t": 1796836523.871863}
+{"ev": "end", "id": 9, "cpu_s": 0.043369542, "rc": 1, "killed": null, "wall_s": 0.083, "t": 1796836523.9590683}
+{"ev": "begin", "id": 10, "limit_s": 197.043817754, "what": "cd /work && sed -i 's/a=dfs_ext();/a=dfs_ext(0);/' snake2.c && gcc -O2 -o snake2 snake2.c -lm && ./snake2 3 /work/t0.txt 0 && python3 verify.py /work/t0.txt && ./snake2 3 /work/t1.txt 30 && python3 ve", "t": 1796836525.973082}
+{"ev": "end", "id": 10, "cpu_s": 9.184755417, "rc": 0, "killed": null, "wall_s": 9.261, "t": 1796836535.2343729}
+{"ev": "begin", "id": 11, "limit_s": 187.859062337, "what": "cd /work && cat > snake3.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <math.h>\n\n#define DX 7\n#define DY 8\n#define DZ 9\n#define N (DX*DY*DZ)\n\nstatic ", "t": 1796836566.8567317}
+{"ev": "end", "id": 11, "cpu_s": 18.130455026, "rc": 0, "killed": null, "wall_s": 18.245, "t": 1796836585.1023095}
+{"ev": "begin", "id": 12, "limit_s": 169.728607311, "what": "cd /work && cat > log.c << 'EOF'\nEOF\npython3 - << 'EOF'\ns=open('snake3.c').read()\ns=s.replace('''    if((iters&15)==0){\n      double el=(double)(clock()-t0)/CLOCKS_PER_SEC;\n      if(el>tlim) break;\n  ", "t": 1796836601.5179064}
+{"ev": "end", "id": 12, "cpu_s": 20.143788749, "rc": 0, "killed": null, "wall_s": 20.264, "t": 1796836621.7822273}
+{"ev": "begin", "id": 13, "limit_s": 149.584818562, "what": "cd /work && cat > snake4.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <math.h>\n\n#define DX 7\n#define DY 8\n#define DZ 9\n#define N (DX*DY*DZ)\n\nstatic ", "t": 1796836718.551677}
+{"ev": "end", "id": 13, "cpu_s": 10.23500282, "rc": 0, "killed": null, "wall_s": 10.286, "t": 1796836728.8393176}
+{"ev": "begin", "id": 14, "limit_s": 139.34981574199998, "what": "cd /work && python3 verify.py x1.txt && for cfg in \"1.5 1000 20 80\" \"1.5 300 10 95\" \"2 2000 30 50\" \"1.5 100 8 50\"; do echo -n \"cfg[$cfg]: \"; ./snake4 5 /work/y_$(echo $cfg|tr ' ' '_').txt $cfg 2>/dev/", "t": 1796836733.049116}
+{"ev": "end", "id": 14, "cpu_s": 20.042685942, "rc": 0, "killed": null, "wall_s": 20.138, "t": 1796836753.188576}
+{"ev": "begin", "id": 15, "limit_s": 119.30712979999998, "what": "cd /work && cat > s2d.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <math.h>\n#define DX 7\n#define DY 8\n#define N (DX*DY)\nstatic int adj[N][4],adjcnt[", "t": 1796836777.1549811}
+{"ev": "end", "id": 15, "cpu_s": 4.095656546, "rc": 0, "killed": null, "wall_s": 4.14, "t": 1796836781.295842}
+{"ev": "begin", "id": 16, "limit_s": 115.21147325399998, "what": "cd /work && python3 - << 'EOF'\nimport collections\nfor fn in ['y_2_2000_30_50.txt','x1.txt']:\n    P=[tuple(map(int,l.split())) for l in open(fn) if l.strip()]\n    print(fn,len(P))\n    print(' z counts'", "t": 1796836811.3986268}
+{"ev": "end", "id": 16, "cpu_s": 0.019387261, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1796836811.4522228}
+{"ev": "begin", "id": 17, "limit_s": 115.19208599299998, "what": "cd /work && cat > lay.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <math.h>\n#define A7 7\n#define B8 8\n#define M 56\n#define NZ 9\nstatic int adj2[M][4", "t": 1796836873.7693195}
+{"ev": "end", "id": 17, "cpu_s": 15.111641579, "rc": 0, "killed": null, "wall_s": 15.254, "t": 1796836889.023927}
+{"ev": "begin", "id": 18, "limit_s": 100.08044441399997, "what": "cd /work && cp y_2_2000_30_50.txt solution.txt && python3 verify.py solution.txt && ./snake4 25 /work/z1.txt 2 2000 30 50 2>&1 | tail -3 && python3 verify.py z1.txt", "t": 1796836902.4454265}
+{"ev": "end", "id": 18, "cpu_s": 25.061042818, "rc": 0, "killed": null, "wall_s": 25.171, "t": 1796836927.6169844}
+{"ev": "begin", "id": 19, "limit_s": 75.01940159599997, "what": "cd /work && python3 - << 'EOF'\ns=open('snake4.c').read()\ns=s.replace(\"\"\"      if(el>last+2.0){ last=el; fprintf(stderr,\"t=%.0f best=%d iters=%lld succ=%lld\\\\n\",el,bestlen_,iters,succ); }\"\"\",\"\"\"      i", "t": 1796836955.51003}
+{"ev": "end", "id": 19, "cpu_s": 24.1706334, "rc": 0, "killed": null, "wall_s": 24.316, "t": 1796836979.827084}
+{"ev": "begin", "id": 20, "limit_s": 50.84876819599998, "what": "cd /work && sed -i 's/rs ^= (unsigned long long)time(NULL)\\*2654435761ULL;/rs ^= (unsigned long long)time(NULL)*2654435761ULL + (unsigned long long)getpid()*1099511628211ULL;/' snake4.c && sed -i 's/#", "t": 1796836998.9935787}
+{"ev": "end", "id": 20, "cpu_s": 40.343215305, "rc": 0, "killed": null, "wall_s": 10.544, "t": 1796837009.5385163}
+{"ev": "begin", "id": 21, "limit_s": 10.50555289099998, "what": "cd /work && ./snake3 7 q1.txt 0 5 20 60 8 30 2>/dev/null; python3 verify.py q1.txt", "t": 1796837016.6324618}
+{"ev": "end", "id": 21, "cpu_s": 7.027944808, "rc": 0, "killed": null, "wall_s": 7.11, "t": 1796837023.7428808}

@@ -1,0 +1,29 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo \"-----\" && cat solution.txt | head -50 && echo \"-----\" && cat verify.py", "t": 1796837877.726178}
+{"ev": "end", "id": 0, "cpu_s": 0.016138561, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1796837877.7833748}
+{"ev": "begin", "id": 1, "limit_s": 239.983861439, "what": "cd /work && cat > explore.py <<'EOF'\nN=23\npts=[(x,y) for x in range(N) for y in range(N)]\nidx={p:i for i,p in enumerate(pts)}\ntriples=set()\nfor x in range(N):\n    for y in range(N):\n        # A=(x,y);", "t": 1796837926.4109044}
+{"ev": "end", "id": 1, "cpu_s": 0.208610433, "rc": 0, "killed": null, "wall_s": 0.245, "t": 1796837926.6565506}
+{"ev": "begin", "id": 2, "limit_s": 239.775251006, "what": "cd /work && cat > sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define N 23\n#define P 529\n#define MAXT 40000\nint tri[MAXT][3]; int nt=0;\nint *tlist[P]; int", "t": 1796837941.1068587}
+{"ev": "end", "id": 2, "cpu_s": 0.469826808, "rc": 0, "killed": null, "wall_s": 0.597, "t": 1796837941.7043347}
+{"ev": "begin", "id": 3, "limit_s": 239.305424198, "what": "cd /work && cat > greedy.py <<'EOF'\nimport random\nN=23\nP=N*N\ntri=set()\nfor x in range(N):\n    for y in range(N):\n        for dx in range(-N,N+1):\n            for dy in range(-N,N+1):\n                i", "t": 1796837950.4946318}
+{"ev": "end", "id": 3, "cpu_s": 0.897261664, "rc": 0, "killed": null, "wall_s": 0.935, "t": 1796837951.4305325}
+{"ev": "begin", "id": 4, "limit_s": 238.408162534, "what": "cd /work && cat > d1.py <<'EOF'\nimport sys\ndef max1d(n):\n    # triples (i,i+d,i+3d) within [0,n)\n    by_max=[[] for _ in range(n)]\n    for i in range(n):\n        for d in range(1,n):\n            j=i+d", "t": 1796837993.1760662}
+{"ev": "end", "id": 4, "cpu_s": 0.046327621, "rc": 0, "killed": null, "wall_s": 0.087, "t": 1796837993.2640681}
+{"ev": "begin", "id": 5, "limit_s": 238.361834913, "what": "cd /work && cat > d1b.py <<'EOF'\ndef all_max1d(n):\n    by_max=[[] for _ in range(n)]\n    for i in range(n):\n        for d in range(1,n):\n            j=i+d; k=i+3*d\n            if k<n: by_max[k].append", "t": 1796838051.2079496}
+{"ev": "end", "id": 5, "cpu_s": 0.054713273, "rc": 0, "killed": null, "wall_s": 0.098, "t": 1796838051.3070467}
+{"ev": "begin", "id": 6, "limit_s": 238.30712164, "what": "cd /work && cat > d1c.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\n#define N 23\nint tri[3000][3]; int tb[N][300]; int tc[N];\nint in[23]; int best=0; long long nodes=0;\nvoid dfs(int pos,int cnt){\n ", "t": 1796838060.1325793}
+{"ev": "end", "id": 6, "cpu_s": 0.06208934, "rc": 0, "killed": null, "wall_s": 0.098, "t": 1796838060.231813}
+{"ev": "begin", "id": 7, "limit_s": 238.2450323, "what": "cd /work && cat > d1bf.c <<'EOF'\n#include <stdio.h>\n#define N 23\nint main(){\n  int tri[3000][3]; int nt=0;\n  for(int i=0;i<N;i++)for(int d=1;d<N;d++){int j=i+d,k=i+3*d; if(k<N){tri[nt][0]=i;tri[nt][1]", "t": 1796838068.2574265}
+{"ev": "end", "id": 7, "cpu_s": 0.154090806, "rc": 0, "killed": null, "wall_s": 0.192, "t": 1796838068.4505587}
+{"ev": "begin", "id": 8, "limit_s": 238.090941494, "what": "cd /work && cat > ls.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 23\n#define P 529\n#define MAXT 40000\nint tri[MAXT][3]; int nt=0;\nint *tl[P]; int tcnt[P];\nint tbuf[P]", "t": 1796838143.7095904}
+{"ev": "end", "id": 8, "cpu_s": 4.359177418, "rc": 0, "killed": null, "wall_s": 4.425, "t": 1796838148.1358893}
+{"ev": "begin", "id": 9, "limit_s": 233.731764076, "what": "cd /work && cat > ils.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\nint N,P;\nint *tri; int nt=0;      // triples as 3 consecutive ints\nint **tl; int *tcnt;\nint", "t": 1796838209.3777547}
+{"ev": "end", "id": 9, "cpu_s": 5.450832758, "rc": 0, "killed": null, "wall_s": 5.558, "t": 1796838214.9363234}
+{"ev": "begin", "id": 10, "limit_s": 228.280931318, "what": "cd /work && cat > exact.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nint N,P;\nint *tri; int nt=0;\nint **tl; int *tcnt;\nint inS[64]; int best=0; int bestmask[64];\n// DFS: choose", "t": 1796838228.7218485}
+{"ev": "end", "id": 10, "cpu_s": 0.16064229, "rc": 0, "killed": null, "wall_s": 0.206, "t": 1796838228.929095}
+{"ev": "begin", "id": 11, "limit_s": 228.120289028, "what": "cd /work && for n in 4 5 6 7 8 10 12; do timeout 20 ./ils $n 400000 1 2>/dev/null; done", "t": 1796838236.7814972}
+{"ev": "end", "id": 11, "cpu_s": 1.390796604, "rc": 0, "killed": null, "wall_s": 1.449, "t": 1796838238.231461}
+{"ev": "begin", "id": 12, "limit_s": 226.729492424, "what": "cd /work && cat > d1n.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\n#include <stdlib.h>\nint N;int tri[200000][3];int*tb[400];int tc[400];int in[400];int best=0;\nvoid dfs(int pos,int cnt){\n  if(pos=", "t": 1796838253.9016743}
+{"ev": "end", "id": 12, "cpu_s": 0.078507758, "rc": 0, "killed": null, "wall_s": 0.124, "t": 1796838254.0266626}
+{"ev": "begin", "id": 13, "limit_s": 226.650984666, "what": "cd /work && timeout 60 ./d1n > d1out.txt 2>err.txt; echo \"exit=$?\"; head -5 d1out.txt; echo ...; tail -3 d1out.txt; cat err.txt | head", "t": 1796838258.770928}
+{"ev": "end", "id": 13, "cpu_s": 0.014025054, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1796838258.829114}
+{"ev": "begin", "id": 14, "limit_s": 226.636959612, "what": "cd /work && sed -i 's/int tri\\[200000\\]\\[3\\];int\\*tb\\[400\\];int tc\\[400\\];int in\\[400\\];int best=0;/int tri[200000][3];static int tb[400][4000];int tc[400];int in[400];int best=0;/' d1n.c && gcc -O2 -", "t": 1796838262.9184597}

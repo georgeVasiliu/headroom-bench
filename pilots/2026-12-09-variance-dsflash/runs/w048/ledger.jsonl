@@ -1,0 +1,12 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ----; cat /work/verify.py; echo ----; cat /work/solution.txt", "t": 1796841001.3200154}
+{"ev": "end", "id": 0, "cpu_s": 0.01084968, "rc": 0, "killed": null, "wall_s": 0.046, "t": 1796841001.367116}
+{"ev": "begin", "id": 1, "limit_s": 239.98915032, "what": "mkdir -p /work && cat > /work/gen.py << 'EOF'\nimport sys\nN=20\ndef dihedral():\n    # elements (i,j) i in Z10, j in Z2 ; product (i,j)*(k,l) = (i+(-1)^j k mod 10, j^l)\n    els=[(i,j) for j in range(2) f", "t": 1796841661.9766066}
+{"ev": "end", "id": 1, "cpu_s": 0.059749539, "rc": 0, "killed": null, "wall_s": 0.103, "t": 1796841662.0800552}
+{"ev": "begin", "id": 2, "limit_s": 239.929400781, "what": "cp /work/dihedral.txt /work/solution.txt; cat > /work/sa.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define N 20\nstatic int S[N][N],IV[N][N],CN[N][N],total", "t": 1796841672.5241978}
+{"ev": "end", "id": 2, "cpu_s": 1.815603308, "rc": 0, "killed": null, "wall_s": 1.87, "t": 1796841674.3950512}
+{"ev": "begin", "id": 3, "limit_s": 238.113797473, "what": "cd /work && cat > dbg.c << 'EOF'\n#include <stdio.h>\n#include <string.h>\n#define N 20\nstatic int S[N][N],IV[N][N];\nstatic int pc(int a,int b){int pi[N],c,k=0;for(c=0;c<N;c++)pi[c]=IV[a][S[b][c]];\n for(", "t": 1796841685.0407827}
+{"ev": "end", "id": 3, "cpu_s": 0.066849543, "rc": 0, "killed": null, "wall_s": 0.103, "t": 1796841685.145089}
+{"ev": "begin", "id": 4, "limit_s": 238.04694793, "what": "cd /work && sed -i 's/int take=0;/if(it<15)fprintf(stderr,\"it %ld r %d %d len %d d %d tot %d\\\\n\",it,r1,r2,len,d,total);int take=0;/' sa.c && gcc -O2 -o sa sa.c -lm && ./sa dihedral.txt t1.txt 1.5 0.15", "t": 1796841692.813849}
+{"ev": "end", "id": 4, "cpu_s": 0.136969562, "rc": 0, "killed": null, "wall_s": 0.184, "t": 1796841692.9987454}
+{"ev": "begin", "id": 5, "limit_s": 237.909978368, "what": "cd /work && cat > gen2.py << 'EOF'\nimport sys\ndef dihedral(n):\n    # D_n for n even: elements (i,j) i in Z_{n/2}, j in Z2; (i,j)*(k,l)=(i+(-1)^j k mod n/2, j^l)\n    m=n//2\n    els=[(i,j) for j in rang", "t": 1796841859.3632567}
+{"ev": "end", "id": 5, "cpu_s": 0.05129933, "rc": 0, "killed": null, "wall_s": 0.095, "t": 1796841859.4596224}

@@ -1,0 +1,26 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt | head -50", "t": 1796835610.7511985}
+{"ev": "end", "id": 0, "cpu_s": 0.01046715, "rc": 0, "killed": null, "wall_s": 0.041, "t": 1796835610.7935882}
+{"ev": "begin", "id": 1, "limit_s": 239.98953285, "what": "cd /work && cat > eval.py << 'EOF'\nimport sys, itertools, time\n\ndef score(A):\n    n=len(A)\n    s=set(); p=set()\n    for i in range(n):\n        ai=A[i]\n        for j in range(i,n):\n            s.add(ai", "t": 1796835733.8402455}
+{"ev": "end", "id": 1, "cpu_s": 0.022439479, "rc": 0, "killed": null, "wall_s": 0.05, "t": 1796835733.891048}
+{"ev": "begin", "id": 2, "limit_s": 239.967093371, "what": "cd /work && cat > w1.py << 'EOF'\nimport itertools, time\nLIM=10**9\ndef smooths(primes):\n    vals=[1]\n    for p in primes:\n        nv=[]\n        for v in vals:\n            x=v\n            while x<=LIM:\n", "t": 1796835759.4976845}
+{"ev": "end", "id": 2, "cpu_s": 0.093532713, "rc": 0, "killed": null, "wall_s": 0.132, "t": 1796835759.6301794}
+{"ev": "begin", "id": 3, "limit_s": 239.873560658, "what": "cd /work && cat > w2.py << 'EOF'\nimport time\nLIM=10**9\ndef smooths(primes, cap=LIM):\n    vals=[1]\n    for p in primes:\n        nv=[]\n        for v in vals:\n            x=v\n            while x<=cap:\n  ", "t": 1796835772.48136}
+{"ev": "end", "id": 3, "cpu_s": 0.404781453, "rc": 0, "killed": null, "wall_s": 0.455, "t": 1796835772.937302}
+{"ev": "begin", "id": 4, "limit_s": 239.468779205, "what": "cd /work && cat > w3.py << 'EOF'\nimport itertools, time\nLIM=10**9\nPR=[2,3,5,7,11,13,17,19,23,29,31]\ndef smooths(primes, cap):\n    vals=[1]\n    for p in primes:\n        nv=[]\n        for v in vals:\n   ", "t": 1796835833.722382}
+{"ev": "end", "id": 4, "cpu_s": 0.041330931, "rc": 0, "killed": null, "wall_s": 0.102, "t": 1796835833.8253865}
+{"ev": "begin", "id": 5, "limit_s": 239.427448274, "what": "cd /work && cat > sa.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define N 100\n#define MAXCAP 4000\n\nstatic int cap, smb;\nstatic int pool[", "t": 1796835850.66939}
+{"ev": "end", "id": 5, "cpu_s": 0.091063534, "rc": 0, "killed": null, "wall_s": 0.137, "t": 1796835850.807345}
+{"ev": "begin", "id": 6, "limit_s": 239.33638474, "what": "cd /work && (./sa 600 13 20 1 b1.txt 2>l1.txt &  ./sa 600 11 20 2 b2.txt 2>l2.txt & wait) ; tail -2 l1.txt l2.txt; for f in b1.txt b2.txt; do echo $f; python3 -c \"\nimport sys\nA=[int(x) for x in open('", "t": 1796835855.2889645}
+{"ev": "end", "id": 6, "cpu_s": 40.004127687, "rc": 0, "killed": null, "wall_s": 20.082, "t": 1796835875.3715677}
+{"ev": "begin", "id": 7, "limit_s": 199.332257053, "what": "cd /work && cat b1.txt | tr '\\n' ' '; echo; python3 -c \"\nA=[int(x) for x in open('b1.txt')]\nimport sympy\" 2>/dev/null; python3 -c \"\nA=[int(x) for x in open('b1.txt')]\ndef fac(n):\n    r={};d=2\n    whil", "t": 1796835879.0331302}
+{"ev": "end", "id": 7, "cpu_s": 0.049314241, "rc": 0, "killed": null, "wall_s": 0.094, "t": 1796835879.128299}
+{"ev": "begin", "id": 8, "limit_s": 199.282942812, "what": "cd /work && cat > sa2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 100\n#define MAXCAP 4000\nstatic int cap,smb;\nstatic int pool[MA", "t": 1796835925.301849}
+{"ev": "end", "id": 8, "cpu_s": 0.097931352, "rc": 0, "killed": null, "wall_s": 0.148, "t": 1796835925.4504228}
+{"ev": "begin", "id": 9, "limit_s": 199.18501146, "what": "cd /work && (./sa2 700 500 28 11 c1.txt b1.txt 2>m1.txt & ./sa2 450 7 28 12 c2.txt 2>m2.txt & ./sa2 800 13 28 13 c3.txt b1.txt 2>m3.txt & ./sa2 600 11 28 14 c4.txt b1.txt 2>m4.txt & wait); grep -h ite", "t": 1796835930.3393579}
+{"ev": "end", "id": 9, "cpu_s": 94.020487821, "rc": 0, "killed": null, "wall_s": 28.097, "t": 1796835958.4376404}
+{"ev": "begin", "id": 10, "limit_s": 105.16452363899998, "what": "cd /work && cat > sa3.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 100\n#define MAXCAP 4000\nstatic int cap,smb;\nstatic int pool[MA", "t": 1796836040.7446148}
+{"ev": "end", "id": 10, "cpu_s": 69.730520624, "rc": 0, "killed": null, "wall_s": 35.2, "t": 1796836075.9460392}
+{"ev": "begin", "id": 11, "limit_s": 35.43400301499997, "what": "cd /work && cp d1.txt solution.txt && python3 verify.py solution.txt && (./sa3 300 13 12 31 e1.txt b1.txt 2>o1.txt & ./sa3 250 13 12 32 e2.txt b1.txt 2>o2.txt & wait); grep -h iters o?.txt; for f in e", "t": 1796836113.405456}
+{"ev": "end", "id": 11, "cpu_s": 24.040325713, "rc": 0, "killed": null, "wall_s": 12.13, "t": 1796836125.536491}
+{"ev": "begin", "id": 12, "limit_s": 11.393677301999958, "what": "cd /work && (./sa3 430 11 9 41 f1.txt b1.txt 2>p1.txt & ./sa3 400 19 9 42 f2.txt b1.txt 2>p2.txt & wait); grep -h iters p?.txt; for f in f1 f2; do python3 sc.py $f.txt; done; wc -l solution.txt; pytho", "t": 1796836141.238037}
+{"ev": "end", "id": 12, "cpu_s": 11.39737981, "rc": -9, "killed": "cpu", "wall_s": 5.79, "t": 1796836147.0295358}

@@ -1,0 +1,44 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/verify.py; echo ===; cat /work/solution.txt", "t": 1796837030.67396}
+{"ev": "end", "id": 0, "cpu_s": 0.00915376, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1796837030.7410035}
+{"ev": "begin", "id": 1, "limit_s": 239.99084624, "what": "cd /work && gcc -O2 -o sa sa.c -lm && ./sa 10 1 2>err.txt | tail -1 > out1.txt; tail -5 err.txt; python3 -c \"\ns=open('out1.txt').read().strip()\nprint(len(s))\n\" ; cp out1.txt sol1.txt; python3 verify.p", "t": 1796837075.515172}
+{"ev": "end", "id": 1, "cpu_s": 10.126490387, "rc": 0, "killed": null, "wall_s": 10.167, "t": 1796837085.683242}
+{"ev": "begin", "id": 2, "limit_s": 229.864355853, "what": "cd /work && python3 -c \"\nN=650\ndef E(x):\n    x=[0]+list(x)\n    tot=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d,N+1,d):\n            t+=x[i]; tot+=t*t\n    return tot\ndef tm(i):\n   ", "t": 1796837120.487439}
+{"ev": "end", "id": 2, "cpu_s": 0.019988941, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1796837120.54426}
+{"ev": "begin", "id": 3, "limit_s": 229.844366912, "what": "cd /work && python3 -c \"\nN=650\ns=open('sol1.txt').read().strip()\nx=[0]+[1 if c=='+' else -1 for c in s]\ntot=0\nper=[]\nfor d in range(1,N+1):\n    t=0;c=0\n    for i in range(d,N+1,d):\n        t+=x[i]; c+", "t": 1796837123.910637}
+{"ev": "end", "id": 3, "cpu_s": 0.018034515, "rc": 0, "killed": null, "wall_s": 0.051, "t": 1796837123.9625351}
+{"ev": "begin", "id": 4, "limit_s": 229.826332397, "what": "cd /work && python3 -c \"\nN=650\ndef E(x):\n    x=[0]+list(x); tot=0; per=[]\n    for d in range(1,N+1):\n        t=0;c=0\n        for i in range(d,N+1,d):\n            t+=x[i]; c+=t*t\n        per.append(c);", "t": 1796837162.6711535}
+{"ev": "end", "id": 4, "cpu_s": 0.019064388, "rc": 0, "killed": null, "wall_s": 0.067, "t": 1796837162.7391086}
+{"ev": "begin", "id": 5, "limit_s": 229.807268009, "what": "cd /work && python3 -c \"\nN=650\ndef build(n,free=1):\n    if n==1: return [free]\n    m=n//2\n    sub=build(m,free)\n    res=[0]*n\n    for i in range(m):\n        res[2*i+1]=sub[i]\n        res[2*i]=-sub[i]\n", "t": 1796837170.8094559}
+{"ev": "end", "id": 5, "cpu_s": 0.019258099, "rc": 0, "killed": null, "wall_s": 0.045, "t": 1796837170.8553588}
+{"ev": "begin", "id": 6, "limit_s": 229.78800991, "what": "cd /work && python3 -c \"\nN=650\ndef E(x):\n    x=[0]+list(x); tot=0; per=[]\n    for d in range(1,N+1):\n        t=0;c=0\n        for i in range(d,N+1,d):\n            t+=x[i]; c+=t*t\n        per.append(c);", "t": 1796837178.5063372}
+{"ev": "end", "id": 6, "cpu_s": 0.02565309, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1796837178.5781186}
+{"ev": "begin", "id": 7, "limit_s": 229.76235682, "what": "cd /work && gcc -O2 -o sa2 sa2.c -lm && timeout 40 ./sa2 30 7 3000 2>err2.txt >out2.txt; tail -20 err2.txt; python3 verify.py out2.txt", "t": 1796837211.6256561}
+{"ev": "end", "id": 7, "cpu_s": 30.175710948, "rc": 0, "killed": null, "wall_s": 30.348, "t": 1796837241.9746165}
+{"ev": "begin", "id": 8, "limit_s": 199.586645872, "what": "cd /work && cp out2.txt solution.txt && python3 -c \"\nN=650\ns=open('out2.txt').read().strip()\nx=[0]+[1 if c=='+' else -1 for c in s]\nper=[]\nfor d in range(1,N+1):\n    t=0;c=0\n    for i in range(d,N+1,d", "t": 1796837247.2979376}
+{"ev": "end", "id": 8, "cpu_s": 0.021298452, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1796837247.3701715}
+{"ev": "begin", "id": 9, "limit_s": 199.56534742, "what": "cd /work && for T in 200 800 3000 12000 40000; do echo \"T=$T\"; ./sa2 6 11 $T 2>&1 >/dev/null | tail -1; done", "t": 1796837258.3052027}
+{"ev": "end", "id": 9, "cpu_s": 30.126343814, "rc": 0, "killed": null, "wall_s": 30.288, "t": 1796837288.594158}
+{"ev": "begin", "id": 10, "limit_s": 169.439003606, "what": "cd /work && gcc -O2 -o brute brute.c && for n in 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do ./brute $n; done", "t": 1796837298.36045}
+{"ev": "end", "id": 10, "cpu_s": 0.14831567, "rc": 0, "killed": null, "wall_s": 0.183, "t": 1796837298.5446942}
+{"ev": "begin", "id": 11, "limit_s": 169.29068793599998, "what": "cd /work && gcc -O2 -o sa3 sa3.c -lm && for n in 32 64 128 256; do ./sa3 4 5 $n 40000 2>/dev/null; done", "t": 1796837316.0535498}
+{"ev": "end", "id": 11, "cpu_s": 16.164407546, "rc": 0, "killed": null, "wall_s": 16.255, "t": 1796837332.3090086}
+{"ev": "begin", "id": 12, "limit_s": 153.12628039, "what": "cd /work && python3 -c \"\nimport numpy as np\ndef Wmat(N):\n    W=np.zeros((N,N))\n    for d in range(1,N+1):\n        idx=list(range(d,N+1,d))\n        c=N//d+1\n        for a in idx:\n            for b in i", "t": 1796837342.1449223}
+{"ev": "end", "id": 12, "cpu_s": 0.087263626, "rc": 0, "killed": null, "wall_s": 0.121, "t": 1796837342.2671456}
+{"ev": "begin", "id": 13, "limit_s": 153.039016764, "what": "cd /work && gcc -O2 -o opt opt.c -lm && ./opt 25 3 650 40000 2>&1 | tail -20 && cp best_opt.txt c1.txt && python3 verify.py c1.txt", "t": 1796837384.7763941}
+{"ev": "end", "id": 13, "cpu_s": 25.204051857, "rc": 0, "killed": null, "wall_s": 25.486, "t": 1796837410.263032}
+{"ev": "begin", "id": 14, "limit_s": 127.83496490700001, "what": "cd /work && sed -i 's|    int nd=ndiv\\[p\\];\\n    for(int k=0;k<nd;k++){ int d=divs\\[p\\]\\[k\\]; rebuild(d); }\\n    x\\[p\\]=-v;|X|' opt.c && python3 - <<'EOF'\ns=open('/work/opt.c').read()\ns=s.replace(\"\"\"s", "t": 1796837415.4917839}
+{"ev": "end", "id": 14, "cpu_s": 25.211466037, "rc": 0, "killed": null, "wall_s": 25.262, "t": 1796837440.754522}
+{"ev": "begin", "id": 15, "limit_s": 102.62349887000002, "what": "cd /work && python3 -c \"\nN=650\ndef E(x):\n    x=[0]+list(x); tot=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d,N+1,d):\n            t+=x[i]; tot+=t*t\n    return tot\ndef tm(i): return", "t": 1796837509.8190682}
+{"ev": "end", "id": 15, "cpu_s": 0.02554198, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1796837509.8860638}
+{"ev": "begin", "id": 16, "limit_s": 102.59795689, "what": "cd /work && gcc -O2 -o lahc lahc.c -lm && cp c1.txt best_lahc.txt && ./lahc 45 5 650 30000 c1.txt best_lahc.txt 2>&1 | tail -15 && python3 verify.py best_lahc.txt", "t": 1796837526.7740948}
+{"ev": "end", "id": 16, "cpu_s": 45.189185375, "rc": 0, "killed": null, "wall_s": 45.384, "t": 1796837572.1592193}
+{"ev": "begin", "id": 17, "limit_s": 57.40877151500001, "what": "cd /work && python3 -c \"\nN=650\ns=open('c1.txt').read().strip()\nx=[0]+[1 if c=='+' else -1 for c in s]\nper={}\nfor d in range(1,N+1):\n    t=0;c=0\n    for i in range(d,N+1,d):\n        t+=x[i]; c+=t*t\n   ", "t": 1796837584.369718}
+{"ev": "end", "id": 17, "cpu_s": 0.028414709, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1796837584.4328082}
+{"ev": "begin", "id": 18, "limit_s": 57.38035680600001, "what": "cd /work && gcc -O2 -o wopt wopt.c && ./wopt c1.txt w1.txt 25 200 2>&1 | tail -20 && python3 verify.py w1.txt", "t": 1796837664.445244}
+{"ev": "end", "id": 18, "cpu_s": 0.25631723, "rc": 0, "killed": null, "wall_s": 0.303, "t": 1796837664.7495615}
+{"ev": "begin", "id": 19, "limit_s": 57.124039576, "what": "cd /work && gcc -O2 -o wopt2 wopt2.c && ./wopt2 w1.txt w2.txt 30 0 2>&1 | tail -20 && python3 verify.py w2.txt", "t": 1796837686.6194975}
+{"ev": "end", "id": 19, "cpu_s": 30.169189157, "rc": 0, "killed": null, "wall_s": 30.396, "t": 1796837717.016767}
+{"ev": "begin", "id": 20, "limit_s": 26.954850418999996, "what": "cd /work && cp w2.txt solution.txt && python3 verify.py solution.txt && ./wopt w2.txt w3.txt 18 200 2>&1 | tail -15 && python3 verify.py w3.txt", "t": 1796837723.0370991}
+{"ev": "end", "id": 20, "cpu_s": 0.130953644, "rc": 0, "killed": null, "wall_s": 0.177, "t": 1796837723.2147763}
+{"ev": "begin", "id": 21, "limit_s": 26.82389677500001, "what": "cd /work && python3 - <<'EOF'\ns=open('wopt2.c').read()\ns=s.replace('int mode=argc>4?atoi(argv[4]):0;','int mode=argc>4?atoi(argv[4]):0;\\n    if(argc>5){ rs=strtoull(argv[5],0,10); if(!rs) rs=1234567; ", "t": 1796837727.876902}
+{"ev": "end", "id": 21, "cpu_s": 24.168633265, "rc": 0, "killed": null, "wall_s": 24.318, "t": 1796837752.19538}

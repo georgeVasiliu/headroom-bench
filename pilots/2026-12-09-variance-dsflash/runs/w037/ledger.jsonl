@@ -1,0 +1,6 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; ls -la /work; echo ---; cat /work/solution.txt | head -50", "t": 1796838273.313856}
+{"ev": "end", "id": 0, "cpu_s": 0.011325855, "rc": 0, "killed": null, "wall_s": 0.039, "t": 1796838273.3542874}
+{"ev": "begin", "id": 1, "limit_s": 239.988674145, "what": "cat /work/verify.py", "t": 1796838332.0293233}
+{"ev": "end", "id": 1, "cpu_s": 0.00895496, "rc": 0, "killed": null, "wall_s": 0.047, "t": 1796838332.0769157}
+{"ev": "begin", "id": 2, "limit_s": 239.979719185, "what": "cd /work && gcc -O2 -o dlx dlx.c 2>&1 | head -20 && echo BUILD_OK && timeout 30 ./dlx 4 0 10 1", "t": 1796838359.8020627}
+{"ev": "end", "id": 2, "cpu_s": 0.187078857, "rc": 0, "killed": null, "wall_s": 0.232, "t": 1796838360.0354965}

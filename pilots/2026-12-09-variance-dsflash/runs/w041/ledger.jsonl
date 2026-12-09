@@ -1,0 +1,30 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/verify.py; echo ===; cat /work/solution.txt", "t": 1796841320.8444262}
+{"ev": "end", "id": 0, "cpu_s": 0.009909827, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1796841320.9223783}
+{"ev": "begin", "id": 1, "limit_s": 239.990090173, "what": "cd /work && cat > eval.py <<'EOF'\nimport sys\ndef counts(A):\n    n=len(A)\n    s=set(); p=set()\n    for i in range(n):\n        ai=A[i]\n        for j in range(i,n):\n            s.add(ai+A[j]); p.add(ai*A", "t": 1796841402.2143195}
+{"ev": "end", "id": 1, "cpu_s": 0.030331386, "rc": 0, "killed": null, "wall_s": 0.09, "t": 1796841402.3056011}
+{"ev": "begin", "id": 2, "limit_s": 239.959758787, "what": "cd /work && python3 -c \"\nfrom eval import *\nA=[2**i*3**j for i in range(10) for j in range(10)]\nrep(A,'3smooth10x10')\nA=[2**i*3**j for i in range(5) for j in range(5) for k in range(4) for j2 in [0]]\n", "t": 1796841428.805758}
+{"ev": "end", "id": 2, "cpu_s": 0.035101907, "rc": 0, "killed": null, "wall_s": 0.075, "t": 1796841428.8818495}
+{"ev": "begin", "id": 3, "limit_s": 239.92465688, "what": "cd /work && python3 -c \"\nfrom eval import *\ndef smooth(primes,K=100):\n    S=set([1])\n    for p in primes:\n        S=set(s*p**e for s in S for e in range(30) if s*p**e<10**9)\n    return S\nfor ps in [[2", "t": 1796841432.8528209}
+{"ev": "end", "id": 3, "cpu_s": 1.08188615, "rc": 0, "killed": null, "wall_s": 1.126, "t": 1796841433.9794772}
+{"ev": "begin", "id": 4, "limit_s": 238.84277073, "what": "cd /work && cat > search.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\n#include <string.h>\n#include <math.h>\n\n#define N 100\n#define TSIZE (1<<14)\n#define PSIZE (1<<14)\n#define M", "t": 1796841490.603161}
+{"ev": "end", "id": 4, "cpu_s": 0.196269123, "rc": 0, "killed": null, "wall_s": 0.237, "t": 1796841490.8406155}
+{"ev": "begin", "id": 5, "limit_s": 238.646501607, "what": "cd /work && python3 -c \"\nS=set([1])\nfor p in [2,3,5,7,11]:\n    S=set(s*p**e for s in S for e in range(30) if s*p**e<10**9)\nS=sorted(S)[:100]\nopen('init_smooth11.txt','w').write('\\n'.join(map(str,S))+'", "t": 1796841493.5640206}
+{"ev": "end", "id": 5, "cpu_s": 0.332713166, "rc": 0, "killed": null, "wall_s": 0.372, "t": 1796841493.9365008}
+{"ev": "begin", "id": 6, "limit_s": 238.31378844099999, "what": "cd /work && python3 -c \"\nopen('pool1000.txt','w').write('\\n'.join(str(i) for i in range(1,1001))+'\\n')\nS=set([1])\nfor p in [2,3,5,7,11,13]:\n    S=set(s*p**e for s in S for e in range(30) if s*p**e<10*", "t": 1796841497.314457}
+{"ev": "end", "id": 6, "cpu_s": 20.011142478, "rc": 0, "killed": null, "wall_s": 20.123, "t": 1796841517.4377964}
+{"ev": "begin", "id": 7, "limit_s": 218.302645963, "what": "cd /work && sort -n best_2.txt | tr '\\n' ' ' && echo && python3 -c \"\nfrom eval import *\nA=[int(x) for x in open('best_2.txt')]\nrep(A,'best')\nprint(sorted(A)[-10:])\n\" && for s in 5 6; do ./search $s 40", "t": 1796841520.7844274}
+{"ev": "end", "id": 7, "cpu_s": 26.541245667, "rc": 0, "killed": null, "wall_s": 26.734, "t": 1796841547.5191252}
+{"ev": "begin", "id": 8, "limit_s": 191.761400296, "what": "cd /work && cat > search2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\n#include <string.h>\n#include <math.h>\n#define N 100\n#define TSIZE (1<<14)\n#define PSIZE (1<<14)\n#define M", "t": 1796841591.850747}
+{"ev": "end", "id": 8, "cpu_s": 14.96995948, "rc": 0, "killed": null, "wall_s": 15.056, "t": 1796841606.9072073}
+{"ev": "begin", "id": 9, "limit_s": 176.791440816, "what": "cd /work && time ./search2 21 150000 pool600.txt ils_test.txt best_a.txt 5 0.01 10 120 2>/dev/null", "t": 1796841609.920366}
+{"ev": "end", "id": 9, "cpu_s": 30.178627607, "rc": 0, "killed": null, "wall_s": 30.326, "t": 1796841640.2470927}
+{"ev": "begin", "id": 10, "limit_s": 146.61281320900002, "what": "cd /work && time ./search2 31 150000 pool600.txt best_a.txt best_b.txt 5 0.01 10 150 2>/dev/null && time ./search2 41 150000 pool1000.txt best_b.txt best_c.txt 5 0.01 12 150 2>/dev/null", "t": 1796841643.8201427}
+{"ev": "end", "id": 10, "cpu_s": 75.087264975, "rc": 0, "killed": null, "wall_s": 75.524, "t": 1796841719.3447766}
+{"ev": "begin", "id": 11, "limit_s": 71.52554823400001, "what": "cd /work && cp best_c.txt solution.txt && python3 verify.py solution.txt && python3 -c \"\nopen('pool2000.txt','w').write('\\n'.join(str(i) for i in range(1,2001))+'\\n')\nA=sorted(int(x) for x in open('be", "t": 1796841724.5314672}
+{"ev": "end", "id": 11, "cpu_s": 0.045129267, "rc": 0, "killed": null, "wall_s": 0.093, "t": 1796841724.625575}
+{"ev": "begin", "id": 12, "limit_s": 71.48041896700002, "what": "cd /work && for f in out1.txt best_2.txt best_3.txt bs_5.txt bp_7.txt ils_test.txt best_a.txt best_b.txt best_c.txt; do echo -n \"$f: \"; python3 -c \"\nimport sys\nA=[int(x) for x in open('$f')]\nprint(len", "t": 1796841736.2748516}
+{"ev": "end", "id": 12, "cpu_s": 0.121855569, "rc": 0, "killed": null, "wall_s": 0.166, "t": 1796841736.4419866}
+{"ev": "begin", "id": 13, "limit_s": 71.35856339800003, "what": "cd /work && sed -e 's/if(ds+dp>best){ memcpy(A,bestA,sizeof(A)); build(); }/if(ds+dp>best){ memcpy(A,bestA,sizeof(A)); build(); memset(inA,0,sizeof(inA)); for(int i=0;i<N;i++) inA[A[i]]=1; }/' search2", "t": 1796841747.1774845}
+{"ev": "end", "id": 13, "cpu_s": 11.262201501, "rc": 0, "killed": null, "wall_s": 11.393, "t": 1796841758.5715206}
+{"ev": "begin", "id": 14, "limit_s": 60.09636189700004, "what": "cd /work && cat > search5.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\n#include <string.h>\n#include <math.h>\n#define N 100\n#define TSIZE (1<<14)\n#define PSIZE (1<<14)\n#define M", "t": 1796841821.4303198}
+{"ev": "end", "id": 14, "cpu_s": 60.110927215, "rc": -9, "killed": "cpu", "wall_s": 60.511, "t": 1796841881.9423366}

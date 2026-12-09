@@ -1,0 +1,40 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo \"=====\" && cat solution.txt && echo \"=====\" && cat verify.py", "t": 1796835863.6152012}
+{"ev": "end", "id": 0, "cpu_s": 0.01011139, "rc": 0, "killed": null, "wall_s": 0.05, "t": 1796835863.6661804}
+{"ev": "begin", "id": 1, "limit_s": 239.98988861, "what": "cd /work && gcc -O2 -o explore explore.c && time ./explore", "t": 1796836036.8120713}
+{"ev": "end", "id": 1, "cpu_s": 13.447151701, "rc": 0, "killed": null, "wall_s": 13.629, "t": 1796836050.4418094}
+{"ev": "begin", "id": 2, "limit_s": 226.542736909, "what": "cd /work && python3 - <<'EOF'\ns=open('search.c').read()\nold=\"\"\"    if(restarts==0 || (seedmode==0 && rndn(2)==0) || !haveSeed){\n      if(restarts==0 && haveSeed){ memcpy(a,seed,N); }\n      else { for(", "t": 1796836078.3375776}
+{"ev": "end", "id": 2, "cpu_s": 0.185203934, "rc": 1, "killed": null, "wall_s": 0.231, "t": 1796836078.56968}
+{"ev": "begin", "id": 3, "limit_s": 226.357532975, "what": "cd /work && python3 - <<'EOF'\ns=open('search.c').read()\nold=\"  for(int k=1;k<=lim;k++) if(a[j-k]==a[j+k]) { s+=C[k]; m++; }\"\nnew=\"  for(int k=1;k<=lim;k++) if(a[j-k]==a[j+k]) { s+=C[k]*a[j+k]; m++; }\"", "t": 1796836085.4470146}
+{"ev": "end", "id": 3, "cpu_s": 3.214690169, "rc": 0, "killed": null, "wall_s": 3.266, "t": 1796836088.7144403}
+{"ev": "begin", "id": 4, "limit_s": 223.142842806, "what": "cd /work && gcc -O2 -o search search.c && ./search 6 6 14 50000 0.25 && python3 verify.py best.txt", "t": 1796836128.0462918}
+{"ev": "end", "id": 4, "cpu_s": 6.122542423, "rc": 0, "killed": null, "wall_s": 6.184, "t": 1796836134.2313519}
+{"ev": "begin", "id": 5, "limit_s": 217.020300383, "what": "cd /work && python3 - <<'EOF'\ns=open('search.c').read()\ns=s.replace(\"\"\"    int tabu[N]; for(int i=0;i<N;i++) tabu[i]=0;\"\"\",\"\"\"    int tabu[N]; for(int i=0;i<N;i++) tabu[i]=0;\n    long runBest=curE;\"\"\"", "t": 1796836141.824258}
+{"ev": "end", "id": 5, "cpu_s": 5.11760675, "rc": 0, "killed": null, "wall_s": 5.179, "t": 1796836147.004004}
+{"ev": "begin", "id": 6, "limit_s": 211.902693633, "what": "cd /work && cp best.txt seed_leg.txt && for t in \"3 7\" \"10 20\" \"30 60\" \"80 160\"; do set -- $t; echo \"tenure $1-$2\"; VERB=1 ./search 4 $1 $2 1000000 1.0 2>&1 | grep -v restart | tail -2; VERB=1 ./searc", "t": 1796836168.8472373}
+{"ev": "end", "id": 6, "cpu_s": 31.936192068, "rc": 0, "killed": null, "wall_s": 32.075, "t": 1796836200.9232318}
+{"ev": "begin", "id": 7, "limit_s": 179.966501565, "what": "cd /work && python3 - <<'EOF'\ns=open('search.c').read()\ns=s.replace('static void saveBest(void){\\n  FILE *f=fopen(\"best.txt\",\"w\");','static const char*BF=\"best.txt\";\\nstatic void saveBest(void){\\n  FI", "t": 1796836224.1250203}
+{"ev": "end", "id": 7, "cpu_s": 24.070769754, "rc": 0, "killed": null, "wall_s": 24.221, "t": 1796836248.3470485}
+{"ev": "begin", "id": 8, "limit_s": 155.89573181100002, "what": "cd /work && python3 - <<'EOF'\ns=open('search.c').read()\nold=s[s.index(\"    int tabu[N]; for(int i=0;i<N;i++) tabu[i]=0;\"):s.index(\"    totalflips+=iters;\")]\nnew='''    int tabu[N]; for(int i=0;i<N;i++", "t": 1796836297.8994625}
+{"ev": "end", "id": 8, "cpu_s": 16.147562268, "rc": 0, "killed": null, "wall_s": 16.214, "t": 1796836314.1146276}
+{"ev": "begin", "id": 9, "limit_s": 139.74816954300002, "what": "cd /work && sed -i 's/#include <time.h>/#include <time.h>\\n#include <math.h>/' eo.c && gcc -O2 -o eo eo.c -lm && rm -f b_*.txt && BF=b_eo.txt ./eo 8 1.4 30 200000 0.2 && cat b_eo.txt", "t": 1796836367.4933221}
+{"ev": "end", "id": 9, "cpu_s": 8.127601721, "rc": 0, "killed": null, "wall_s": 8.205, "t": 1796836375.6995666}
+{"ev": "begin", "id": 10, "limit_s": 131.620567822, "what": "cd /work && gcc -O2 -o search2 search2.c && rm -f b_prod.txt && VERB=1 BF=b_prod.txt ./search2 25 0.25 2>&1 | tail -25", "t": 1796836448.4621313}
+{"ev": "end", "id": 10, "cpu_s": 25.12564647, "rc": 0, "killed": null, "wall_s": 25.162, "t": 1796836473.6247754}
+{"ev": "begin", "id": 11, "limit_s": 106.494921352, "what": "cd /work && sed -i 's/int primes\\[\\]={179,181,191,193,197,199,211};/int primes[]={179,181,191};/' scan2.c && gcc -O2 -o scan2 scan2.c && time ./scan2", "t": 1796836562.8783662}
+{"ev": "end", "id": 11, "cpu_s": 0.653420754, "rc": 0, "killed": null, "wall_s": 0.691, "t": 1796836563.5704994}
+{"ev": "begin", "id": 12, "limit_s": 105.84150059800001, "what": "cd /work && gcc -O2 -o sa sa.c -lm && rm -f b_sa.txt && VERB=1 BF=b_sa.txt ./sa 6 20 0.2 1000000 0.0 2>&1 | tail -8", "t": 1796836602.0410688}
+{"ev": "end", "id": 12, "cpu_s": 6.089606939, "rc": 0, "killed": null, "wall_s": 6.17, "t": 1796836608.2120612}
+{"ev": "begin", "id": 13, "limit_s": 99.75189365900002, "what": "cd /work && rm -f b_sa2.txt && VERB=1 BF=b_sa2.txt ./sa 4 1.0 0.3 60000 1.0 2>&1 | tail -6", "t": 1796836618.3706193}
+{"ev": "end", "id": 13, "cpu_s": 3.992772031, "rc": 0, "killed": null, "wall_s": 4.047, "t": 1796836622.4185746}
+{"ev": "begin", "id": 14, "limit_s": 95.75912162800003, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && python3 - <<'EOF'\ns=open('search2.c').read()\ns=s.replace('long iters = 60000 + rndn(240000);','long iters = 300000 + rndn(7000", "t": 1796836661.5228531}
+{"ev": "end", "id": 14, "cpu_s": 0.18295394, "rc": 0, "killed": null, "wall_s": 0.221, "t": 1796836661.7449763}
+{"ev": "begin", "id": 15, "limit_s": 95.57616768800003, "what": "cd /work && VERB=1 BF=best.txt ./search2 80 0.2 2>&1 | tail -15", "t": 1796836664.8744292}
+{"ev": "end", "id": 15, "cpu_s": 79.639548661, "rc": 0, "killed": null, "wall_s": 80.049, "t": 1796836744.9238653}
+{"ev": "begin", "id": 16, "limit_s": 15.936619027000006, "what": "cd /work && gcc -O2 -o pair pair.c && ./pair 9 0.6 2>&1 | tail -12", "t": 1796836780.718003}
+{"ev": "end", "id": 16, "cpu_s": 9.13800567, "rc": 0, "killed": null, "wall_s": 9.21, "t": 1796836789.929023}
+{"ev": "begin", "id": 17, "limit_s": 6.798613356999994, "what": "cd /work && for f in b_*.txt seed2.txt; do [ -f \"$f\" ] && printf \"%s \" \"$f\" && python3 -c \"\nimport sys\ns=open('$f').read().strip().replace('\\n','')\na=[1 if c=='+' else -1 for c in s]\nE=sum(sum(a[i]*a[", "t": 1796836800.0123873}
+{"ev": "end", "id": 17, "cpu_s": 0.0842109, "rc": 0, "killed": null, "wall_s": 0.125, "t": 1796836800.1402595}
+{"ev": "begin", "id": 18, "limit_s": 6.714402457000006, "what": "cd /work && BF=best.txt ./search 5 2 6 400000 0.4 20000 2>/dev/null | tail -2 && cp best.txt solution.txt && python3 verify.py solution.txt", "t": 1796836802.908029}
+{"ev": "end", "id": 18, "cpu_s": 5.031211644, "rc": 0, "killed": null, "wall_s": 5.095, "t": 1796836808.0036933}
+{"ev": "begin", "id": 19, "limit_s": 1.6831908130000102, "what": "cd /work && cat solution.txt && python3 verify.py solution.txt", "t": 1796836811.4579396}
+{"ev": "end", "id": 19, "cpu_s": 0.023320036, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1796836811.5232913}

@@ -1,0 +1,34 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---- ; cat /work/verify.py; echo ----; cat /work/solution.txt", "t": 1796836226.775348}
+{"ev": "end", "id": 0, "cpu_s": 0.011707007, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1796836226.8317986}
+{"ev": "begin", "id": 1, "limit_s": 239.988292993, "what": "cd /work && ls -la && python3 -c \"\nNX,NY,NZ=7,8,9\n# upper bound reasoning: each S vertex has 2 nbrs in S -> >=4 outside\nn=NX*NY*NZ\nprint(n, (6*n-2)/10)\n\"", "t": 1796836350.7613}
+{"ev": "end", "id": 1, "cpu_s": 0.020242484, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1796836350.8161929}
+{"ev": "begin", "id": 2, "limit_s": 239.968050509, "what": "cd /work && gcc -O2 -o snake snake.c && ./snake 10 && python3 verify.py best.txt", "t": 1796836361.0081327}
+{"ev": "end", "id": 2, "cpu_s": 10.115939315, "rc": 0, "killed": null, "wall_s": 10.171, "t": 1796836371.1798701}
+{"ev": "begin", "id": 3, "limit_s": 229.852111194, "what": "cd /work && gcc -O2 -o beam beam.c && ./beam 1000 10 0 && python3 verify.py best.txt", "t": 1796836446.6611283}
+{"ev": "end", "id": 3, "cpu_s": 10.182198418, "rc": 0, "killed": null, "wall_s": 10.222, "t": 1796836456.8841987}
+{"ev": "begin", "id": 4, "limit_s": 219.669912776, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('beam.c').read()\ns=s.replace(\"int bestlen=0; int bestpath[NV];\",\"int bestlen=0; unsigned short bestpath[NV];\")\ns=s.replace(\"\"\"    int L=1;\n    while(1){\n", "t": 1796836470.405073}
+{"ev": "end", "id": 4, "cpu_s": 10.205786968, "rc": 0, "killed": null, "wall_s": 10.248, "t": 1796836480.654334}
+{"ev": "begin", "id": 5, "limit_s": 209.464125808, "what": "cd /work && head -20 best.txt && python3 -c \"\nimport sys\nD=(7,8,9)\nP=[tuple(map(int,l.split())) for l in open('best.txt')]\nprint(len(P))\nprint([i for i in range(1,len(P)) if P[i]==P[i-1]])\n\"", "t": 1796836498.3991773}
+{"ev": "end", "id": 5, "cpu_s": 0.022840577, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1796836498.4548447}
+{"ev": "begin", "id": 6, "limit_s": 209.441285231, "what": "cd /work && python3 -c \"\nP=[tuple(map(int,l.split())) for l in open('best.txt')]\npos={}\nfor i,v in enumerate(P):\n    if v in pos: print('dup',v,pos[v],i)\n    pos[v]=i\nD=(7,8,9)\ndef nb(v):\n    out=[]\n ", "t": 1796836500.5846138}
+{"ev": "end", "id": 6, "cpu_s": 0.018343512, "rc": 0, "killed": null, "wall_s": 0.05, "t": 1796836500.6352413}
+{"ev": "begin", "id": 7, "limit_s": 209.422941719, "what": "cd /work && cat > /tmp/dbg.py <<'EOF'\nEOF\npython3 - <<'EOF'\ns=open('/work/beam.c').read()\ns=s.replace(\"\"\"      if(L>bestlen){\"\"\",\"\"\"      if(getenv(\"DBG\")){\n        for(int b=0;b<ncount;b++){ St* s=&c", "t": 1796836522.274482}
+{"ev": "end", "id": 7, "cpu_s": 0.162680229, "rc": 1, "killed": null, "wall_s": 0.2, "t": 1796836522.4754395}
+{"ev": "begin", "id": 8, "limit_s": 209.26026149, "what": "cd /work && python3 - <<'EOF'\ns=open('/work/beam2.c').read()\ns=s.replace('if(!ok){printf(\"NOTADJ b=%d i=%d\\\\n\",b,i);exit(1);}','if(!ok){printf(\"NOTADJ b=%d i=%d L=%d a=%d bb=%d e0=%d e1=%d\\\\n\",b,i,L,a", "t": 1796836530.778871}
+{"ev": "end", "id": 8, "cpu_s": 0.162910661, "rc": 1, "killed": null, "wall_s": 0.201, "t": 1796836530.9810035}
+{"ev": "begin", "id": 9, "limit_s": 209.097350829, "what": "cd /work && sed -n '95,175p' beam.c", "t": 1796836548.027333}
+{"ev": "end", "id": 9, "cpu_s": 0.008167974, "rc": 0, "killed": null, "wall_s": 0.045, "t": 1796836548.0725822}
+{"ev": "begin", "id": 10, "limit_s": 209.089182855, "what": "cd /work && grep -n \"ncount\\|int L=1\\|for(int b=0\" beam.c", "t": 1796836558.212539}
+{"ev": "end", "id": 10, "cpu_s": 0.010314586, "rc": 0, "killed": null, "wall_s": 0.045, "t": 1796836558.2588413}
+{"ev": "begin", "id": 11, "limit_s": 209.078868269, "what": "cd /work && python3 - <<'EOF'\ns=open('/work/beam2.c').read()\ns=s.replace(\"\"\"        if(cs[i]<thr){ \n          /* copy immediately */\n          Ch* c=&ch[i]; St* s=&cur[c->p]; St* d=&nxt[out];\"\"\",\"\"\"  ", "t": 1796836571.7424731}
+{"ev": "end", "id": 11, "cpu_s": 0.410894785, "rc": 0, "killed": null, "wall_s": 0.448, "t": 1796836572.1916065}
+{"ev": "begin", "id": 12, "limit_s": 208.667973484, "what": "cd /work && python3 - <<'EOF'\ns=open('beam3.c').read()\ns=s.replace(\"\"\"    dst->e0=src->e0; dst->e1=u;\n    if(src->e0==src->e1) dst->e0=u; /* single vertex: keep both ends consistent */\n    if(src->e0=", "t": 1796836618.050214}
+{"ev": "end", "id": 12, "cpu_s": 0.161634992, "rc": 1, "killed": null, "wall_s": 0.196, "t": 1796836618.247071}
+{"ev": "begin", "id": 13, "limit_s": 208.506338492, "what": "cd /work && sed -i 's/typedef struct { int p; unsigned char end; unsigned char u; } Ch;/typedef struct { int p; unsigned char end; unsigned short u; } Ch;/' beam3.c && sed -i 's/ch\\[nc\\].u=(unsigned c", "t": 1796836623.486996}
+{"ev": "end", "id": 13, "cpu_s": 10.217608211, "rc": 0, "killed": null, "wall_s": 10.322, "t": 1796836633.8096423}
+{"ev": "begin", "id": 14, "limit_s": 198.288730281, "what": "cd /work && for cfg in \"4000 6 0\" \"4000 6 1\" \"1000 6 0\"; do echo -n \"cfg $cfg: \"; ./beam3 $cfg; done", "t": 1796836751.5611517}
+{"ev": "end", "id": 14, "cpu_s": 18.165657075, "rc": 0, "killed": null, "wall_s": 18.307, "t": 1796836769.869328}
+{"ev": "begin", "id": 15, "limit_s": 180.12307320600002, "what": "cd /work && python3 verify.py best.txt && cp best.txt solution.txt && python3 verify.py solution.txt", "t": 1796837153.249166}
+{"ev": "end", "id": 15, "cpu_s": 0.055363302, "rc": 0, "killed": null, "wall_s": 0.106, "t": 1796837153.3562706}
+{"ev": "begin", "id": 16, "limit_s": 180.067709904, "what": "cd /work && python3 verify.py solution.txt; wc -l solution.txt", "t": 1796837155.8426416}
+{"ev": "end", "id": 16, "cpu_s": 0.030782864, "rc": 0, "killed": null, "wall_s": 0.104, "t": 1796837155.9471397}

@@ -1,0 +1,12 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ----; ls -la /work; echo ----; cat /work/solution.txt", "t": 1796838051.5021327}
+{"ev": "end", "id": 0, "cpu_s": 0.012459607, "rc": 0, "killed": null, "wall_s": 0.049, "t": 1796838051.5523758}
+{"ev": "begin", "id": 1, "limit_s": 239.987540393, "what": "cat /work/verify.py", "t": 1796838051.5527427}
+{"ev": "end", "id": 1, "cpu_s": 0.008192982, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1796838051.6210423}
+{"ev": "begin", "id": 2, "limit_s": 239.979347411, "what": "mkdir -p /work && cat > /work/search.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n#include <string.h>\n#include <time.h>\n\n#define N 178\nstatic int a[N];\nstatic int c[N];\nstatic lo", "t": 1796838092.2591512}
+{"ev": "end", "id": 2, "cpu_s": 0.113165004, "rc": 0, "killed": null, "wall_s": 0.149, "t": 1796838092.409193}
+{"ev": "begin", "id": 3, "limit_s": 239.866182407, "what": "cd /work && time ./search 1 0 2000000 b0.txt 2>&1 | tail -3", "t": 1796838094.6481123}
+{"ev": "end", "id": 3, "cpu_s": 73.305155385, "rc": 0, "killed": null, "wall_s": 81.609, "t": 1796838176.257808}
+{"ev": "begin", "id": 4, "limit_s": 166.561027022, "what": "cd /work && cat > /work/fix.py <<'EOF'\nimport re\ns=open('search.c').read()\ns=s.replace(\"\"\"    if(bj<0){ /* all tabu: pick random */\n      bj=irand(N); bestd=deltaE(bj);\n    }\n    applyFlip(bj);\"\"\",\"\"\"", "t": 1796838232.1873744}
+{"ev": "end", "id": 4, "cpu_s": 0.11244651, "rc": 0, "killed": null, "wall_s": 0.169, "t": 1796838232.3571913}
+{"ev": "begin", "id": 5, "limit_s": 166.44858051199998, "what": "cd /work && gcc -O2 -march=native -o search search.c -lm && time ./search 1 0 400000 b0.txt 2>&1 | tail -2 && cat b0.txt", "t": 1796838236.7928925}
+{"ev": "end", "id": 5, "cpu_s": 13.864952714, "rc": 0, "killed": null, "wall_s": 13.936, "t": 1796838250.7300665}

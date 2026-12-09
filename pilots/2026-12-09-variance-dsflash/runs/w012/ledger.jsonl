@@ -1,0 +1,14 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1796831164.200037}
+{"ev": "end", "id": 0, "cpu_s": 0.010863088, "rc": 0, "killed": null, "wall_s": 0.049, "t": 1796831164.2507646}
+{"ev": "begin", "id": 1, "limit_s": 239.989136912, "what": "cd /work && ls -la && python3 verify.py solution.txt && nproc && gcc --version | head -1 && free -g | head -2", "t": 1796831262.6142201}
+{"ev": "end", "id": 1, "cpu_s": 0.034902664, "rc": 0, "killed": null, "wall_s": 0.086, "t": 1796831262.7014022}
+{"ev": "begin", "id": 2, "limit_s": 239.954234248, "what": "cd /work && gcc -O3 -march=native -funroll-loops -o ts ts.c && time ./ts 1 3 t1.txt 0 0 20000 && cat t1.txt && python3 -c \"\ns=open('/work/t1.txt').read().strip()\na=[1 if c=='+' else -1 for c in s]\npri", "t": 1796831279.9968176}
+{"ev": "end", "id": 2, "cpu_s": 3.417652854, "rc": 0, "killed": null, "wall_s": 3.507, "t": 1796831283.5050397}
+{"ev": "begin", "id": 3, "limit_s": 236.536581394, "what": "cd /work && for cfg in \"0.4 1.2 20000\" \"0.15 0.5 20000\" \"0.6 1.8 20000\" \"0.4 1.2 100000\"; do echo \"== $cfg\"; ./ts 7 5 /tmp/o.txt $cfg | tail -1; done", "t": 1796831297.8171635}
+{"ev": "end", "id": 3, "cpu_s": 20.432324245, "rc": 0, "killed": null, "wall_s": 20.54, "t": 1796831318.3583636}
+{"ev": "begin", "id": 4, "limit_s": 216.104257149, "what": "cd /work && gcc -O3 -march=native -funroll-loops -o ma ma.c && time ./ma 11 8 /tmp/m1.txt 12 2000 400 0.5 1.0 | tail -2 && cat /tmp/m1.txt", "t": 1796831415.0784326}
+{"ev": "end", "id": 4, "cpu_s": 8.539477828, "rc": 0, "killed": null, "wall_s": 8.61, "t": 1796831423.6894255}
+{"ev": "begin", "id": 5, "limit_s": 207.564779321, "what": "cd /work && gcc -O3 -march=native -o construct construct.c 2>&1 | head -5 && time ./construct 1200 | tail -3 && python3 verify.py leg.txt", "t": 1796831461.0441265}
+{"ev": "end", "id": 5, "cpu_s": 0.517252694, "rc": 0, "killed": null, "wall_s": 0.568, "t": 1796831461.6130133}
+{"ev": "begin", "id": 6, "limit_s": 207.047526627, "what": "cd /work && sed 's/int np = 1 + (int)(xr()% (unsigned)(N\\/6));/int np = 0;/' ts.c > ts0.c && gcc -O3 -march=native -funroll-loops -o ts0 ts0.c && cp leg.txt /tmp/L.txt && time ./ts0 3 6 /tmp/L.txt 0.5", "t": 1796831471.8529077}
+{"ev": "end", "id": 6, "cpu_s": 207.072434979, "rc": -9, "killed": "cpu", "wall_s": 207.807, "t": 1796831679.6605282}

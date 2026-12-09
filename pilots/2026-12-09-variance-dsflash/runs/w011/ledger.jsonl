@@ -1,0 +1,22 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1796842043.2246244}
+{"ev": "end", "id": 0, "cpu_s": 0.012871533, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1796842043.2856145}
+{"ev": "begin", "id": 1, "limit_s": 239.987128467, "what": "mkdir -p /work && cd /work && cat > sa.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define R 31\n#define K 16\n#define NT 560\n#define NP 27", "t": 1796842087.7484925}
+{"ev": "end", "id": 1, "cpu_s": 5.172172057, "rc": 0, "killed": null, "wall_s": 5.281, "t": 1796842093.0299299}
+{"ev": "begin", "id": 2, "limit_s": 234.81495641, "what": "cd /work && cat > sa2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define R 31\n#define K 16\n#define NT 560\n#define NP 27\n\nstatic int M[R]", "t": 1796842126.2542515}
+{"ev": "end", "id": 2, "cpu_s": 8.141656807, "rc": 0, "killed": null, "wall_s": 8.295, "t": 1796842134.5499263}
+{"ev": "begin", "id": 3, "limit_s": 226.673299603, "what": "cd /work && cat > gen.py << 'EOF'\nimport itertools, random\ndef score(M):\n    R=len(M);K=len(M[0])\n    cols=[[M[r][c] for r in range(R)] for c in range(K)]\n    tot=0\n    for i,j,l in itertools.combinat", "t": 1796842153.1067514}
+{"ev": "end", "id": 3, "cpu_s": 0.025128702, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1796842153.1781588}
+{"ev": "begin", "id": 4, "limit_s": 226.64817090100001, "what": "cd /work && cat > an.py << 'EOF'\nimport itertools,sys\ndef load(p):\n    return [list(map(int,l.split())) for l in open(p) if l.strip()]\nM=load('/work/t2.txt');R=len(M);K=len(M[0])\ncols=[[M[r][c] for r ", "t": 1796842178.968914}
+{"ev": "end", "id": 4, "cpu_s": 0.029152399, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1796842179.0374053}
+{"ev": "begin", "id": 5, "limit_s": 226.619018502, "what": "cd /work && cat > sa4.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define R 31\n#define K 16\n#define NT 560\n#define NP 27\n\nstatic int M[R]", "t": 1796842212.914945}
+{"ev": "end", "id": 5, "cpu_s": 30.23267346, "rc": 0, "killed": null, "wall_s": 30.395, "t": 1796842243.3136106}
+{"ev": "begin", "id": 6, "limit_s": 196.38634504200002, "what": "cd /work && cat > an2.py << 'EOF'\nimport itertools,sys\nfrom collections import Counter\ndef load(p): return [list(map(int,l.split())) for l in open(p) if l.strip()]\ndef stats(p):\n    M=load(p);R=len(M)", "t": 1796842252.3577707}
+{"ev": "end", "id": 6, "cpu_s": 0.033346677, "rc": 0, "killed": null, "wall_s": 0.078, "t": 1796842252.436266}
+{"ev": "begin", "id": 7, "limit_s": 196.35299836500002, "what": "cd /work && sed -i 's/double T0=0.9,T1=0.05;/double T0=(argc>6)?atof(argv[6]):0.9; double T1=(argc>7)?atof(argv[7]):0.05;/' sa4.c && gcc -O2 -o sa4 sa4.c -lm && (./sa4 50 /work/p1.txt 31 /work/r2.txt ", "t": 1796842291.8877904}
+{"ev": "end", "id": 7, "cpu_s": 150.214007638, "rc": 0, "killed": null, "wall_s": 52.391, "t": 1796842344.279937}
+{"ev": "begin", "id": 8, "limit_s": 46.13899072700002, "what": "cd /work && cat > sa5.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define R 31\n#define K 16\n#define NT 560\n#define NP 27\nstatic int M[R][K", "t": 1796842414.9738789}
+{"ev": "end", "id": 8, "cpu_s": 6.258532332, "rc": 0, "killed": null, "wall_s": 6.306, "t": 1796842421.2808802}
+{"ev": "begin", "id": 9, "limit_s": 39.88045839500003, "what": "cd /work && (./sa4 18 /work/x1.txt 41 /work/r2.txt 0 2.0 0.05 2>x1.log & ./sa5 18 /work/x2.txt 42 /work/r2.txt 1.2 0.05 2>x2.log & wait); cat x1.log x2.log; python3 verify.py x1.txt; python3 verify.py", "t": 1796842454.9035423}
+{"ev": "end", "id": 9, "cpu_s": 36.055335043, "rc": 0, "killed": null, "wall_s": 18.392, "t": 1796842473.2967613}
+{"ev": "begin", "id": 10, "limit_s": 3.8251233520000483, "what": "cd /work && cp r2.txt solution.txt && head -3 solution.txt && wc -l solution.txt", "t": 1796842480.6308644}
+{"ev": "end", "id": 10, "cpu_s": 0.012769403, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1796842480.690273}
