@@ -41,7 +41,7 @@ Power of the sign test (sum of sign(d)), 5 pool tasks, 2 looks:
 | 12 | 8 | 0.35 | 0.90 | 0.64 | 0.87 |
 | 16 | 8 | 0.52 | 0.98 | 0.80 | 0.98 |
 
-- **Sign test over sum of differences.** The sum is dominated by the two noisy tasks (`apdisc`, `acorr`); the sign test is as good or better in every cell except small jump effects (f <= 0.1), where both are near zero.
-- **False-positive rate** in simulation: at or below nominal in every cell.
+- **Sign test over sum of differences.** The sum is dominated by the two noisy tasks (`apdisc`, `acorr`); the sign test is as good or better wherever either test has power above 0.3.
+- **False-positive rate** in simulation: at nominal or below, within simulation noise (largest 0.06 against 0.05, for the sum).
 - **Only large effects are detectable.** With 8 hypotheses and 12 runs per cell, an effect must make about half of the runs reach the best known score to be found with 90% power.
 - The shift columns are optimistic: they assume every single run improves.
