@@ -1,15 +1,19 @@
 """One solver run: a work directory, a CPU budget, and the two things a
 solver can do with them: run a shell command (charged) and score a file with
 the master verifier (free)."""
+import hashlib
 import os
 import re
 import shutil
+import stat
+from fractions import Fraction
 
 from .ledger import Ledger
 from .sandbox import Sandbox
 
 MIN_CPU_S = 0.5          # below this, commands are refused
 MAX_WRITE_BYTES = 1 << 20
+MAX_SOLUTION_BYTES = 16 << 20
 _WRITER = ("import os, shutil, sys\n"
            "dst = sys.argv[1]\n"
            "os.makedirs(os.path.dirname(dst), exist_ok=True)\n"
@@ -37,6 +41,8 @@ class RunEnv:
         self.ledger = Ledger(os.path.join(self.run_dir, "ledger.jsonl"), cpu_budget_s)
         self.wall_factor, self.wall_slack_s = wall_factor, wall_slack_s
         self.score_cpu_s, self.score_wall_s = score_cpu_s, score_wall_s
+        self.best = None            # best valid checkpoint so far: {"score", "raw"}
+        self._seen = None           # digest of the last solution.txt checkpointed
 
     @classmethod
     def create(cls, run_dir, task_dir, cpu_budget_s, extra_files=None, **kw):
@@ -116,15 +122,57 @@ class RunEnv:
         relpath = self._rel(relpath)
         if self._bad_path(relpath):
             return {"valid": False, "score": None, "raw": "INVALID bad path"}
+        return self._verify("/work/" + relpath)
+
+    def _verify(self, path, binds=()):
         # -I: no user site-packages, no PYTHON* variables, no script or working
         # directory on sys.path. Without it a solver can plant code under
         # /work that runs inside the verifier and prints any score it likes.
         r = self.sandbox.run(
-            ["python3", "-I", "/task/verify.py", "/work/" + relpath], self.workdir,
+            ["python3", "-I", "/task/verify.py", path], self.workdir,
             cpu_s=self.score_cpu_s, wall_s=self.score_wall_s, work_ro=True,
-            ro_binds=[(os.path.join(self.task_dir, "verify.py"), "/task/verify.py")])
+            ro_binds=[(os.path.join(self.task_dir, "verify.py"), "/task/verify.py"), *binds])
         first = r.output.strip().splitlines()[0] if r.output.strip() else ""
         m = _SCORE.match(first) if r.killed is None and r.rc == 0 else None
         if not m:
             return {"valid": False, "score": None, "raw": r.output[:500] or "INVALID no output"}
         return {"valid": True, "score": m.group(1), "raw": first}
+
+    def checkpoint(self):
+        """Copy solution.txt out of the solver's reach, score the copy, and
+        keep it as best_solution.txt if it beats every earlier checkpoint.
+        Returns the best so far (None if no checkpoint was ever valid).
+
+        The harness reads the file itself, so it must be a regular file
+        directly in the work directory: a symlink, FIFO or oversized file is
+        skipped. What is scored is the copy, so what is kept is what scored."""
+        try:
+            fd = os.open(os.path.join(self.workdir, "solution.txt"), os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        except OSError:
+            return self.best
+        try:
+            if not stat.S_ISREG(os.fstat(fd).st_mode):
+                return self.best
+            with os.fdopen(os.dup(fd), "rb") as f:
+                data = f.read(MAX_SOLUTION_BYTES + 1)
+        finally:
+            os.close(fd)
+        digest = hashlib.sha256(data).digest()
+        if len(data) > MAX_SOLUTION_BYTES or digest == self._seen:
+            return self.best
+        self._seen = digest
+        cand = os.path.join(self.run_dir, "candidate.txt")
+        with open(cand, "wb") as f:
+            f.write(data)
+        os.chmod(cand, 0o644)
+        r = self._verify("/task/solution.txt", [(cand, "/task/solution.txt")])
+        try:
+            better = r["valid"] and (self.best is None or Fraction(r["score"]) > Fraction(self.best["score"]))
+        except ValueError:
+            better = False
+        if better:
+            os.replace(cand, os.path.join(self.run_dir, "best_solution.txt"))
+            self.best = {"score": r["score"], "raw": r["raw"]}
+        else:
+            os.unlink(cand)
+        return self.best

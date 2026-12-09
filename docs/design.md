@@ -40,7 +40,7 @@ A call's fresh prompt tokens = its prompt tokens minus the previous call's promp
 
 ## Run outcomes
 
-`finished` (reply without a tool call), `tokens` / `turns` / `billed` (budget spent), or `void` (service or sandbox failure: no score, repeated in a new directory). The score is always the harness's own scoring of the final `/work/solution.txt`, never the model's claim.
+`finished` (reply without a tool call), `tokens` / `turns` / `billed` (budget spent), or `void` (service or sandbox failure: no score, repeated in a new directory). After every turn the harness copies `/work/solution.txt` out of the solver's reach and scores the copy. The outcome is the best valid score among those checkpoints (`best_score`, file kept as `best_solution.txt`), never the model's claim. `solution.txt` must be a regular file; a symlink is not followed.
 
 ## Many runs
 

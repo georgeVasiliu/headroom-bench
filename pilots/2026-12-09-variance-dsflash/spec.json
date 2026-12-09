@@ -1,0 +1,16 @@
+{
+ "phase": "variance-dsflash",
+ "seed": 20261209,
+ "tasks_dir": "tasks",
+ "tasks": ["acorr", "apdisc", "c45free", "intercal", "polypack", "snake", "sumprod", "tricover", "trisect", "zdet"],
+ "arms": {"P": {}},
+ "reps": 6,
+ "cpu_s": 240,
+ "tokens": 100000,
+ "max_turns": 60,
+ "model": {
+  "base_url": "https://openrouter.ai/api/v1",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "extra_body": {"provider": {"order": ["DeepInfra"], "quantizations": ["fp8"], "allow_fallbacks": true}}
+ }
+}

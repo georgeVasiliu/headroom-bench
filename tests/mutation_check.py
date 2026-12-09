@@ -68,6 +68,16 @@ MUTATIONS = [
  ("crashed attempt directory reused", "headroom/experiment.py", "            if os.path.exists(d):       # an attempt the harness died in: it counts, as void\n", "            if False:\n"),
  ("every arm given the plain prompt", "headroom/experiment.py", 'spec["cpu_s"], spec["tokens"], arm.get("extra", "P"),', 'spec["cpu_s"], spec["tokens"], "P",'),
  ("output not capped", "headroom/sandbox.py", "            self.tail = (self.tail + data)[-self.half:]", "            self.tail = self.tail + data"),
+ ("checkpoint follows symlinks", "headroom/runenv.py", "os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK", "os.O_RDONLY | os.O_NONBLOCK"),
+ ("checkpoint reads special files", "headroom/runenv.py", "if not stat.S_ISREG(os.fstat(fd).st_mode):", "if False:"),
+ ("checkpoint compares floats", "headroom/runenv.py", 'Fraction(r["score"]) > Fraction(self.best["score"])', 'float(r["score"]) > float(self.best["score"])'),
+ ("checkpoint compares strings", "headroom/runenv.py", 'Fraction(r["score"]) > Fraction(self.best["score"])', 'r["score"] > self.best["score"]'),
+ ("checkpoint keeps the latest, not the best", "headroom/runenv.py", 'Fraction(r["score"]) > Fraction(self.best["score"])', "True"),
+ ("checkpoint has no size limit", "headroom/runenv.py", "if len(data) > MAX_SOLUTION_BYTES or digest == self._seen", "if digest == self._seen"),
+ ("checkpoint keeps invalid files", "headroom/runenv.py", 'better = r["valid"] and (', 'better = ('),
+ ("no checkpoint before the first turn", "headroom/agent.py", "        status = None\n        self.env.checkpoint()\n", "        status = None\n"),
+ ("no checkpoint after each turn", "headroom/agent.py", "            self.env.checkpoint()\n            fresh_est = added", "            fresh_est = added"),
+ ("unchanged file scored again", "headroom/runenv.py", " or digest == self._seen", ""),
 ]
 
 

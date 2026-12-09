@@ -191,7 +191,7 @@ def collect(root, phase):
         cell = plan_["map"][name]
         tries = done.get(name, [])
         row = {"phase": phase, "run": name, "task": cell["task"], "arm": cell["arm"], "rep": cell["rep"],
-               "attempts": len(tries), "status": "pending", "valid": "", "score": "", "turns": "",
+               "attempts": len(tries), "status": "pending", "valid": "", "score": "", "best_score": "", "turns": "",
                "tokens_used": "", "billed_tokens": "", "cpu_s": ""}
         if tries:
             last = tries[-1]
@@ -200,6 +200,7 @@ def collect(root, phase):
             if last["status"] != "void" and os.path.exists(rp):
                 r = json.load(open(rp))
                 row.update(valid=int(bool(r["valid"])), score=r["score"] if r["valid"] else "",
+                           best_score=r.get("best_score") or "",
                            turns=r["turns"], tokens_used=r["tokens_used"], billed_tokens=r["billed_tokens"],
                            cpu_s=round(r["cpu_used_s"], 1))
         rows.append(row)

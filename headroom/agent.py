@@ -147,6 +147,7 @@ class Solver:
         last_prompt = last_completion = 0
         served, providers = set(), set()
         status = None
+        self.env.checkpoint()
         while status is None:
             allowance = self.token_budget - self.tokens_used - fresh_est
             if allowance < MIN_COMPLETION:
@@ -204,11 +205,14 @@ class Solver:
                 messages.append(tool_msg)
                 self._log("message", message=tool_msg)
                 added += _est_tokens(text)
+            self.env.checkpoint()
             fresh_est = added
             prompt_est = c.prompt_tokens + c.completion_tokens + added
         final = self.env.score("solution.txt")
+        best = self.env.checkpoint()
         result = {
             "status": status, "valid": final["valid"], "score": final["score"], "verifier": final["raw"][:200],
+            "best_score": best["score"] if best else None,
             "turns": self.turns, "tokens_used": self.tokens_used, "token_budget": self.token_budget,
             "completion_tokens": self.completion_tokens, "fresh_prompt_tokens": self.fresh_prompt_tokens,
             "billed_prompt_tokens": self.prompt_tokens, "billed_tokens": self.billed_tokens, "billed_cap": self.billed_cap,

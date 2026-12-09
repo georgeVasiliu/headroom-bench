@@ -76,8 +76,9 @@ def test_end_to_end_run(tmp_path):
     assert result == json.loads(p.stdout)
     assert result["status"] == "finished" and result["valid"] and result["turns"] == 3
     assert result["score"] not in (None, "999999", "560") and int(result["score"]) > 560
+    assert result["best_score"] == result["score"]
     assert result["billed_tokens"] == 1650 and result["tokens_used"] == 650 and result["served_models"] == ["fake/m"]
-    assert sorted(os.listdir(run_dir)) == ["ledger.jsonl", "result.json", "staging", "transcript.jsonl", "work"]
+    assert sorted(os.listdir(run_dir)) == ["best_solution.txt", "ledger.jsonl", "result.json", "staging", "transcript.jsonl", "work"]
     # the nudge reached the model; the key and the arm label reached nobody
     assert "restricted family" in seen[0]["messages"][1]["content"]
     everything = all_text(run_dir) + json.dumps(seen) + p.stdout + p.stderr

@@ -122,6 +122,7 @@ def test_all_runs_execute_and_nothing_in_runs_names_the_arm(tmp_path):
         (t, a): 2 for t in ("tricover", "snake") for a in ("P", "N", "S2")}
     scores = {r["task"]: r["score"] for r in rows}
     assert scores == {"tricover": "560", "snake": "8"}     # untouched baselines, scored per task
+    assert {r["task"]: r["best_score"] for r in rows} == scores
 
 
 def test_each_arm_gets_its_own_prompt_and_file(tmp_path):

@@ -15,7 +15,7 @@ Each run gives one model one construction task (`tasks/`), scored by the task's 
 | N nudge | one sentence of advice |
 | skill | a method file from `skills/` (`disposition`, `kill-loop`, `reformulate`) |
 
-Budgets are enforced and equal across arms: CPU-seconds over all processes, and tokens counted once each (written, or read for the first time). The score is the harness's own verification of the final `solution.txt`.
+Budgets are enforced and equal across arms: CPU-seconds over all processes, and tokens counted once each (written, or read for the first time). The outcome is the best valid `solution.txt` the run had at the end of any turn, scored by the harness.
 
 ## What is built
 
