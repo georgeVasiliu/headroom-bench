@@ -1,22 +1,14 @@
-# Pilot: open-weight models, plain arm (8 December 2026)
+# Open-weight models, plain arm (8 December 2026)
 
-**Not evidence for or against any skill.** One run per cell, plain arm only, run to see where open-weight models land on two v1 tasks and whether the harness works against a live service.
+**Says nothing about skills.** One plain-arm run per cell on `tricover` and `snake`, to see where six open-weight models land and whether the harness works against a live service.
 
-## Setup
+Per run: 240 CPU-seconds, 100,000 fresh tokens, 60 turns, cost backstop of 800,000 billed tokens. OpenRouter, default sampling, no seed.
 
-- Tasks: `tricover` and `snake` from v1.
-- Arm: plain (no method text).
-- Budgets per run: 240 CPU-seconds, 100,000 tokens (each token counted once), 60 turns, and a cost backstop of 800,000 billed tokens.
-- Models served through OpenRouter, default sampling settings, no seed.
-- Harness at the commit that adds this folder.
+Higher is better. Baseline / best known: `tricover` 560 / 13,154; `snake` 8 / 228.
 
-## Results
-
-Higher is better. v1 reference, plain arm with the model v1 used: `tricover` 12,608 to 13,147 (builder's best 13,150); `snake` 211 to 226 (builder's best 221). Baselines: 560 and 8.
-
-| Model | `tricover` | `snake` | Cost of the two runs |
+| Model | `tricover` | `snake` | Cost of both runs |
 |---|---|---|---|
-| qwen/qwen4-35b-a3b | 12,640 | 8 (never saved a solution) | $0.07 |
+| qwen/qwen4-35b-a3b | 12,640 | 8 (token budget spent, nothing saved) | $0.07 |
 | deepseek/deepseek-v4.1-flash-1017 | 13,150 † | 204 † | $0.03 |
 | z-ai/glm-5.4 | 13,147 † | 193 | $0.71 |
 | moonshotai/kimi-k3.1-pro | 13,147 | 206 | $1.02 |
@@ -25,16 +17,12 @@ Higher is better. v1 reference, plain arm with the model v1 used: `tricover` 12,
 
 † Stopped by the cost backstop, not by the model or its token budget.
 
-`results.csv` has every run; `runs/` has each run's transcript, CPU ledger, result and final solution. Every saved solution re-scores to its recorded value with the v1 verifier.
+## How to read it
 
-## What it shows
+- **`tricover` is near its ceiling:** four of six models reached 13,147-13,151 unprompted, one for under two cents.
+- **`snake` has spread and room:** 166-206 among models that saved a solution, all below 228.
+- **The cost backstop spoiled 6 of 12 runs.** Three of them had used only 66, 39 and 21 of 240 CPU-seconds, so those cells measure the backstop, not the model. Billed tokens were 8-17 times the fresh-token count.
+- **Cost per run varies about 50-fold** ($0.016 to $0.85) with no matching difference in score.
+- **Not a model ranking:** one run per cell, and `tricover` is bimodal (see the screening pilot).
 
-- **`tricover` is near its ceiling for open-weight models too.** Four of six reached 13,147 to 13,151 unprompted, including a run that cost under two cents. The two outcomes seen in v1 (about 12,600 or about 13,150) appear again.
-- **`snake` has spread and no ceiling.** Scores run from 166 to 206, all below v1's 211 to 226.
-- **The cost backstop spoiled five of twelve runs.** Three of them stopped with most of their CPU budget unused (39, 21 and 202 of 240 seconds), so those cells measure the backstop, not the model. Billed tokens ran 9 to 17 times the token budget's count.
-- **Cost per run differs by a factor of about 50** between the cheapest and the dearest model here, with no matching difference in score.
-
-## What it does not show
-
-- Anything about skills, nudges or brainstorming: only the plain arm ran.
-- A ranking of these models: one run per cell, and `tricover` alone moved by about 540 points between two identical runs in v1.
+`results.csv` has every run; `runs/` has each transcript, CPU ledger, result and final solution.
