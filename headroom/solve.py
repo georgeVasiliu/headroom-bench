@@ -1,7 +1,7 @@
 """Run one solver on one task.
 
     sudo env "PATH=$PATH" HEADROOM_API_KEY=... python3 -m headroom.solve \\
-        --task v1/bench/tasks/tricover --run-dir runs/w001 \\
+        --task tasks/tricover --run-dir runs/w001 \\
         --base-url https://openrouter.ai/api/v1 --model VENDOR/MODEL
 
 Writes result.json, transcript.jsonl and ledger.jsonl next to the work

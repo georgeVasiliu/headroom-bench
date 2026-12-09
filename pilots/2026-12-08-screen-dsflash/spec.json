@@ -1,7 +1,7 @@
 {
  "phase": "screen-dsflash",
  "seed": 20261208,
- "tasks_dir": "v1/bench/tasks",
+ "tasks_dir": "tasks",
  "tasks": [
   "acorr",
   "apdisc",

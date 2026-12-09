@@ -10,8 +10,8 @@ from headroom import experiment
 from headroom.models import Completion, InfraError
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TASKS = os.path.join(REPO, "v1", "bench", "tasks")
-SKILL = os.path.join(REPO, "v1", "bench", "skills", "kill-loop", "SKILL.md")
+TASKS = os.path.join(REPO, "tasks")
+SKILL = os.path.join(REPO, "skills", "kill-loop.md")
 ROWS = "\n".join(" ".join(str((i + 2 * j + i * j) % 3) for j in range(16)) for i in range(31)) + "\n"
 
 

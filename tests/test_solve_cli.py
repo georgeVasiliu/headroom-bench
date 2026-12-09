@@ -7,10 +7,8 @@ import sys
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-import pytest
-
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TASK = os.path.join(REPO, "v1", "bench", "tasks", "tricover")
+TASK = os.path.join(REPO, "tasks", "tricover")
 KEY = "sk-CANARYKEY-e2e"
 ROWS = "\n".join(" ".join(str((i + 2 * j + i * j) % 3) for j in range(16)) for i in range(31)) + "\n"
 

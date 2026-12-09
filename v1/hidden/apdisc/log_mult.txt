@@ -1,2 +1,0 @@
-n 650 terms 4321 LB 2383
-mult 1 E 14067 score 71088 iters 159595

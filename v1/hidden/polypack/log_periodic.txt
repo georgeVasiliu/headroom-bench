@@ -1,3 +1,0 @@
-best clipped periodic 284 (7, 3, 2, 0, 0) UB 315
-after greedy fill 290
-after boundary LS 294 iters 179205

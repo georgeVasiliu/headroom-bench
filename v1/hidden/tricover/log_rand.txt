@@ -1,2 +1,0 @@
-start 10381
-rand 1 best 12652 iters 4349000

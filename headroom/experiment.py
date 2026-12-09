@@ -13,7 +13,7 @@ A spec is a JSON object:
     seed        integer; fixes run names and run order
     tasks_dir   directory of task directories
     tasks       list of task names
-    arms        {"P": {}, "N": {"extra": "N"}, "S1": {"skill": "path/to/SKILL.md"}}
+    arms        {"P": {}, "N": {"extra": "N"}, "S1": {"skill": "skills/kill-loop.md"}}
     reps        repetitions of every (task, arm) cell
     cpu_s, tokens, max_turns          budgets per run
     model       {"base_url": ..., "model": ..., "temperature": null, "seed": null, "extra_body": {}}

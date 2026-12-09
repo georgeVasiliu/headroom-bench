@@ -1,14 +1,14 @@
 # Screening rule (written and committed before any run of this phase)
 
-Phase `screen-dsflash`: all 12 v1 tasks, plain arm only, 3 runs each, on `deepseek/deepseek-v4.1-flash-1017`. Budgets per run: 240 CPU-seconds, 100,000 tokens (each counted once), 60 turns, no cost backstop. Spec: `spec.json`.
+Phase `screen-dsflash`: all 12 tasks, plain arm only, 3 runs each, on `deepseek/deepseek-v4.1-flash-1017`. Budgets per run: 240 CPU-seconds, 100,000 tokens (each counted once), 60 turns, no cost backstop. Spec: `spec.json`.
 
-Purpose: find which existing tasks leave this model room to improve. No skill arm runs, so nothing here can favour a skill.
+Purpose: find which tasks leave this model room to improve. No skill arm runs, so nothing here can favour a skill.
 
 For each run, the normalised score is
 
-    n = (score - baseline) / (v1_best - baseline)
+    n = (score - baseline) / (best_known - baseline)
 
-with `baseline` and `v1_best` from `v1_reference.json` (the task's starting score, and the best valid score any completed v1 run recorded). An invalid final solution or a void cell counts as n = 0.
+with `baseline` and `best_known` from `tasks/reference.json` (the task's starting score, and the best valid score known for the task when this rule was written). An invalid final solution or a void cell counts as n = 0.
 
 A task is classed from its three values of n:
 

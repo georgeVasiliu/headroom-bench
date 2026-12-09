@@ -8,10 +8,9 @@ import pytest
 from conftest import UID
 from headroom.ledger import Ledger
 from headroom.runenv import RunEnv
-from headroom.sandbox import Sandbox
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TASK = os.path.join(REPO, "v1", "bench", "tasks", "tricover")
+TASK = os.path.join(REPO, "tasks", "tricover")
 BASELINE = open(os.path.join(TASK, "baseline_score.txt")).read().split()[-1]
 
 BURN = "python3 -c 'import time\nt=time.process_time()\nwhile time.process_time()-t<%s: sum(range(10000))'"

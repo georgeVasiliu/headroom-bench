@@ -1,2 +1,0 @@
-start 12470
-lin 1 best 13150 iters 4360200

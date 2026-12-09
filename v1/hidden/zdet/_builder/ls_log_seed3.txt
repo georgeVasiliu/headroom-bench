@@ -1,2 +1,0 @@
-seed 3 t=30 det ~ 1.30737e+15
-seed 3 t=240 det ~ 1.35441e+15 restarts 107517
