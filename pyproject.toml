@@ -1,6 +1,6 @@
 [project]
 name = "headroom-bench"
-version = "0.2.0.dev0"
+version = "0.1.0.dev0"
 description = "Sandboxed, budget-matched A/B harness for agent instructions"
 requires-python = ">=3.12"
 license = "MIT"

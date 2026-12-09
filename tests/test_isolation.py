@@ -93,8 +93,8 @@ def test_host_environment_not_inherited(sb, work, token, monkeypatch):
 
 
 def test_host_files_unreachable(sb, work, token, tmp_path):
-    """A world-readable secret sits next to the work directory, where v1 kept
-    its arm maps. Try every path to it."""
+    """A world-readable secret sits next to the work directory. Try every
+    path to it."""
     hidden = tmp_path / "run" / "hidden"
     hidden.mkdir()
     secret = hidden / "map.json"

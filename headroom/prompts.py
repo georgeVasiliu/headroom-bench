@@ -16,7 +16,7 @@ How this works:
 {extra}
 When you are done, reply without a tool call: the score of solution.txt on the first line, then at most 5 lines on what you did and what mattered most."""
 
-# The v1 arms, with the same wording.
+# One paragraph per arm: plain, brainstorm, nudge, skill.
 EXTRA = {
     "P": "",
     "B": "\nMethod: before writing any code, brainstorm. Write 10 different approaches to this problem in /work/brainstorm.md, pick the most promising one, and pursue it.\n",

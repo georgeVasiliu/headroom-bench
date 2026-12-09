@@ -162,18 +162,12 @@ class CGroup:
         if not self._mem:
             return False
         kind, d = self._mem
+        name = "memory.oom_control" if kind == "v1" else "memory.events"
         try:
-            if kind == "v1":
-                for line in _read(os.path.join(d, "memory.oom_control")).splitlines():
-                    if line.startswith("oom_kill ") and int(line.split()[1]) > 0:
-                        return True
-                return False
-            for line in _read(os.path.join(d, "memory.events")).splitlines():
-                if line.startswith("oom_kill ") and int(line.split()[1]) > 0:
-                    return True
+            return any(line.startswith("oom_kill ") and int(line.split()[1]) > 0
+                       for line in _read(os.path.join(d, name)).splitlines())
         except OSError:
-            pass
-        return False
+            return False
 
     def remove(self):
         for d in reversed(self._dirs):

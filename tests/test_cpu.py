@@ -4,9 +4,8 @@ expected charge is known independently of the harness."""
 import os
 import time
 
-import pytest
-
 from conftest import controller_available, py, sh
+from headroom.sandbox import Sandbox
 
 BURN = r"""
 import time
@@ -148,7 +147,6 @@ def test_wall_limit_kills_a_sleeper(sb, work):
 
 
 def test_fork_bomb_is_contained(sb, work):
-    from headroom.sandbox import Sandbox
     small = Sandbox(pids=48, cgroup_force=sb.cgroup_force)
     t0 = time.monotonic()
     r = sh(small, work, "b(){ b | b & }; b; sleep 2; echo survived", cpu_s=5, wall_s=6)
@@ -158,7 +156,6 @@ def test_fork_bomb_is_contained(sb, work):
 
 
 def test_process_count_is_capped(sb, work):
-    from headroom.sandbox import Sandbox
     small = Sandbox(pids=40, cgroup_force=sb.cgroup_force)
     code = r"""
 import os, time
@@ -179,7 +176,6 @@ print("CHILDREN", n)
 
 
 def test_memory_bomb_is_stopped(sb, work):
-    from headroom.sandbox import Sandbox
     small = Sandbox(mem_bytes=200 << 20, cgroup_force=sb.cgroup_force)
     code = r"""
 blocks = []
@@ -200,7 +196,6 @@ except MemoryError:
 
 
 def test_tmpfs_cannot_be_used_to_exceed_limits(sb, work):
-    from headroom.sandbox import Sandbox
     small = Sandbox(tmp_bytes=16 << 20, fsize_bytes=8 << 20, cgroup_force=sb.cgroup_force)
     r = sh(small, work, "head -c 64M /dev/zero > /tmp/big; ls -l /tmp/big | awk '{print \"TMP\", $5}';"
                         "head -c 64M /dev/zero > /work/big; ls -l /work/big | awk '{print \"WORK\", $5}'")
