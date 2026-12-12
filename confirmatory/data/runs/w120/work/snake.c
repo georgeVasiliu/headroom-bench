@@ -1,0 +1,141 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+
+#define D0 7
+#define D1 8
+#define D2 9
+#define NV (D0*D1*D2)
+#define CAP 1400
+
+int nbr[NV][6];
+int inS[NV], cnt[NV];
+int buf[CAP], lo, hi;
+int bestLen = 0, bestBuf[CAP];
+unsigned rs = 88172645u;
+
+static inline unsigned rnd(void){ rs ^= rs<<13; rs ^= rs>>17; rs ^= rs<<5; return rs; }
+static inline int idx(int x,int y,int z){ return (x*D1+y)*D2+z; }
+
+static double now(void){ return (double)clock()/(double)CLOCKS_PER_SEC; }
+
+void build(void){
+    int x,y,z,k;
+    for(x=0;x<D0;x++)for(y=0;y<D1;y++)for(z=0;z<D2;z++){
+        int v=idx(x,y,z); k=0;
+        nbr[v][k++]=idx((x+1)%D0,y,z);
+        nbr[v][k++]=idx((x+D0-1)%D0,y,z);
+        nbr[v][k++]=idx(x,(y+1)%D1,z);
+        nbr[v][k++]=idx(x,(y+D1-1)%D1,z);
+        nbr[v][k++]=idx(x,y,(z+1)%D2);
+        nbr[v][k++]=idx(x,y,(z+D2-1)%D2);
+    }
+}
+
+void saveBest(const char *fn){
+    FILE *f=fopen(fn,"w");
+    if(!f) return;
+    for(int i=0;i<bestLen;i++){
+        int v=bestBuf[i];
+        int z=v%D2, t=v/D2, y=t%D1, x=t/D1;
+        fprintf(f,"%d %d %d\n",x,y,z);
+    }
+    fclose(f);
+}
+
+static inline int onward(int v){
+    int c=0;
+    for(int k=0;k<6;k++){ int w=nbr[v][k]; if(!inS[w] && cnt[w]==0) c++; }
+    return c;
+}
+
+void loadPath(int *p,int n){
+    memset(inS,0,NV*sizeof(int)); memset(cnt,0,NV*sizeof(int));
+    lo=CAP/2; hi=lo+n-1;
+    for(int i=0;i<n;i++){
+        int v=p[i]; buf[lo+i]=v; inS[v]=1;
+        for(int k=0;k<6;k++) cnt[nbr[v][k]]++;
+    }
+}
+
+int grow(int randpct){
+    while(1){
+        int eA=buf[lo], eB=buf[hi];
+        int cand[2][6], nc[2];
+        for(int side=0; side<2; side++){
+            int e = side? eB: eA;
+            nc[side]=0;
+            for(int k=0;k<6;k++){
+                int v=nbr[e][k];
+                if(!inS[v] && cnt[v]==1) cand[side][nc[side]++]=v;
+            }
+        }
+        int side;
+        if(nc[0]==0&&nc[1]==0) break;
+        if(nc[0]==0) side=1; else if(nc[1]==0) side=0;
+        else side = (nc[0]<nc[1]) ? 0 : (nc[1]<nc[0]? 1 : (int)(rnd()&1));
+        int n=nc[side]; int *cd=cand[side];
+        int pick;
+        if((int)(rnd()%100) < randpct) pick = (int)(rnd()%n);
+        else {
+            int bo=99, nb=0, bidx[6];
+            for(int i=0;i<n;i++){ int o=onward(cd[i]); if(o<bo){bo=o;nb=0;bidx[nb++]=i;} else if(o==bo) bidx[nb++]=i; }
+            pick = bidx[rnd()%nb];
+        }
+        int v=cd[pick];
+        inS[v]=1;
+        for(int k=0;k<6;k++) cnt[nbr[v][k]]++;
+        if(side==0) buf[--lo]=v; else buf[++hi]=v;
+    }
+    return hi-lo+1;
+}
+
+int main(int argc,char**argv){
+    double tlim = argc>1 ? atof(argv[1]) : 10.0;
+    int randpct = argc>2 ? atoi(argv[2]) : 5;
+    if(argc>3) rs = (unsigned)atoi(argv[3]);
+    build();
+    int cur[CAP], curLen=0;
+    double t0=now();
+    long iters=0, impr=0;
+    // initial restarts
+    while(now()-t0 < tlim*0.25){
+        loadPath((int[]){ (int)(rnd()%NV) },1);
+        int L=grow(randpct);
+        iters++;
+        if(L>curLen){ curLen=L; memcpy(cur,buf+lo,L*sizeof(int)); }
+        if(L>bestLen){ bestLen=L; memcpy(bestBuf,buf+lo,L*sizeof(int)); saveBest("solution.txt"); impr++; }
+    }
+    // ILS
+    while(now()-t0 < tlim){
+        int i,j;
+        int m=(int)(rnd()%100);
+        if(m<40){ // keep prefix
+            int keep = curLen-1-(int)(rnd()%8); if(keep<1) keep=1;
+            i=0; j=keep-1;
+        } else if(m<70){ // keep suffix
+            int keep = curLen-1-(int)(rnd()%8); if(keep<1) keep=1;
+            i=curLen-keep; j=curLen-1;
+        } else if(m<95){ // random segment
+            i=(int)(rnd()%curLen); j=i+(int)(rnd()%(curLen-i));
+            if(j-i+1>curLen-1) j=curLen-1;
+        } else { // restart
+            loadPath((int[]){ (int)(rnd()%NV) },1);
+            int L=grow(randpct); iters++;
+            if(L>curLen){ curLen=L; memcpy(cur,buf+lo,L*sizeof(int)); }
+            if(L>bestLen){ bestLen=L; memcpy(bestBuf,buf+lo,L*sizeof(int)); saveBest("solution.txt"); impr++; }
+            continue;
+        }
+        loadPath(cur+i, j-i+1);
+        int L=grow(randpct);
+        iters++;
+        if(L>bestLen){ bestLen=L; memcpy(bestBuf,buf+lo,L*sizeof(int)); saveBest("solution.txt"); impr++;
+            fprintf(stderr,"t=%.2f best=%d\n",now()-t0,bestLen); }
+        if(L>=curLen-1){ curLen=L; memcpy(cur,buf+lo,L*sizeof(int)); }
+    }
+    fprintf(stderr,"final best=%d iters=%ld impr=%ld\n",bestLen,iters,impr);
+    saveBest("solution.txt");
+    printf("SCORE %d\n",bestLen);
+    return 0;
+}

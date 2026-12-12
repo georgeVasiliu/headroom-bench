@@ -1,0 +1,42 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/method.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1797105952.6367595}
+{"ev": "end", "id": 0, "cpu_s": 0.012026008, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1797105952.6932182}
+{"ev": "begin", "id": 1, "limit_s": 239.987973992, "what": "cd /work && cat > e.py <<'EOF'\nimport random, math\nN=650\ndef energy(x):\n    E=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d,N+1,d):\n            t+=x[i-1]\n            E+=t*t\n    ret", "t": 1797105969.9061806}
+{"ev": "end", "id": 1, "cpu_s": 0.043930114, "rc": 0, "killed": null, "wall_s": 0.082, "t": 1797105969.9889252}
+{"ev": "begin", "id": 2, "limit_s": 239.944043878, "what": "cd /work && python3 -c \"\nimport random\nN=650\ndef energy(x):\n    E=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d,N+1,d):\n            t+=x[i-1]\n            E+=t*t\n    return E\nrandom", "t": 1797105975.913838}
+{"ev": "end", "id": 2, "cpu_s": 0.022692844, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797105975.980171}
+{"ev": "begin", "id": 3, "limit_s": 239.921351034, "what": "cd /work && python3 -c \"\nimport random, itertools\nrandom.seed(1)\ny=[random.choice([1,-1]) for _ in range(650)]\nprint(y[:40])\nA=list(itertools.accumulate(y))\nprint(A[::25])\nprint(min(A),max(A))\n\"", "t": 1797105979.3762975}
+{"ev": "end", "id": 3, "cpu_s": 0.019978282, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1797105979.4408164}
+{"ev": "begin", "id": 4, "limit_s": 239.901372752, "what": "cd /work && python3 -c \"\nimport random, itertools, statistics\nrandom.seed(7)\nvals=[]\nfor _ in range(200):\n    y=[random.choice([1,-1]) for _ in range(650)]\n    A=list(itertools.accumulate(y))\n    vals", "t": 1797105985.687149}
+{"ev": "end", "id": 4, "cpu_s": 0.060893394, "rc": 0, "killed": null, "wall_s": 0.107, "t": 1797105985.7955937}
+{"ev": "begin", "id": 5, "limit_s": 239.840479358, "what": "cd /work && cat > ls.py <<'EOF'\nimport random, sys, time, math\nN=650\ndivs=[[] for _ in range(N+1)]\nfor d in range(1,N+1):\n    for p in range(d,N+1,d): divs[p].append(d)\nMd=[0]*(N+1)\nSd=[None]*(N+1)\nde", "t": 1797106002.9931269}
+{"ev": "end", "id": 5, "cpu_s": 1.594876144, "rc": 0, "killed": null, "wall_s": 1.666, "t": 1797106004.6602535}
+{"ev": "begin", "id": 6, "limit_s": 238.245603214, "what": "cd /work && for T0 in 5 20 100; do timeout 40 python3 ls.py 2 2000000 $T0 0.05; done", "t": 1797106006.9712498}
+{"ev": "end", "id": 6, "cpu_s": 29.619306378, "rc": 0, "killed": null, "wall_s": 29.902, "t": 1797106036.8738842}
+{"ev": "begin", "id": 7, "limit_s": 208.626296836, "what": "cd /work && cat best.txt && python3 -c \"\ns=open('best.txt').read().strip()\nx=[1 if c=='+' else -1 for c in s]\nN=650\nfor d in range(1,20):\n    t=0;E=0\n    for i in range(d,N+1,d):\n        t+=x[i-1];E+=", "t": 1797106060.2323515}
+{"ev": "end", "id": 7, "cpu_s": 0.022576435, "rc": 0, "killed": null, "wall_s": 0.07, "t": 1797106060.3032522}
+{"ev": "begin", "id": 8, "limit_s": 208.603720401, "what": "cd /work && cat > sa.py <<'EOF'\nimport random, sys, time, math\nN=650\ndivs=[[] for _ in range(N+1)]\nfor d in range(1,N+1):\n    for p in range(d,N+1,d): divs[p].append(d)\nSd=[None]*(N+1); Md=[0]*(N+1)\nd", "t": 1797106069.7515802}
+{"ev": "end", "id": 8, "cpu_s": 54.404464543, "rc": 0, "killed": null, "wall_s": 55.081, "t": 1797106124.8333166}
+{"ev": "begin", "id": 9, "limit_s": 154.199255858, "what": "cd /work && cat > lahc.py <<'EOF'\nimport random, sys, time, math\nN=650\ndivs=[[] for _ in range(N+1)]\nfor d in range(1,N+1):\n    for p in range(d,N+1,d): divs[p].append(d)\nSd=[None]*(N+1); Md=[0]*(N+1)", "t": 1797106152.015423}
+{"ev": "end", "id": 9, "cpu_s": 46.482679315, "rc": 0, "killed": null, "wall_s": 50.113, "t": 1797106202.1292558}
+{"ev": "begin", "id": 10, "limit_s": 107.71657654299997, "what": "cd /work && python3 -c \"\nimport itertools\ndef F(y):\n    L=len(y); tot=0; k=1\n    while k<=L:\n        t=0\n        for i in range(k,L+1,k):\n            t+=y[i-1]; tot+=t*t\n        k*=2\n    return tot\nfo", "t": 1797106210.5061615}
+{"ev": "end", "id": 10, "cpu_s": 1.842533079, "rc": 0, "killed": null, "wall_s": 2.066, "t": 1797106212.5733893}
+{"ev": "begin", "id": 11, "limit_s": 105.87404346399998, "what": "cd /work && python3 -c \"\nN=650\ndef v2(n):\n    k=0\n    while n%2==0: n//=2;k+=1\n    return k\nx=[1 if v2(n)%2==0 else -1 for n in range(1,N+1)]\nE=0\nfor d in range(1,N+1):\n    t=0\n    for i in range(d,N+", "t": 1797106251.9462283}
+{"ev": "end", "id": 11, "cpu_s": 0.041426553, "rc": 0, "killed": null, "wall_s": 0.086, "t": 1797106252.032775}
+{"ev": "begin", "id": 12, "limit_s": 105.83261691099997, "what": "cd /work && python3 -c \"\nN=650\ndef t(n): return -1 if bin(n).count('1')%2 else 1\nx=[t(n-1) for n in range(1,N+1)]\nE=0;mx=0\nfor d in range(1,N+1):\n    s=0\n    for i in range(d,N+1,d):\n        s+=x[i-1]", "t": 1797106267.8747447}
+{"ev": "end", "id": 12, "cpu_s": 0.04074306, "rc": 0, "killed": null, "wall_s": 0.085, "t": 1797106267.9609032}
+{"ev": "begin", "id": 13, "limit_s": 105.79187385099996, "what": "cd /work && python3 -c \"\nN=650\ndef t(n): return -1 if bin(n).count('1')%2 else 1\nx=[t(n-1) for n in range(1,N+1)]\nworst=[]\nfor d in range(1,N+1):\n    s=0;mx=0\n    for i in range(d,N+1,d):\n        s+=x", "t": 1797106287.8292866}
+{"ev": "end", "id": 13, "cpu_s": 0.020672175, "rc": 0, "killed": null, "wall_s": 0.076, "t": 1797106287.9057255}
+{"ev": "begin", "id": 14, "limit_s": 105.77120167599998, "what": "cd /work && cat > sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n#include <string.h>\n#include <time.h>\n#define N 650\nstatic int ndiv[N+1]; static int divs[N+1][32];\nstatic int S", "t": 1797106310.0785077}
+{"ev": "end", "id": 14, "cpu_s": 20.137457263, "rc": 0, "killed": null, "wall_s": 20.523, "t": 1797106330.6022675}
+{"ev": "begin", "id": 15, "limit_s": 85.63374441299999, "what": "cd /work && cat > t.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n#include <string.h>\n#include <time.h>\n#define N 650\nstatic int ndiv[N+1]; static int divs[N+1][32];\nstatic int Sd", "t": 1797106347.6269028}
+{"ev": "end", "id": 15, "cpu_s": 0.240635949, "rc": 0, "killed": null, "wall_s": 0.288, "t": 1797106347.916426}
+{"ev": "begin", "id": 16, "limit_s": 85.393108464, "what": "cd /work && sed -i 's/static void setup(){for(int d=1;d<=N;d++){ndiv\\[d\\]=0;/static void setup(){memset(ndiv,0,sizeof(ndiv));for(int d=1;d<=N;d++){/' t.c && gcc -O2 -o t t.c -lm && ./t 300 0.1 2000000", "t": 1797106353.7546384}
+{"ev": "end", "id": 16, "cpu_s": 1.549020907, "rc": 0, "killed": null, "wall_s": 1.627, "t": 1797106355.382754}
+{"ev": "begin", "id": 17, "limit_s": 83.844087557, "what": "cd /work && cat > sa2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n#include <string.h>\n#include <time.h>\n#define N 650\nstatic int ndiv[N+1]; static int divs[N+1][32];\nstatic int ", "t": 1797106363.0249407}
+{"ev": "end", "id": 17, "cpu_s": 65.149893326, "rc": 0, "killed": null, "wall_s": 66.309, "t": 1797106429.334691}
+{"ev": "begin", "id": 18, "limit_s": 18.694194230999983, "what": "cd /work && cp cbest.txt solution.txt && python3 verify.py solution.txt", "t": 1797106431.8910155}
+{"ev": "end", "id": 18, "cpu_s": 0.031922114, "rc": 0, "killed": null, "wall_s": 0.169, "t": 1797106432.0608878}
+{"ev": "begin", "id": 19, "limit_s": 18.662272116999986, "what": "cd /work && ./sa2 14 7 && python3 verify.py cbest.txt", "t": 1797106434.5027606}
+{"ev": "end", "id": 19, "cpu_s": 14.056411263, "rc": 0, "killed": null, "wall_s": 18.132, "t": 1797106452.6358242}
+{"ev": "begin", "id": 20, "limit_s": 4.605860853999985, "what": "cd /work && cp cbest.txt solution.txt && python3 verify.py solution.txt", "t": 1797106453.6666877}
+{"ev": "end", "id": 20, "cpu_s": 0.026099435, "rc": 0, "killed": null, "wall_s": 0.164, "t": 1797106453.8317883}

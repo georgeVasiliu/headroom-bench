@@ -1,0 +1,56 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ====; cat /work/method.md; echo ====; cat /work/solution.txt; echo ====; cat /work/verify.py", "t": 1797102606.1115785}
+{"ev": "end", "id": 0, "cpu_s": 0.014490792, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1797102606.174187}
+{"ev": "begin", "id": 1, "limit_s": 239.985509208, "what": "cd /work && gcc -O2 -o snake snake.c 2>&1 | head -20 && time ./snake 5 5 1 && python3 verify.py solution.txt", "t": 1797102667.0811543}
+{"ev": "end", "id": 1, "cpu_s": 5.20432397, "rc": 0, "killed": null, "wall_s": 5.337, "t": 1797102672.419815}
+{"ev": "begin", "id": 2, "limit_s": 234.781185238, "what": "cd /work && gcc -O2 -o snake2 snake2.c -lm && for r in 0 2 5 15 40; do for em in 0 1; do ./snake2 4 $r $((r+7)) $em 1 >/dev/null; done; done", "t": 1797102710.4014585}
+{"ev": "end", "id": 2, "cpu_s": 40.184855423, "rc": 0, "killed": null, "wall_s": 41.582, "t": 1797102751.984997}
+{"ev": "begin", "id": 3, "limit_s": 194.596329815, "what": "cd /work && sed -i 's/int ns = endmode?1:2;/int ns = 2;/; s/for(int side=0; side<ns; side++){/for(int side=(endmode?1:0); side<ns; side++){/; s/if(endmode) nc\\[0\\]=0;//' snake2.c && gcc -O2 -o snake2 ", "t": 1797102755.4898715}
+{"ev": "end", "id": 3, "cpu_s": 16.185577176, "rc": 139, "killed": null, "wall_s": 16.369, "t": 1797102771.8604944}
+{"ev": "begin", "id": 4, "limit_s": 178.410752639, "what": "cd /work && sed -i 's/if(L>bestLen){ bestLen=L; memcpy(bestBuf,buf+lo,L\\*sizeof(int)); impr++; }/if(L>bestLen){ bestLen=L; memcpy(bestBuf,buf+lo,L*sizeof(int)); impr++; fprintf(stderr,\"t=%.2f best=%d\\", "t": 1797102812.2231164}
+{"ev": "end", "id": 4, "cpu_s": 30.150288872, "rc": 0, "killed": null, "wall_s": 30.468, "t": 1797102842.6921966}
+{"ev": "begin", "id": 5, "limit_s": 148.26046376699998, "what": "cd /work && gcc -O2 -o snake3 snake3.c && ./snake3 10 20 7 3000 2>&1 | tail -20", "t": 1797102941.569603}
+{"ev": "end", "id": 5, "cpu_s": 10.204840628, "rc": 0, "killed": null, "wall_s": 10.345, "t": 1797102951.915166}
+{"ev": "begin", "id": 6, "limit_s": 138.05562313899998, "what": "cd /work && python3 verify.py solution.txt", "t": 1797102953.1971393}
+{"ev": "end", "id": 6, "cpu_s": 0.034275061, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1797102953.2688308}
+{"ev": "begin", "id": 7, "limit_s": 138.021348078, "what": "cd /work && sed -i 's/static inline void remV(int v){ inS\\[v\\]=0; for(int k=0;k<6;k++) cnt\\[nbr\\[v\\]\\[k\\]\\]--; cnt\\[v\\]=0; }/static inline void remV(int v){ inS[v]=0; for(int k=0;k<6;k++) cnt[nbr[v][k", "t": 1797102975.0241268}
+{"ev": "end", "id": 7, "cpu_s": 10.245532809, "rc": 0, "killed": null, "wall_s": 10.35, "t": 1797102985.375123}
+{"ev": "begin", "id": 8, "limit_s": 127.77581526899999, "what": "cd /work && cat > dbg.py <<'EOF'\nimport sys\nP=[tuple(map(int,l.split())) for l in open('solution.txt') if l.strip()]\nprint(len(P), len(set(P)))\npos={}\nfor i,v in enumerate(P):\n    if v in pos: print(\"", "t": 1797102994.8302813}
+{"ev": "end", "id": 8, "cpu_s": 0.027662444, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797102994.8970659}
+{"ev": "begin", "id": 9, "limit_s": 127.74815282499999, "what": "cd /work && sed -n '140,175p' solution.txt | cat -n && echo ---- && sed -n '185,205p' solution.txt | cat -n", "t": 1797102998.438663}
+{"ev": "end", "id": 9, "cpu_s": 0.014544426, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1797102998.4944322}
+{"ev": "begin", "id": 10, "limit_s": 127.73360839899999, "what": "cd /work && python3 - <<'EOF'\nsrc=open('snake3.c').read()\nchk='''\nint checkPath(int *p,int n,const char*tag){\n    static int seen[NV];\n    memset(seen,0,sizeof seen);\n    for(int i=0;i<n;i++){\n       ", "t": 1797103023.7332606}
+{"ev": "end", "id": 10, "cpu_s": 3.001842687, "rc": 0, "killed": null, "wall_s": 3.069, "t": 1797103026.803379}
+{"ev": "begin", "id": 11, "limit_s": 124.731765712, "what": "cd /work && python3 - <<'EOF'\nsrc=open('snake3.c').read()\nchk='''\nint verifyState(int *p,int n,const char*tag){\n    static int ti[NV], tc[NV];\n    memset(ti,0,sizeof ti); memset(tc,0,sizeof tc);\n    f", "t": 1797103042.327125}
+{"ev": "end", "id": 11, "cpu_s": 2.811464404, "rc": 0, "killed": null, "wall_s": 2.92, "t": 1797103045.2487159}
+{"ev": "begin", "id": 12, "limit_s": 121.92030130799999, "what": "cd /work && python3 - <<'EOF'\nsrc=open('snake3.c').read()\nchk='''\nint verifyState(int *p,int n,const char*tag){\n    static int ti[NV], tc[NV];\n    memset(ti,0,sizeof ti); memset(tc,0,sizeof tc);\n    f", "t": 1797103075.629163}
+{"ev": "end", "id": 12, "cpu_s": 2.79812056, "rc": 0, "killed": null, "wall_s": 3.196, "t": 1797103078.8283796}
+{"ev": "begin", "id": 13, "limit_s": 119.12218074799999, "what": "cd /work && python3 - <<'EOF'\nsrc=open('snake3.c').read()\nsrc=src.replace('    loadPath(np,m);\\n    return m;','    if(m>NV||connlen>500) fprintf(stderr,\"SUSPECT m=%d connlen=%d n=%d M=%d\\\\n\",m,connle", "t": 1797103115.9426491}
+{"ev": "end", "id": 13, "cpu_s": 5.205576862, "rc": 0, "killed": null, "wall_s": 5.358, "t": 1797103121.3021643}
+{"ev": "begin", "id": 14, "limit_s": 113.91660388599999, "what": "cd /work && python3 - <<'EOF'\nsrc=open('snake3.c').read()\nsrc=src.replace('''void loadPath(int *p,int n){\n    memset(inS,0,NV*sizeof(int)); memset(cnt,0,NV*sizeof(int));''','''void loadPath(int *p,int", "t": 1797103124.4098325}
+{"ev": "end", "id": 14, "cpu_s": 2.797631615, "rc": 0, "killed": null, "wall_s": 2.854, "t": 1797103127.2646341}
+{"ev": "begin", "id": 15, "limit_s": 111.11897227099999, "what": "cd /work && python3 - <<'EOF'\nsrc=open('snake3h.c').read()\nsrc=src.replace('fprintf(stderr,\"LOADPATH BAD q=%d n=%d v=%d\\\\n\",q,n,p[q]);','fprintf(stderr,\"LOADPATH BAD who=%s q=%d n=%d v=%d\\\\n\",who,q,n,", "t": 1797103131.2837148}
+{"ev": "end", "id": 15, "cpu_s": 2.79686025, "rc": 0, "killed": null, "wall_s": 3.09, "t": 1797103134.3742437}
+{"ev": "begin", "id": 16, "limit_s": 108.32211202099998, "what": "cd /work && python3 - <<'EOF'\nsrc=open('snake3i.c').read()\nsrc=src.replace('''        if(L>=curLen){ curLen=L; memcpy(curPath,buf+lo,L*sizeof(int)); }\n        else if(L>=curLen-3 && (rnd()%100)<10){ c", "t": 1797103142.2967973}
+{"ev": "end", "id": 16, "cpu_s": 0.044860412, "rc": 0, "killed": null, "wall_s": 0.081, "t": 1797103142.3790514}
+{"ev": "begin", "id": 17, "limit_s": 108.27725160899999, "what": "cd /work && python3 - <<'EOF'\nsrc=open('snake3i.c').read()\nsrc=src.replace('''        else { who=\"restore\"; loadPath(curPath,curLen); }''','''        else { who=\"restore\"; loadPath(curPath,curLen); }\n", "t": 1797103144.7826505}
+{"ev": "end", "id": 17, "cpu_s": 2.788673939, "rc": 0, "killed": null, "wall_s": 2.842, "t": 1797103147.6254115}
+{"ev": "begin", "id": 18, "limit_s": 105.48857766999998, "what": "cd /work && python3 - <<'EOF'\nsrc=open('snake3.c').read()\nsrc=src.replace('if((rnd()%100)<30){ loadPath(bestPath,bestLen); curLen=bestLen; }','if((rnd()%100)<30){ loadPath(bestPath,bestLen); curLen=be", "t": 1797103153.9199018}
+{"ev": "end", "id": 18, "cpu_s": 10.237922415, "rc": 0, "killed": null, "wall_s": 10.362, "t": 1797103164.28319}
+{"ev": "begin", "id": 19, "limit_s": 95.25065525499997, "what": "cd /work && python3 - <<'EOF'\nsrc=open('snake4.c').read()\nsrc=src.replace('long iters=0;','long iters=0; long nrer=0, nrerok=0; long gains=0;')\nsrc=src.replace('            who=\"reroute\"; L=reroute(M,", "t": 1797103175.8378687}
+{"ev": "end", "id": 19, "cpu_s": 10.20867753, "rc": 0, "killed": null, "wall_s": 10.275, "t": 1797103186.114577}
+{"ev": "begin", "id": 20, "limit_s": 85.04197772499998, "what": "cd /work && python3 - <<'EOF'\nsrc=open('snake4.c').read()\nsrc=src.replace('long iters=0;','long iters=0; long nrer=0, nrerok=0; long totgain=0;')\nsrc=src.replace('            L=reroute(M,budget);','  ", "t": 1797103188.7588208}
+{"ev": "end", "id": 20, "cpu_s": 20.185447738, "rc": 0, "killed": null, "wall_s": 20.359, "t": 1797103209.1191068}
+{"ev": "begin", "id": 21, "limit_s": 64.85652998699999, "what": "cd /work && python3 - <<'EOF'\nsrc=open('snake4.c').read()\nold='''void dfsConn(int e,int b,int M,long *budget){\n    for(int k=0;k<6;k++){\n        if(*budget<=0) return;\n        int v=nbr[e][k];\n       ", "t": 1797103229.4417021}
+{"ev": "end", "id": 21, "cpu_s": 8.216279573, "rc": 0, "killed": null, "wall_s": 8.297, "t": 1797103237.7397077}
+{"ev": "begin", "id": 22, "limit_s": 56.64025041399998, "what": "cd /work && python3 - <<'EOF'\nsrc=open('snake6.c').read()\nsrc=src.replace('long iters=0;','long iters=0; long nrer=0, nrerok=0; long totgain=0; long maxc=0; long deep=0;')\nsrc=src.replace('           ", "t": 1797103246.0289464}
+{"ev": "end", "id": 22, "cpu_s": 0.045258164, "rc": 0, "killed": null, "wall_s": 0.089, "t": 1797103246.119304}
+{"ev": "begin", "id": 23, "limit_s": 56.59499224999999, "what": "cd /work && sed -i 's/static long iters=0; long nrer=0, nrerok=0; long totgain=0; long maxc=0; long deep=0; long nrer=0, nrerok=0; long totgain=0;/static long iters=0; long nrer=0, nrerok=0; long totg", "t": 1797103247.5185826}
+{"ev": "end", "id": 23, "cpu_s": 6.198853642, "rc": 0, "killed": null, "wall_s": 6.295, "t": 1797103253.8149703}
+{"ev": "begin", "id": 24, "limit_s": 50.396138608, "what": "cd /work && python3 - <<'EOF'\nsrc=open('snake6.c').read()\nsrc=src.replace('''    connlen=0; found=0;\n    dfsConn(a,b,M,&budget);''','''    connlen=0; found=0;\n    { static int dbg=0; if(dbg<3){ dbg++;", "t": 1797103264.0654228}
+{"ev": "end", "id": 24, "cpu_s": 3.20253782, "rc": 0, "killed": null, "wall_s": 3.266, "t": 1797103267.332393}
+{"ev": "begin", "id": 25, "limit_s": 47.193600788, "what": "cd /work && python3 - <<'EOF'\nsrc=open('snake2.c').read()\n# load existing solution\nsrc=src.replace('''    build();''','''    build();\n    { FILE *f=fopen(\"solution.txt\",\"r\");\n      if(f){ static int p", "t": 1797103296.7366416}
+{"ev": "end", "id": 25, "cpu_s": 0.067273131, "rc": 0, "killed": null, "wall_s": 0.107, "t": 1797103296.8444345}
+{"ev": "begin", "id": 26, "limit_s": 47.12632765699999, "what": "cd /work && python3 - <<'EOF'\nsrc=open('snake2.c').read()\nsrc=src.replace('''    static int cur[CAP]; int curLen=0;''','''    static int cur[CAP]; int curLen=0;\n    { FILE *f=fopen(\"solution.txt\",\"r\")", "t": 1797103301.282506}
+{"ev": "end", "id": 26, "cpu_s": 30.231487385, "rc": 0, "killed": null, "wall_s": 30.423, "t": 1797103331.706818}
+{"ev": "begin", "id": 27, "limit_s": 16.894840271999982, "what": "cd /work && ./snakef 7 30 12345 0 1 2>&1|tail -1 && ./snakef 8 100 777 0 1 2>&1|tail -1 && python3 verify.py solution.txt", "t": 1797103335.7958682}
+{"ev": "end", "id": 27, "cpu_s": 15.034386479, "rc": 0, "killed": null, "wall_s": 15.169, "t": 1797103350.9655683}

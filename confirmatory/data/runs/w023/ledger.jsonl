@@ -1,0 +1,26 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1797103145.901021}
+{"ev": "end", "id": 0, "cpu_s": 0.012307071, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797103145.967047}
+{"ev": "begin", "id": 1, "limit_s": 239.987692929, "what": "cd /work && cat > small.py <<'EOF'\nimport itertools, sys\n\ndef count_inter(L,n):\n    c=0\n    for r1 in range(n):\n        a=L[r1]\n        for r2 in range(r1+1,n):\n            b=L[r2]\n            for c1 ", "t": 1797103345.0328798}
+{"ev": "end", "id": 1, "cpu_s": 0.038387456, "rc": 1, "killed": null, "wall_s": 0.09, "t": 1797103345.1239772}
+{"ev": "begin", "id": 2, "limit_s": 239.949305473, "what": "cd /work && sed -i 's/rows=\\[{0} for _ in range(n)\\]/rows=[{0} for _ in range(n)]; rows[0]=set(range(n))/' small.py && timeout 200 python3 small.py 2>&1 | tail -5", "t": 1797103347.627288}
+{"ev": "end", "id": 2, "cpu_s": 0.046702869, "rc": 0, "killed": null, "wall_s": 0.088, "t": 1797103347.7163904}
+{"ev": "begin", "id": 3, "limit_s": 239.902602604, "what": "cd /work && sed -n '20,32p' small.py", "t": 1797103350.5591223}
+{"ev": "end", "id": 3, "cpu_s": 0.00913849, "rc": 0, "killed": null, "wall_s": 0.052, "t": 1797103350.6125822}
+{"ev": "begin", "id": 4, "limit_s": 239.893464114, "what": "cd /work && sed -n '14,20p' small.py", "t": 1797103351.642862}
+{"ev": "end", "id": 4, "cpu_s": 0.00868557, "rc": 0, "killed": null, "wall_s": 0.046, "t": 1797103351.6894264}
+{"ev": "begin", "id": 5, "limit_s": 239.884778544, "what": "cd /work && sed -n '33,40p' small.py && python3 -c \"\nexec(open('small.py').read().split('for n in')[0])\nR=enum_reduced(4); print(len(R))\n\"", "t": 1797103353.624785}
+{"ev": "end", "id": 5, "cpu_s": 0.023634742, "rc": 0, "killed": null, "wall_s": 0.063, "t": 1797103353.6887228}
+{"ev": "begin", "id": 6, "limit_s": 239.861143802, "what": "cd /work && python3 -c \"\nn=4\ngrid=[[-1]*n for _ in range(n)]\ngrid[0]=list(range(n))\nfor i in range(n): grid[i][0]=i\nrows=[{0} for _ in range(n)]; rows[0]=set(range(n))\ncols=[set() for _ in range(n)]\nf", "t": 1797103357.375968}
+{"ev": "end", "id": 6, "cpu_s": 0.020809808, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797103357.441822}
+{"ev": "begin", "id": 7, "limit_s": 239.840333994, "what": "cd /work && python3 -c \"\nn=4\ngrid=[[-1]*n for _ in range(n)]\ngrid[0]=list(range(n))\nfor i in range(n): grid[i][0]=i\nrows=[{0} for _ in range(n)]; rows[0]=set(range(n))\ncols=[set() for _ in range(n)]\nf", "t": 1797103360.2520938}
+{"ev": "end", "id": 7, "cpu_s": 0.021276891, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1797103360.3144476}
+{"ev": "begin", "id": 8, "limit_s": 239.819057103, "what": "cd /work && cat > /tmp/t.py <<'EOF'\nn=4\ngrid=[[-1]*n for _ in range(n)]\ngrid[0]=list(range(n))\nfor i in range(n): grid[i][0]=i\nrows=[{0} for _ in range(n)]; rows[0]=set(range(n))\ncols=[set() for _ in ", "t": 1797103363.360376}
+{"ev": "end", "id": 8, "cpu_s": 0.021826434, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1797103363.4229832}
+{"ev": "begin", "id": 9, "limit_s": 239.797230669, "what": "cd /work && cat > /tmp/t2.py <<'EOF'\nn=4\ngrid=[[-1]*n for _ in range(n)]\ngrid[0]=list(range(n))\nfor i in range(n): grid[i][0]=i\nrows=[{0} for _ in range(n)]; rows[0]=set(range(n))\ncols=[set() for _ in", "t": 1797103365.9376147}
+{"ev": "end", "id": 9, "cpu_s": 0.022596405, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1797103365.9968662}
+{"ev": "begin", "id": 10, "limit_s": 239.774634264, "what": "cd /work && sed -i 's/rows=\\[{0} for _ in range(n)\\]; rows\\[0\\]=set(range(n))/rows=[{i} for i in range(n)]; rows[0]=set(range(n))/' small.py && timeout 220 python3 small.py 2>&1 | tail -5", "t": 1797103368.814176}
+{"ev": "end", "id": 10, "cpu_s": 0.271222626, "rc": 0, "killed": null, "wall_s": 0.307, "t": 1797103369.1221333}
+{"ev": "begin", "id": 11, "limit_s": 239.503411638, "what": "cd /work && cat > look6.py <<'EOF'\nexec(open('small.py').read().split('for n in')[0])\nR=enum_reduced(6)\nbest=-1;bs=None\nfor L in R:\n    c=count_inter(L,6)\n    if c>best: best=c; bs=L\nprint(best)\nfor r", "t": 1797103372.5922112}
+{"ev": "end", "id": 11, "cpu_s": 0.275099718, "rc": 0, "killed": null, "wall_s": 0.322, "t": 1797103372.9151611}
+{"ev": "begin", "id": 12, "limit_s": 239.22831192, "what": "cd /work && cat > look6b.py <<'EOF'\nL=[[0,1,2,3,4,5],[1,0,3,2,5,4],[2,4,0,5,1,3],[3,5,1,4,0,2],[4,2,5,0,3,1],[5,3,4,1,2,0]]\nn=6\ntot=0\nfor i in range(n):\n    for j in range(i+1,n):\n        s=[0]*n\n    ", "t": 1797103382.4447567}
+{"ev": "end", "id": 12, "cpu_s": 0.021675462, "rc": 0, "killed": null, "wall_s": 0.046, "t": 1797103382.4914012}

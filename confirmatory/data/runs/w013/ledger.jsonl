@@ -1,0 +1,16 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1797101778.5995018}
+{"ev": "end", "id": 0, "cpu_s": 0.011594845, "rc": 0, "killed": null, "wall_s": 0.051, "t": 1797101778.6523979}
+{"ev": "begin", "id": 1, "limit_s": 239.988405155, "what": "cd /work && cat > explore.py << 'EOF'\nimport itertools, random\n\ndef count(L):\n    n=len(L); c=0\n    for r1 in range(n):\n        a=L[r1]\n        for r2 in range(r1+1,n):\n            b=L[r2]\n           ", "t": 1797102038.03033}
+{"ev": "end", "id": 1, "cpu_s": 0.036432618, "rc": 0, "killed": null, "wall_s": 0.078, "t": 1797102038.1095045}
+{"ev": "begin", "id": 2, "limit_s": 239.951972537, "what": "cd /work && sed -i 's/    saveTick++;\\n//' ls.c && python3 - << 'EOF'\nimport re\ns=open('ls.c').read()\ns=s.replace(\"\"\"    saveTick++;\n    if(saveTick>2000000){\n      saveTick=0;\n      memcpy(L,bestL,si", "t": 1797102261.3669062}
+{"ev": "end", "id": 2, "cpu_s": 3.174285494, "rc": 0, "killed": null, "wall_s": 3.229, "t": 1797102264.596563}
+{"ev": "begin", "id": 3, "limit_s": 236.77768704300001, "what": "cd /work && cat > cnt.py << 'EOF'\nimport sys\ndef count(L):\n    n=len(L); c=0\n    for r1 in range(n):\n        a=L[r1]\n        for r2 in range(r1+1,n):\n            b=L[r2]\n            for c1 in range(n)", "t": 1797102269.5261579}
+{"ev": "end", "id": 3, "cpu_s": 0.059755532, "rc": 1, "killed": null, "wall_s": 0.116, "t": 1797102269.6436274}
+{"ev": "begin", "id": 4, "limit_s": 236.717931511, "what": "cd /work && ./ls 10 1 4 b10.txt 2>&1 | tail -2 && python3 cnt.py b10.txt", "t": 1797102271.2921264}
+{"ev": "end", "id": 4, "cpu_s": 4.031515756, "rc": 0, "killed": null, "wall_s": 4.174, "t": 1797102275.4678617}
+{"ev": "begin", "id": 5, "limit_s": 232.686415755, "what": "cd /work && for s in 2 3 4 5; do ./ls 10 $s 5 b10_$s.txt 2>&1 | tail -1; done; python3 - << 'EOF'\nfrom cnt import count,read\nbest=0;bf=None\nfor s in [1,2,3,4,5]:\n    fn='b10.txt' if s==1 else 'b10_%d.", "t": 1797102279.4887946}
+{"ev": "end", "id": 5, "cpu_s": 20.045742291, "rc": 0, "killed": null, "wall_s": 22.03, "t": 1797102301.5198076}
+{"ev": "begin", "id": 6, "limit_s": 212.640673464, "what": "cd /work && cp p20.txt solution.txt && python3 verify.py solution.txt && python3 - << 'EOF'\nfrom cnt import count,read\nL=read('b10.txt')\nn=10\npc=[[0]*n for _ in range(n)]\nfor i in range(n):\n    for j ", "t": 1797102314.4529908}
+{"ev": "end", "id": 6, "cpu_s": 0.058093928, "rc": 0, "killed": null, "wall_s": 0.106, "t": 1797102314.5595841}
+{"ev": "begin", "id": 7, "limit_s": 212.582579536, "what": "cd /work && python3 - << 'EOF'\nfrom cnt import read\nL=read('b10.txt')\nn=10\ndef pi(r1,r2):\n    pos=[0]*n\n    for c in range(n): pos[L[r2][c]]=c\n    return [pos[L[r1][c]] for c in range(n)]\ndef cyctype(", "t": 1797102379.7058585}
+{"ev": "end", "id": 7, "cpu_s": 0.022341234, "rc": 0, "killed": null, "wall_s": 0.069, "t": 1797102379.7754626}

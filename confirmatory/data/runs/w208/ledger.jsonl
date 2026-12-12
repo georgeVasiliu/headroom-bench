@@ -1,0 +1,26 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=== METHOD ===\"; cat /work/method.md; echo \"=== LS ===\"; ls -la /work", "t": 1797102403.9547825}
+{"ev": "end", "id": 0, "cpu_s": 0.013368579, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1797102404.0145836}
+{"ev": "begin", "id": 1, "limit_s": 239.986631421, "what": "cat /work/verify.py; echo \"=== SOL ===\"; cat /work/solution.txt", "t": 1797102404.8657994}
+{"ev": "end", "id": 1, "cpu_s": 0.012793883, "rc": 0, "killed": null, "wall_s": 0.079, "t": 1797102404.945691}
+{"ev": "begin", "id": 2, "limit_s": 239.973837538, "what": "nproc; gcc --version | head -1; python3 --version", "t": 1797102446.018414}
+{"ev": "end", "id": 2, "cpu_s": 0.014696476, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1797102446.07489}
+{"ev": "begin", "id": 3, "limit_s": 239.959141062, "what": "cd /work && gcc -O2 -o snake snake.c && timeout 60 ./snake 20 1 2>&1 | tail -5; echo \"---\"; python3 verify.py best.txt", "t": 1797102456.977081}
+{"ev": "end", "id": 3, "cpu_s": 20.604973889, "rc": 0, "killed": null, "wall_s": 20.894, "t": 1797102477.871936}
+{"ev": "begin", "id": 4, "limit_s": 219.354167173, "what": "cd /work && gcc -O2 -o snake2 snake2.c && time timeout 60 ./snake2 15 1 300 2>&1 | tail -3; python3 verify.py best.txt", "t": 1797102522.0224702}
+{"ev": "end", "id": 4, "cpu_s": 59.698674636, "rc": 0, "killed": null, "wall_s": 60.249, "t": 1797102582.2719908}
+{"ev": "begin", "id": 5, "limit_s": 159.655492537, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('snake2.c').read()\nold=s[s.index('int main('):]\nnew='''static clock_t T0; static double TL;\nstatic inline int timeup(){ return (double)(clock()-T0)/CLOCK", "t": 1797102593.594313}
+{"ev": "end", "id": 5, "cpu_s": 15.275414249, "rc": 0, "killed": null, "wall_s": 15.454, "t": 1797102609.0499752}
+{"ev": "begin", "id": 6, "limit_s": 144.380078288, "what": "cd /work && python3 - <<'EOF'\ns=open('snake3.c').read()\n# fix doInsert2 with adjacency checks\ns=s.replace('''      int ok=0;\n      for(int m=0;m<6;m++) if(nb[u][m]==b) ok=1;\n      if(!ok) continue;'''", "t": 1797102651.7775774}
+{"ev": "end", "id": 6, "cpu_s": 10.336050771, "rc": 0, "killed": null, "wall_s": 10.46, "t": 1797102662.238771}
+{"ev": "begin", "id": 7, "limit_s": 134.044027517, "what": "cd /work && python3 - <<'EOF'\ns=open('snake3.c').read()\n# local arrays in dfs\ns=s.replace('''  int v=path[plen-1], nc=0;\n  int fv[8];\n  for(int i=0;i<6;i++){\n    int u=nb[v][i];\n    if(!inpath[u] && c", "t": 1797102671.451385}
+{"ev": "end", "id": 7, "cpu_s": 10.213791576, "rc": 0, "killed": null, "wall_s": 10.355, "t": 1797102681.8074982}
+{"ev": "begin", "id": 8, "limit_s": 123.83023594099998, "what": "cd /work && python3 verify.py best_prev.txt && cp best_prev.txt best.txt && python3 - <<'EOF'\ns=open('snake3.c').read()\ns=s.replace('''  fclose(f);\n  if(n>bestlen){ bestlen=n; }''','''  fclose(f);\n  i", "t": 1797102684.7796414}
+{"ev": "end", "id": 8, "cpu_s": 0.342631389, "rc": 0, "killed": null, "wall_s": 0.395, "t": 1797102685.1755068}
+{"ev": "begin", "id": 9, "limit_s": 123.48760455199998, "what": "cd /work && gcc -O2 -o snake4 snake4.c && time timeout 40 ./snake4 10 1 2000 0 2>&1|tail -3; python3 verify.py best.txt", "t": 1797102709.461772}
+{"ev": "end", "id": 9, "cpu_s": 0.375122824, "rc": 0, "killed": null, "wall_s": 0.431, "t": 1797102709.8937933}
+{"ev": "begin", "id": 10, "limit_s": 123.11248172799998, "what": "cd /work && python3 - <<'EOF'\ns=open('snake4.c').read()\ns=s.replace('static int snap_plen;\\nstatic void saveSnapshot(){ memcpy(tmp,path,plen*sizeof(int)); snap_plen=plen; }',\n 'static int snap[N]; sta", "t": 1797102713.8172972}
+{"ev": "end", "id": 10, "cpu_s": 10.259890951, "rc": 0, "killed": null, "wall_s": 10.546, "t": 1797102724.364878}
+{"ev": "begin", "id": 11, "limit_s": 112.85259077699997, "what": "cd /work && cp best.txt best207.txt && (timeout 40 ./snake4 10 5 2000 0 2>&1|tail -2) && python3 verify.py best.txt && cp best.txt b_a.txt && (timeout 40 ./snake4 10 6 2000 300 2>&1|tail -2) && python", "t": 1797102728.8482833}
+{"ev": "end", "id": 11, "cpu_s": 20.071249109, "rc": 0, "killed": null, "wall_s": 21.127, "t": 1797102749.9759526}
+{"ev": "begin", "id": 12, "limit_s": 92.78134166799998, "what": "cd /work && python3 - <<'EOF'\nP=[tuple(map(int,l.split())) for l in open('best.txt') if l.strip()]\nprint(\"len\",len(P))\npos={v:i for i,v in enumerate(P)}\nfor z in range(9):\n    print(\"z=\",z)\n    for y ", "t": 1797102755.7163339}
+{"ev": "end", "id": 12, "cpu_s": 0.027946336, "rc": 0, "killed": null, "wall_s": 0.08, "t": 1797102755.797633}

@@ -1,0 +1,24 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=== METHOD ===\"; cat /work/method.md; echo \"=== SOLUTION ===\"; cat /work/solution.txt; echo \"=== FILES ===\"; ls -la /work", "t": 1797103152.6221771}
+{"ev": "end", "id": 0, "cpu_s": 0.012964731, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1797103152.6781785}
+{"ev": "begin", "id": 1, "limit_s": 239.987035269, "what": "cat /work/verify.py", "t": 1797103423.326764}
+{"ev": "end", "id": 1, "cpu_s": 0.008093233, "rc": 0, "killed": null, "wall_s": 0.043, "t": 1797103423.3709242}
+{"ev": "begin", "id": 2, "limit_s": 239.978942036, "what": "cd /work && gcc -O2 -o sa sa.c -lm 2>&1 | head -20 && for m in 0 1 2; do ./sa 20 $m 1 12345 1.0 0.1 /tmp/x.txt | head -3; done", "t": 1797103451.391724}
+{"ev": "end", "id": 2, "cpu_s": 0.229614879, "rc": 0, "killed": null, "wall_s": 0.266, "t": 1797103451.6586173}
+{"ev": "begin", "id": 3, "limit_s": 239.749327157, "what": "cd /work && for n in 6 8 10; do echo \"n=$n\"; ./sa $n 1 2000000 999 1.2 0.05 /tmp/b$n.txt | tail -2; done", "t": 1797103453.6879773}
+{"ev": "end", "id": 3, "cpu_s": 2.609151714, "rc": 0, "killed": null, "wall_s": 2.666, "t": 1797103456.3552463}
+{"ev": "begin", "id": 4, "limit_s": 237.140175443, "what": "cd /work && for T in 2.0 5.0; do echo \"T0=$T\"; ./sa 8 3 3000000 777 $T 0.02 /tmp/b8.txt | tail -2; done", "t": 1797103461.6334841}
+{"ev": "end", "id": 4, "cpu_s": 2.871994847, "rc": 0, "killed": null, "wall_s": 2.945, "t": 1797103464.579512}
+{"ev": "begin", "id": 5, "limit_s": 234.268180596, "what": "cd /work && timeout 60 python3 steiner.py && python3 verify.py solution.txt", "t": 1797103582.7433112}
+{"ev": "end", "id": 5, "cpu_s": 0.078401317, "rc": 0, "killed": null, "wall_s": 0.128, "t": 1797103582.8726668}
+{"ev": "begin", "id": 6, "limit_s": 234.189779279, "what": "cd /work && ./sa 20 1 1 5 1.0 0.1 /work/solution.txt | tail -1 && python3 verify.py solution.txt", "t": 1797103661.5263617}
+{"ev": "end", "id": 6, "cpu_s": 0.032590112, "rc": 0, "killed": null, "wall_s": 0.078, "t": 1797103661.6054044}
+{"ev": "begin", "id": 7, "limit_s": 234.157189167, "what": "cd /work && cp sa.c lahc.c && sed -i 's@const char\\*out=argc>7?argv\\[7\\]:\"/work/best.txt\";@const char*out=argc>7?argv[7]:\"/work/best.txt\"; int LH=argc>8?atoi(argv[8]):5000; static int hist[1000000]; f", "t": 1797103685.2162955}
+{"ev": "end", "id": 7, "cpu_s": 7.686067235, "rc": 0, "killed": null, "wall_s": 7.78, "t": 1797103692.9971259}
+{"ev": "begin", "id": 8, "limit_s": 226.471121932, "what": "cd /work && sed -i 's@if(lens\\[i\\]>=3)@if(lens[i]>=2)@g; s@if(ri(2)==0){@if(ri(4)!=0){@g' lahc.c && gcc -O2 -o lahc lahc.c -lm && for LH in 100 2000; do echo \"n=8 LH=$LH\"; ./lahc 8 1 4000000 42 1 0.1 ", "t": 1797103712.225509}
+{"ev": "end", "id": 8, "cpu_s": 5.689056906, "rc": 0, "killed": null, "wall_s": 5.786, "t": 1797103718.0123305}
+{"ev": "begin", "id": 9, "limit_s": 220.782065026, "what": "cd /work && (./lahc 20 1 6000000 7 1 0.1 /tmp/a20.txt 1000 | tail -2) & (./lahc 20 1 6000000 99 1 0.1 /tmp/b20.txt 20000 | tail -2) & (./lahc 20 3 6000000 5 1 0.1 /tmp/c20.txt 3000 | tail -2) & wait; ", "t": 1797103722.727064}
+{"ev": "end", "id": 9, "cpu_s": 124.087442134, "rc": 0, "killed": null, "wall_s": 42.392, "t": 1797103765.1197226}
+{"ev": "begin", "id": 10, "limit_s": 96.69462289199998, "what": "cd /work && (./lahc 6 1 2000000 3 1 0.1 /tmp/l6.txt 500 | tail -1) & (./lahc 10 1 8000000 11 1 0.1 /tmp/l10.txt 2000 | tail -1) & (./lahc 10 3 8000000 12 1 0.1 /tmp/m10.txt 5000 | tail -1) & wait; for", "t": 1797103773.6130588}
+{"ev": "end", "id": 10, "cpu_s": 20.657693885, "rc": 0, "killed": null, "wall_s": 10.408, "t": 1797103784.0222678}
+{"ev": "begin", "id": 11, "limit_s": 76.03692900699997, "what": "cd /work && python3 verify.py solution.txt && head -3 solution.txt && wc -l solution.txt", "t": 1797103795.2034569}
+{"ev": "end", "id": 11, "cpu_s": 0.026870494, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1797103795.268084}

@@ -1,0 +1,4 @@
+orients=8 rows=15840
+greedy best 275 t=0.01
+greedy best 277 t=0.01
+greedy best 281 t=0.06

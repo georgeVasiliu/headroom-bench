@@ -1,0 +1,50 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; cat /work/verify.py; echo \"-----\"; cat /work/solution.txt", "t": 1797104440.8764076}
+{"ev": "end", "id": 0, "cpu_s": 0.009760646, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1797104440.938362}
+{"ev": "begin", "id": 1, "limit_s": 239.990239354, "what": "cd /work && cat > explore.py <<'EOF'\nimport sys\nfrom functools import lru_cache\nP=((0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1))\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return", "t": 1797104463.6608253}
+{"ev": "end", "id": 1, "cpu_s": 113.454897712, "rc": 124, "killed": null, "wall_s": 120.09, "t": 1797104583.751627}
+{"ev": "begin", "id": 2, "limit_s": 126.53534164199999, "what": "cd /work && cat > rect.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\n#include <stdlib.h>\nint W,H;\nunsigned char g[64*64];\nint S[8][7][2]; int NS;\nint norm(int c[7][2],int out[7][2]){\n  int mx=99,my", "t": 1797104629.3611257}
+{"ev": "end", "id": 2, "cpu_s": 9.103121564, "rc": 0, "killed": null, "wall_s": 9.201, "t": 1797104638.5633686}
+{"ev": "begin", "id": 3, "limit_s": 117.43222007799999, "what": "cd /work && cat > pack.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 47\n#define NC (N*N)\n#define MAXP 20000\nstatic int S[8][7][2], NS;\nstatic int NP;", "t": 1797104667.6602278}
+{"ev": "end", "id": 3, "cpu_s": 0.03148402, "rc": 127, "killed": null, "wall_s": 0.082, "t": 1797104667.7431226}
+{"ev": "begin", "id": 4, "limit_s": 117.40073605799999, "what": "cd /work && sed -i 's/static int bestnp=npieces;/static int bestnp;/' pack.c && sed -i 's/static int bestnp; static int bestnp;/static int bestnp;/' pack.c && sed -i 's/#include <time.h>/#include <tim", "t": 1797104669.134919}
+{"ev": "end", "id": 4, "cpu_s": 0.015507811, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1797104669.1949832}
+{"ev": "begin", "id": 5, "limit_s": 117.38522824699999, "what": "cd /work && gcc -O2 -o pack pack.c -lm && timeout 30 ./pack 22 7 0 2>&1 | tail -20", "t": 1797104670.2847052}
+{"ev": "end", "id": 5, "cpu_s": 22.177261727, "rc": 0, "killed": null, "wall_s": 24.008, "t": 1797104694.2937257}
+{"ev": "begin", "id": 6, "limit_s": 95.20796651999999, "what": "cd /work && sed -e 's/if(holes>=holeBudget)return -1;/return npieces;/' pack.c > pack2.c && sed -i 's/int holes=0;/int holes=0;(void)holeBudget;/' pack2.c && gcc -O2 -o pack2 pack2.c -lm && timeout 12", "t": 1797104701.7245486}
+{"ev": "end", "id": 6, "cpu_s": 6.607137703, "rc": 0, "killed": null, "wall_s": 12.543, "t": 1797104714.2686799}
+{"ev": "begin", "id": 7, "limit_s": 88.60082881699998, "what": "cd /work && python3 - <<'EOF'\ns=open('pack2.c').read()\ns=s.replace(\"\"\"    if(bv==0){\n      return npieces;\"\"\",\"\"\"    if(bv==0){\n      {int neg=0,z=0;for(int c=0;c<NC;c++)if(!occ[c]){if(cnt[c]<0)neg++;", "t": 1797104726.4826531}
+{"ev": "end", "id": 7, "cpu_s": 0.219923288, "rc": 0, "killed": null, "wall_s": 0.273, "t": 1797104726.755954}
+{"ev": "begin", "id": 8, "limit_s": 88.38090552899999, "what": "cd /work && cat > pack3.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <math.h>\n#define N 47\n#define NC (N*N)\n#define MAXP 20000\nstatic int S[8][7][2],", "t": 1797104772.244679}
+{"ev": "end", "id": 8, "cpu_s": 12.179735051, "rc": 0, "killed": null, "wall_s": 15.151, "t": 1797104787.3994024}
+{"ev": "begin", "id": 9, "limit_s": 76.201170478, "what": "cd /work && sed -i 's/int r=greedy(4);/int r=greedy(hb);/' pack3.c && sed -i 's/  long it=0; int bestholes=999;/  long it=0; int bestholes=999; int hb=argc>3?atoi(argv[3]):4;/' pack3.c && sed -i 's/  ", "t": 1797104790.9380634}
+{"ev": "end", "id": 9, "cpu_s": 4.954547562, "rc": 0, "killed": null, "wall_s": 6.277, "t": 1797104797.2159138}
+{"ev": "begin", "id": 10, "limit_s": 71.246622916, "what": "cd /work && python3 - <<'EOF'\ns=open('pack3.c').read()\ns=s.replace(\"\"\"    if(bv==0)return -1;\"\"\",\"\"\"    if(bv==0){\n      if(holes>=holeBudget)return -1;\n      occ[bc]=1;holes++;\n      for(int k=cellst", "t": 1797104801.9374506}
+{"ev": "end", "id": 10, "cpu_s": 6.065616223, "rc": 0, "killed": null, "wall_s": 8.254, "t": 1797104810.1922448}
+{"ev": "begin", "id": 11, "limit_s": 65.181006693, "what": "cd /work && python3 - <<'EOF'\ns=open('pack3.c').read()\ni=s.index('static void clearall')\nhead=s[:i]\ntest=head+'''\nstatic void clearall(){memset(occ,0,NC);npieces=0;recompute();}\nstatic int verifycnt(v", "t": 1797104817.9878116}
+{"ev": "end", "id": 11, "cpu_s": 0.185206574, "rc": 0, "killed": null, "wall_s": 0.424, "t": 1797104818.4131007}
+{"ev": "begin", "id": 12, "limit_s": 64.995800119, "what": "cd /work && python3 - <<'EOF'\ns=open('pack3.c').read()\ni=s.index('static short tmpcnt[NC];')\nhead=s[:i]\nbody=r'''\nstatic int journal[400000]; static int jn;\nstatic long nodes=0, nodeLimit=1000000;\nsta", "t": 1797104860.4849327}
+{"ev": "end", "id": 12, "cpu_s": 0.045357154, "rc": 1, "killed": null, "wall_s": 0.085, "t": 1797104860.5703962}
+{"ev": "begin", "id": 13, "limit_s": 64.95044296500001, "what": "cd /work && sed -i 's/\\bjn\\b/jrn/g' dfs.c && gcc -O2 -o dfs dfs.c -lm && timeout 12 ./dfs 10 1 4 300000 2>&1|tail -15", "t": 1797104862.1164455}
+{"ev": "end", "id": 13, "cpu_s": 10.244378352, "rc": 0, "killed": null, "wall_s": 10.292, "t": 1797104872.4088562}
+{"ev": "begin", "id": 14, "limit_s": 54.706064612999995, "what": "cd /work && python3 - <<'EOF'\ns=open('dfs.c').read()\ns=s.replace(\"\"\"static void holej(int c){\"\"\",\"\"\"static void unholej(int c){\n  occ[c]=0;\n  while(jrn>0){int q=journal[--jrn];fit[q]=1;for(int jj=0;jj", "t": 1797104878.7676265}
+{"ev": "end", "id": 14, "cpu_s": 10.237516588, "rc": 0, "killed": null, "wall_s": 10.326, "t": 1797104889.0950294}
+{"ev": "begin", "id": 15, "limit_s": 44.46854802499999, "what": "cd /work && sed -i 's/    fprintf(stderr,\"try %d r=%d nodes %ld bestDepth %d bestHoles %d t=%.1f\\\\n\",tries,r,nodes,bestDepth,bestHoles,(double)(clock()-t0)\\/CLOCKS_PER_SEC);/    fprintf(stderr,\"try %d", "t": 1797104909.0805445}
+{"ev": "end", "id": 15, "cpu_s": 0.210335539, "rc": 0, "killed": null, "wall_s": 0.236, "t": 1797104909.3178263}
+{"ev": "begin", "id": 16, "limit_s": 44.25821248599999, "what": "cd /work && sed -n '60,140p' dfs.c", "t": 1797104928.7835858}
+{"ev": "end", "id": 16, "cpu_s": 0.008036743, "rc": 0, "killed": null, "wall_s": 0.076, "t": 1797104928.8606987}
+{"ev": "begin", "id": 17, "limit_s": 44.250175743, "what": "cd /work && python3 - <<'EOF'\ns=open('dfs.c').read()\ns=s.replace(\"if(empties==holesUsed){ if(holesUsed<=holeBudget){\",\"if(empties==0){ if(holesUsed<=holeBudget){\")\n# save deepest partial too\ns=s.repla", "t": 1797104952.0244215}
+{"ev": "end", "id": 17, "cpu_s": 0.255443327, "rc": 0, "killed": null, "wall_s": 0.361, "t": 1797104952.386662}
+{"ev": "begin", "id": 18, "limit_s": 43.994732416000005, "what": "cd /work && wc -l best.txt && python3 verify.py best.txt", "t": 1797104955.1910832}
+{"ev": "end", "id": 18, "cpu_s": 0.025968671, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1797104955.2629972}
+{"ev": "begin", "id": 19, "limit_s": 43.96876374500002, "what": "cd /work && python3 - <<'EOF'\ns=open('dfs.c').read()\ns=s.replace(\"\"\"static void unplacej(int p){\n  for(int j=0;j<7;j++)occ[pc[p*7+j]]=0;\n  while(jrn>0){int q=journal[--jrn];fit[q]=1;for(int jj=0;jj<7;", "t": 1797104968.8381252}
+{"ev": "end", "id": 19, "cpu_s": 15.254223287, "rc": 0, "killed": null, "wall_s": 16.809, "t": 1797104985.6486359}
+{"ev": "begin", "id": 20, "limit_s": 28.714540458000016, "what": "cd /work && python3 - <<'EOF'\ns=open('dfs.c').read()\ni=s.index('static void clearall()')\nhead=s[:i]\ntest=head+r'''\nstatic void clearall(){memset(occ,0,NC);npieces=0;recompute();}\nstatic int chk(const ", "t": 1797105006.3650186}
+{"ev": "end", "id": 20, "cpu_s": 0.154589695, "rc": 0, "killed": null, "wall_s": 0.375, "t": 1797105006.741159}
+{"ev": "begin", "id": 21, "limit_s": 28.559950763000018, "what": "cd /work && (timeout 7 ./dfs 6 1 11 5000000 2>&1|tail -3; echo \"=== hb18\"; timeout 7 ./dfs 6 2 18 5000000 2>&1|tail -3) ; ls -l best.txt; head -2 best.txt", "t": 1797105017.7285829}
+{"ev": "end", "id": 21, "cpu_s": 12.004904848, "rc": 0, "killed": null, "wall_s": 14.087, "t": 1797105031.8160903}
+{"ev": "begin", "id": 22, "limit_s": 16.555045915000022, "what": "cd /work && cp best.txt sol51.txt && python3 verify.py sol51.txt && timeout 14 ./dfs 12 7 1000 200000 2>&1|tail -3; echo \"---\"; python3 verify.py best.txt", "t": 1797105050.503488}
+{"ev": "end", "id": 22, "cpu_s": 10.465892477, "rc": 0, "killed": null, "wall_s": 14.203, "t": 1797105064.7078247}
+{"ev": "begin", "id": 23, "limit_s": 6.089153438000011, "what": "cd /work && cp best.txt sol273.txt && cp sol273.txt solution.txt && python3 verify.py solution.txt && timeout 4 ./dfs 3 99 1000 300000 2>&1|tail -1; python3 verify.py best.txt", "t": 1797105069.172391}
+{"ev": "end", "id": 23, "cpu_s": 3.23849324, "rc": 0, "killed": null, "wall_s": 4.099, "t": 1797105073.2728212}
+{"ev": "begin", "id": 24, "limit_s": 2.850660198000014, "what": "cd /work && cp sol273.txt best.txt && timeout 3 ./dfs 2 4242 1000 400000 2>&1|tail -1; s1=$(python3 verify.py best.txt|awk '{print $2}'); s0=$(python3 verify.py solution.txt|awk '{print $2}'); echo \"n", "t": 1797105077.4208074}
+{"ev": "end", "id": 24, "cpu_s": 1.543497239, "rc": 0, "killed": null, "wall_s": 3.294, "t": 1797105080.7158043}

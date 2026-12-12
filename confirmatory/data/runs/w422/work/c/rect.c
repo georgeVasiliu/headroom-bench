@@ -1,0 +1,53 @@
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+int W,H;
+int shapes[8][7][2]; int nsh;
+int board[40][40];
+// find first empty cell, try placements
+int solve(){
+    int x=-1,y=-1;
+    for(int j=0;j<H && x<0;j++)for(int i=0;i<W;i++) if(!board[j][i]){x=i;y=j;break;}
+    if(x<0) return 1;
+    for(int s=0;s<nsh;s++){
+        // placement with (0,0) of shape at some cell covering (x,y)
+        for(int k=0;k<7;k++){
+            int ox=x-shapes[s][k][0], oy=y-shapes[s][k][1];
+            int ok=1;
+            for(int m=0;m<7;m++){int px=ox+shapes[s][m][0], py=oy+shapes[s][m][1];
+                if(px<0||py<0||px>=W||py>=H||board[py][px]){ok=0;break;}}
+            if(!ok) continue;
+            for(int m=0;m<7;m++) board[oy+shapes[s][m][1]][ox+shapes[s][m][0]]=1;
+            if(solve()) return 1;
+            for(int m=0;m<7;m++) board[oy+shapes[s][m][1]][ox+shapes[s][m][0]]=0;
+        }
+    }
+    return 0;
+}
+int main(int argc,char**argv){
+    int P[7][2]={{0,0},{0,1},{0,2},{0,3},{1,1},{2,0},{2,1}};
+    // enumerate 8 orientations normalized
+    int seen[8][7][2]; int ns=0;
+    for(int t=0;t<8;t++){
+        int c[7][2];
+        for(int i=0;i<7;i++){int x=P[i][0],y=P[i][1];
+            if(t&4) x=-x;
+            for(int r=0;r<(t&3);r++){int nx=y,ny=-x;x=nx;y=ny;}
+            c[i][0]=x;c[i][1]=y;}
+        int mx=99,my=99; for(int i=0;i<7;i++){if(c[i][0]<mx)mx=c[i][0];if(c[i][1]<my)my=c[i][1];}
+        for(int i=0;i<7;i++){c[i][0]-=mx;c[i][1]-=my;}
+        // sort
+        for(int i=0;i<7;i++)for(int j=i+1;j<7;j++) if(c[i][0]>c[j][0]||(c[i][0]==c[j][0]&&c[i][1]>c[j][1])){int a=c[i][0],b=c[i][1];c[i][0]=c[j][0];c[i][1]=c[j][1];c[j][0]=a;c[j][1]=b;}
+        int dup=0;
+        for(int s=0;s<ns;s++){int eq=1;for(int i=0;i<7;i++) if(seen[s][i][0]!=c[i][0]||seen[s][i][1]!=c[i][1]) eq=0; if(eq)dup=1;}
+        if(!dup){for(int i=0;i<7;i++){seen[ns][i][0]=c[i][0];seen[ns][i][1]=c[i][1];}ns++;}
+    }
+    nsh=ns; printf("nsh=%d\n",ns); memcpy(shapes,seen,sizeof(shapes));
+    for(int w=2;w<=30;w++)for(int h=2;h<=30;h++){
+        if(w*h%7) continue; if(w*h<7) continue;
+        W=w;H=h; memset(board,0,sizeof(board));
+        if(solve()) printf("TILE %d x %d\n",w,h);
+        fflush(stdout);
+    }
+    return 0;
+}

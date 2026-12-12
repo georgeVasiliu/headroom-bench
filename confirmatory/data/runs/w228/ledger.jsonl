@@ -1,0 +1,46 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; ls -la /work; echo \"-----\"; cat /work/solution.txt", "t": 1797102906.8288445}
+{"ev": "end", "id": 0, "cpu_s": 0.013386105, "rc": 0, "killed": null, "wall_s": 0.052, "t": 1797102906.8823175}
+{"ev": "begin", "id": 1, "limit_s": 239.986613895, "what": "cd /work && cat > gen.py <<'EOF'\nimport itertools, sys\n\ndef inter(sq):\n    n=len(sq); tot=0\n    for r in range(n):\n        for s in range(r+1,n):\n            pos=[0]*n\n            for c in range(n): p", "t": 1797103116.6074753}
+{"ev": "end", "id": 1, "cpu_s": 0.047284039, "rc": 0, "killed": null, "wall_s": 0.192, "t": 1797103116.8007479}
+{"ev": "begin", "id": 2, "limit_s": 239.939329856, "what": "cd /work && cp d10.txt solution.txt && cat > n6.py <<'EOF'\nimport sys\nn=6\ngrid=[[-1]*n for _ in range(n)]\nfor j in range(n): grid[0][j]=j\nfor i in range(n): grid[i][0]=i\nrowused=[0]*n; colused=[0]*n\nf", "t": 1797103119.4212189}
+{"ev": "end", "id": 2, "cpu_s": 0.057158978, "rc": 1, "killed": null, "wall_s": 0.149, "t": 1797103119.571275}
+{"ev": "begin", "id": 3, "limit_s": 239.882170878, "what": "cd /work && python3 -c \"\nn=6\ngrid=[[-1]*n for _ in range(n)]\nfor j in range(n): grid[0][j]=j\nfor i in range(n): grid[i][0]=i\nrowused=[0]*n; colused=[0]*n\nfor i in range(n):\n    for j in range(n):\n    ", "t": 1797103123.327585}
+{"ev": "end", "id": 3, "cpu_s": 0.024322076, "rc": 0, "killed": null, "wall_s": 0.069, "t": 1797103123.3973722}
+{"ev": "begin", "id": 4, "limit_s": 239.857848802, "what": "cd /work && sed -n '1,40p' n6.py", "t": 1797103125.4551985}
+{"ev": "end", "id": 4, "cpu_s": 0.006817038, "rc": 0, "killed": null, "wall_s": 0.041, "t": 1797103125.4971223}
+{"ev": "begin", "id": 5, "limit_s": 239.851031764, "what": "cd /work && python3 -c \"\nexec(open('n6.py').read().replace('def rec(k):','def rec(k):\\n    if k>0 and k%5==0: pass'))\n\" 2>&1 | head -5; python3 - <<'EOF'\nn=6\ngrid=[[-1]*n for _ in range(n)]\nfor j in r", "t": 1797103129.344608}
+{"ev": "end", "id": 5, "cpu_s": 0.049360505, "rc": 0, "killed": null, "wall_s": 0.106, "t": 1797103129.4510603}
+{"ev": "begin", "id": 6, "limit_s": 239.801671259, "what": "cd /work && sed -i 's/for v in range(1,n):/for v in range(n):/' n6.py && timeout 200 python3 n6.py", "t": 1797103133.1579993}
+{"ev": "end", "id": 6, "cpu_s": 0.278393758, "rc": 0, "killed": null, "wall_s": 0.51, "t": 1797103133.668889}
+{"ev": "begin", "id": 7, "limit_s": 239.523277501, "what": "cd /work && cat verify.py", "t": 1797103138.7682707}
+{"ev": "end", "id": 7, "cpu_s": 0.007726556, "rc": 0, "killed": null, "wall_s": 0.049, "t": 1797103138.8181233}
+{"ev": "begin", "id": 8, "limit_s": 239.515550945, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\nold=\"\"\"    n=0; char line[4096];\n    int rows=0;\n    while(fgets(line,sizeof line,f)){ int c=0; char*p=line; int v; while(sscanf(p,\"%d%n\",&v,&c)==1)", "t": 1797103203.7722485}
+{"ev": "end", "id": 8, "cpu_s": 0.194395619, "rc": 0, "killed": null, "wall_s": 0.244, "t": 1797103204.016626}
+{"ev": "begin", "id": 9, "limit_s": 239.321155326, "what": "cd /work && time ./sa dih3.txt o6.txt 3000000 1.0 0.3 12345 0.6 2>&1 | tail -5 && echo \"---n10---\" && time ./sa dih5.txt o10.txt 8000000 1.2 0.3 999 0.6 2>&1 | tail -8", "t": 1797103206.1925902}
+{"ev": "end", "id": 9, "cpu_s": 2.84856339, "rc": 0, "killed": null, "wall_s": 2.941, "t": 1797103209.1346948}
+{"ev": "begin", "id": 10, "limit_s": 236.472591936, "what": "cd /work && for seed in 1 2 3; do ./sa dih5.txt o10_$seed.txt 5000000 3.0 3.0 $seed 0.0 | tail -2; done; echo \"=== n12\"; ./sa dih6.txt o12.txt 5000000 1.5 0.3 7 0.6 | tail -3; echo \"=== n8 from Z2^3\";", "t": 1797103214.5684812}
+{"ev": "end", "id": 10, "cpu_s": 14.576417667, "rc": 0, "killed": null, "wall_s": 14.68, "t": 1797103229.249254}
+{"ev": "begin", "id": 11, "limit_s": 221.896174269, "what": "cd /work && python3 - <<'EOF'\ndef tot(sq):\n    n=len(sq); s=0\n    for r in range(n):\n        for r2 in range(r+1,n):\n            pos=[0]*n\n            for c in range(n): pos[sq[r2][c]]=c\n            f", "t": 1797103237.9651616}
+{"ev": "end", "id": 11, "cpu_s": 0.030942016, "rc": 0, "killed": null, "wall_s": 0.079, "t": 1797103238.0448396}
+{"ev": "begin", "id": 12, "limit_s": 221.865232253, "what": "cd /work && cat > hill.py <<'EOF'\nimport sys, itertools\ndef load(f): return [list(map(int,l.split())) for l in open(f) if l.strip()]\ndef tot(sq):\n    n=len(sq); s=0\n    for r in range(n):\n        for ", "t": 1797103371.2559426}
+{"ev": "end", "id": 12, "cpu_s": 0.039020476, "rc": 1, "killed": null, "wall_s": 0.079, "t": 1797103371.3361723}
+{"ev": "begin", "id": 13, "limit_s": 221.826211777, "what": "cd /work && cat > hill.py <<'EOF'\nimport sys\ndef load(f): return [list(map(int,l.split())) for l in open(f) if l.strip()]\ndef tot(sq):\n    n=len(sq); s=0\n    for r in range(n):\n        for r2 in range", "t": 1797103376.8757017}
+{"ev": "end", "id": 13, "cpu_s": 0.0403468, "rc": 1, "killed": null, "wall_s": 0.085, "t": 1797103376.9618542}
+{"ev": "begin", "id": 14, "limit_s": 221.785864977, "what": "cd /work && python3 - <<'EOF'\ns=open('hill.py').read()\nold=s[s.index(\"    nbr=[[] for _ in range(n)]\"):s.index(\"    res=[]\")]\nnew='''    nbr=[[] for _ in range(n)]\n    for s_ in range(n):\n        a,b=", "t": 1797103381.6212418}
+{"ev": "end", "id": 14, "cpu_s": 0.076043976, "rc": 0, "killed": null, "wall_s": 0.121, "t": 1797103381.7432246}
+{"ev": "begin", "id": 15, "limit_s": 221.709821001, "what": "cd /work && python3 - <<'EOF'\nimport importlib.util,sys\nspec=importlib.util.spec_from_file_location(\"h\",\"hill.py\")\nsrc=open('hill.py').read().split(\"f=sys.argv[1]\")[0]\nexec(src)\nsq=load('dih5.txt'); n", "t": 1797103386.212529}
+{"ev": "end", "id": 15, "cpu_s": 0.03955616, "rc": 1, "killed": null, "wall_s": 0.09, "t": 1797103386.3032415}
+{"ev": "begin", "id": 16, "limit_s": 221.670264841, "what": "cd /work && python3 - <<'EOF'\ns=open('hill.py').read()\ni=s.index(\"def fillings\"); j=s.index(\"def try_improve\")\nnew='''def fillings(sq,r1,r2):\n    n=len(sq)\n    used=[[False]*n for _ in range(n)]\n    f", "t": 1797103394.2260067}
+{"ev": "end", "id": 16, "cpu_s": 0.085593936, "rc": 0, "killed": null, "wall_s": 0.129, "t": 1797103394.3558717}
+{"ev": "begin", "id": 17, "limit_s": 221.584670905, "what": "cd /work && python3 - <<'EOF'\nsrc=open('/work/hill.py').read().split(\"f=sys.argv[1]\")[0]\nexec(src)\nsq=load('/work/dih5.txt'); n=len(sq)\nr1,r2=0,1\nused=[[False]*n for _ in range(n)]\nfor r in range(n):\n", "t": 1797103398.560027}
+{"ev": "end", "id": 17, "cpu_s": 0.021962328, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1797103398.6228635}
+{"ev": "begin", "id": 18, "limit_s": 221.562708577, "what": "cd /work && sed -i 's|match\\[cols\\[j\\]\\] = syms\\[j\\] if ((j+((bits>>i)\\&1))%2==0) else syms\\[(j-1)%L\\]|match[cols[j]] = syms[j] if ((bits>>i)\\&1)==0 else syms[(j-1)%L]|' hill.py && python3 - <<'EOF'\ns", "t": 1797103406.2505898}
+{"ev": "end", "id": 18, "cpu_s": 0.111088407, "rc": 0, "killed": null, "wall_s": 0.166, "t": 1797103406.4177437}
+{"ev": "begin", "id": 19, "limit_s": 221.45162017, "what": "cd /work && python3 - <<'EOF'\nsrc=open('/work/hill.py').read().split(\"f=sys.argv[1]\")[0]\nexec(src)\nsq=load('/work/dih5.txt'); n=len(sq)\nfor r1 in range(n):\n    for r2 in range(r1+1,n):\n        fs=fill", "t": 1797103411.7816513}
+{"ev": "end", "id": 19, "cpu_s": 0.024459511, "rc": 0, "killed": null, "wall_s": 0.067, "t": 1797103411.8496993}
+{"ev": "begin", "id": 20, "limit_s": 221.427160659, "what": "cd /work && python3 - <<'EOF'\nsrc=open('/work/hill.py').read().split(\"f=sys.argv[1]\")[0]\nexec(src)\nfor f in ('/work/dih5.txt','/work/dih3.txt'):\n    sq=load(f); n=len(sq)\n    bad=0\n    for r1 in range", "t": 1797103417.4744353}
+{"ev": "end", "id": 20, "cpu_s": 0.026521342, "rc": 0, "killed": null, "wall_s": 0.082, "t": 1797103417.557704}
+{"ev": "begin", "id": 21, "limit_s": 221.400639317, "what": "cd /work && python3 - <<'EOF'\ns=open('sa2.c').read()\ns=s.replace(\"\"\"  else{\n    for(int c=0;c<n;c++){L[r1][c]=nr2[c];L[r2][c]=nr1[c];}\n    for(int c=0;c<n;c++){L[r1][c]= (type==0)? L[r1][c]:0;}\n    /*", "t": 1797103487.5785015}
+{"ev": "end", "id": 21, "cpu_s": 0.264422431, "rc": 0, "killed": null, "wall_s": 0.315, "t": 1797103487.8954637}
+{"ev": "begin", "id": 22, "limit_s": 221.136216886, "what": "cd /work && cp d10.txt solution.txt && python3 verify.py solution.txt", "t": 1797103491.6368208}
+{"ev": "end", "id": 22, "cpu_s": 0.035726539, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1797103491.7150981}

@@ -1,0 +1,26 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=====METHOD=====\"; cat /work/method.md; echo \"=====SOL=====\"; cat /work/solution.txt", "t": 1797103145.3607178}
+{"ev": "end", "id": 0, "cpu_s": 0.012173885, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1797103145.421482}
+{"ev": "begin", "id": 1, "limit_s": 239.987826115, "what": "cd /work && head -50 verify.py && ls", "t": 1797103522.3452315}
+{"ev": "end", "id": 1, "cpu_s": 0.009146002, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1797103522.4064524}
+{"ev": "begin", "id": 2, "limit_s": 239.978680113, "what": "cd /work && gcc -O2 -o ls20 ls.c -DN=20 -lm 2>&1 | head -20 && gcc -O2 -o ls6 ls.c -DN=6 -lm && gcc -O2 -o ls8 ls.c -DN=8 -lm && gcc -O2 -o ls10 ls.c -DN=10 -lm && ./ls6 3 1 s6.txt 0 && ./ls8 3 2 s8.t", "t": 1797103564.728794}
+{"ev": "end", "id": 2, "cpu_s": 19.618522729, "rc": 0, "killed": null, "wall_s": 19.884, "t": 1797103584.613744}
+{"ev": "begin", "id": 3, "limit_s": 220.360157384, "what": "cd /work && python3 verify.py s20b.txt && python3 verify.py s20a.txt && ls", "t": 1797103594.1724975}
+{"ev": "end", "id": 3, "cpu_s": 0.053938649, "rc": 0, "killed": null, "wall_s": 0.103, "t": 1797103594.2764275}
+{"ev": "begin", "id": 4, "limit_s": 220.30621873500002, "what": "cd /work && cp s20b.txt solution.txt && python3 verify.py solution.txt && python3 -c \"\nL=[list(map(int,l.split())) for l in open('solution.txt') if l.strip()]\nimport collections\nn=20\ndef cc(r1,r2):\n  ", "t": 1797103636.60099}
+{"ev": "end", "id": 4, "cpu_s": 0.046802416, "rc": 0, "killed": null, "wall_s": 0.094, "t": 1797103636.6965353}
+{"ev": "begin", "id": 5, "limit_s": 220.259416319, "what": "cd /work && python3 -c \"\nL=[list(map(int,l.split())) for l in open('solution.txt') if l.strip()]\nn=20\ncnt=[[0]*n for _ in range(n)]\nfor i in range(n):\n    for j in range(i+1,n):\n        s=0\n        fo", "t": 1797103657.0139546}
+{"ev": "end", "id": 5, "cpu_s": 0.025086939, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1797103657.074998}
+{"ev": "begin", "id": 6, "limit_s": 220.23432938, "what": "cd /work && python3 -c \"\ndef dmul(a,b,m):\n    # element (i,b) -> label; r^i s^b\n    i1,b1=a; i2,b2=b\n    if b1==0: return ((i1+i2)%m, b2)\n    else: return ((i1-i2)%m, 1-b2)\ndef dtable(m):\n    els=[(i,", "t": 1797103844.5265388}
+{"ev": "end", "id": 6, "cpu_s": 0.067744583, "rc": 0, "killed": null, "wall_s": 0.114, "t": 1797103844.6412368}
+{"ev": "begin", "id": 7, "limit_s": 220.166584797, "what": "cd /work && python3 -c \"\ndef dmul(a,b,m):\n    i1,b1=a; i2,b2=b\n    if b1==0: return ((i1+i2)%m, b2)\n    else: return ((i1-i2)%m, 1-b2)\nm=10\nels=[(i,b) for b in range(2) for i in range(m)]\nidx={e:k for", "t": 1797103861.4423928}
+{"ev": "end", "id": 7, "cpu_s": 0.025933927, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1797103861.4999177}
+{"ev": "begin", "id": 8, "limit_s": 220.14065087, "what": "cd /work && python3 - <<'E'\ns=open('ls2.c').read()\ns=s.replace(\"do_move(r1,r2,-1); /* recompute mask? no: revert by swapping back */\",\n \"for(int z=0;z<N;z++) if(mask[z]){ int a=L[r1][z],b=L[r2][z]; L[", "t": 1797103895.9578}
+{"ev": "end", "id": 8, "cpu_s": 0.043184478, "rc": 1, "killed": null, "wall_s": 0.089, "t": 1797103896.0472007}
+{"ev": "begin", "id": 9, "limit_s": 220.097466392, "what": "cd /work && sed -i 's/^static void do_move/static int do_move/' ls2.c && gcc -O2 -o s10 ls2.c -DNN=10 -lm && gcc -O2 -o s20 ls2.c -DNN=20 -lm && ./s10 8 1 b10.txt 3 && ./s10 8 2 b10b.txt 0 && ./s10 8 ", "t": 1797103897.9254994}
+{"ev": "end", "id": 9, "cpu_s": 24.338706252, "rc": 0, "killed": null, "wall_s": 26.166, "t": 1797103924.0924232}
+{"ev": "begin", "id": 10, "limit_s": 195.75876014, "what": "cd /work && ./s20 0.05 1 b20.txt 3 && python3 verify.py b20.txt && cp b20.txt solution.txt && ./s20 100 7 b20a.txt 4 b20.txt 50 && python3 verify.py b20a.txt", "t": 1797103928.3208084}
+{"ev": "end", "id": 10, "cpu_s": 100.105596019, "rc": 0, "killed": null, "wall_s": 108.633, "t": 1797104036.954696}
+{"ev": "begin", "id": 11, "limit_s": 95.653164121, "what": "cd /work && (./s20 40 11 c1.txt 4 b20.txt 8 & ./s20 40 12 c2.txt 4 b20.txt 3 & wait) ; python3 verify.py c1.txt; python3 verify.py c2.txt", "t": 1797104046.8352919}
+{"ev": "end", "id": 11, "cpu_s": 80.056944465, "rc": 0, "killed": null, "wall_s": 43.081, "t": 1797104089.9176354}
+{"ev": "begin", "id": 12, "limit_s": 15.596219656000017, "what": "cd /work && ./s20 12 21 d1.txt 4 s20b.txt 40; python3 verify.py d1.txt", "t": 1797104112.3289673}
+{"ev": "end", "id": 12, "cpu_s": 12.029628082, "rc": 0, "killed": null, "wall_s": 12.332, "t": 1797104124.6615632}

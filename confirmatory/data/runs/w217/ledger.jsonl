@@ -1,0 +1,36 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1797101778.6059976}
+{"ev": "end", "id": 0, "cpu_s": 0.012458847, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797101778.6730473}
+{"ev": "begin", "id": 1, "limit_s": 239.987541153, "what": "cd /work && cat > t.py <<'EOF'\nN=650\ndef E(x):\n    tot=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d,N+1,d):\n            t+=x[i-1]\n            tot+=t*t\n    return tot\nimport math\n#", "t": 1797101796.8321226}
+{"ev": "end", "id": 1, "cpu_s": 0.022004603, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1797101796.895506}
+{"ev": "begin", "id": 2, "limit_s": 239.96553655, "what": "cd /work && python3 -c \"\nimport random\nN=650\nrandom.seed(1)\nx=[random.choice([1,-1]) for _ in range(N)]\nprint(sum(x))\nd=1;t=0;tot=0\nfor i in range(1,N+1):\n    t+=x[i-1];tot+=t*t\nprint('d1',tot)\n\"", "t": 1797101803.9619882}
+{"ev": "end", "id": 2, "cpu_s": 0.02439626, "rc": 0, "killed": null, "wall_s": 0.072, "t": 1797101804.0351741}
+{"ev": "begin", "id": 3, "limit_s": 239.94114029, "what": "cd /work && python3 -c \"\nimport random\nrandom.seed(1)\nx=[random.choice([1,-1]) for _ in range(30)]\nprint(x)\nprint([random.random() for _ in range(5)])\n\"", "t": 1797101806.768219}
+{"ev": "end", "id": 3, "cpu_s": 0.024827913, "rc": 0, "killed": null, "wall_s": 0.072, "t": 1797101806.8419821}
+{"ev": "begin", "id": 4, "limit_s": 239.916312377, "what": "cd /work && python3 -c \"\nimport random\nrandom.seed(1)\nN=650\nx=[random.choice([1,-1]) for _ in range(N)]\nt=0;tot=0;ts=[]\nfor i in range(N):\n    t+=x[i];tot+=t*t;ts.append(t)\nprint(ts[:20])\nprint(max(ma", "t": 1797101809.2300305}
+{"ev": "end", "id": 4, "cpu_s": 0.024217837, "rc": 0, "killed": null, "wall_s": 0.079, "t": 1797101809.3101077}
+{"ev": "begin", "id": 5, "limit_s": 239.89209454, "what": "cd /work && python3 -c \"\nimport random, numpy as np\nrandom.seed(1)\nx=[random.choice([1,-1]) for _ in range(650)]\nprint('sum',sum(x), 'count+', x.count(1))\ny=np.random.default_rng(0).choice([1,-1],650)", "t": 1797101814.4840279}
+{"ev": "end", "id": 5, "cpu_s": 0.107979216, "rc": 0, "killed": null, "wall_s": 0.148, "t": 1797101814.6331718}
+{"ev": "begin", "id": 6, "limit_s": 239.784115324, "what": "cd /work && cat > setup.py <<'EOF'\nimport numpy as np\nN=650\n# build A\nA=np.zeros((N+1,N+1),dtype=np.int64)\n# A_ij = sum_{d | gcd(i,j)} max(0, N//d - max(i,j)//d + 1)\nfor d in range(1,N+1):\n    idx=np.", "t": 1797101826.8125887}
+{"ev": "end", "id": 6, "cpu_s": 0.129609591, "rc": 0, "killed": null, "wall_s": 0.157, "t": 1797101826.9708326}
+{"ev": "begin", "id": 7, "limit_s": 239.654505733, "what": "cd /work && python3 -c \"\nimport numpy as np\nA=np.load('A.npy').astype(float)\nprint('trace',np.trace(A))\nw=np.linalg.eigvalsh(A)\nprint(w[:6], w[-3:])\nprint('N*lam_min',650*w[0])\n\"", "t": 1797101829.004437}
+{"ev": "end", "id": 7, "cpu_s": 0.134242387, "rc": 0, "killed": null, "wall_s": 0.184, "t": 1797101829.189829}
+{"ev": "begin", "id": 8, "limit_s": 239.520263346, "what": "cd /work && python3 -c \"\nimport numpy as np, time\nA=np.load('A.npy')\nN=650\nrng=np.random.default_rng(0)\nx=rng.choice([-1,1],N+1).astype(np.int64); x[0]=0\ng=A@x\ndiag=np.diag(A).copy()\nE=int(x@g)\nbest=E", "t": 1797101854.1646016}
+{"ev": "end", "id": 8, "cpu_s": 19.931435404, "rc": 0, "killed": null, "wall_s": 20.178, "t": 1797101874.3436167}
+{"ev": "begin", "id": 9, "limit_s": 219.588827942, "what": "cd /work && python3 -c \"\nimport numpy as np\nA=np.load('A.npy').astype('<i8')\nA.tofile('Abin')\nprint(A.shape)\n\" && ls -la /work", "t": 1797101887.4794114}
+{"ev": "end", "id": 9, "cpu_s": 0.1015299, "rc": 0, "killed": null, "wall_s": 0.153, "t": 1797101887.6333523}
+{"ev": "begin", "id": 10, "limit_s": 219.487298042, "what": "cd /work && gcc -O2 -o search search.c -lm && time ./search 1 1 10 t1.txt && cat t1.txt | python3 -c \"\nimport sys\ns=''.join(sys.stdin.read().split())\nopen('tmp.txt','w').write(s)\n\" && python3 verify.p", "t": 1797101901.417452}
+{"ev": "end", "id": 10, "cpu_s": 10.198276005, "rc": 0, "killed": null, "wall_s": 10.461, "t": 1797101911.879872}
+{"ev": "begin", "id": 11, "limit_s": 209.289022037, "what": "cd /work && ./search 7 0 8 t0.txt && ./search 9 2 8 t2.txt && python3 -c \"\nimport numpy as np\nfor fn in ['t1.txt','t0.txt','t2.txt']:\n    s=''.join(open(fn).read().split())\n    x=np.array([0]+[1 if c=", "t": 1797101917.9595602}
+{"ev": "end", "id": 11, "cpu_s": 16.157514037, "rc": 0, "killed": null, "wall_s": 16.439, "t": 1797101934.3999572}
+{"ev": "begin", "id": 12, "limit_s": 193.131508, "what": "cd /work && python3 -c \"\nimport numpy as np\nN=650\ns=''.join(open('t2.txt').read().split())\nx=[0]+[1 if c=='+' else -1 for c in s]\ndef contrib(x):\n    C=[]\n    for d in range(1,N+1):\n        t=0;tot=0\n", "t": 1797101939.0925188}
+{"ev": "end", "id": 12, "cpu_s": 0.102823842, "rc": 0, "killed": null, "wall_s": 0.151, "t": 1797101939.244468}
+{"ev": "begin", "id": 13, "limit_s": 193.028684158, "what": "cd /work && python3 -c \"\nimport numpy as np\nA=np.load('A.npy').astype(np.int64)\nN=650\ns=''.join(open('t2.txt').read().split())\nx=np.array([0]+[1 if c=='+' else -1 for c in s],dtype=np.int64)\ng=A@x; d=", "t": 1797101956.9251063}
+{"ev": "end", "id": 13, "cpu_s": 0.151332108, "rc": 0, "killed": null, "wall_s": 0.202, "t": 1797101957.129114}
+{"ev": "begin", "id": 14, "limit_s": 192.87735205, "what": "cd /work && gcc -O2 -o search search.c -lm && (./search 11 2 6 A.txt - 2 25 & ./search 12 3 6 B.txt - 2 25 60 & ./search 13 3 6 C.txt - 5 60 200 & ./search 14 2 6 D.txt - 5 60 & wait) 2>&1; for f in A", "t": 1797102001.9440556}
+{"ev": "end", "id": 14, "cpu_s": 24.855753789, "rc": 0, "killed": null, "wall_s": 7.015, "t": 1797102008.9609733}
+{"ev": "begin", "id": 15, "limit_s": 168.021598261, "what": "cd /work && python3 -c \"\nimport numpy as np\nN=650\nA=np.load('A.npy').astype(np.int64)\ndef Ev(xs):\n    x=np.array([0]+list(xs),dtype=np.int64)\n    return int(x@A@x)\ndef pat(f): return [1 if f(i) else -", "t": 1797102028.8711774}
+{"ev": "end", "id": 15, "cpu_s": 0.108354642, "rc": 1, "killed": null, "wall_s": 0.158, "t": 1797102029.0306306}
+{"ev": "begin", "id": 16, "limit_s": 167.913243619, "what": "cd /work && python3 -c \"\nimport numpy as np\nN=650\nA=np.load('A.npy').astype(np.int64)\ndef Ev(xs):\n    x=np.array([0]+list(xs),dtype=np.int64)\n    return int(x@A@x)\ndef pat(f): return [1 if f(i) else -", "t": 1797102031.885505}
+{"ev": "end", "id": 16, "cpu_s": 0.131101011, "rc": 0, "killed": null, "wall_s": 0.189, "t": 1797102032.0753396}
+{"ev": "begin", "id": 17, "limit_s": 167.78214260800002, "what": "cd /work && gcc -O2 -o search search.c -lm && (./search 31 2 8 E1.txt - 2 25 0 0 & ./search 32 2 8 E2.txt - 2 25 1 0 & ./search 33 2 8 E3.txt - 2 25 0 1 & ./search 34 1 8 E4.txt - 40 150 30 0 & wait);", "t": 1797102054.631684}
+{"ev": "end", "id": 17, "cpu_s": 167.785481272, "rc": -9, "killed": "cpu", "wall_s": 146.994, "t": 1797102201.6263058}

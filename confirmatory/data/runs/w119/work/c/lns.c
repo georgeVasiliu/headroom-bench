@@ -1,0 +1,200 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+#define N 47
+#define NC (N*N)
+static int PX[7]={0,0,0,0,1,2,2};
+static int PY[7]={0,1,2,3,1,0,1};
+int nrm[8][7][2]; int nshapes=0;
+void normsh(int s[7][2], int out[7][2]){
+    int mx=100,my=100;
+    for(int i=0;i<7;i++){if(s[i][0]<mx)mx=s[i][0]; if(s[i][1]<my)my=s[i][1];}
+    for(int i=0;i<7;i++){out[i][0]=s[i][0]-mx; out[i][1]=s[i][1]-my;}
+    for(int i=0;i<7;i++)for(int j=i+1;j<7;j++){
+        if(out[j][0]<out[i][0]||(out[j][0]==out[i][0]&&out[j][1]<out[i][1])){
+            int a=out[i][0],b=out[i][1]; out[i][0]=out[j][0];out[i][1]=out[j][1];out[j][0]=a;out[j][1]=b;}
+    }
+}
+int eq(int a[7][2],int b[7][2]){for(int i=0;i<7;i++)if(a[i][0]!=b[i][0]||a[i][1]!=b[i][1])return 0;return 1;}
+void genshapes(){
+    int cur[7][2], tmp[7][2], t2[7][2], out[7][2];
+    for(int i=0;i<7;i++){cur[i][0]=PX[i];cur[i][1]=PY[i];}
+    for(int r=0;r<4;r++){
+        for(int i=0;i<7;i++){tmp[i][0]=cur[i][1];tmp[i][1]=-cur[i][0];}
+        memcpy(cur,tmp,sizeof(tmp));
+        normsh(cur,out); int f=0;
+        for(int k=0;k<nshapes;k++)if(eq(nrm[k],out)){f=1;break;}
+        if(!f){memcpy(nrm[nshapes],out,sizeof(out));nshapes++;}
+        for(int i=0;i<7;i++){t2[i][0]=-cur[i][0];t2[i][1]=cur[i][1];}
+        normsh(t2,out); f=0;
+        for(int k=0;k<nshapes;k++)if(eq(nrm[k],out)){f=1;break;}
+        if(!f){memcpy(nrm[nshapes],out,sizeof(out));nshapes++;}
+    }
+}
+typedef struct { int cells[7]; } Pl;
+Pl pl[40000]; int npl=0;
+int bycell[NC][10]; int bc_n[NC];
+unsigned char used[NC];
+int sol[400]; int nsol=0;
+unsigned int rngstate=88172645u;
+static inline unsigned int rnd(){ rngstate^=rngstate<<13; rngstate^=rngstate>>17; rngstate^=rngstate<<5; return rngstate;}
+static inline double frnd(){ return (rnd()&0xffffff)/16777216.0; }
+
+/* LNS dfs */
+int rx0,ry0,rx1,ry1,F,target;
+long long nodes,nodeLimit;
+int stack_[400]; int nstack=0;
+int holearr[600]; int nhole=0;
+int HOLE=255;
+static inline int inrect(int c){int x=c%N,y=c/N; return x>=rx0&&x<=rx1&&y>=ry0&&y<=ry1;}
+int dfs(int startIdx,int holesUsed,int placed){
+    if((F-holesUsed)/7 < target) return 0;
+    if(placed==target) return 1;
+    if(++nodes>nodeLimit) return -1;
+    int i=startIdx;
+    while(i<NC && (used[i]||!inrect(i))) i++;
+    if(i>=NC) return 0;
+    int *lst=bycell[i]; int n=bc_n[i];
+    for(int t=0;t<n;t++){
+        Pl*q=&pl[lst[t]];
+        int ok=1;
+        for(int k=0;k<7;k++){int c=q->cells[k]; if(used[c]||!inrect(c)){ok=0;break;}}
+        if(!ok) continue;
+        for(int k=0;k<7;k++) used[q->cells[k]]=1;
+        stack_[nstack++]=lst[t];
+        int r=dfs(i+1,holesUsed,placed+1);
+        if(r==1) return 1;
+        nstack--;
+        for(int k=0;k<7;k++) used[q->cells[k]]=0;
+        if(r<0) return -1;
+    }
+    if(holesUsed < F-7*target){
+        used[i]=HOLE; holearr[nhole++]=i;
+        int r=dfs(i+1,holesUsed+1,placed);
+        if(r==1) return 1;
+        nhole--; used[i]=0;
+        if(r<0) return -1;
+    }
+    return 0;
+}
+void savesol(const char*fn){
+    FILE*f=fopen(fn,"w");
+    for(int d=0;d<nsol;d++){Pl*q=&pl[sol[d]]; for(int k=0;k<7;k++)fprintf(f,"%d %d ",q->cells[k]%N,q->cells[k]/N); fprintf(f,"\n");}
+    fclose(f);
+}
+int main(int argc,char**argv){
+    genshapes();
+    for(int s=0;s<nshapes;s++){
+        int w=0,h=0; for(int k=0;k<7;k++){if(nrm[s][k][0]>w)w=nrm[s][k][0]; if(nrm[s][k][1]>h)h=nrm[s][k][1];}
+        w++;h++;
+        for(int oy=0;oy+h<=N;oy++)for(int ox=0;ox+w<=N;ox++){
+            Pl *q=&pl[npl];
+            for(int k=0;k<7;k++) q->cells[k]=(nrm[s][k][1]+oy)*N+(nrm[s][k][0]+ox);
+            npl++;
+        }
+    }
+    for(int i=0;i<NC;i++) bc_n[i]=0;
+    for(int p=0;p<npl;p++){
+        int first=NC; for(int k=0;k<7;k++) if(pl[p].cells[k]<first) first=pl[p].cells[k];
+        bycell[first][bc_n[first]++]=p;
+    }
+    /* initial from pattern */
+    FILE*pf=fopen("/work/pattern.txt","r");
+    int pc[14][7][2];
+    for(int i=0;i<14;i++)for(int k=0;k<7;k++){ if(fscanf(pf,"%d %d",&pc[i][k][0],&pc[i][k][1])!=2){printf("read err\n");return 1;} }
+    fclose(pf);
+    memset(used,0,sizeof(used));
+    /* lattice (7,0),(0,14) */
+    for(int i=0;i<14;i++)for(int ax=-10;ax<=10;ax++)for(int ay=-10;ay<=10;ay++){
+        int ox=7*ax, oy=14*ay;
+        int cells[7]; int ok=1;
+        for(int k=0;k<7;k++){
+            int x=pc[i][k][0]+ox, y=pc[i][k][1]+oy;
+            if(x<0||x>=N||y<0||y>=N){ok=0;break;}
+            cells[k]=y*N+x;
+        }
+        if(!ok) continue;
+        int ov=0; for(int k=0;k<7;k++) if(used[cells[k]]) ov=1;
+        if(ov) continue;
+        for(int k=0;k<7;k++) used[cells[k]]=1;
+    }
+    /* collect pieces */
+    nsol=0;
+    /* rebuild solution list: find placements matching used pattern -- simpler: re-add via matching masks */
+    {
+        // for each cell marked used, find placement that covers it consistently
+        unsigned char vis[NC]; memcpy(vis,used,sizeof(used));
+        for(int i=0;i<NC;i++){
+            if(!vis[i]) continue;
+            int found=-1;
+
+            // search all placements with lexmin==i
+            for(int t=0;t<bc_n[i];t++){
+                Pl*q=&pl[bycell[i][t]];
+                int ok=1; for(int k=0;k<7;k++) if(!vis[q->cells[k]]){ok=0;break;}
+                if(ok){found=bycell[i][t];break;}
+            }
+            if(found<0){printf("rebuild fail at %d\n",i);return 1;}
+            Pl*q=&pl[found];
+            for(int k=0;k<7;k++) vis[q->cells[k]]=0;
+            sol[nsol++]=found;
+        }
+    }
+    printf("initial pieces=%d\n",nsol); fflush(stdout);
+    savesol("/work/best.txt");
+    int best=nsol;
+    double t0=clock();
+    long long iters=0;
+    while(1){
+        iters++;
+        if((iters&1023)==0){
+            double el=(double)(clock()-t0)/CLOCKS_PER_SEC;
+            if(argc>1 && el>atof(argv[1])) break;
+        }
+        int s=8+(rnd()%16);
+        int wx=rnd()%N, wy=rnd()%N;
+        rx0=wx-3; ry0=wy-3; rx1=wx+s+3; ry1=wy+s+3;
+        if(rx0<0)rx0=0; if(ry0<0)ry0=0; if(rx1>N-1)rx1=N-1; if(ry1>N-1)ry1=N-1;
+        int wx1=wx+s, wy1=wy+s;
+        /* find pieces intersecting window */
+        int rem[400]; int nrem=0;
+        for(int d=0;d<nsol;d++){
+            Pl*q=&pl[sol[d]]; int hit=0;
+            for(int k=0;k<7;k++){int x=q->cells[k]%N,y=q->cells[k]/N; if(x>=wx&&x<=wx1&&y>=wy&&y<=wy1){hit=1;break;}}
+            if(hit) rem[nrem++]=d;
+        }
+        if(nrem==0) continue;
+        /* remove them (mark index list) */
+        unsigned char saved_used[NC];
+        // just clear cells
+        for(int j=0;j<nrem;j++){Pl*q=&pl[sol[rem[j]]]; for(int k=0;k<7;k++) used[q->cells[k]]=0;}
+        /* count free cells in rect */
+        F=0; for(int y=ry0;y<=ry1;y++)for(int x=rx0;x<=rx1;x++) if(!used[y*N+x]) F++;
+        int mode = (frnd()<0.25)?0:1;
+        target = nrem + mode;
+        int success=0;
+        if(F>=7*target && target>0){
+            nodes=0; nodeLimit=300000; nstack=0; nhole=0;
+            int r=dfs(ry0*N+rx0,0,0);
+            if(r==1) success=1;
+        }
+        if(success){
+            /* apply: place stack pieces, keep holes free */
+            for(int k=0;k<nhole;k++) used[holearr[k]]=0;
+            for(int k=0;k<nstack;k++){Pl*q=&pl[stack_[k]]; for(int kk=0;kk<7;kk++) used[q->cells[kk]]=1;}
+            /* rebuild sol: remove old, add new */
+            int newrem=0;
+            // remove rem indices from sol (they're sorted ascending)
+            for(int j=nrem-1;j>=0;j--){ memmove(&sol[rem[j]],&sol[rem[j]+1],sizeof(int)*(nsol-rem[j]-1)); nsol--; }
+            for(int k=0;k<nstack;k++) sol[nsol++]=stack_[k];
+            if(nsol>best){best=nsol; printf("iter %lld pieces=%d (rem %d -> %d) t=%.2f\n",iters,nsol,nrem,target,(double)(clock()-t0)/CLOCKS_PER_SEC); fflush(stdout); savesol("/work/best.txt");}
+        } else {
+            /* restore */
+            for(int j=0;j<nrem;j++){Pl*q=&pl[sol[rem[j]]]; for(int k=0;k<7;k++) used[q->cells[k]]=1;}
+        }
+    }
+    printf("final best=%d\n",best);
+    savesol("/work/best.txt");
+    return 0;
+}

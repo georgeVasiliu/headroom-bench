@@ -1,0 +1,32 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; cat /work/verify.py; echo \"-----\"; cat /work/solution.txt", "t": 1797102369.6018965}
+{"ev": "end", "id": 0, "cpu_s": 0.01208265, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1797102369.6570473}
+{"ev": "begin", "id": 1, "limit_s": 239.98791735, "what": "cd /work && gcc -O2 -o sq sq.c -lm 2>&1 | head -20 && ./sq f5", "t": 1797102724.2688277}
+{"ev": "end", "id": 1, "cpu_s": 0.195024851, "rc": 0, "killed": null, "wall_s": 0.302, "t": 1797102724.572202}
+{"ev": "begin", "id": 2, "limit_s": 239.792892499, "what": "cd /work && for s in 1 2 3; do timeout 20 ./sq sa 10 1500000 $s - o10_$s.txt 3 0.05 2>/dev/null | tail -1; done", "t": 1797102728.8144212}
+{"ev": "end", "id": 2, "cpu_s": 6.330058705, "rc": 0, "killed": null, "wall_s": 7.776, "t": 1797102736.5914698}
+{"ev": "begin", "id": 3, "limit_s": 233.462833794, "what": "cd /work && ./sq sa 5 1000 7 - o5.txt 1 1 2>/dev/null | tail -1; ./sq count 5 o5.txt; ./sq lift 5 4 o5.txt l20.txt; ./sq count 20 l20.txt; ./sq sa 10 1000 7 - c10.txt 1 1 2>/dev/null|tail -1; ./sq cou", "t": 1797102742.6776135}
+{"ev": "end", "id": 3, "cpu_s": 0.021681286, "rc": 0, "killed": null, "wall_s": 0.078, "t": 1797102742.757236}
+{"ev": "begin", "id": 4, "limit_s": 233.441152508, "what": "cd /work && ./sq count 10 c10.txt; for s in 11 12 13 14 15 16; do timeout 30 ./sq sa 10 3000000 $s c10.txt o10_$s.txt 2.0 0.02 2>/dev/null | tail -1; done", "t": 1797102750.5992842}
+{"ev": "end", "id": 4, "cpu_s": 11.72080142, "rc": 0, "killed": null, "wall_s": 11.831, "t": 1797102762.4315188}
+{"ev": "begin", "id": 5, "limit_s": 221.720351088, "what": "cd /work && for s in 21 22 23; do timeout 30 ./sq sa 10 2000000 $s c10.txt o10b_$s.txt 25 0.1 2>/dev/null | tail -1; done; ls", "t": 1797102774.789292}
+{"ev": "end", "id": 5, "cpu_s": 8.673263437, "rc": 0, "killed": null, "wall_s": 8.775, "t": 1797102783.5647833}
+{"ev": "begin", "id": 6, "limit_s": 213.047087651, "what": "cd /work && python3 -c \"\nimport sys\nL=[list(map(int,l.split())) for l in open('c10.txt')]\nn=10\ndef pc(a,b):\n    cp=[[0]*n for _ in range(n)]\n    p=[0]*n\n    for r in range(n):\n        for c in range(n", "t": 1797102794.2922587}
+{"ev": "end", "id": 6, "cpu_s": 0.028521545, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1797102794.361815}
+{"ev": "begin", "id": 7, "limit_s": 213.018566106, "what": "cd /work && ./sq lift 10 2 c10.txt best20.txt && for s in 1 2; do timeout 60 ./sq sa 20 800000 $s best20.txt t20_$s.txt 40 0.5 2>/dev/null | tail -1; done", "t": 1797102814.8823454}
+{"ev": "end", "id": 7, "cpu_s": 14.040302674, "rc": 0, "killed": null, "wall_s": 14.138, "t": 1797102829.0213306}
+{"ev": "begin", "id": 8, "limit_s": 198.978263432, "what": "cd /work && python3 - <<'EOF'\nsrc=open('sq.c').read()\nils=r'''\nstatic int ils_main(int argc,char**argv){\n  N=atoi(argv[2]); long iters=atol(argv[3]);\n  rngstate=(unsigned long long)atoll(argv[4])*2654", "t": 1797102920.0810046}
+{"ev": "end", "id": 8, "cpu_s": 1.976349703, "rc": 0, "killed": null, "wall_s": 2.038, "t": 1797102922.1197112}
+{"ev": "begin", "id": 9, "limit_s": 197.00191372900002, "what": "cd /work && cp best20.txt solution.txt && python3 verify.py solution.txt", "t": 1797102934.0438185}
+{"ev": "end", "id": 9, "cpu_s": 0.033640566, "rc": 0, "killed": null, "wall_s": 0.083, "t": 1797102934.1274652}
+{"ev": "begin", "id": 10, "limit_s": 196.968273163, "what": "cd /work && for s in 1 2 3 4 5 6; do ./sq ils 10 4000000 $s c10.txt o10j_$s.txt 400 1 1 2>/dev/null | tail -1; done", "t": 1797102937.5211568}
+{"ev": "end", "id": 10, "cpu_s": 14.939926335, "rc": 0, "killed": null, "wall_s": 15.093, "t": 1797102952.6155677}
+{"ev": "begin", "id": 11, "limit_s": 182.028346828, "what": "cd /work && for s in 1 2 3; do timeout 40 ./sq ils 20 2500000 $s best20.txt o20i_$s.txt 2000 2 1 2>/dev/null | tail -1; done", "t": 1797102959.5334263}
+{"ev": "end", "id": 11, "cpu_s": 58.452072218, "rc": 0, "killed": null, "wall_s": 58.774, "t": 1797103018.3080645}
+{"ev": "begin", "id": 12, "limit_s": 123.57627461000001, "what": "cd /work && for s in 1 2 3 4 5 6; do ./sq sa 10 400000 $s - r$s.txt 60 60 >/dev/null 2>&1; ./sq ils 10 2500000 $s r$s.txt q$s.txt 300 2 1 2>/dev/null | tail -1; done", "t": 1797103040.3562934}
+{"ev": "end", "id": 12, "cpu_s": 25.888303431, "rc": 0, "killed": null, "wall_s": 26.201, "t": 1797103066.5585577}
+{"ev": "begin", "id": 13, "limit_s": 97.68797117900002, "what": "cd /work && for s in 31 32 33; do ./sq sa 10 5000000 $s c10.txt p$s.txt 8 0.05 2>/dev/null | tail -1; done", "t": 1797103069.731392}
+{"ev": "end", "id": 13, "cpu_s": 20.615465897, "rc": 0, "killed": null, "wall_s": 21.261, "t": 1797103090.9932296}
+{"ev": "begin", "id": 14, "limit_s": 77.07250528200001, "what": "cd /work && for s in 7 8; do timeout 35 ./sq ils 20 1500000 $s best20.txt n$s.txt 40000 1 0 2>/dev/null | tail -1; done", "t": 1797103098.758073}
+{"ev": "end", "id": 14, "cpu_s": 7.350289924, "rc": 0, "killed": null, "wall_s": 7.52, "t": 1797103106.2798014}
+{"ev": "begin", "id": 15, "limit_s": 69.722215358, "what": "cd /work && timeout 40 ./sq sa 20 2500000 41 best20.txt s41.txt 3 0.1 2>/dev/null | tail -1; timeout 25 ./sq ils 20 2500000 42 best20.txt s42.txt 3000 3 0 2>/dev/null | tail -1", "t": 1797103129.9145694}
+{"ev": "end", "id": 15, "cpu_s": 27.83416799, "rc": 0, "killed": null, "wall_s": 28.251, "t": 1797103158.1663532}

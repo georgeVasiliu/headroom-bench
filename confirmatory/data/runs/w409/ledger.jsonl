@@ -1,0 +1,42 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1797106044.8763812}
+{"ev": "end", "id": 0, "cpu_s": 0.011548381, "rc": 0, "killed": null, "wall_s": 0.052, "t": 1797106044.92983}
+{"ev": "begin", "id": 1, "limit_s": 239.988451619, "what": "cd /work && python3 -c \"import numpy; print(numpy.__version__)\" 2>&1 | head -2; python3 - <<'EOF'\nN=650\ndef E(x):\n    x=[0]+list(x)\n    e=0\n    for d in range(1,N+1):\n        t=0\n        for i in rang", "t": 1797106082.3932567}
+{"ev": "end", "id": 1, "cpu_s": 0.120776284, "rc": 0, "killed": null, "wall_s": 0.169, "t": 1797106082.5635478}
+{"ev": "begin", "id": 2, "limit_s": 239.867675335, "what": "cd /work && python3 - <<'EOF'\nN=650\ntot=sum((N//d)*(N//d+1)//2 for d in range(1,N+1))\nprint(\"expected random E\", tot)\nimport random\nrandom.seed(1)\nx=[0]+[random.choice([1,-1]) for _ in range(N)]\nd1=0;", "t": 1797106086.9334037}
+{"ev": "end", "id": 2, "cpu_s": 0.020501133, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1797106087.0057518}
+{"ev": "begin", "id": 3, "limit_s": 239.847174202, "what": "cd /work && python3 - <<'EOF'\nimport random\nrandom.seed(1)\nx=[random.choice([1,-1]) for _ in range(650)]\nprint(x[:40])\nprint(sum(x), sum(x[:325]))\nimport random as r2\nr2.seed(1)\ny=[r2.getrandbits(1)*2", "t": 1797106089.6071355}
+{"ev": "end", "id": 3, "cpu_s": 0.023729639, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797106089.6727195}
+{"ev": "begin", "id": 4, "limit_s": 239.823444563, "what": "cd /work && python3 - <<'EOF'\nimport numpy as np\nN=650\nM=np.zeros((N,N))\nfor d in range(1,N+1):\n    L=N//d\n    idx=[d*k-1 for k in range(1,L+1)]\n    # add matrix A[m,m'] = L - max(m,m')+1\n    k=np.ara", "t": 1797106099.9347236}
+{"ev": "end", "id": 4, "cpu_s": 0.167051504, "rc": 0, "killed": null, "wall_s": 0.211, "t": 1797106100.1465852}
+{"ev": "begin", "id": 5, "limit_s": 239.656393059, "what": "mkdir -p /work && cat > /work/ap.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define NN 650\nint N=NN;\nint x[NN+2], L[NN+2];\nint nd[NN+2], ", "t": 1797106119.2786593}
+{"ev": "end", "id": 5, "cpu_s": 0.116058269, "rc": 0, "killed": null, "wall_s": 0.176, "t": 1797106119.4558809}
+{"ev": "begin", "id": 6, "limit_s": 239.54033479, "what": "cd /work && python3 - <<'EOF'\nimport numpy as np\nN=650\nM=np.zeros((N,N))\nfor d in range(1,N+1):\n    L=N//d\n    idx=np.arange(d,N+1,d)-1\n    k=np.arange(1,L+1)\n    M[np.ix_(idx,idx)]+=L-np.maximum.oute", "t": 1797106121.8049033}
+{"ev": "end", "id": 6, "cpu_s": 0.282301563, "rc": 0, "killed": null, "wall_s": 0.516, "t": 1797106122.3241684}
+{"ev": "begin", "id": 7, "limit_s": 239.258033227, "what": "cd /work && python3 - <<'EOF'\nN=650\ns=open(\"best.txt\").read().strip()\nx=[0]+[1 if c=='+' else -1 for c in s]\nprint(len(s))\ntot=0;parts=[]\nfor d in range(1,N+1):\n    t=0;e=0\n    for i in range(d,N+1,d)", "t": 1797106153.220434}
+{"ev": "end", "id": 7, "cpu_s": 2.13101429, "rc": 0, "killed": null, "wall_s": 2.382, "t": 1797106155.603353}
+{"ev": "begin", "id": 8, "limit_s": 237.127018937, "what": "cd /work && cat > ap2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define NN 650\nint N=NN;\nint x[NN+2],L[NN+2],nd[NN+2],dv[NN+2][32];\nint P[NN+2][NN+2];\nlong", "t": 1797106184.8215177}
+{"ev": "end", "id": 8, "cpu_s": 8.446215416, "rc": 0, "killed": null, "wall_s": 11.098, "t": 1797106195.921001}
+{"ev": "begin", "id": 9, "limit_s": 228.680803521, "what": "cd /work && python3 - <<'EOF'\nN=650\ns=open(\"best3.txt\").read().strip()\nx=[0]+[1 if c=='+' else -1 for c in s]\nparts=[]\nfor d in range(1,N+1):\n    t=0;e=0\n    for i in range(d,N+1,d):\n        t+=x[i];e", "t": 1797106203.5016239}
+{"ev": "end", "id": 9, "cpu_s": 27.709888117, "rc": 0, "killed": null, "wall_s": 28.337, "t": 1797106231.8396344}
+{"ev": "begin", "id": 10, "limit_s": 200.970915404, "what": "cd /work && python3 - <<'EOF'\nimport numpy as np, random\nN=650\ns=open(\"best3.txt\").read().strip()\nx=np.array([1 if c=='+' else -1 for c in s])\n# histogram of S(d,m)\nfrom collections import Counter\nc=C", "t": 1797106255.9771905}
+{"ev": "end", "id": 10, "cpu_s": 0.556657177, "rc": 0, "killed": null, "wall_s": 0.616, "t": 1797106256.5947785}
+{"ev": "begin", "id": 11, "limit_s": 200.414258227, "what": "cd /work && cat > mult.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n#include <string.h>\n#define N 650\nint x[N+2],w[N+2];\nint np,pr[200],mlen[200],mask[200][700],bit[200];\nstatic ", "t": 1797106280.5515676}
+{"ev": "end", "id": 11, "cpu_s": 5.709379353, "rc": 0, "killed": null, "wall_s": 5.774, "t": 1797106286.32618}
+{"ev": "begin", "id": 12, "limit_s": 194.704878874, "what": "cd /work && cat > mult2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n#include <string.h>\n#define N 650\nint x[N+2],w[N+2];\nint np,mlen[200],mask[200][700],bit[200];\nstatic unsigne", "t": 1797106305.040019}
+{"ev": "end", "id": 12, "cpu_s": 23.280813302, "rc": 0, "killed": null, "wall_s": 23.574, "t": 1797106328.6146715}
+{"ev": "begin", "id": 13, "limit_s": 171.42406557200002, "what": "cd /work && python3 -c \"\ns=open('/work/mult_best.txt').read().strip()\nopen('/work/solution.txt','w').write(s+'\\n')\nprint(len(s))\" && python3 verify.py solution.txt", "t": 1797106345.2955284}
+{"ev": "end", "id": 13, "cpu_s": 0.042158629, "rc": 0, "killed": null, "wall_s": 0.096, "t": 1797106345.392229}
+{"ev": "begin", "id": 14, "limit_s": 171.381906943, "what": "cd /work && cat > mult3.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n#include <string.h>\n#include <time.h>\n#define N 650\nint x[N+2],w[N+2];\nint np,mlen[200],mask[200][700],bit[20", "t": 1797106351.6347735}
+{"ev": "end", "id": 14, "cpu_s": 55.876843041, "rc": 0, "killed": null, "wall_s": 56.319, "t": 1797106407.9561973}
+{"ev": "begin", "id": 15, "limit_s": 115.505063902, "what": "cd /work && python3 -c \"\ns=open('/work/mult_best.txt').read().strip()\nopen('/work/solution.txt','w').write(s+'\\n')\" && python3 verify.py solution.txt\ncat > mult4.c <<'EOF'\n#include <stdio.h>\n#include ", "t": 1797106425.1973228}
+{"ev": "end", "id": 15, "cpu_s": 51.318058088, "rc": 0, "killed": null, "wall_s": 56.398, "t": 1797106481.595775}
+{"ev": "begin", "id": 16, "limit_s": 64.187005814, "what": "cd /work && python3 -c \"\ns=open('/work/mult_best.txt').read().strip()\nopen('/work/solution.txt','w').write(s+'\\n')\" && python3 verify.py solution.txt\ntimeout 25 ./ap2 /work/mult_best.txt /work/g2.txt ", "t": 1797106486.1850357}
+{"ev": "end", "id": 16, "cpu_s": 7.001982158, "rc": 0, "killed": null, "wall_s": 7.122, "t": 1797106493.3078048}
+{"ev": "begin", "id": 17, "limit_s": 57.185023656, "what": "cd /work && sed -i 's/double tlimit=argc>1?atof(argv\\[1\\]):50.0;/double tlimit=argc>1?atof(argv[1]):50.0; if(argc>2) rs=atoll(argv[2])*2654435761ULL+12345; if(argc>3) {int c3=atoi(argv[3]);}' mult4.c ", "t": 1797106500.4342334}
+{"ev": "end", "id": 17, "cpu_s": 0.008548903, "rc": 1, "killed": null, "wall_s": 0.054, "t": 1797106500.489251}
+{"ev": "begin", "id": 18, "limit_s": 57.17647475300001, "what": "cd /work && python3 - <<'EOF'\ns=open('mult4.c').read()\ns=s.replace(\"double tlimit=argc>1?atof(argv[1]):50.0;\",\"double tlimit=argc>1?atof(argv[1]):50.0; if(argc>2) rs=atoll(argv[2])*2654435761ULL+12345", "t": 1797106502.037484}
+{"ev": "end", "id": 18, "cpu_s": 49.146636492, "rc": 0, "killed": null, "wall_s": 49.566, "t": 1797106551.6042185}
+{"ev": "begin", "id": 19, "limit_s": 8.029838261000009, "what": "cd /work && cp mult_best.txt solution.txt && python3 verify.py solution.txt", "t": 1797106553.7787287}
+{"ev": "end", "id": 19, "cpu_s": 0.031864135, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797106553.8450186}
+{"ev": "begin", "id": 20, "limit_s": 7.997974126000003, "what": "cd /work && gcc -O2 -o finalp final.c && ./finalp && python3 verify.py solution.txt", "t": 1797106564.9056504}
+{"ev": "end", "id": 20, "cpu_s": 0.1275465, "rc": 0, "killed": null, "wall_s": 0.171, "t": 1797106565.0776615}

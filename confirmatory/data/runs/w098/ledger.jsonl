@@ -1,0 +1,24 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ====; cat /work/method.md; echo ====; cat /work/solution.txt; echo ====; ls /work", "t": 1797105764.687073}
+{"ev": "end", "id": 0, "cpu_s": 0.013527978, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1797105764.752697}
+{"ev": "begin", "id": 1, "limit_s": 239.986472022, "what": "cat /work/verify.py | head -40", "t": 1797106096.8070993}
+{"ev": "end", "id": 1, "cpu_s": 0.010955463, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1797106096.8645759}
+{"ev": "begin", "id": 2, "limit_s": 239.975516559, "what": "cd /work && cat > gt.py <<'EOF'\nimport itertools\ndef cnt(L):\n    n=len(L);tot=0\n    for r1 in range(n):\n        pos=[0]*n\n        for c in range(n):pos[L[r1][c]]=c\n        for r2 in range(r1+1,n):\n   ", "t": 1797106100.8411412}
+{"ev": "end", "id": 2, "cpu_s": 0.038819028, "rc": 1, "killed": null, "wall_s": 0.082, "t": 1797106100.9239905}
+{"ev": "begin", "id": 3, "limit_s": 239.936697531, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('gt.py').read()\ns=s.replace(\"\"\"def d20(i,j):\n    i1,j1=divmod(i,10);i2,j2=divmod(j,10)\"\"\",\"\"\"def d20(i,j):\n    i1,j1=i%10,i//10;i2,j2=j%10,j//10\"\"\")\ns=s.", "t": 1797106103.5531566}
+{"ev": "end", "id": 3, "cpu_s": 0.063020556, "rc": 0, "killed": null, "wall_s": 0.117, "t": 1797106103.6709297}
+{"ev": "begin", "id": 4, "limit_s": 239.873676975, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\ns=s.replace(\"\"\"    if(cur>best){\n      best=cur; memcpy(bestL,L,sizeof(L));\n      if((best&7)<2||1){ /* write often */ }\n    }\"\"\",\"\"\"    if(cur>best", "t": 1797106145.219788}
+{"ev": "end", "id": 4, "cpu_s": 8.15155738, "rc": 0, "killed": null, "wall_s": 8.461, "t": 1797106153.6818523}
+{"ev": "begin", "id": 5, "limit_s": 231.722119595, "what": "cd /work && python3 - <<'EOF'\ndef tab(m,n): return [[m(i,j) for j in range(n)] for i in range(n)]\nopen('in5.txt','w').write('\\n'.join(' '.join(map(str,r)) for r in tab(lambda i,j:(i+j)%5,5))+'\\n')\n# S", "t": 1797106158.935631}
+{"ev": "end", "id": 5, "cpu_s": 32.03342937, "rc": 0, "killed": null, "wall_s": 35.087, "t": 1797106194.023857}
+{"ev": "begin", "id": 6, "limit_s": 199.68869022500002, "what": "cd /work && gcc -O2 -o enum enum.c && timeout 60 ./enum 5 && timeout 100 ./enum 6", "t": 1797106211.7867022}
+{"ev": "end", "id": 6, "cpu_s": 99.385281702, "rc": 124, "killed": null, "wall_s": 100.566, "t": 1797106312.35392}
+{"ev": "begin", "id": 7, "limit_s": 100.303408523, "what": "cd /work && python3 - <<'EOF'\ns=open('enum.c').read()\ns=s.replace(\"if(r==0){ L[0][c]=c; rec(pos+1); return; }\",\"if(r==0){ L[0][c]=c; colmask[c]|=1<<c; rec(pos+1); colmask[c]&=~(1<<c); return; }\")\ns=s.", "t": 1797106323.2021456}
+{"ev": "end", "id": 7, "cpu_s": 0.092313546, "rc": 0, "killed": null, "wall_s": 0.143, "t": 1797106323.345638}
+{"ev": "begin", "id": 8, "limit_s": 100.21109497699999, "what": "cd /work && cat > diag.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nint n;int L[32][32],A[32][32];\nint trow(int M[32][32],int r1,int r2){int pos[32],c,d,s=0;for(c=0;c<n;c++)pos", "t": 1797106415.5057411}
+{"ev": "end", "id": 8, "cpu_s": 0.101264025, "rc": 0, "killed": null, "wall_s": 0.16, "t": 1797106415.6669111}
+{"ev": "begin", "id": 9, "limit_s": 100.10983095199998, "what": "cd /work && sed -i 's/if(len>=3){ memcpy/if(len>=2){ memcpy/' sa.c && sed -i 's|T=T0\\*pow(T1/T0,el/tlim);|{double fr=el/tlim; fr=fr*4.0-floor(fr*4.0); T=T0*pow(T1/T0,fr);}|' sa.c && gcc -O2 -o sa sa.c", "t": 1797106422.0942812}
+{"ev": "end", "id": 9, "cpu_s": 70.151269073, "rc": 0, "killed": null, "wall_s": 74.575, "t": 1797106496.6704817}
+{"ev": "begin", "id": 10, "limit_s": 29.958561879, "what": "cd /work && python3 verify.py solution.txt", "t": 1797106500.5863483}
+{"ev": "end", "id": 10, "cpu_s": 0.029223359, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1797106500.6581135}
+{"ev": "begin", "id": 11, "limit_s": 29.929338519999988, "what": "cd /work && timeout 30 ./sa 20 in20.txt out20c.txt 24 200 0.3 424242 ; head -1 out20c.txt | cut -c1-40", "t": 1797106504.2521427}
+{"ev": "end", "id": 11, "cpu_s": 24.013225082, "rc": 0, "killed": null, "wall_s": 24.24, "t": 1797106528.4933822}

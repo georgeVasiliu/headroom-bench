@@ -1,0 +1,44 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1797102593.3363142}
+{"ev": "end", "id": 0, "cpu_s": 0.011333885, "rc": 0, "killed": null, "wall_s": 0.051, "t": 1797102593.3882744}
+{"ev": "begin", "id": 1, "limit_s": 239.988666115, "what": "cd /work && ls -la && python3 -c \"print(7*8*9)\" && nproc && gcc --version | head -1", "t": 1797102643.7537153}
+{"ev": "end", "id": 1, "cpu_s": 0.027470679, "rc": 0, "killed": null, "wall_s": 0.073, "t": 1797102643.8272057}
+{"ev": "begin", "id": 2, "limit_s": 239.961195436, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('snake.c').read()\ns=s.replace(\"\"\"  addv(rnd()%N); path[plen++]=path[0]; /* careful */\n  plen=0; reset();\n\"\"\",\"\")\nopen('snake.c','w').write(s)\nEOF\ngcc -O2", "t": 1797102656.6750073}
+{"ev": "end", "id": 2, "cpu_s": 5.144904781, "rc": 0, "killed": null, "wall_s": 5.219, "t": 1797102661.8949811}
+{"ev": "begin", "id": 3, "limit_s": 234.816290655, "what": "cd /work && python3 - <<'EOF'\ns=open('snake.c').read()\ns=s.replace(\"if(!inpath[u]&&bc[u]==0) cand[nc++]=u;\",\"if(!inpath[u]&&bc[u]==1) cand[nc++]=u;\")\ns=s.replace(\"for(t=0;t<6;t++){ int w=adj[u][t]; if", "t": 1797102667.2399561}
+{"ev": "end", "id": 3, "cpu_s": 15.129321032, "rc": 0, "killed": null, "wall_s": 15.322, "t": 1797102682.5646055}
+{"ev": "begin", "id": 4, "limit_s": 219.686969623, "what": "cd /work && python3 - <<'EOF'\ns=open('dfs.c').read()\ns=s.replace(\"    reset(); restarts++;\\n\",\"    reset(); restarts++; nodes=0;\\n\")\nopen('dfs.c','w').write(s)\nEOF\ngcc -O2 -o dfs dfs.c && ./dfs 15 100", "t": 1797102701.1050386}
+{"ev": "end", "id": 4, "cpu_s": 15.183758295, "rc": 0, "killed": null, "wall_s": 15.383, "t": 1797102716.489374}
+{"ev": "begin", "id": 5, "limit_s": 204.503211328, "what": "cd /work && gcc -O2 -o gen gen.c && ./gen 5 1 1000000 7 8 && ./gen 5 1 1000000 7 8 9", "t": 1797102758.2992322}
+{"ev": "end", "id": 5, "cpu_s": 10.127450796, "rc": 0, "killed": null, "wall_s": 10.266, "t": 1797102768.5663097}
+{"ev": "begin", "id": 6, "limit_s": 194.37576053200002, "what": "cd /work && python3 - <<'EOF'\ns=open('gen.c').read()\ns=s.replace('''  if(argc>0){}\n  return 0;''','''  if(ND==2){\n    char g[64][64]; int i,j;\n    for(i=0;i<D[0];i++)for(j=0;j<D[1];j++) g[i][j]='.';\n ", "t": 1797102773.6717014}
+{"ev": "end", "id": 6, "cpu_s": 8.150117433, "rc": 0, "killed": null, "wall_s": 8.277, "t": 1797102781.9501293}
+{"ev": "begin", "id": 7, "limit_s": 186.225643099, "what": "cd /work && gcc -O2 -o ls ls.c && ./ls 5 0 1 && ./ls 5 5 1 && ./ls 5 20 1", "t": 1797102819.617646}
+{"ev": "end", "id": 7, "cpu_s": 15.131726559, "rc": 0, "killed": null, "wall_s": 15.376, "t": 1797102834.9951267}
+{"ev": "begin", "id": 8, "limit_s": 171.09391654, "what": "cd /work && python3 - <<'EOF'\ns=open('gen.c').read()\n# add weights and priority ordering\ns=s.replace(\"static int *inpath,*bc,*path,*best;\",\"static int *inpath,*bc,*path,*best;\\nstatic int w[6];\")\ns=s.", "t": 1797102846.6770885}
+{"ev": "end", "id": 8, "cpu_s": 20.184277555, "rc": 0, "killed": null, "wall_s": 20.344, "t": 1797102867.021885}
+{"ev": "begin", "id": 9, "limit_s": 150.90963898500002, "what": "cd /work && python3 - <<'EOF'\nD=(7,8,9)\ndef sim(pat, start=(0,0,0), maxlen=2000):\n    path=[start]; used={start}\n    blocked=set()\n    for d in range(3):\n        for s in (1,-1):\n            w=list(st", "t": 1797102875.0430279}
+{"ev": "end", "id": 9, "cpu_s": 0.027576179, "rc": 0, "killed": null, "wall_s": 0.072, "t": 1797102875.1169503}
+{"ev": "begin", "id": 10, "limit_s": 150.88206280600002, "what": "cd /work && gcc -O2 -o beam beam.c && ./beam 10 200 1 && python3 verify.py best.txt", "t": 1797102950.780459}
+{"ev": "end", "id": 10, "cpu_s": 0.22772212, "rc": 0, "killed": null, "wall_s": 0.283, "t": 1797102951.0640948}
+{"ev": "begin", "id": 11, "limit_s": 150.654340686, "what": "cd /work && ./beam 20 2000 1 && ./beam 20 8000 2", "t": 1797102953.1722422}
+{"ev": "end", "id": 11, "cpu_s": 4.228121207, "rc": 0, "killed": null, "wall_s": 4.295, "t": 1797102957.4681606}
+{"ev": "begin", "id": 12, "limit_s": 146.42621947900003, "what": "cd /work && gcc -O2 -o pat pat.c && time ./pat 7", "t": 1797103013.6911578}
+{"ev": "end", "id": 12, "cpu_s": 0.158881221, "rc": 0, "killed": null, "wall_s": 0.207, "t": 1797103013.8986323}
+{"ev": "begin", "id": 13, "limit_s": 146.26733825800002, "what": "cd /work && time ./pat 9", "t": 1797103016.594397}
+{"ev": "end", "id": 13, "cpu_s": 0.990778363, "rc": 0, "killed": null, "wall_s": 1.064, "t": 1797103017.659329}
+{"ev": "begin", "id": 14, "limit_s": 145.27655989500002, "what": "cd /work && gcc -O2 -o pat2 pat2.c && ./pat2 8 1 2>&1 | tail -5", "t": 1797103035.659231}
+{"ev": "end", "id": 14, "cpu_s": 8.102994131, "rc": 0, "killed": null, "wall_s": 8.2, "t": 1797103043.8599026}
+{"ev": "begin", "id": 15, "limit_s": 137.17356576400002, "what": "cd /work && ./gen 6 11 100000000 7 8 | head -2 && ./gen 6 12 100000000 3 4 5 && ./gen 6 13 100000000 4 4 4", "t": 1797103057.22672}
+{"ev": "end", "id": 15, "cpu_s": 19.377691154, "rc": 0, "killed": null, "wall_s": 20.175, "t": 1797103077.403074}
+{"ev": "begin", "id": 16, "limit_s": 117.79587461000001, "what": "cd /work && cp patbest.txt init.txt && gcc -O2 -o lns lns.c && ./lns 12 3000 1 80 && python3 verify.py best.txt && ./lns 12 30000 2 150 && python3 verify.py best.txt", "t": 1797103106.9383159}
+{"ev": "end", "id": 16, "cpu_s": 24.230799279, "rc": 0, "killed": null, "wall_s": 24.611, "t": 1797103131.5497777}
+{"ev": "begin", "id": 17, "limit_s": 93.565075331, "what": "cd /work && ./gen 5 21 3000 5 5 5 && ./gen 5 22 3000 4 5 6 && ./gen 5 23 3000 3 4 5 | head -1", "t": 1797103202.298508}
+{"ev": "end", "id": 17, "cpu_s": 15.014544629, "rc": 0, "killed": null, "wall_s": 15.205, "t": 1797103217.5050302}
+{"ev": "begin", "id": 18, "limit_s": 78.550530702, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && python3 -c \"\nD=(7,8,9)\nvs=[tuple(map(int,l.split())) for l in open('solution.txt')]\nfrom collections import Counter\nprint('len", "t": 1797103230.8315344}
+{"ev": "end", "id": 18, "cpu_s": 0.047804243, "rc": 0, "killed": null, "wall_s": 0.09, "t": 1797103230.9226425}
+{"ev": "begin", "id": 19, "limit_s": 78.502726459, "what": "cd /work && gcc -O2 -o lns3 lns3.c && ./lns3 20 4000 7 80 && python3 verify.py best.txt", "t": 1797103279.587956}
+{"ev": "end", "id": 19, "cpu_s": 20.244822977, "rc": 0, "killed": null, "wall_s": 20.423, "t": 1797103300.0121825}
+{"ev": "begin", "id": 20, "limit_s": 58.25790348200002, "what": "cd /work && python3 -c \"\nD=(7,8,9)\nvs=[tuple(map(int,l.split())) for l in open('solution.txt')]\nS=set(vs)\nper={}\nfor z in range(9):\n    C=[(x,y) for (x,y,zz) in vs if zz==z]\n    per[z]=set(C)\nfor z in", "t": 1797103305.3425214}
+{"ev": "end", "id": 20, "cpu_s": 0.026935279, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1797103305.4203112}
+{"ev": "begin", "id": 21, "limit_s": 58.230968203, "what": "cd /work && python3 -c \"\nD=(7,8,9)\nvs=[tuple(map(int,l.split())) for l in open('solution.txt')]\nprint(len(vs), vs[:5])\nxy=z_=0\nfor a,b in zip(vs,vs[1:]):\n    d=[(b[i]-a[i])%D[i] for i in range(3)]\n   ", "t": 1797103312.8391197}
+{"ev": "end", "id": 21, "cpu_s": 0.023201336, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1797103312.9041283}

@@ -1,0 +1,30 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; cat /work/method.md; echo \"-----\"; ls -la /work", "t": 1797105382.8596978}
+{"ev": "end", "id": 0, "cpu_s": 0.010196651, "rc": 0, "killed": null, "wall_s": 0.047, "t": 1797105382.9101002}
+{"ev": "begin", "id": 1, "limit_s": 239.989803349, "what": "cat /work/verify.py; echo \"-----\"; cat /work/solution.txt; echo \"-----\"; python3 /work/verify.py /work/solution.txt", "t": 1797105383.6515143}
+{"ev": "end", "id": 1, "cpu_s": 0.02934801, "rc": 0, "killed": null, "wall_s": 0.07, "t": 1797105383.722637}
+{"ev": "begin", "id": 2, "limit_s": 239.960455339, "what": "cd /work && gcc -O2 -o cand cand.c && ./cand", "t": 1797105624.4377038}
+{"ev": "end", "id": 2, "cpu_s": 0.144296319, "rc": 0, "killed": null, "wall_s": 0.201, "t": 1797105624.6395931}
+{"ev": "begin", "id": 3, "limit_s": 239.81615902, "what": "cd /work && cat > t.c <<'EOF'\n#include <stdio.h>\nint M[10][10];\nint tscore(int n){int c=0;for(int r1=0;r1<n;r1++)for(int r2=r1+1;r2<n;r2++)for(int c1=0;c1<n;c1++)for(int c2=c1+1;c2<n;c2++)if(M[r1][c1]", "t": 1797105637.8854814}
+{"ev": "end", "id": 3, "cpu_s": 0.068673828, "rc": 0, "killed": null, "wall_s": 0.107, "t": 1797105637.993538}
+{"ev": "begin", "id": 4, "limit_s": 239.747485192, "what": "cd /work && cat > t2.c <<'EOF'\n#include <stdio.h>\nint M[10][10],L[20][20];\nint main(){\n for(int i=0;i<10;i++)for(int j=0;j<10;j++){int a=i%5,b=i/5,c=j%5,d=j/5;int e=(a+((b?-c:c)%5+5)%5)%5;M[i][j]=e+5*", "t": 1797105652.25412}
+{"ev": "end", "id": 4, "cpu_s": 0.071231873, "rc": 0, "killed": null, "wall_s": 0.114, "t": 1797105652.369169}
+{"ev": "begin", "id": 5, "limit_s": 239.676253319, "what": "cd /work && cat > gen.py <<'EOF'\ndef w(name,L):\n    open(name,'w').write(\"\\n\".join(\" \".join(str(x) for x in r) for r in L)+\"\\n\")\n# order 10: Z10\nw('s10z.txt',[[(i+j)%10 for j in range(10)] for i in ra", "t": 1797105742.0452018}
+{"ev": "end", "id": 5, "cpu_s": 0.188092419, "rc": 1, "killed": null, "wall_s": 0.236, "t": 1797105742.2822695}
+{"ev": "begin", "id": 6, "limit_s": 239.4881609, "what": "cd /work && gcc -O2 -o sa sa.c -lm && timeout 60 ./sa 10 s10d.txt b10.txt 300000 1.5 0.02 | tail -5", "t": 1797105743.3431828}
+{"ev": "end", "id": 6, "cpu_s": 0.205709824, "rc": 0, "killed": null, "wall_s": 0.247, "t": 1797105743.591199}
+{"ev": "begin", "id": 7, "limit_s": 239.282451076, "what": "cd /work && timeout 30 ./sa 10 s10z.txt b10z.txt 20000000 2.0 0.05 | tail -4; echo ---; timeout 30 ./sa 10 s10d.txt b10d.txt 20000000 0.7 0.05 | tail -3", "t": 1797105747.8421845}
+{"ev": "end", "id": 7, "cpu_s": 2.672416103, "rc": 0, "killed": null, "wall_s": 2.748, "t": 1797105750.591272}
+{"ev": "begin", "id": 8, "limit_s": 236.610034973, "what": "cd /work && cp s20d.txt solution.txt && python3 verify.py solution.txt && gcc -O2 -o psa psa.c -lm && (timeout 12 ./psa 10 s10d.txt p10.txt 8000000 10 1.0 0.05 | tail -3)", "t": 1797105889.0195749}
+{"ev": "end", "id": 8, "cpu_s": 0.752203665, "rc": 0, "killed": null, "wall_s": 0.806, "t": 1797105889.82657}
+{"ev": "begin", "id": 9, "limit_s": 235.857831308, "what": "cd /work && python3 - <<'EOF'\ns=open('tr.c').read()\nold=\"\"\"    orl=0; int cr=r,cc=c;\n    int guard=0;\n    do{\n      or_[orl][0]=cr; or_[orl][1]=cc; orl++;\n      /* move: from an s-cell go to t-cell in", "t": 1797105914.5789306}
+{"ev": "end", "id": 9, "cpu_s": 7.564223482, "rc": 0, "killed": null, "wall_s": 7.637, "t": 1797105922.2165544}
+{"ev": "begin", "id": 10, "limit_s": 228.293607826, "what": "cd /work && timeout 60 ./tr 20 s20d.txt t20.txt 3000000 0.8 0.05 | tail -4", "t": 1797105925.3591237}
+{"ev": "end", "id": 10, "cpu_s": 26.95744604, "rc": 0, "killed": null, "wall_s": 27.142, "t": 1797105952.5018005}
+{"ev": "begin", "id": 11, "limit_s": 201.336161786, "what": "cd /work && for T in 0.6 1.2 2.5 4.0; do timeout 30 ./tr 10 s10z.txt t10_$T.txt 5000000 $T 0.05 | tail -1; done", "t": 1797105958.3937936}
+{"ev": "end", "id": 11, "cpu_s": 35.929993105, "rc": 0, "killed": null, "wall_s": 36.113, "t": 1797105994.5071788}
+{"ev": "begin", "id": 12, "limit_s": 165.406168681, "what": "cd /work && timeout 55 ./tr 20 s20d.txt t20a.txt 6000000 3.0 0.02 | tail -2; timeout 50 ./tr 20 s20i.txt t20b.txt 5500000 1.0 0.02 | tail -2", "t": 1797106019.1280918}
+{"ev": "end", "id": 12, "cpu_s": 104.11870512, "rc": 0, "killed": null, "wall_s": 105.074, "t": 1797106124.2034187}
+{"ev": "begin", "id": 13, "limit_s": 61.28746356099998, "what": "cd /work && python3 verify.py t20a.txt; python3 verify.py t20b.txt; python3 verify.py t10.txt; python3 verify.py solution.txt", "t": 1797106126.1287694}
+{"ev": "end", "id": 13, "cpu_s": 0.096817541, "rc": 0, "killed": null, "wall_s": 0.147, "t": 1797106126.277101}
+{"ev": "begin", "id": 14, "limit_s": 61.190646019999974, "what": "cd /work && timeout 55 ./tr 20 t20a.txt t20c.txt 4000000 2.0 0.05 | tail -2; python3 verify.py t20c.txt", "t": 1797106144.5429838}
+{"ev": "end", "id": 14, "cpu_s": 35.97568756, "rc": 0, "killed": null, "wall_s": 37.271, "t": 1797106181.8158007}
