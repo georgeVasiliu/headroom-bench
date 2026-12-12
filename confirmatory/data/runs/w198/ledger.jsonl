@@ -1,0 +1,12 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/verify.py; echo ===; cat /work/solution.txt", "t": 1797079936.0028894}
+{"ev": "end", "id": 0, "cpu_s": 0.00974559, "rc": 0, "killed": null, "wall_s": 0.046, "t": 1797079936.0497434}
+{"ev": "begin", "id": 1, "limit_s": 239.99025441, "what": "cd /work && cat > gen.py <<'EOF'\nimport itertools\nN=10\ndef el(i,j): return i*2+j\ndef mul(a,b):\n    i,j=divmod(a,2); k,l=divmod(b,2)\n    return el((i + (k if j==0 else -k))%N, (j+l)%2)\nL=[[mul(a,b) for", "t": 1797080139.7978785}
+{"ev": "end", "id": 1, "cpu_s": 0.055292104, "rc": 0, "killed": null, "wall_s": 0.101, "t": 1797080139.9004517}
+{"ev": "begin", "id": 2, "limit_s": 239.934962306, "what": "cd /work && cp sol_dihedral.txt solution.txt && cat > sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define MAXN 32\nint n,L[MAXN][MAXN],cv", "t": 1797080486.0464382}
+{"ev": "end", "id": 2, "cpu_s": 0.200371572, "rc": 0, "killed": null, "wall_s": 0.25, "t": 1797080486.2972147}
+{"ev": "begin", "id": 3, "limit_s": 239.734590734, "what": "cd /work && (./sa 10 dih10.txt b10.txt 12345 15 2.0 0.05; ./sa 12 dih12.txt b12.txt 999 15 2.0 0.05; ./sa 20 dih20.txt b20.txt 777 100 2.5 0.05) 2>&1 | tail -5", "t": 1797080489.487273}
+{"ev": "end", "id": 3, "cpu_s": 130.016013232, "rc": 0, "killed": null, "wall_s": 136.409, "t": 1797080625.8998027}
+{"ev": "begin", "id": 4, "limit_s": 109.71857750199999, "what": "cd /work && ./sa 8 dih8.txt b8.txt 5 8 2.0 0.05", "t": 1797080634.9152067}
+{"ev": "end", "id": 4, "cpu_s": 8.009257482, "rc": 0, "killed": null, "wall_s": 10.181, "t": 1797080645.0974936}
+{"ev": "begin", "id": 5, "limit_s": 101.70932001999998, "what": "cd /work && ./sa 20 dih20.txt b20b.txt 20240521 85 4.0 0.02", "t": 1797080648.8142076}
+{"ev": "end", "id": 5, "cpu_s": 85.008291686, "rc": 0, "killed": null, "wall_s": 115.993, "t": 1797080764.807809}

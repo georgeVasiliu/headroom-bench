@@ -1,0 +1,26 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/method.md; echo ---; cat /work/solution.txt; echo ---; ls -la /work", "t": 1797079952.906704}
+{"ev": "end", "id": 0, "cpu_s": 0.015679344, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1797079952.9765654}
+{"ev": "begin", "id": 1, "limit_s": 239.984320656, "what": "cat /work/verify.py; python3 /work/verify.py /work/solution.txt", "t": 1797079953.7413435}
+{"ev": "end", "id": 1, "cpu_s": 0.041205146, "rc": 0, "killed": null, "wall_s": 0.093, "t": 1797079953.8357966}
+{"ev": "begin", "id": 2, "limit_s": 239.94311551, "what": "cd /work && gcc -O2 -o sa sa.c -lm 2>&1 | head -5 && timeout 100 ./sa 1 55 0 2>log.txt; tail -3 log.txt; python3 verify.py sol_best.txt", "t": 1797080399.196455}
+{"ev": "end", "id": 2, "cpu_s": 0.578085567, "rc": 0, "killed": null, "wall_s": 0.651, "t": 1797080399.849126}
+{"ev": "begin", "id": 3, "limit_s": 239.365029943, "what": "cd /work && sed -i 's/int idxs\\[4\\],nidx=0;/int idxs[64],nidx=0;/' sa.c && sed -i 's/if((rnd()%20000)==0){ isotopy(); }/if((rnd()%20000)==0){ isotopy(); total=fullcount(); }/' sa.c && gcc -O2 -o sa sa", "t": 1797080406.5190964}
+{"ev": "end", "id": 3, "cpu_s": 0.259149099, "rc": 0, "killed": null, "wall_s": 0.305, "t": 1797080406.8248358}
+{"ev": "begin", "id": 4, "limit_s": 239.105880844, "what": "cd /work && gcc -g -fsanitize=address,undefined -o sa_dbg sa.c -lm && timeout 20 ./sa_dbg 3 3 0 2>&1 | head -25", "t": 1797080417.6886518}
+{"ev": "end", "id": 4, "cpu_s": 0.280888354, "rc": 0, "killed": null, "wall_s": 0.333, "t": 1797080418.0230052}
+{"ev": "begin", "id": 5, "limit_s": 238.82499249, "what": "cd /work && timeout 30 ./sa_dbg 3 5 1 2>&1 | grep -v \"^it \" | head -20", "t": 1797080420.9535902}
+{"ev": "end", "id": 5, "cpu_s": 5.075052423, "rc": 0, "killed": null, "wall_s": 5.537, "t": 1797080426.4916291}
+{"ev": "begin", "id": 6, "limit_s": 233.749940067, "what": "cd /work && cat > t.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\n#include <stdlib.h>\n#define N 20\nstatic unsigned char L[N][N];\nstatic unsigned long long rs=12345;\nstatic inline unsigned long long", "t": 1797080445.90229}
+{"ev": "end", "id": 6, "cpu_s": 0.186522285, "rc": 0, "killed": null, "wall_s": 0.234, "t": 1797080446.1369834}
+{"ev": "begin", "id": 7, "limit_s": 233.563417782, "what": "cd /work && grep -n \"isotopy();\" sa.c && cat > t2.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\n#include <math.h>\n#define N 20\nstatic unsigned char L[N][N]; static int M[N][N]; static long total;\ns", "t": 1797080456.247883}
+{"ev": "end", "id": 7, "cpu_s": 0.15237732, "rc": 1, "killed": null, "wall_s": 0.253, "t": 1797080456.5013394}
+{"ev": "begin", "id": 8, "limit_s": 233.411040462, "what": "cd /work && python3 -c \"\nrows=[]\nfor a in range(4):\n  for i in range(5):\n    rows.append([4*(a^b)+((i+j)%5) for b in range(4) for j in range(5)])\nopen('solution.txt','w').write('\\n'.join(' '.join(map(", "t": 1797080477.197005}
+{"ev": "end", "id": 8, "cpu_s": 0.036593741, "rc": 0, "killed": null, "wall_s": 0.092, "t": 1797080477.290076}
+{"ev": "begin", "id": 9, "limit_s": 233.374446721, "what": "cd /work && head -2 solution.txt", "t": 1797080481.0899527}
+{"ev": "end", "id": 9, "cpu_s": 0.009875148, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1797080481.1497424}
+{"ev": "begin", "id": 10, "limit_s": 233.364571573, "what": "cd /work && python3 -c \"\nrows=[]\nfor a in range(4):\n  for i in range(5):\n    rows.append([5*(a^b)+((i+j)%5) for b in range(4) for j in range(5)])\nopen('solution.txt','w').write('\\n'.join(' '.join(map(", "t": 1797080488.0167348}
+{"ev": "end", "id": 10, "cpu_s": 100.55168936, "rc": 0, "killed": null, "wall_s": 103.715, "t": 1797080591.7323442}
+{"ev": "begin", "id": 11, "limit_s": 132.81288221300002, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\nload='''\nstatic int valid(void){ for(int r=0;r<N;r++){int s[N]={0};for(int c=0;c<N;c++){if(L[r][c]>=N||s[L[r][c]]++)return 0;}}\n  for(int c=0;c<N;c+", "t": 1797080600.7786694}
+{"ev": "end", "id": 11, "cpu_s": 96.606823368, "rc": 0, "killed": null, "wall_s": 130.547, "t": 1797080731.3270245}
+{"ev": "begin", "id": 12, "limit_s": 36.20605884500003, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\ns=s.replace('    long best=-1;','    long best=-1;\\n    if(build_load()) best=fullcount();')\ns=s.replace('else perturb(200);','else perturb(400);')\n", "t": 1797080736.8201694}
+{"ev": "end", "id": 12, "cpu_s": 33.327490058, "rc": 0, "killed": null, "wall_s": 39.193, "t": 1797080776.014441}

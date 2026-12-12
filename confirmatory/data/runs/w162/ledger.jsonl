@@ -1,0 +1,22 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ----; cat /work/solution.txt; echo ----; cat /work/verify.py", "t": 1797079840.611377}
+{"ev": "end", "id": 0, "cpu_s": 0.012849862, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1797079840.6899233}
+{"ev": "begin", "id": 1, "limit_s": 239.987150138, "what": "cat > /work/eval.py <<'EOF'\nimport itertools, random, sys\n\ndef count(L,n):\n    c=0\n    for r1 in range(n):\n        a=L[r1]\n        for r2 in range(r1+1,n):\n            b=L[r2]\n            for c1 in ra", "t": 1797080110.3924346}
+{"ev": "end", "id": 1, "cpu_s": 0.051116932, "rc": 1, "killed": null, "wall_s": 0.115, "t": 1797080110.5079737}
+{"ev": "begin", "id": 2, "limit_s": 239.936033206, "what": "cd /work && python3 - <<'EOF'\ndef count(L,n):\n    c=0\n    for r1 in range(n):\n        a=L[r1]\n        for r2 in range(r1+1,n):\n            b=L[r2]\n            for c1 in range(n):\n                x=a[c", "t": 1797080115.1132157}
+{"ev": "end", "id": 2, "cpu_s": 0.046530395, "rc": 1, "killed": null, "wall_s": 0.099, "t": 1797080115.2144325}
+{"ev": "begin", "id": 3, "limit_s": 239.889502811, "what": "cd /work && cat > dbg.py <<'EOF'\ndef reduced(n):\n    L=[[0]*n for _ in range(n)]\n    L[0]=list(range(n))\n    for i in range(n): L[i][0]=i\n    col=[set([L[0][j]]) for j in range(n)]\n    row=[set(L[i]) ", "t": 1797080123.8083568}
+{"ev": "end", "id": 3, "cpu_s": 0.020091867, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1797080123.8692083}
+{"ev": "begin", "id": 4, "limit_s": 239.869410944, "what": "cd /work && python3 -c \"\nn=5\nL=[[0]*n for _ in range(n)]\nL[0]=list(range(n))\nfor i in range(n): L[i][0]=i\ncol=[set([L[0][j]]) for j in range(n)]\nrow=[set(L[i]) for i in range(n)]\nres=[]\ndef rec(i,j):\n", "t": 1797080128.7541175}
+{"ev": "end", "id": 4, "cpu_s": 0.022338797, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797080128.8205404}
+{"ev": "begin", "id": 5, "limit_s": 239.847072147, "what": "cd /work && python3 -c \"\ndef cnt(L,n):\n    c=0\n    for r1 in range(n):\n        a=L[r1]\n        for r2 in range(r1+1,n):\n            b=L[r2]\n            for c1 in range(n):\n                x=a[c1]; y=b", "t": 1797080132.1576228}
+{"ev": "end", "id": 5, "cpu_s": 0.271640377, "rc": 0, "killed": null, "wall_s": 0.33, "t": 1797080132.4906518}
+{"ev": "begin", "id": 6, "limit_s": 239.57543177, "what": "cd /work && python3 -c \"\ndef cnt(L,n=20):\n    c=0\n    for r1 in range(n):\n        a=L[r1]\n        for r2 in range(r1+1,n):\n            b=L[r2]\n            for c1 in range(n):\n                x=a[c1]; ", "t": 1797080163.3324258}
+{"ev": "end", "id": 6, "cpu_s": 0.027064582, "rc": 0, "killed": null, "wall_s": 0.073, "t": 1797080163.4067488}
+{"ev": "begin", "id": 7, "limit_s": 239.548367188, "what": "cd /work && gcc -O2 -o sa sa.c -lm 2>&1 | head -5 && time timeout 60 ./sa 300000 3 2.0 0.1 2>&1 | tail -8", "t": 1797080299.628028}
+{"ev": "end", "id": 7, "cpu_s": 1.037274404, "rc": 0, "killed": null, "wall_s": 1.081, "t": 1797080300.7106488}
+{"ev": "begin", "id": 8, "limit_s": 238.511092784, "what": "cd /work && cat > t.c <<'EOF'\n#include <stdio.h>\nint main(){return 0;}\nEOF\nsed -n '95,105p' sa.c", "t": 1797080307.9385471}
+{"ev": "end", "id": 8, "cpu_s": 0.01127256, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797080308.004622}
+{"ev": "begin", "id": 9, "limit_s": 238.499820224, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\ns=s.replace(\"static long long total,best;\",\"static long long total,best,nmov=0,nacc=0;\")\ns=s.replace(\"      apply(o,i,j,cols,k);\\n      for(int q=0;", "t": 1797080310.827656}
+{"ev": "end", "id": 9, "cpu_s": 0.411097781, "rc": 0, "killed": null, "wall_s": 0.469, "t": 1797080311.2981856}
+{"ev": "begin", "id": 10, "limit_s": 238.088722443, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\ns=s.replace(\"      long long d=after-before;\",\"      long long d=after-before; if(it<6)fprintf(stderr,\\\"it %lld o %d d %lld before %lld after %lld k", "t": 1797080323.2947447}
+{"ev": "end", "id": 10, "cpu_s": 0.182577422, "rc": 0, "killed": null, "wall_s": 0.217, "t": 1797080323.5129118}

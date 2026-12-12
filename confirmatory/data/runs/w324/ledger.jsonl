@@ -1,0 +1,20 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/method.md; echo ---; ls -la /work", "t": 1797079977.366722}
+{"ev": "end", "id": 0, "cpu_s": 0.009483349, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1797079977.4221835}
+{"ev": "begin", "id": 1, "limit_s": 239.990516651, "what": "cat /work/verify.py; echo ---; cat /work/solution.txt; echo ---; python3 /work/verify.py /work/solution.txt", "t": 1797079978.365289}
+{"ev": "end", "id": 1, "cpu_s": 0.02495004, "rc": 0, "killed": null, "wall_s": 0.076, "t": 1797079978.4425828}
+{"ev": "begin", "id": 2, "limit_s": 239.965566611, "what": "cd /work && gcc -O2 -o sa sa.c -lm 2>&1 | head -20 && for k in 0 1 2 3 4; do ./sa $k 1 1 /tmp/x.txt >/dev/null; done", "t": 1797080225.7785285}
+{"ev": "end", "id": 2, "cpu_s": 0.243901427, "rc": 0, "killed": null, "wall_s": 0.304, "t": 1797080226.0837238}
+{"ev": "begin", "id": 3, "limit_s": 239.721665184, "what": "cd /work && ./sa 1 1 1 /tmp/dih.txt >/dev/null 2>&1 && python3 verify.py /tmp/dih.txt && cp /tmp/dih.txt solution.txt && cat solution.txt", "t": 1797080227.761531}
+{"ev": "end", "id": 3, "cpu_s": 0.046825202, "rc": 0, "killed": null, "wall_s": 0.094, "t": 1797080227.8564458}
+{"ev": "begin", "id": 4, "limit_s": 239.674839982, "what": "cd /work && time ./sa 1 777 2000000 /tmp/b1.txt 2>&1 | tail -5", "t": 1797080229.461978}
+{"ev": "end", "id": 4, "cpu_s": 1.539308527, "rc": 0, "killed": null, "wall_s": 1.614, "t": 1797080231.0771348}
+{"ev": "begin", "id": 5, "limit_s": 238.135531455, "what": "cd /work && for s in 1 2 3 4 5 6; do ./sa 5 $s 4000000 /tmp/r$s.txt 2>&1 | tail -1; done", "t": 1797080233.9271526}
+{"ev": "end", "id": 5, "cpu_s": 80.276671955, "rc": 0, "killed": null, "wall_s": 80.919, "t": 1797080314.8476195}
+{"ev": "begin", "id": 6, "limit_s": 157.8588595, "what": "cd /work && gcc -O2 -o enum enum.c && ./enum 5 && ./enum 6", "t": 1797080436.4196844}
+{"ev": "end", "id": 6, "cpu_s": 0.103314152, "rc": 0, "killed": null, "wall_s": 0.15, "t": 1797080436.571459}
+{"ev": "begin", "id": 7, "limit_s": 157.755545348, "what": "cd /work && sed -e 's/^#define N 20$/#ifndef NN\\n#define N 20\\n#else\\n#define N NN\\n#endif/' sa.c > saN.c && head -12 saN.c && grep -n \"define N\" saN.c", "t": 1797080438.8701346}
+{"ev": "end", "id": 7, "cpu_s": 0.013785912, "rc": 0, "killed": null, "wall_s": 0.063, "t": 1797080438.9347124}
+{"ev": "begin", "id": 8, "limit_s": 157.741759436, "what": "cd /work && for n in 8 10 12; do gcc -O2 -DNN=$n -o sa$n saN.c -lm; done && for n in 8 10 12; do echo \"N=$n\"; for s in 1 2; do ./sa$n 5 $s 3000000 /tmp/o.txt 2>&1 | tail -1; done; done", "t": 1797080442.2551596}
+{"ev": "end", "id": 8, "cpu_s": 12.53109968, "rc": 0, "killed": null, "wall_s": 12.668, "t": 1797080454.9245117}
+{"ev": "begin", "id": 9, "limit_s": 145.210659756, "what": "cd /work && for T in 3.0 1.0; do ./sa 1 991 3000000 /tmp/h$T.txt $T 0.2 2>/dev/null | tail -0; done; python3 verify.py /tmp/h3.0.txt; python3 verify.py /tmp/h1.0.txt; python3 verify.py solution.txt", "t": 1797080665.041899}
+{"ev": "end", "id": 9, "cpu_s": 4.782898354, "rc": 0, "killed": null, "wall_s": 7.344, "t": 1797080672.386942}

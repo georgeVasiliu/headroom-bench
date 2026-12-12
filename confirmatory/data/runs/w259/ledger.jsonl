@@ -1,0 +1,20 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; ls -la /work", "t": 1797082036.857586}
+{"ev": "end", "id": 0, "cpu_s": 0.014077144, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1797082036.915518}
+{"ev": "begin", "id": 1, "limit_s": 239.985922856, "what": "cd /work && cat verify.py", "t": 1797082076.0955422}
+{"ev": "end", "id": 1, "cpu_s": 0.010807413, "rc": 0, "killed": null, "wall_s": 0.063, "t": 1797082076.1601958}
+{"ev": "begin", "id": 2, "limit_s": 239.975115443, "what": "cd /work && cat > eval.py <<'EOF'\nimport sys, math\nN=650\ndef E(x):\n    x=[0]+x\n    e=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d,N+1,d):\n            t+=x[i]; e+=t*t\n    return e\n", "t": 1797082078.5110214}
+{"ev": "end", "id": 2, "cpu_s": 0.02369763, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797082078.576886}
+{"ev": "begin", "id": 3, "limit_s": 239.951417813, "what": "cd /work && cat > scan.py <<'EOF'\nimport math\nN=650\ndef E(x):\n    x=[0]+x\n    e=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d,N+1,d):\n            t+=x[i]; e+=t*t\n    return e\nbest=", "t": 1797082080.7935696}
+{"ev": "end", "id": 3, "cpu_s": 15.422789057, "rc": 0, "killed": null, "wall_s": 15.75, "t": 1797082096.5447638}
+{"ev": "begin", "id": 4, "limit_s": 224.528628756, "what": "cd /work && cat > brk.py <<'EOF'\nN=650\ndef analyze(x):\n    x=[0]+x\n    bym={}\n    byd={}\n    tot=0\n    for d in range(1,N+1):\n        t=0\n        for m,i in enumerate(range(d,N+1,d),1):\n            t+", "t": 1797082114.4440825}
+{"ev": "end", "id": 4, "cpu_s": 0.02489814, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1797082114.5029767}
+{"ev": "begin", "id": 5, "limit_s": 224.503730616, "what": "cd /work && cat > sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 650\nstatic int A[N+1][N+1];\nstatic int x[N+1];\nstatic long long ", "t": 1797082130.167251}
+{"ev": "end", "id": 5, "cpu_s": 0.032907156, "rc": 1, "killed": null, "wall_s": 0.09, "t": 1797082130.2580233}
+{"ev": "begin", "id": 6, "limit_s": 224.47082346, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\nold=\"\"\"  if(argc>2){\n    FILE*f=fopen(argv[2],\"r\"); if(f){ char c; int k=0; while((c=fgetc(f))!=EOF){ if(c=='+'){x[++k]=1;} else if(c=='-'){x[++k]=-", "t": 1797082132.541084}
+{"ev": "end", "id": 6, "cpu_s": 5.337565976, "rc": 0, "killed": null, "wall_s": 5.612, "t": 1797082138.1538882}
+{"ev": "begin", "id": 7, "limit_s": 219.133257484, "what": "cd /work && cp best.txt sol1.txt && ./sa 40 sol1.txt | tail -5; cat > brk2.py <<'EOF'\nimport sys\nN=650\ns=[c for c in open(sys.argv[1]).read() if c in '+-']\nx=[0]+[1 if c=='+' else -1 for c in s]\nbym={", "t": 1797082148.790467}
+{"ev": "end", "id": 7, "cpu_s": 40.409326055, "rc": 0, "killed": null, "wall_s": 41.233, "t": 1797082190.0238829}
+{"ev": "begin", "id": 8, "limit_s": 178.723931429, "what": "cd /work && cat > ls.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 650\nstatic int A[N+1][N+1];\nstatic int x[N+1];\nstatic long long ", "t": 1797082218.9535787}
+{"ev": "end", "id": 8, "cpu_s": 30.208520269, "rc": 0, "killed": null, "wall_s": 39.424, "t": 1797082258.378379}
+{"ev": "begin", "id": 9, "limit_s": 148.51541115999999, "what": "cd /work && cat > ls2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 650\nstatic int A[N+1][N+1];\nstatic int x[N+1];\nstatic long long", "t": 1797082284.5465012}
+{"ev": "end", "id": 9, "cpu_s": 148.540041527, "rc": -9, "killed": "cpu", "wall_s": 152.767, "t": 1797082437.3144016}

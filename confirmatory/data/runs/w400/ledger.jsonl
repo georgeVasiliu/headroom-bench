@@ -1,0 +1,8 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; ls -la /work; echo ---; cat /work/solution.txt", "t": 1797079875.0637236}
+{"ev": "end", "id": 0, "cpu_s": 0.01057469, "rc": 0, "killed": null, "wall_s": 0.052, "t": 1797079875.1178467}
+{"ev": "begin", "id": 1, "limit_s": 239.98942531, "what": "cd /work && gcc -O2 -o search search.c -lm 2>&1 | head -20 && for k in 0 1 2 3 4; do ./search $k 1 0 1 1 /tmp/x.txt 2>&1 | tail -1; done", "t": 1797080309.8365233}
+{"ev": "end", "id": 1, "cpu_s": 0.231463738, "rc": 0, "killed": null, "wall_s": 0.26, "t": 1797080310.0978725}
+{"ev": "begin", "id": 2, "limit_s": 239.757961572, "what": "cd /work && ./search 4 1 0 1 1 /tmp/x.txt; echo \"---\"; time ./search 1 7 2000000 2.0 0.05 /tmp/a.txt", "t": 1797080312.619385}
+{"ev": "end", "id": 2, "cpu_s": 12.01678793, "rc": 0, "killed": null, "wall_s": 12.195, "t": 1797080324.815665}
+{"ev": "begin", "id": 3, "limit_s": 227.741173642, "what": "cd /work && gcc -O2 -o q5 q5.c && ./q5", "t": 1797080440.1288826}
+{"ev": "end", "id": 3, "cpu_s": 0.091798355, "rc": 0, "killed": null, "wall_s": 0.149, "t": 1797080440.2788534}

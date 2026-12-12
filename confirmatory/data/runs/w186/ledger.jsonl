@@ -1,0 +1,16 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1797080780.5422118}
+{"ev": "end", "id": 0, "cpu_s": 0.012058022, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1797080780.5989838}
+{"ev": "begin", "id": 1, "limit_s": 239.987941978, "what": "mkdir -p /work/c && cat > /work/c/common.h <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 20\nstatic int L[N][N];\nstatic int kk[N][N]; // kk[i][j] = #2-c", "t": 1797081002.0416546}
+{"ev": "end", "id": 1, "cpu_s": 0.100423542, "rc": 0, "killed": null, "wall_s": 0.156, "t": 1797081002.1988423}
+{"ev": "begin", "id": 2, "limit_s": 239.887518436, "what": "cat > /work/c/sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 20\nstatic int L[N][N], rowinv[N][N], colinv[N][N];\nstatic int kk[N][N];\nstatic int tot", "t": 1797081137.609369}
+{"ev": "end", "id": 2, "cpu_s": 0.010165699, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1797081137.6683674}
+{"ev": "begin", "id": 3, "limit_s": 239.877352737, "what": "cat > /work/c/sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 20\nstatic int L[N][N], rowinv[N][N], colinv[N][N];\nstatic int kk[N][", "t": 1797081150.683142}
+{"ev": "end", "id": 3, "cpu_s": 10.192247546, "rc": 0, "killed": null, "wall_s": 10.417, "t": 1797081161.1011212}
+{"ev": "begin", "id": 4, "limit_s": 229.685105191, "what": "cd /work/c && cp best.txt /dev/null; ./sa 7 60 0 2>&1 | tail -20", "t": 1797081163.1958737}
+{"ev": "end", "id": 4, "cpu_s": 60.012879559, "rc": 0, "killed": null, "wall_s": 61.82, "t": 1797081225.0171363}
+{"ev": "begin", "id": 5, "limit_s": 169.672225632, "what": "cat > /work/c/block.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 20\nstatic int L[N][N];\nstatic int countI(void){\n  int tot=0;\n  for(int i=0;i<N;i++)for(int j=i+1;j<N;", "t": 1797081277.2038648}
+{"ev": "end", "id": 5, "cpu_s": 0.108403051, "rc": 0, "killed": null, "wall_s": 0.152, "t": 1797081277.3576703}
+{"ev": "begin", "id": 6, "limit_s": 169.563822581, "what": "cat > /work/c/block2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 20\nstatic int L[N][N];\nstatic int countI(void){\n  int tot=0;\n  for(int i=0;i<N;i++)for(int j=i+1;j<N", "t": 1797081300.53625}
+{"ev": "end", "id": 6, "cpu_s": 0.125497561, "rc": 0, "killed": null, "wall_s": 0.182, "t": 1797081300.7215242}
+{"ev": "begin", "id": 7, "limit_s": 169.43832502, "what": "cd /work && cp b1.txt solution.txt && python3 verify.py solution.txt && cat > /work/c/s5.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 20\nstatic int L[N][N],kk[N][N];\n", "t": 1797081361.7415574}
+{"ev": "end", "id": 7, "cpu_s": 0.121072219, "rc": 0, "killed": null, "wall_s": 0.165, "t": 1797081361.907799}

@@ -1,0 +1,22 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1797081552.8184006}
+{"ev": "end", "id": 0, "cpu_s": 0.011884798, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1797081552.8808675}
+{"ev": "begin", "id": 1, "limit_s": 239.988115202, "what": "cat > /work/tile.py <<'EOF'\nimport sys\nfrom functools import lru_cache\n\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(s", "t": 1797081574.1769485}
+{"ev": "end", "id": 1, "cpu_s": 0.02806166, "rc": 0, "killed": null, "wall_s": 0.083, "t": 1797081574.261136}
+{"ev": "begin", "id": 2, "limit_s": 239.960053542, "what": "cat > /work/rect.py <<'EOF'\nimport sys\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-my) for x,y in c))\n", "t": 1797081578.312308}
+{"ev": "end", "id": 2, "cpu_s": 0.083825697, "rc": 0, "killed": null, "wall_s": 0.135, "t": 1797081578.4478807}
+{"ev": "begin", "id": 3, "limit_s": 239.876227845, "what": "cat > /work/rect2.py <<'EOF'\nimport sys\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-my) for x,y in c))", "t": 1797081588.584369}
+{"ev": "end", "id": 3, "cpu_s": 0.028733048, "rc": 0, "killed": null, "wall_s": 0.069, "t": 1797081588.6545238}
+{"ev": "begin", "id": 4, "limit_s": 239.847494797, "what": "cat > /work/dbg.py <<'EOF'\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-my) for x,y in c))\nshapes=set()", "t": 1797081598.4817748}
+{"ev": "end", "id": 4, "cpu_s": 0.029477752, "rc": 0, "killed": null, "wall_s": 0.079, "t": 1797081598.5626535}
+{"ev": "begin", "id": 5, "limit_s": 239.818017045, "what": "cat > /work/dbg2.py <<'EOF'\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-my) for x,y in c))\nshapes=set(", "t": 1797081608.7509348}
+{"ev": "end", "id": 5, "cpu_s": 0.029490722, "rc": 0, "killed": null, "wall_s": 0.079, "t": 1797081608.8312438}
+{"ev": "begin", "id": 6, "limit_s": 239.788526323, "what": "cat > /work/inv.py <<'EOF'\nfrom fractions import Fraction as F\nimport itertools\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return", "t": 1797081626.0233738}
+{"ev": "end", "id": 6, "cpu_s": 7.859510617, "rc": 0, "killed": null, "wall_s": 8.005, "t": 1797081634.0294642}
+{"ev": "begin", "id": 7, "limit_s": 231.929015706, "what": "cat > /work/torus.py <<'EOF'\nimport sys\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-my) for x,y in c))", "t": 1797081649.3194633}
+{"ev": "end", "id": 7, "cpu_s": 148.449890151, "rc": 124, "killed": null, "wall_s": 150.057, "t": 1797081799.3774045}
+{"ev": "begin", "id": 8, "limit_s": 83.479125555, "what": "cat > /work/maxrect.py <<'EOF'\nimport sys, time\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-my) for x,", "t": 1797081822.5820081}
+{"ev": "end", "id": 8, "cpu_s": 0.373689233, "rc": 0, "killed": null, "wall_s": 0.435, "t": 1797081823.0181653}
+{"ev": "begin", "id": 9, "limit_s": 83.105436322, "what": "cat > /work/maxrect2.py <<'EOF'\nimport sys, time\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-my) for x", "t": 1797081830.4630768}
+{"ev": "end", "id": 9, "cpu_s": 2.914655821, "rc": 0, "killed": null, "wall_s": 2.965, "t": 1797081833.4290576}
+{"ev": "begin", "id": 10, "limit_s": 80.190780501, "what": "cat > /work/maxbb.py <<'EOF'\nimport sys, time\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-my) for x,y ", "t": 1797081847.9633806}
+{"ev": "end", "id": 10, "cpu_s": 80.20132278, "rc": -9, "killed": "cpu", "wall_s": 81.681, "t": 1797081929.6458154}

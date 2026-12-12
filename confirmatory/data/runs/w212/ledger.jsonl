@@ -1,0 +1,24 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1797079239.2695203}
+{"ev": "end", "id": 0, "cpu_s": 0.014615027, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1797079239.3317926}
+{"ev": "begin", "id": 1, "limit_s": 239.985384973, "what": "cd /work && python3 -c \"\nP=((0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1))\ndef norm(c):\n    mx=min(p[0] for p in c); my=min(p[1] for p in c)\n    return tuple(sorted((p[0]-mx,p[1]-my) for p in c))\ns=set()\n", "t": 1797079253.5545752}
+{"ev": "end", "id": 1, "cpu_s": 0.021540062, "rc": 0, "killed": null, "wall_s": 0.079, "t": 1797079253.6345448}
+{"ev": "begin", "id": 2, "limit_s": 239.963844911, "what": "cd /work && cat > rects.py <<'EOF'\nimport sys\nP=((0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1))\ndef norm(c):\n    mx=min(p[0] for p in c); my=min(p[1] for p in c)\n    return tuple(sorted((p[0]-mx,p[1]-my) ", "t": 1797079266.2351737}
+{"ev": "end", "id": 2, "cpu_s": 0.339955516, "rc": 0, "killed": null, "wall_s": 0.391, "t": 1797079266.6273048}
+{"ev": "begin", "id": 3, "limit_s": 239.623889395, "what": "cd /work && cat > maxpack.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#define MAXW 20\n#define MAXH 20\nint W,H,N;\nint shapes[8][7][2]; int nsh;\nint pl[20000", "t": 1797079278.1601224}
+{"ev": "end", "id": 3, "cpu_s": 99.37268169, "rc": 124, "killed": null, "wall_s": 100.194, "t": 1797079378.3559294}
+{"ev": "begin", "id": 4, "limit_s": 140.251207705, "what": "cd /work && cat > torus.py <<'EOF'\nP=((0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1))\ndef norm(c):\n    mx=min(p[0] for p in c); my=min(p[1] for p in c)\n    return tuple(sorted((p[0]-mx,p[1]-my) for p in c)", "t": 1797079392.7123096}
+{"ev": "end", "id": 4, "cpu_s": 114.250148097, "rc": 124, "killed": null, "wall_s": 120.06, "t": 1797079512.7741706}
+{"ev": "begin", "id": 5, "limit_s": 26.00105960800002, "what": "cd /work && gcc -O2 -o lns lns.c 2>&1 | head -20 && timeout 8 ./lns 3 1 && python3 verify.py best.txt", "t": 1797079610.0142362}
+{"ev": "end", "id": 5, "cpu_s": 3.273533217, "rc": 0, "killed": null, "wall_s": 3.332, "t": 1797079613.3467827}
+{"ev": "begin", "id": 6, "limit_s": 22.727526391000026, "what": "cd /work && gcc -O2 -o ls ls.c 2>&1|head -20 && timeout 8 ./ls 4 1 && python3 verify.py best.txt", "t": 1797079649.5606449}
+{"ev": "end", "id": 6, "cpu_s": 4.24847255, "rc": 0, "killed": null, "wall_s": 5.012, "t": 1797079654.5739353}
+{"ev": "begin", "id": 7, "limit_s": 18.479053841000024, "what": "cd /work && cat > inv.py <<'EOF'\nimport cmath, math\nfrom fractions import Fraction\ncells=[(0,0),(2,0),(0,1),(1,1),(2,1),(0,2),(0,3)]\n# all 8 orientations\ndef norm(c):\n    mx=min(p[0] for p in c); my=m", "t": 1797079688.7090356}
+{"ev": "end", "id": 7, "cpu_s": 0.797936355, "rc": 0, "killed": null, "wall_s": 1.087, "t": 1797079689.7976294}
+{"ev": "begin", "id": 8, "limit_s": 17.681117486000034, "what": "cd /work && gcc -O2 -o ls2 ls2.c 2>&1|head -20 && timeout 6 ./ls2 2 1", "t": 1797079738.7459462}
+{"ev": "end", "id": 8, "cpu_s": 2.211864536, "rc": 0, "killed": null, "wall_s": 2.323, "t": 1797079741.0693939}
+{"ev": "begin", "id": 9, "limit_s": 15.469252950000026, "what": "cd /work && timeout 15 ./ls2 13.5 1 ; echo \"exit=$?\" ; wc -l best.txt", "t": 1797079766.4360456}
+{"ev": "end", "id": 9, "cpu_s": 13.512712123, "rc": 0, "killed": null, "wall_s": 13.834, "t": 1797079780.2708476}
+{"ev": "begin", "id": 10, "limit_s": 1.9565408270000262, "what": "cd /work && cp best.txt solution.txt && gcc -O2 -o ls3 ls3.c 2>&1|head -5 && timeout 1.6 ./ls3 1.1 7 ; a=$(wc -l < best.txt); b=$(wc -l < best2.txt 2>/dev/null || echo 0); echo \"a=$a b=$b\"; if [ \"$b\" ", "t": 1797079820.6895006}
+{"ev": "end", "id": 10, "cpu_s": 1.30799517, "rc": 0, "killed": null, "wall_s": 1.537, "t": 1797079822.2292745}
+{"ev": "begin", "id": 11, "limit_s": 0.6485456570000281, "what": "cd /work && timeout 0.5 ./ls2 0.35 3 >/dev/null 2>&1; a=$(wc -l < solution.txt); b=$(wc -l < best.txt); echo \"sol=$a new=$b\"; if [ \"$b\" -gt \"$a\" ]; then cp best.txt solution.txt; fi; wc -l solution.tx", "t": 1797079834.9482367}
+{"ev": "end", "id": 11, "cpu_s": 0.368095478, "rc": 0, "killed": null, "wall_s": 0.448, "t": 1797079835.3974886}

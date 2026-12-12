@@ -1,0 +1,10 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; ls -la /work", "t": 1797081091.9870098}
+{"ev": "end", "id": 0, "cpu_s": 0.01135957, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1797081092.0569038}
+{"ev": "begin", "id": 1, "limit_s": 239.98864043, "what": "cat /work/verify.py", "t": 1797081092.0572295}
+{"ev": "end", "id": 1, "cpu_s": 0.008778998, "rc": 0, "killed": null, "wall_s": 0.048, "t": 1797081092.1059065}
+{"ev": "begin", "id": 2, "limit_s": 239.979861432, "what": "cat /work/solution.txt; python3 /work/verify.py /work/solution.txt", "t": 1797081311.2429984}
+{"ev": "end", "id": 2, "cpu_s": 0.037382233, "rc": 0, "killed": null, "wall_s": 0.091, "t": 1797081311.3347588}
+{"ev": "begin", "id": 3, "limit_s": 239.942479199, "what": "cd /work && sed -i 's/        apply(r1,r2,S,kk); acceptm(0);\\n//' sa.c && python3 - <<'EOF'\nimport re\ns=open('/work/sa.c').read()\ns=s.replace(\"        apply(r1,r2,S,kk); acceptm(0);\\n        for(int q", "t": 1797081394.9936483}
+{"ev": "end", "id": 3, "cpu_s": 8.603106468, "rc": 0, "killed": null, "wall_s": 8.766, "t": 1797081403.7612047}
+{"ev": "begin", "id": 4, "limit_s": 231.339372731, "what": "cd /work && python3 - <<'EOF'\ns=open('/work/sa.c').read()\nold=\"\"\"  if(a==0&&b==0) return (i+j)%10;\n  if(a==0&&b==1) return 10+(i+j)%10;\n  if(a==1&&b==0) return 10+((i-j)%10+10)%10;\n  return ((j-i)%10+", "t": 1797081409.7777119}
+{"ev": "end", "id": 4, "cpu_s": 11.000659852, "rc": 0, "killed": null, "wall_s": 11.095, "t": 1797081420.8738759}

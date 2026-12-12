@@ -1,0 +1,42 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; ls /work", "t": 1797082421.6831212}
+{"ev": "end", "id": 0, "cpu_s": 0.011405145, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1797082421.7471035}
+{"ev": "begin", "id": 1, "limit_s": 239.988594855, "what": "cat /work/verify.py; nproc", "t": 1797082463.8195379}
+{"ev": "end", "id": 1, "cpu_s": 0.011904325, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1797082463.8816254}
+{"ev": "begin", "id": 2, "limit_s": 239.97669053, "what": "cd /work && gcc -O3 -march=native -o labs labs.c 2>&1 | head -20 && ./labs 1 89 178 20000 10 /work/best.txt 2>&1 | tail -20", "t": 1797082485.2464736}
+{"ev": "end", "id": 2, "cpu_s": 14.008166638, "rc": 0, "killed": null, "wall_s": 68.49, "t": 1797082553.7371128}
+{"ev": "begin", "id": 3, "limit_s": 225.968523892, "what": "cd /work && sed -i 's/int mL = j - 1, mR = n - 1 - j;/int mL = j, mR = n - 1 - j;/; s/if (k < j) dl -= 2 \\* aj \\* a\\[j - k\\];/if (k <= j) dl -= 2 * aj * a[j - k];/' labs.c && grep -n \"mL = j\\|k <= j\" ", "t": 1797082558.050198}
+{"ev": "end", "id": 3, "cpu_s": 13.928840593, "rc": 0, "killed": null, "wall_s": 33.39, "t": 1797082591.4416797}
+{"ev": "begin", "id": 4, "limit_s": 212.039683299, "what": "cd /work && cat > dbg.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#define N 178\nint a[N],C[N],E;\nvoid recompute(){E=0;for(int k=1;k<N;k++){int s=0;for(int i=0;i+k<N;i++)s+=a[i]*a[i+k];C[k]=s;E+=", "t": 1797082596.198052}
+{"ev": "end", "id": 4, "cpu_s": 0.075716739, "rc": 0, "killed": null, "wall_s": 0.126, "t": 1797082596.3252192}
+{"ev": "begin", "id": 5, "limit_s": 211.96396656, "what": "cd /work && sed -i 's/if(s)d+=-4\\*aj\\*C\\[k\\]\\*s+4;/if(s)d+=-4*aj*C[k]*s+16;/' dbg.c && gcc -O2 -o dbg dbg.c && ./dbg | head -3", "t": 1797082599.1927838}
+{"ev": "end", "id": 5, "cpu_s": 0.078553781, "rc": 0, "killed": null, "wall_s": 0.132, "t": 1797082599.3259768}
+{"ev": "begin", "id": 6, "limit_s": 211.885412779, "what": "cd /work && sed -i 's/if (s) d += -4 \\* aj \\* C\\[k\\] \\* s + 4;/if (s) d += -4 * aj * C[k] * s + 16;/' labs.c && grep -n \"+ 16\" labs.c && gcc -O3 -march=native -o labs labs.c && ./labs 1 89 178 20000 1", "t": 1797082600.8674216}
+{"ev": "end", "id": 6, "cpu_s": 15.341768241, "rc": 0, "killed": null, "wall_s": 15.505, "t": 1797082616.3739288}
+{"ev": "begin", "id": 7, "limit_s": 196.543644538, "what": "cd /work && sed -i 's|        fprintf(stderr, \"\\[%8.2fs\\] restarts=%lld it=%d new best E=%d score=%lld\\\\n\",|        if (getenv(\"QUIET\")==NULL) fprintf(stderr, \"[%8.2fs] restarts=%lld it=%d new best E=", "t": 1797082630.0387607}
+{"ev": "end", "id": 7, "cpu_s": 24.373701445, "rc": 0, "killed": null, "wall_s": 24.725, "t": 1797082654.7649982}
+{"ev": "begin", "id": 8, "limit_s": 172.169943093, "what": "cd /work && cat > chk.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#define N 178\nint a[N],C[N],dE[N],tabu[N],E;\nstatic unsigned long long rs=88172645463325252ULL;\nstatic inline unsigned long long", "t": 1797082661.4975598}
+{"ev": "end", "id": 8, "cpu_s": 9.959926974, "rc": 0, "killed": null, "wall_s": 10.125, "t": 1797082671.6233633}
+{"ev": "begin", "id": 9, "limit_s": 162.210016119, "what": "cd /work && cp /tmp/b_5.txt solution.txt && python3 verify.py solution.txt && gcc -O3 -march=native -o ma ma.c && ./ma 11 12 1500 20 60 /work/best_ma.txt 2>&1 | tail -6", "t": 1797082758.0873938}
+{"ev": "end", "id": 9, "cpu_s": 0.010961573, "rc": 1, "killed": null, "wall_s": 0.056, "t": 1797082758.14457}
+{"ev": "begin", "id": 10, "limit_s": 162.199054546, "what": "cd /work && ls -la *.txt; cat best.txt; cp best.txt solution.txt; python3 verify.py solution.txt", "t": 1797082759.8519886}
+{"ev": "end", "id": 10, "cpu_s": 0.032804643, "rc": 0, "killed": null, "wall_s": 0.078, "t": 1797082759.93093}
+{"ev": "begin", "id": 11, "limit_s": 162.166249903, "what": "cd /work && ./ma 11 15 1500 20 60 /work/best_ma.txt 2>&1 | tail -8; python3 verify.py best_ma.txt", "t": 1797082761.4833133}
+{"ev": "end", "id": 11, "cpu_s": 0.039324692, "rc": 0, "killed": null, "wall_s": 0.076, "t": 1797082761.5609474}
+{"ev": "begin", "id": 12, "limit_s": 162.126925211, "what": "cd /work && gcc -O3 -march=native -o ma ma.c && ./ma 11 15 1500 20 60 /work/best_ma.txt 2>&1 | tail -8; python3 verify.py best_ma.txt", "t": 1797082763.5270674}
+{"ev": "end", "id": 12, "cpu_s": 15.570241258, "rc": 0, "killed": null, "wall_s": 15.723, "t": 1797082779.2507808}
+{"ev": "begin", "id": 13, "limit_s": 146.556683953, "what": "cd /work && gcc -O3 -march=native -o skew skew.c && ./skew 5 20 50 5000 12 /work/best_sk.txt 2>&1 | tail -5; python3 verify.py best_sk.txt", "t": 1797082863.5795534}
+{"ev": "end", "id": 13, "cpu_s": 12.274848996, "rc": 0, "killed": null, "wall_s": 14.121, "t": 1797082877.7014735}
+{"ev": "begin", "id": 14, "limit_s": 134.281834957, "what": "cd /work && ./ma 21 60 6000 15 45 /work/best_ma2.txt solution.txt 2>&1 | tail -3; python3 verify.py best_ma2.txt", "t": 1797082902.0561237}
+{"ev": "end", "id": 14, "cpu_s": 60.072702587, "rc": 0, "killed": null, "wall_s": 63.627, "t": 1797082965.68368}
+{"ev": "begin", "id": 15, "limit_s": 74.20913236999999, "what": "cd /work && gcc -O2 -o constr constr.c && ./constr", "t": 1797082997.968067}
+{"ev": "end", "id": 15, "cpu_s": 0.30349451, "rc": 0, "killed": null, "wall_s": 0.485, "t": 1797082998.4573157}
+{"ev": "begin", "id": 16, "limit_s": 73.90563785999998, "what": "cd /work && python3 - <<'EOF'\ns=open('ma.c').read()\nold=\"\"\"        if (p == 0 && bestE < (1 << 30)) { memcpy(a, bestA, n); }\n        else for (int i = 0; i < n; i++) a[i] = (signed char)((rnd() & 1) ?", "t": 1797083011.28862}
+{"ev": "end", "id": 16, "cpu_s": 45.729399706, "rc": 0, "killed": null, "wall_s": 54.091, "t": 1797083065.3809795}
+{"ev": "begin", "id": 17, "limit_s": 28.176238153999975, "what": "cd /work && cp leg.txt solution.txt && python3 verify.py solution.txt", "t": 1797083078.5169175}
+{"ev": "end", "id": 17, "cpu_s": 0.032381685, "rc": 0, "killed": null, "wall_s": 0.069, "t": 1797083078.5866742}
+{"ev": "begin", "id": 18, "limit_s": 28.143856468999985, "what": "cd /work && gcc -O3 -march=native -o ils ils.c && ./ils 3 18 /work/best_ils.txt /work/leg.txt 2>&1 | tail -4; python3 verify.py best_ils.txt", "t": 1797083088.906341}
+{"ev": "end", "id": 18, "cpu_s": 18.265489781, "rc": 0, "killed": null, "wall_s": 18.469, "t": 1797083107.37704}
+{"ev": "begin", "id": 19, "limit_s": 9.878366687999971, "what": "cd /work && sed -i 's/memcpy(saveC, C, n)/memcpy(saveC, C, sizeof(int)*n)/; s/memcpy(C, saveC, n)/memcpy(C, saveC, sizeof(int)*n)/' ils.c && gcc -O3 -march=native -o ils ils.c && ./ils 3 6 /work/best_", "t": 1797083120.445109}
+{"ev": "end", "id": 19, "cpu_s": 6.284059206, "rc": 0, "killed": null, "wall_s": 6.364, "t": 1797083126.809584}
+{"ev": "begin", "id": 20, "limit_s": 3.5943074819999765, "what": "cd /work && gcc -O2 -o leg2 leg2.c && ./leg2 && python3 -c \"\ndef E(f):\n    s=''.join(c for c in open(f).read() if c in '+-'); a=[1 if c=='+' else -1 for c in s]\n    return sum(sum(a[i]*a[i+k] for i in", "t": 1797083138.574425}
+{"ev": "end", "id": 20, "cpu_s": 0.107190308, "rc": 0, "killed": null, "wall_s": 0.15, "t": 1797083138.7258785}

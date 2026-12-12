@@ -1,0 +1,38 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1797082884.2222323}
+{"ev": "end", "id": 0, "cpu_s": 0.011569543, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1797082884.286349}
+{"ev": "begin", "id": 1, "limit_s": 239.988430457, "what": "cd /work && gcc -O2 -o search search.c 2>&1 | head -20 && time ./search 1 8 /work/best1.txt 2>&1 | tail -20", "t": 1797082980.1298232}
+{"ev": "end", "id": 1, "cpu_s": 8.139596578, "rc": 0, "killed": null, "wall_s": 8.566, "t": 1797082988.6987877}
+{"ev": "begin", "id": 2, "limit_s": 231.848833879, "what": "cd /work && python3 verify.py best1.txt && cp best1.txt solution.txt && python3 verify.py solution.txt", "t": 1797082990.6874814}
+{"ev": "end", "id": 2, "cpu_s": 0.060284734, "rc": 0, "killed": null, "wall_s": 0.11, "t": 1797082990.7989638}
+{"ev": "begin", "id": 3, "limit_s": 231.788549145, "what": "cd /work && sed -i 's/static void reset(void){ lo=hi=MAXP; plen_reset: ; memset/static void reset(void){ lo=hi=MAXP; memset/' search.c && sed -i '/which end? recompute/d; /^    }$/!b' search.c && gcc ", "t": 1797083005.6685874}
+{"ev": "end", "id": 3, "cpu_s": 8.053955272, "rc": 0, "killed": null, "wall_s": 12.959, "t": 1797083018.6286993}
+{"ev": "begin", "id": 4, "limit_s": 223.734593873, "what": "cd /work && gcc -O2 -o search search.c 2>&1|head && ./search 1 8 /work/best1.txt 2>&1 | tail -6 && python3 verify.py best1.txt", "t": 1797083025.9134707}
+{"ev": "end", "id": 4, "cpu_s": 8.17424847, "rc": 0, "killed": null, "wall_s": 12.752, "t": 1797083038.6665628}
+{"ev": "begin", "id": 5, "limit_s": 215.56034540299999, "what": "cd /work && cp best1.txt solution.txt && python3 verify.py solution.txt", "t": 1797083055.385899}
+{"ev": "end", "id": 5, "cpu_s": 0.030159794, "rc": 0, "killed": null, "wall_s": 0.069, "t": 1797083055.456013}
+{"ev": "begin", "id": 6, "limit_s": 215.530185609, "what": "cd /work && gcc -O2 -o search2 search2.c -lm 2>&1|head && ./search2 7 10 /work/best2.txt 2>&1 | tail -5 && python3 verify.py best2.txt", "t": 1797083082.1668613}
+{"ev": "end", "id": 6, "cpu_s": 0.211348285, "rc": 0, "killed": null, "wall_s": 0.26, "t": 1797083082.4284134}
+{"ev": "begin", "id": 7, "limit_s": 215.31883732400001, "what": "cd /work && gcc -O2 -o search2 search2.c -lm; echo \"rc=$?\"; ls -la search2", "t": 1797083087.4635456}
+{"ev": "end", "id": 7, "cpu_s": 0.166748716, "rc": 0, "killed": null, "wall_s": 0.225, "t": 1797083087.6896412}
+{"ev": "begin", "id": 8, "limit_s": 215.15208860799999, "what": "cd /work && timeout 30 ./search2 7 10 /work/best2.txt; echo \"rc=$?\"; ls -la best2.txt; python3 verify.py best2.txt", "t": 1797083089.733489}
+{"ev": "end", "id": 8, "cpu_s": 0.031031318, "rc": 0, "killed": null, "wall_s": 0.075, "t": 1797083089.808972}
+{"ev": "begin", "id": 9, "limit_s": 215.12105729, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('search2.c').read()\ns=s.replace(\"    int mv=rnd(100);\\n\",\"    if(ordN==0){ addV(rnd(NV)); continue; }\\n    int mv=rnd(100);\\n\",1)\nopen('search2.c','w').w", "t": 1797083092.7286339}
+{"ev": "end", "id": 9, "cpu_s": 10.210821256, "rc": 0, "killed": null, "wall_s": 10.451, "t": 1797083103.1804538}
+{"ev": "begin", "id": 10, "limit_s": 204.910236034, "what": "cd /work && cp best2.txt solution.txt && python3 verify.py solution.txt", "t": 1797083104.811417}
+{"ev": "end", "id": 10, "cpu_s": 0.027270616, "rc": 0, "killed": null, "wall_s": 0.07, "t": 1797083104.8823147}
+{"ev": "begin", "id": 11, "limit_s": 204.882965418, "what": "cd /work && nproc && python3 - <<'EOF'\ns=open('search2.c').read()\ns=s.replace('  const char*out=argc>3?argv[3]:\"/work/best2.txt\";','  const char*out=argc>3?argv[3]:\"/work/best2.txt\";\\n  int PEN=argc>4", "t": 1797083112.5581245}
+{"ev": "end", "id": 11, "cpu_s": 0.223666262, "rc": 0, "killed": null, "wall_s": 0.271, "t": 1797083112.830607}
+{"ev": "begin", "id": 12, "limit_s": 204.659299156, "what": "cd /work && for cfg in \"3 1.8\" \"2 1.8\" \"4 1.8\" \"3 1.2\" \"3 2.5\" \"5 1.8\"; do set -- $cfg; ./search2 11 6 /work/t_$1_$2.txt $1 $2 0.1 2>/dev/null; echo \"PEN=$1 T0=$2 -> $(python3 verify.py /work/t_$1_$2.", "t": 1797083115.955557}
+{"ev": "end", "id": 12, "cpu_s": 36.154533746, "rc": 0, "killed": null, "wall_s": 36.656, "t": 1797083152.612975}
+{"ev": "begin", "id": 13, "limit_s": 168.50476541, "what": "cd /work && cp t_3_1.2.txt solution.txt && python3 verify.py solution.txt && for cfg in \"0.7 0.1\" \"0.9 0.1\" \"1.2 0.05\" \"1.5 0.1\" \"1.2 0.2\"; do set -- $cfg; ./search2 21 8 /work/u_$1_$2.txt 3 $1 $2 2>/", "t": 1797083155.6533113}
+{"ev": "end", "id": 13, "cpu_s": 40.158770517, "rc": 0, "killed": null, "wall_s": 40.799, "t": 1797083196.453131}
+{"ev": "begin", "id": 14, "limit_s": 128.345994893, "what": "cd /work && cp u_0.9_0.1.txt solution.txt && python3 verify.py solution.txt", "t": 1797083200.5411634}
+{"ev": "end", "id": 14, "cpu_s": 0.033156526, "rc": 0, "killed": null, "wall_s": 0.073, "t": 1797083200.6148534}
+{"ev": "begin", "id": 15, "limit_s": 128.312838367, "what": "cd /work && python3 - <<'EOF'\ns=open('search2.c').read()\ns=s.replace('  double T1=argc>6?atof(argv[6]):0.10;','  double T1=argc>6?atof(argv[6]):0.10;\\n  long long STAG=argc>7?atoll(argv[7]):0;')\ns=s.r", "t": 1797083205.2039964}
+{"ev": "end", "id": 15, "cpu_s": 8.225951218, "rc": 0, "killed": null, "wall_s": 8.358, "t": 1797083213.563287}
+{"ev": "begin", "id": 16, "limit_s": 120.086887149, "what": "cd /work && python3 - <<'EOF'\ns=open('search2.c').read()\ns=s.replace('  long long STAG=argc>7?atoll(argv[7]):0;','  long long STAG=argc>7?atoll(argv[7]):0;\\n  double CYC=argc>8?atof(argv[8]):0.0;')\ns=", "t": 1797083218.850308}
+{"ev": "end", "id": 16, "cpu_s": 16.278385259, "rc": 0, "killed": null, "wall_s": 16.508, "t": 1797083235.3596482}
+{"ev": "begin", "id": 17, "limit_s": 103.80850189, "what": "cd /work && ./search2 202 45 /work/f1.txt 3 0.9 0.15 0 0 2>/dev/null; python3 verify.py f1.txt", "t": 1797083241.4167633}
+{"ev": "end", "id": 17, "cpu_s": 45.03308674, "rc": 0, "killed": null, "wall_s": 45.39, "t": 1797083286.8077204}
+{"ev": "begin", "id": 18, "limit_s": 58.775415150000015, "what": "cd /work && cp f1.txt solution.txt && python3 verify.py solution.txt && wc -l solution.txt && head -3 solution.txt", "t": 1797083288.6324894}
+{"ev": "end", "id": 18, "cpu_s": 0.039931024, "rc": 0, "killed": null, "wall_s": 0.1, "t": 1797083288.7336254}

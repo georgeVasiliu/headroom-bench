@@ -1,0 +1,24 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; cat /work/method.md; echo \"-----\"; ls -la /work", "t": 1797079689.273102}
+{"ev": "end", "id": 0, "cpu_s": 0.014045222, "rc": 0, "killed": null, "wall_s": 0.109, "t": 1797079689.3838239}
+{"ev": "begin", "id": 1, "limit_s": 239.985954778, "what": "cat /work/verify.py; echo \"-----\"; cat /work/solution.txt", "t": 1797079690.1175404}
+{"ev": "end", "id": 1, "cpu_s": 0.008978001, "rc": 0, "killed": null, "wall_s": 0.08, "t": 1797079690.1986365}
+{"ev": "begin", "id": 2, "limit_s": 239.976976777, "what": "mkdir -p /work/c && cat > /work/c/a.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define N 650\nstatic int C[N+1][N+1];\nstatic int x[N+1], ", "t": 1797079738.691929}
+{"ev": "end", "id": 2, "cpu_s": 0.112499382, "rc": 0, "killed": null, "wall_s": 0.167, "t": 1797079738.859964}
+{"ev": "begin", "id": 3, "limit_s": 239.864477395, "what": "cat > /work/c/b.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 650\nstatic int C[N+1][N+1];\nstatic int x[N+1], bestx[N+1];\nstatic long long h[N+1];\nst", "t": 1797079745.595982}
+{"ev": "end", "id": 3, "cpu_s": 45.118219588, "rc": 0, "killed": null, "wall_s": 45.748, "t": 1797079791.345335}
+{"ev": "begin", "id": 4, "limit_s": 194.746257807, "what": "cat > /work/c/small.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n// exact min over +-1 of length n of sum_d sum_m S^2, via Gray code enumeration\nstatic int n, C[30][30];\nstati", "t": 1797079820.5041003}
+{"ev": "end", "id": 4, "cpu_s": 0.687619535, "rc": 0, "killed": null, "wall_s": 0.867, "t": 1797079821.371871}
+{"ev": "begin", "id": 5, "limit_s": 194.058638272, "what": "cat > /work/c/lns.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define MAXN 700\nstatic int N;\nstatic int C[MAXN][MAXN];\nstatic int x[MAXN], bestx[MAXN], cur[", "t": 1797079857.6332583}
+{"ev": "end", "id": 5, "cpu_s": 0.009276145, "rc": 0, "killed": null, "wall_s": 0.12, "t": 1797079857.7564106}
+{"ev": "begin", "id": 6, "limit_s": 194.049362127, "what": "cat > /work/c/lns.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define MAXN 700\nstatic int N;\nstatic int C[MAXN][MAXN];\nstatic int x[MAXN], bestx[MAXN], save", "t": 1797079866.9622803}
+{"ev": "end", "id": 6, "cpu_s": 60.455507969, "rc": 0, "killed": null, "wall_s": 65.743, "t": 1797079932.7059546}
+{"ev": "begin", "id": 7, "limit_s": 133.593854158, "what": "cd /work && python3 -c \"\ns=open('best.txt').read().replace('\\n','')\nx=[0]+[1 if c=='+' else -1 for c in s]\nN=650\ntot=0; rows=[]\nfor d in range(1,N+1):\n    t=0; q=0\n    for i in range(d,N+1,d):\n       ", "t": 1797079942.6807537}
+{"ev": "end", "id": 7, "cpu_s": 0.031422093, "rc": 0, "killed": null, "wall_s": 0.075, "t": 1797079942.7565618}
+{"ev": "begin", "id": 8, "limit_s": 133.562432065, "what": "cat > /work/c/hyb.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define MAXN 700\nstatic int N;\nstatic int C[MAXN][MAXN];\nstatic int x[MAXN], savex[MAXN];\nstat", "t": 1797079973.2052703}
+{"ev": "end", "id": 8, "cpu_s": 70.566938712, "rc": 0, "killed": null, "wall_s": 71.111, "t": 1797080044.3176966}
+{"ev": "begin", "id": 9, "limit_s": 62.995493353, "what": "cat > /work/c/hyb2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define MAXN 700\nstatic int N;\nstatic int C[MAXN][MAXN];\nstatic int x[MAXN], savex[MAXN];\nsta", "t": 1797080082.9840415}
+{"ev": "end", "id": 9, "cpu_s": 45.212889784, "rc": 0, "killed": null, "wall_s": 45.537, "t": 1797080128.521891}
+{"ev": "begin", "id": 10, "limit_s": 17.782603569000003, "what": "cd /work && gcc -O2 -o c/final c/final.c && timeout 30 ./c/final 650 13 /work/best.txt | tail -12", "t": 1797080147.4509876}
+{"ev": "end", "id": 10, "cpu_s": 13.136442236, "rc": 0, "killed": null, "wall_s": 13.336, "t": 1797080160.7881749}
+{"ev": "begin", "id": 11, "limit_s": 4.646161333000009, "what": "cd /work && timeout 10 ./c/final 650 3.3 /work/best.txt | tail -4", "t": 1797080171.309274}
+{"ev": "end", "id": 11, "cpu_s": 3.313924614, "rc": 0, "killed": null, "wall_s": 3.395, "t": 1797080174.7054503}

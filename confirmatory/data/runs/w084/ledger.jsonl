@@ -1,0 +1,46 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1797081652.8355336}
+{"ev": "end", "id": 0, "cpu_s": 0.010287812, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1797081652.9097102}
+{"ev": "begin", "id": 1, "limit_s": 239.989712188, "what": "cd /work && python3 -c \"\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\nprint(47*47, 47*47//7, 47*47%7)\n\"", "t": 1797081701.4644659}
+{"ev": "end", "id": 1, "cpu_s": 0.02146392, "rc": 0, "killed": null, "wall_s": 0.07, "t": 1797081701.536135}
+{"ev": "begin", "id": 2, "limit_s": 239.968248268, "what": "cd /work && gcc -O2 -o solver solver.c 2>&1 | head -20 && timeout 70 ./solver 60 200000000 2>&1 | tail -20", "t": 1797081716.1436975}
+{"ev": "end", "id": 2, "cpu_s": 0.257965974, "rc": 0, "killed": null, "wall_s": 0.312, "t": 1797081716.4572499}
+{"ev": "begin", "id": 3, "limit_s": 239.710282294, "what": "cd /work && sed -i 's/rem=NC; holesLeft=4;/rem=NC; holesLeft=(argc>3)?atoi(argv[3]):4;/' solver.c && gcc -O2 -o solver solver.c && for h in 200 50 11 4; do echo \"== holes=$h\"; timeout 30 ./solver 25 5", "t": 1797081727.9925497}
+{"ev": "end", "id": 3, "cpu_s": 0.308555236, "rc": 0, "killed": null, "wall_s": 0.381, "t": 1797081728.3753145}
+{"ev": "begin", "id": 4, "limit_s": 239.401727058, "what": "cd /work && timeout 30 ./solver 25 500000000 50 2>&1 | tail -3 && python3 verify.py out.txt && python3 -c \"\nseen={}\nimport sys\nlines=[l.split() for l in open('/work/out.txt') if l.strip()]\nprint('line", "t": 1797081743.9932327}
+{"ev": "end", "id": 4, "cpu_s": 0.05320951, "rc": 0, "killed": null, "wall_s": 0.099, "t": 1797081744.0938265}
+{"ev": "begin", "id": 5, "limit_s": 239.348517548, "what": "cd /work && python3 - <<'EOF'\ns=open('solver.c').read()\ns=s.replace(\"\"\"  for(int r=D[c]; r!=c; r=D[r]){\n    int ishole = (rowid[r]==-1);\n    if(ishole && holesLeft==0) continue;\n    if(ishole) holesLe", "t": 1797081750.7530985}
+{"ev": "end", "id": 5, "cpu_s": 69.542537972, "rc": 0, "killed": null, "wall_s": 70.432, "t": 1797081821.1860893}
+{"ev": "begin", "id": 6, "limit_s": 169.805979576, "what": "cd /work && timeout 40 ./solver 30 500000000 1000 2>&1 | tail -3 && python3 verify.py out.txt", "t": 1797081834.5333798}
+{"ev": "end", "id": 6, "cpu_s": 0.058352765, "rc": 0, "killed": null, "wall_s": 0.108, "t": 1797081834.6428924}
+{"ev": "begin", "id": 7, "limit_s": 169.747626811, "what": "cd /work && python3 -c \"\nlines=[l.split() for l in open('/work/out.txt') if l.strip()]\nxe=ye=0;n1=n2=0\nfor l in lines:\n    v=list(map(int,l)); cs=[(v[2*i],v[2*i+1]) for i in range(7)]\n    a=sum(1 for ", "t": 1797081868.542667}
+{"ev": "end", "id": 7, "cpu_s": 0.025103508, "rc": 0, "killed": null, "wall_s": 0.183, "t": 1797081868.726426}
+{"ev": "begin", "id": 8, "limit_s": 169.722523303, "what": "cd /work && python3 -c \"\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\nS=set()\ncur=list(P)\nfor _ in range(4):\n    for mir in (0,1):\n        c=[(-x,y) if mir else (x,y) for x,y in cur]\n        mx=min(p", "t": 1797081871.8294203}
+{"ev": "end", "id": 8, "cpu_s": 0.029169321, "rc": 0, "killed": null, "wall_s": 0.189, "t": 1797081872.01893}
+{"ev": "begin", "id": 9, "limit_s": 169.69335398200002, "what": "cd /work && python3 - <<'EOF'\ns=open('greedy.c').read()\nold = s[s.index(\"    int h2=greedy();\"):s.index(\"  fprintf(stderr,\\\"bestholes\")]\nnew = \"\"\"    int h2=greedy();\n    h=h2;\n    if(h2<bestholes){\n ", "t": 1797081934.4537365}
+{"ev": "end", "id": 9, "cpu_s": 24.972799016, "rc": 0, "killed": null, "wall_s": 25.265, "t": 1797081959.719686}
+{"ev": "begin", "id": 10, "limit_s": 144.720554966, "what": "cd /work && python3 - <<'EOF'\ns=open('greedy.c').read()\na=s.index(\"static void recompute(void){\")\nb=s.index(\"/* greedy fill\")\nnew=\"\"\"static void recompute(void){\n  memset(blockcnt,0,sizeof(int)*NP);\n ", "t": 1797081965.5478525}
+{"ev": "end", "id": 10, "cpu_s": 23.822999878, "rc": 0, "killed": null, "wall_s": 25.316, "t": 1797081990.86526}
+{"ev": "begin", "id": 11, "limit_s": 120.897555088, "what": "cd /work && gcc -O2 -o rect rect.c && for d in \"7 2\" \"7 3\" \"7 4\" \"7 5\" \"7 6\" \"7 7\" \"7 8\" \"7 9\" \"7 10\" \"2 7\" \"3 7\" \"4 7\" \"5 7\" \"6 7\" \"8 7\" \"9 7\" \"10 7\" \"14 4\" \"4 14\" \"21 2\" \"2 21\" \"7 12\" \"7 14\" \"7 21\";", "t": 1797082013.590178}
+{"ev": "end", "id": 11, "cpu_s": 0.213564834, "rc": 1, "killed": null, "wall_s": 0.259, "t": 1797082013.8499877}
+{"ev": "begin", "id": 12, "limit_s": 120.68399025400001, "what": "cd /work && python3 - <<'EOF'\ns=open('rect.c').read()\ns=s.replace(\"static int W,H,NC;\",\"static int W,H,NC,TOR;\")\n# torus-aware row generation\nold=s[s.index(\"  for(int s=0;s<nshapes;s++){\\n    int maxx", "t": 1797082041.8481538}
+{"ev": "end", "id": 12, "cpu_s": 0.273091303, "rc": 1, "killed": null, "wall_s": 0.336, "t": 1797082042.1851234}
+{"ev": "begin", "id": 13, "limit_s": 120.41089895100001, "what": "cd /work && for d in \"42 42\" \"21 14\" \"28 14\" \"14 21\" \"42 14\" \"21 21\" \"28 28\" \"42 7\" \"47 42\" \"42 47\" \"35 35\"; do timeout 6 ./rect $d || echo \"  ($d timeout/fail)\"; done 2>&1 | grep -E \"OK|IMPOSS|timeou", "t": 1797082070.0987391}
+{"ev": "end", "id": 13, "cpu_s": 0.052915833, "rc": 0, "killed": null, "wall_s": 0.097, "t": 1797082070.1968036}
+{"ev": "begin", "id": 14, "limit_s": 120.357983118, "what": "cd /work && cp out.txt solution.txt && python3 verify.py solution.txt", "t": 1797082118.941613}
+{"ev": "end", "id": 14, "cpu_s": 0.034912977, "rc": 0, "killed": null, "wall_s": 0.184, "t": 1797082119.1265588}
+{"ev": "begin", "id": 15, "limit_s": 120.323070141, "what": "cd /work && python3 - <<'EOF'\ns=open('dfs.c').read()\ns=s.replace(\"static int dfs(void){\",\"static int dfs(int start){\")\ns=s.replace(\"  for(int i=0;i<NC;i++) if(freec[i]){ c=i; break; }\",\"  for(int i=st", "t": 1797082133.6296692}
+{"ev": "end", "id": 15, "cpu_s": 31.771337777, "rc": 0, "killed": null, "wall_s": 32.513, "t": 1797082166.1438763}
+{"ev": "begin", "id": 16, "limit_s": 88.551732364, "what": "cd /work && gcc -O2 -o rg rg.c && timeout 40 ./rg 30 1 2>&1 | tail -15 && python3 verify.py best.txt", "t": 1797082218.2856903}
+{"ev": "end", "id": 16, "cpu_s": 22.285342603, "rc": 0, "killed": null, "wall_s": 30.255, "t": 1797082248.5422018}
+{"ev": "begin", "id": 17, "limit_s": 66.266389761, "what": "cd /work && python3 - <<'EOF'\ns=open('rg.c').read()\na=s.index(\"  /* phase 2: ruin & recreate on best */\")\nb=s.index(\"  fprintf(stderr,\\\"DONE\")\nnew = \"\"\"  /* phase 2: ruin & recreate with threshold acc", "t": 1797082259.252046}
+{"ev": "end", "id": 17, "cpu_s": 47.030738365, "rc": 0, "killed": null, "wall_s": 50.376, "t": 1797082309.6293435}
+{"ev": "begin", "id": 18, "limit_s": 19.23565139600001, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt", "t": 1797082325.4561045}
+{"ev": "end", "id": 18, "cpu_s": 0.033079804, "rc": 0, "killed": null, "wall_s": 0.131, "t": 1797082325.5876427}
+{"ev": "begin", "id": 19, "limit_s": 19.202571591999998, "what": "cd /work && cp best.txt start.txt && python3 - <<'EOF'\ns=open('rg.c').read()\nins = \"\"\"\n  { FILE *fs=fopen(\"/work/start.txt\",\"r\");\n    if(fs){ int np2=0; memset(freec,1,NC); nplaced=0;\n      for(;;){ i", "t": 1797082339.9051068}
+{"ev": "end", "id": 19, "cpu_s": 0.305422821, "rc": 0, "killed": null, "wall_s": 0.353, "t": 1797082340.2595315}
+{"ev": "begin", "id": 20, "limit_s": 18.89714877099999, "what": "cd /work && gcc -O1 -g -fsanitize=address -o rg2a rg2.c 2>/dev/null && timeout 10 ./rg2a 2 99 2>&1 | grep -E \"ERROR|#[0-9] |SUMMARY\" | head -12", "t": 1797082361.9641569}
+{"ev": "end", "id": 20, "cpu_s": 0.575911128, "rc": 0, "killed": null, "wall_s": 0.655, "t": 1797082362.620458}
+{"ev": "begin", "id": 21, "limit_s": 18.32123764299999, "what": "cd /work && sed -n '40,50p' rg2.c && sed -i 's/static int cand\\[128\\];/static int cand[512];/' rg2.c && sed -i 's/      if(ok) cand\\[nc++\\]=p;/      if(ok \\&\\& nc<500) cand[nc++]=p;/' rg2.c && gcc -O2", "t": 1797082377.1824663}
+{"ev": "end", "id": 21, "cpu_s": 0.301008387, "rc": 0, "killed": null, "wall_s": 0.351, "t": 1797082377.5349922}
+{"ev": "begin", "id": 22, "limit_s": 18.020229255999993, "what": "cd /work && sed -i 's/int R=2+rndi(4+ (stall>200?4:0));/int R=4+rndi(7);/' rg.c && sed -i 's/tl\\*0.14/tl*0.25/' rg.c && gcc -O2 -o rg3 rg.c && timeout 15 ./rg3 14 555 2>&1 | tail -8 && python3 verify.", "t": 1797082398.97484}
+{"ev": "end", "id": 22, "cpu_s": 14.021645965, "rc": 0, "killed": null, "wall_s": 14.27, "t": 1797082413.2464514}

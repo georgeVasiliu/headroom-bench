@@ -1,0 +1,24 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/method.md; echo ---; ls /work", "t": 1797080048.2257907}
+{"ev": "end", "id": 0, "cpu_s": 0.011437508, "rc": 0, "killed": null, "wall_s": 0.045, "t": 1797080048.2727017}
+{"ev": "begin", "id": 1, "limit_s": 239.988562492, "what": "cat /work/verify.py; echo ---; cat /work/solution.txt; python3 /work/verify.py /work/solution.txt", "t": 1797080049.2251694}
+{"ev": "end", "id": 1, "cpu_s": 0.040143612, "rc": 0, "killed": null, "wall_s": 0.087, "t": 1797080049.3137167}
+{"ev": "begin", "id": 2, "limit_s": 239.94841888, "what": "mkdir -p /work/s && cd /work/s && nproc && gcc --version | head -1 && python3 -c \"print(1)\"", "t": 1797080238.9479015}
+{"ev": "end", "id": 2, "cpu_s": 0.029998829, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797080239.0138202}
+{"ev": "begin", "id": 3, "limit_s": 239.918420051, "what": "cd /work/s && gcc -O2 -o sa sa.c -lm && time ./sa 1 200000 2.0 0.05 /work/s/t1.txt && python3 /work/verify.py /work/s/t1.txt", "t": 1797080257.3040633}
+{"ev": "end", "id": 3, "cpu_s": 0.786401085, "rc": 0, "killed": null, "wall_s": 0.843, "t": 1797080258.1484113}
+{"ev": "begin", "id": 4, "limit_s": 239.132018966, "what": "cd /work/s && cat > dbg.patch.c <<'EOF'\nEOF\nsed 's|if(total>bestscore){|if((it%20000)==0) fprintf(stderr,\"it %ld T %.3f total %ld best %ld\\\\n\",it,T,total,bestscore);\\n    if(total>bestscore){|' sa.c >", "t": 1797080261.6171274}
+{"ev": "end", "id": 4, "cpu_s": 0.465397034, "rc": 0, "killed": null, "wall_s": 0.508, "t": 1797080262.1262302}
+{"ev": "begin", "id": 5, "limit_s": 238.666621932, "what": "cd /work/s && python3 - <<'EOF'\nimport re\nsrc=open('sa.c').read()\nsrc=src.replace(\"long delta=nw-old;\\n      if(delta>=0 || rndd()<exp((double)delta/T)){\\n        total+=delta;\\n        for(int s=0;s<", "t": 1797080267.6278467}
+{"ev": "end", "id": 5, "cpu_s": 0.548859484, "rc": 0, "killed": null, "wall_s": 0.597, "t": 1797080268.2264867}
+{"ev": "begin", "id": 6, "limit_s": 238.117762448, "what": "cd /work/s && python3 - <<'EOF'\nsrc=open('sa.c').read()\nsrc=src.replace(\"  /* restore best */\",\"  { long chk=fullscore(); fprintf(stderr,\\\"consistency: total=%ld full=%ld\\\\n\\\",total,chk); }\\n  /* rest", "t": 1797080273.1450632}
+{"ev": "end", "id": 6, "cpu_s": 0.479964404, "rc": 0, "killed": null, "wall_s": 0.523, "t": 1797080273.6694155}
+{"ev": "begin", "id": 7, "limit_s": 237.637798044, "what": "cd /work/s && python3 - <<'EOF'\nsrc=open('sa.c').read()\nsrc=src.replace(\"    T *= cool;\",\"    T *= cool;\\n    if((it%10000)==0) fprintf(stderr,\\\"it %ld T %.3f total %ld best %ld\\\\n\\\",it,T,total,bestsc", "t": 1797080276.1672487}
+{"ev": "end", "id": 7, "cpu_s": 0.506163782, "rc": 0, "killed": null, "wall_s": 0.555, "t": 1797080276.7232268}
+{"ev": "begin", "id": 8, "limit_s": 237.131634262, "what": "cd /work/s && ./sa_dbg4 3 50000 1000.0 1000.0 /work/s/t3.txt 2>&1 | head -8", "t": 1797080283.9766753}
+{"ev": "end", "id": 8, "cpu_s": 0.241490955, "rc": 0, "killed": null, "wall_s": 0.287, "t": 1797080284.2644503}
+{"ev": "begin", "id": 9, "limit_s": 236.890143307, "what": "cd /work/s && python3 - <<'EOF'\nsrc=open('sa2.c').read()\nsrc=src.replace(\"    int got = colorize(k,mset);\",\"    static int SAVE[N][N];\\n    memcpy(SAVE,L,sizeof L);\\n    int got = colorize(k,mset);\")\n", "t": 1797080370.013017}
+{"ev": "end", "id": 9, "cpu_s": 3.539703543, "rc": 0, "killed": null, "wall_s": 3.6, "t": 1797080373.6141906}
+{"ev": "begin", "id": 10, "limit_s": 233.350439764, "what": "cd /work/s && python3 - <<'EOF'\nsrc=open('sa2.c').read()\nsrc=src.replace('#define N 20','#ifndef NV\\n#define NV 20\\n#endif\\n#define N NV')\n# generalize init: dihedral for any even N, cyclic otherwise\n", "t": 1797080449.7338715}
+{"ev": "end", "id": 10, "cpu_s": 0.568570819, "rc": 0, "killed": null, "wall_s": 0.62, "t": 1797080450.3551774}
+{"ev": "begin", "id": 11, "limit_s": 232.781868945, "what": "cd /work/s && for n in 4 6 8 10; do gcc -O2 -o sa_$n sa3.c -lm -DNV=$n; done; for n in 4 6 8 10; do echo -n \"n=$n: \"; for s in 1 2 3; do ./sa_$n $s 300000 3.0 0.02 /work/s/u_$n.txt 2>/dev/null | tr '\\", "t": 1797080452.3811574}
+{"ev": "end", "id": 11, "cpu_s": 232.783788249, "rc": -9, "killed": "cpu", "wall_s": 266.882, "t": 1797080719.2638576}

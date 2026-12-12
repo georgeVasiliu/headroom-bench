@@ -1,0 +1,2 @@
+start E=6927 B=12
+final E=6927 iters=427

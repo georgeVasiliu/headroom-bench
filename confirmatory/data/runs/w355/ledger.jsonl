@@ -1,0 +1,28 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ----; cat /work/method.md; echo ----; cat /work/solution.txt; echo ----; ls -la /work", "t": 1797082398.3374193}
+{"ev": "end", "id": 0, "cpu_s": 0.011456524, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1797082398.39302}
+{"ev": "begin", "id": 1, "limit_s": 239.988543476, "what": "cat /work/verify.py; python3 -c \"print(15842000000/1885109)\"", "t": 1797082443.6417344}
+{"ev": "end", "id": 1, "cpu_s": 0.026544632, "rc": 0, "killed": null, "wall_s": 0.073, "t": 1797082443.7153444}
+{"ev": "begin", "id": 2, "limit_s": 239.961998844, "what": "cd /work && gcc -O2 -o labs labs.c && ./labs 5 12345 /work/best.txt 178 && python3 verify.py best.txt && cat best.txt | head -c 200", "t": 1797082452.3706014}
+{"ev": "end", "id": 2, "cpu_s": 5.177113027, "rc": 0, "killed": null, "wall_s": 5.256, "t": 1797082457.6275742}
+{"ev": "begin", "id": 3, "limit_s": 234.784885817, "what": "cd /work && gcc -O3 -march=native -funroll-loops -o labs2 labs2.c && ./labs2 5 999 /work/b2.txt 5 12 20 && python3 verify.py b2.txt", "t": 1797082481.077842}
+{"ev": "end", "id": 3, "cpu_s": 5.292051985, "rc": 0, "killed": null, "wall_s": 5.41, "t": 1797082486.4886742}
+{"ev": "begin", "id": 4, "limit_s": 229.492833832, "what": "cd /work && for cfg in \"5 12 20\" \"10 20 20\" \"5 12 100\" \"8 25 50\"; do ./labs2 8 $RANDOM /work/b2.txt $cfg; done", "t": 1797082492.8530552}
+{"ev": "end", "id": 4, "cpu_s": 32.073407591, "rc": 0, "killed": null, "wall_s": 33.765, "t": 1797082526.6183755}
+{"ev": "begin", "id": 5, "limit_s": 197.419426241, "what": "cd /work && cat > chk.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 178\nstatic int n=N; static short a[N]; static short z[3*N]; static short C[N];\nstatic void rebuild(", "t": 1797082533.9440327}
+{"ev": "end", "id": 5, "cpu_s": 0.074319043, "rc": 0, "killed": null, "wall_s": 0.195, "t": 1797082534.1397948}
+{"ev": "begin", "id": 6, "limit_s": 197.345107198, "what": "cd /work && cat > labs3.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <time.h>\n#define MAXN 220\nstatic int n=178;\nstatic short a[MAXN],z[3*MAXN],C[M", "t": 1797082543.0478709}
+{"ev": "end", "id": 6, "cpu_s": 25.404686859, "rc": 0, "killed": null, "wall_s": 25.703, "t": 1797082568.7521522}
+{"ev": "begin", "id": 7, "limit_s": 171.940420339, "what": "cd /work && cp b2.txt solution.txt && python3 verify.py solution.txt && cat best.txt | head -c 100 && echo && python3 verify.py best.txt", "t": 1797082602.722369}
+{"ev": "end", "id": 7, "cpu_s": 0.043088629, "rc": 0, "killed": null, "wall_s": 0.093, "t": 1797082602.8169236}
+{"ev": "begin", "id": 8, "limit_s": 171.89733171, "what": "cd /work && gcc -O3 -march=native -funroll-loops -o labs4 labs4.c && rm -f b4.txt && ./labs4 20 4242 /work/b4.txt 5 12 6 6 && python3 verify.py b4.txt", "t": 1797082620.4673784}
+{"ev": "end", "id": 8, "cpu_s": 20.25559891, "rc": 0, "killed": null, "wall_s": 20.535, "t": 1797082641.0033453}
+{"ev": "begin", "id": 9, "limit_s": 151.6417328, "what": "cd /work && for cfg in \"1 2 10\" \"3 6 10\" \"15 25 10\" \"40 70 10\"; do set -- $cfg; ./labs2 6 $((RANDOM+1)) /work/t_$1_$2.txt $1 $2 $3 2>&1 | sed \"s/^/[$1-$2] /\"; done", "t": 1797082665.7137988}
+{"ev": "end", "id": 9, "cpu_s": 24.049342412, "rc": 0, "killed": null, "wall_s": 26.964, "t": 1797082692.6798189}
+{"ev": "begin", "id": 10, "limit_s": 127.592390388, "what": "cd /work && python3 - <<'EOF'\ns=open('labsEO.c').read()\ns=s.replace(\"memcpy(a,bestA,n*sizeof(short)); setseq(a);\\n      for(int t=0;t<3+n/20;t++)\",\"memcpy(a,bestA,n*sizeof(short)); setseq(a); E=energy", "t": 1797082740.8699946}
+{"ev": "end", "id": 10, "cpu_s": 22.280150307, "rc": 0, "killed": null, "wall_s": 22.514, "t": 1797082763.384844}
+{"ev": "begin", "id": 11, "limit_s": 105.312240081, "what": "cd /work && sed -i 's/int noImpFac = argc>6? atoi(argv\\[6\\]) : 20;/int noImpFac = argc>6? atoi(argv[6]) : 20; n = argc>7? atoi(argv[7]) : 178;/' labs2.c && gcc -O3 -march=native -funroll-loops -o labs", "t": 1797082803.1931953}
+{"ev": "end", "id": 11, "cpu_s": 58.484747479, "rc": -9, "killed": "wall", "wall_s": 60.013, "t": 1797082863.2078326}
+{"ev": "begin", "id": 12, "limit_s": 46.82749260200001, "what": "cd /work && ./labs2 38 20241225 /work/final.txt 4 10 20 178 2>&1 | tail -2; python3 - <<'EOF'\nimport os\ndef E(path):\n    s=open(path).read()\n    a=[1 if c=='+' else -1 for c in s if c in '+-']\n    if ", "t": 1797082881.4615312}
+{"ev": "end", "id": 12, "cpu_s": 38.076351525, "rc": 0, "killed": null, "wall_s": 39.667, "t": 1797082921.1295002}
+{"ev": "begin", "id": 13, "limit_s": 8.751141077, "what": "cd /work && ./labs2 6 777001 /work/final2.txt 3 9 20 178 2>&1 | tail -1; python3 - <<'EOF'\ndef E(path):\n    a=[1 if c=='+' else -1 for c in open(path).read() if c in '+-']\n    n=len(a); return sum(sum", "t": 1797082926.1560152}
+{"ev": "end", "id": 13, "cpu_s": 6.077980924, "rc": 0, "killed": null, "wall_s": 8.134, "t": 1797082934.2906508}
