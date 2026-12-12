@@ -1,0 +1,46 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; cat /work/method.md; echo \"-----\"; cat /work/solution.txt; echo \"-----\"; ls /work", "t": 1797084455.8461304}
+{"ev": "end", "id": 0, "cpu_s": 0.014159073, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1797084455.9190989}
+{"ev": "begin", "id": 1, "limit_s": 239.985840927, "what": "cat /work/verify.py", "t": 1797084473.8230743}
+{"ev": "end", "id": 1, "cpu_s": 0.009968372, "rc": 0, "killed": null, "wall_s": 0.108, "t": 1797084473.9319086}
+{"ev": "begin", "id": 2, "limit_s": 239.975872555, "what": "mkdir -p /work/c && cat > /work/c/greedy.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define NX 7\n#define NY 8\n#define NZ 9\n#define N (NX*NY*NZ)\nstatic int ", "t": 1797084480.9428415}
+{"ev": "end", "id": 2, "cpu_s": 0.124842742, "rc": 0, "killed": null, "wall_s": 0.209, "t": 1797084481.1532114}
+{"ev": "begin", "id": 3, "limit_s": 239.851029813, "what": "cd /work/c && sed -i 's/if(!used\\[w\\]&&cnt\\[w\\]==0)cand\\[nc++\\]=w;/if(!used[w]\\&\\&cnt[w]==1)cand[nc++]=w;/' greedy.c && gcc -O2 -o greedy greedy.c && time ./greedy 20000 1 | tail -5", "t": 1797084486.3368988}
+{"ev": "end", "id": 3, "cpu_s": 0.162549135, "rc": 0, "killed": null, "wall_s": 0.218, "t": 1797084486.5563316}
+{"ev": "begin", "id": 4, "limit_s": 239.688480678, "what": "cd /work/c && time ./greedy 2000000 7 | tail -3", "t": 1797084488.7686002}
+{"ev": "end", "id": 4, "cpu_s": 7.190042726, "rc": 0, "killed": null, "wall_s": 7.393, "t": 1797084496.162528}
+{"ev": "begin", "id": 5, "limit_s": 232.498437952, "what": "cat > /work/c/dfs.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define NX 7\n#define NY 8\n#define NZ 9\n#define N (NX*NY*NZ)\nstatic int nbr[N][6];\nstatic inlin", "t": 1797084518.9002175}
+{"ev": "end", "id": 5, "cpu_s": 0.134122192, "rc": 0, "killed": null, "wall_s": 0.177, "t": 1797084519.0783217}
+{"ev": "begin", "id": 6, "limit_s": 232.36431576, "what": "cd /work/c && cat > dbg.c <<'EOF'\n#include <stdio.h>\nint main(){\n  printf(\"check\\n\");\n  return 0;\n}\nEOF\nsed -n '1,20p' dfs.c | head -5\n# add debug print in dfs\npython3 - <<'PY'\ns=open('/work/c/dfs.c')", "t": 1797084527.261018}
+{"ev": "end", "id": 6, "cpu_s": 0.137523493, "rc": 0, "killed": null, "wall_s": 0.201, "t": 1797084527.463094}
+{"ev": "begin", "id": 7, "limit_s": 232.226792267, "what": "cd /work/c && python3 - <<'PY'\ns=open('/work/c/dfs.c').read()\nold = '''static int reach(int u){\n  stamp++;\n  int head=0,tail=0,tot=0;\n  q[tail++]=u; markstamp[u]=stamp;\n  while(head<tail){\n    int v=q", "t": 1797084531.5565298}
+{"ev": "end", "id": 7, "cpu_s": 4.177556093, "rc": 0, "killed": null, "wall_s": 4.258, "t": 1797084535.8175187}
+{"ev": "begin", "id": 8, "limit_s": 228.049236174, "what": "cat > /work/c/s2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define NX 7\n#define NY 8\n#define NZ 9\n#define N (NX*NY*NZ)\nstatic int nbr[N][6];\nstatic inline", "t": 1797084566.9636054}
+{"ev": "end", "id": 8, "cpu_s": 14.823508777, "rc": 0, "killed": null, "wall_s": 15.253, "t": 1797084582.2190819}
+{"ev": "begin", "id": 9, "limit_s": 213.225727397, "what": "cat > /work/c/s3.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define NX 7\n#define NY 8\n#define NZ 9\n#define N (NX*NY*NZ)\nstatic int nbr[N][6];\nstatic inline", "t": 1797084623.1004689}
+{"ev": "end", "id": 9, "cpu_s": 9.593339077, "rc": 0, "killed": null, "wall_s": 12.326, "t": 1797084635.4278405}
+{"ev": "begin", "id": 10, "limit_s": 203.63238832000002, "what": "cd /work/c && ls best_s2_*.txt | sort -t_ -k3 -n | tail -2 && python3 - <<'PY'\nimport glob\nfs=sorted(glob.glob('/work/c/best_s2_*.txt'), key=lambda f:int(f.split('_')[-1][:-4]))\nf=fs[-1]\nP=[tuple(map(", "t": 1797084670.8536775}
+{"ev": "end", "id": 10, "cpu_s": 0.039748221, "rc": 0, "killed": null, "wall_s": 0.08, "t": 1797084670.935253}
+{"ev": "begin", "id": 11, "limit_s": 203.592640099, "what": "cat > /work/c/s4.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define NX 7\n#define NY 8\n#define NZ 9\n#define N (NX*NY*NZ)\nstatic int nbr[N][6];\nstatic inline", "t": 1797084694.981266}
+{"ev": "end", "id": 11, "cpu_s": 8.889632906, "rc": 0, "killed": null, "wall_s": 10.381, "t": 1797084705.3630238}
+{"ev": "begin", "id": 12, "limit_s": 194.70300719300002, "what": "cat > /work/c/s5.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define NX 7\n#define NY 8\n#define NZ 9\n#define N (NX*NY*NZ)\nstatic int nbr[N]", "t": 1797084777.956093}
+{"ev": "end", "id": 12, "cpu_s": 30.474054246, "rc": 0, "killed": null, "wall_s": 10.226, "t": 1797084788.183084}
+{"ev": "begin", "id": 13, "limit_s": 164.228952947, "what": "cd /work/c && python3 - <<'PY'\nP=[tuple(map(int,l.split())) for l in open('/work/c/best_s2_197.txt')]\n# print step directions as letters\nlab={0:'x',1:'y',2:'z'}\ns=''\nfor a,b in zip(P,P[1:]):\n    for i", "t": 1797084795.2100148}
+{"ev": "end", "id": 13, "cpu_s": 0.028124876, "rc": 0, "killed": null, "wall_s": 0.081, "t": 1797084795.2931406}
+{"ev": "begin", "id": 14, "limit_s": 164.200828071, "what": "cat > /work/c/s6.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define NX 7\n#define NY 8\n#define NZ 9\n#define N (NX*NY*NZ)\nstatic int nbr[N][6];\nstatic inline", "t": 1797084811.6585295}
+{"ev": "end", "id": 14, "cpu_s": 29.268562032, "rc": 0, "killed": null, "wall_s": 14.189, "t": 1797084825.8484497}
+{"ev": "begin", "id": 15, "limit_s": 134.932266039, "what": "cd /work/c && python3 - <<'PY'\nP=[tuple(map(int,l.split())) for l in open('/work/c/best_s2_197.txt')]\nS=set(P); dims=(7,8,9)\ndef nb(v):\n    for i in range(3):\n        for d in (1,-1):\n            w=li", "t": 1797084836.4330692}
+{"ev": "end", "id": 15, "cpu_s": 0.026966818, "rc": 0, "killed": null, "wall_s": 0.075, "t": 1797084836.5091543}
+{"ev": "begin", "id": 16, "limit_s": 134.905299221, "what": "cat > /work/c/beam.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define NX 7\n#define NY 8\n#define NZ 9\n#define N (NX*NY*NZ)\n#define WMAX 4000\nstatic int nbr[", "t": 1797084867.171275}
+{"ev": "end", "id": 16, "cpu_s": 39.502147417, "rc": 0, "killed": null, "wall_s": 12.179, "t": 1797084879.3518956}
+{"ev": "begin", "id": 17, "limit_s": 95.403151804, "what": "cat > /work/c/beam2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define NX 7\n#define NY 8\n#define NZ 9\n#define N (NX*NY*NZ)\n#define WMAX 6000\n#define SMAX 9", "t": 1797084901.6368585}
+{"ev": "end", "id": 17, "cpu_s": 41.50226169, "rc": 0, "killed": null, "wall_s": 14.198, "t": 1797084915.835276}
+{"ev": "begin", "id": 18, "limit_s": 53.90089011399999, "what": "cd /work/c && ls -la bb_4_*.txt 2>/dev/null | tail -2; python3 /work/verify.py /work/c/bb_4_220.txt; cp /work/c/bb_4_220.txt /work/solution.txt && python3 /work/verify.py /work/solution.txt", "t": 1797084938.9828138}
+{"ev": "end", "id": 18, "cpu_s": 0.06325243, "rc": 0, "killed": null, "wall_s": 0.106, "t": 1797084939.090661}
+{"ev": "begin", "id": 19, "limit_s": 53.837637683999986, "what": "cd /work/c && cp best_s2_197.txt /work/solution.txt && python3 /work/verify.py /work/solution.txt && head -2 /work/c/bb_4_220.txt", "t": 1797084946.9349744}
+{"ev": "end", "id": 19, "cpu_s": 0.033627894, "rc": 0, "killed": null, "wall_s": 0.107, "t": 1797084947.0433612}
+{"ev": "begin", "id": 20, "limit_s": 53.80400978999998, "what": "cd /work/c && sed -e 's/memcpy(bestpath,beam\\[0\\].path,sizeof(int)\\*m)/for(int ii=0;ii<m;ii++)bestpath[ii]=beam[0].path[ii]/' -e 's|char fn\\[80\\];sprintf(fn,\"/work/c/bc_%d_%d.txt\",tag,best);|char fn[8", "t": 1797084957.5978937}
+{"ev": "end", "id": 20, "cpu_s": 29.188080057, "rc": 0, "killed": null, "wall_s": 29.445, "t": 1797084987.0435905}
+{"ev": "begin", "id": 21, "limit_s": 24.615929732999973, "what": "cd /work/c && time ./beamf 20 500 11 1 1 215 | tail -2 && python3 /work/verify.py /work/solution.txt", "t": 1797084994.4901996}
+{"ev": "end", "id": 21, "cpu_s": 21.064295031, "rc": 0, "killed": null, "wall_s": 21.244, "t": 1797085015.735179}
+{"ev": "begin", "id": 22, "limit_s": 3.5516347019999728, "what": "cd /work/c && ./beamf 2.5 300 12 7 1 216 | tail -1; python3 /work/verify.py /work/solution.txt", "t": 1797085021.895035}
+{"ev": "end", "id": 22, "cpu_s": 3.090096716, "rc": 0, "killed": null, "wall_s": 3.19, "t": 1797085025.0862942}

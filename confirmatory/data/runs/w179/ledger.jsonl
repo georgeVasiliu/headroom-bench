@@ -1,0 +1,76 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; cat /work/method.md; echo \"-----\"; ls -la /work", "t": 1797083622.1647823}
+{"ev": "end", "id": 0, "cpu_s": 0.013253985, "rc": 0, "killed": null, "wall_s": 0.047, "t": 1797083622.2281897}
+{"ev": "begin", "id": 1, "limit_s": 239.986746015, "what": "cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1797083623.13853}
+{"ev": "end", "id": 1, "cpu_s": 0.01230724, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1797083623.1971643}
+{"ev": "begin", "id": 2, "limit_s": 239.974438775, "what": "cd /work && gcc -O2 -o snake snake.c -lm 2>&1 | head -5 && timeout 20 ./snake 8 1 200000 2>&1 | tail -30", "t": 1797083683.7217975}
+{"ev": "end", "id": 2, "cpu_s": 8.145123722, "rc": 0, "killed": null, "wall_s": 8.393, "t": 1797083692.1156802}
+{"ev": "begin", "id": 3, "limit_s": 231.829315053, "what": "cd /work && wc -l best.txt && python3 verify.py best.txt", "t": 1797083695.0025954}
+{"ev": "end", "id": 3, "cpu_s": 0.043870691, "rc": 0, "killed": null, "wall_s": 0.091, "t": 1797083695.094575}
+{"ev": "begin", "id": 4, "limit_s": 231.785444362, "what": "cd /work && gcc -O2 -o beam beam.c 2>&1|head -5 && timeout 60 ./beam 300 10 1 2>&1|tail -20 && python3 verify.py best.txt", "t": 1797083793.2893136}
+{"ev": "end", "id": 4, "cpu_s": 0.136901973, "rc": 0, "killed": null, "wall_s": 0.269, "t": 1797083793.5597503}
+{"ev": "begin", "id": 5, "limit_s": 231.648542389, "what": "cd /work && sed -i 's/int cap = B\\*10+64;/int B0 = B<N? N:B; int cap = B*10+64;/; s/St \\*beam = malloc(sizeof(St)\\*B);/St *beam = malloc(sizeof(St)*(size_t)B0);/; s/St \\*nbeam = malloc(sizeof(St)\\*B);", "t": 1797083797.3644788}
+{"ev": "end", "id": 5, "cpu_s": 0.186859801, "rc": 0, "killed": null, "wall_s": 0.414, "t": 1797083797.7798386}
+{"ev": "begin", "id": 6, "limit_s": 231.461682588, "what": "cd /work && sed -i 's/if(s->cnt\\[u\\]!=0) continue;/if(s->cnt[u]!=1) continue;/' beam.c && gcc -O2 -o beam beam.c 2>&1|head -5 && timeout 60 ./beam 300 10 1 2>&1|tail -25 && python3 verify.py best.txt", "t": 1797083803.4931765}
+{"ev": "end", "id": 6, "cpu_s": 0.449886565, "rc": 0, "killed": null, "wall_s": 1.257, "t": 1797083804.7518818}
+{"ev": "begin", "id": 7, "limit_s": 231.011796023, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('beam.c').read()\ns=s.replace(\"static int bestlen=0; int bestpath[MAXL];\",\"static int bestlen=0; unsigned short bestpath[MAXL];\")\ns=s.replace(\"if(L>bestle", "t": 1797083820.8702962}
+{"ev": "end", "id": 7, "cpu_s": 3.842895203, "rc": 0, "killed": null, "wall_s": 6.62, "t": 1797083827.490687}
+{"ev": "begin", "id": 8, "limit_s": 227.16890082, "what": "cd /work && python3 - <<'EOF'\ns=open('beam2.c').read()\ns=s.replace(\"\"\"  int aff[16]; int na=0;\n  aff[na++]=u;\n  for(int k=0;k<6;k++) aff[na++]=nb[u][k];\n  for(int k=0;k<6;k++) aff[na++]=nb[h][k];\n  in", "t": 1797083870.5684278}
+{"ev": "end", "id": 8, "cpu_s": 1.146406652, "rc": 0, "killed": null, "wall_s": 1.285, "t": 1797083871.854164}
+{"ev": "begin", "id": 9, "limit_s": 226.022494168, "what": "cd /work && python3 - <<'EOF'\ns=open('beam2.c').read()\ns=s.replace('if((L&20)==0) fprintf(stderr,\"L=%d beam=%d p=%d t=%.2f\\\\n\",L,nb_,(int)beam[0].p,(double)(clock()-start)/CLOCKS_PER_SEC);',\n'''if((L&", "t": 1797083879.0327215}
+{"ev": "end", "id": 9, "cpu_s": 4.211424138, "rc": 0, "killed": null, "wall_s": 7.409, "t": 1797083886.4424539}
+{"ev": "begin", "id": 10, "limit_s": 221.81107003, "what": "cd /work && cp beam2.c dbg.c && python3 - <<'EOF'\ns=open('dbg.c').read()\ns=s.replace(\"\"\"          int pn; unsigned h1,h2;\n          int p2=score_cand(s,side,u,&pn,&h1,&h2);\"\"\",\n\"\"\"          int pn; un", "t": 1797083900.912814}
+{"ev": "end", "id": 10, "cpu_s": 0.215603305, "rc": 0, "killed": null, "wall_s": 0.279, "t": 1797083901.193334}
+{"ev": "begin", "id": 11, "limit_s": 221.595466725, "what": "cd /work && python3 - <<'EOF'\nfor f in ('beam2.c','dbg.c'):\n    s=open(f).read()\n    s=s.replace(\"if(s->pos[x]>=0) return (x==h)?0:epv(s,x);\",\"if(s->pos[x]>=0) return (x==h)?((s->lo==s->hi)?1:0):epv(s", "t": 1797083910.269938}
+{"ev": "end", "id": 11, "cpu_s": 1.486959364, "rc": 0, "killed": null, "wall_s": 1.617, "t": 1797083911.8885963}
+{"ev": "begin", "id": 12, "limit_s": 220.108507361, "what": "cd /work && cat > t.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\n#define N 504\nint nb[N][6]; unsigned long long adjm[N];\ntypedef struct { unsigned short A[700]; short pos[N]; unsigned char cnt[N];", "t": 1797083929.1693215}
+{"ev": "end", "id": 12, "cpu_s": 0.083901045, "rc": 0, "killed": null, "wall_s": 0.134, "t": 1797083929.304694}
+{"ev": "begin", "id": 13, "limit_s": 220.024606316, "what": "cd /work && python3 - <<'EOF'\nfor f in ('beam2.c','dbg.c'):\n    s=open(f).read()\n    s=s.replace(\"unsigned long long adjm[N];\",\"unsigned char adjmat[N][(N+7)/8];\")\n    s=s.replace(\"int c=s->cnt[w] + (", "t": 1797083941.3832872}
+{"ev": "end", "id": 13, "cpu_s": 2.661547158, "rc": 0, "killed": null, "wall_s": 2.95, "t": 1797083944.334145}
+{"ev": "begin", "id": 14, "limit_s": 217.363059158, "what": "cd /work && for B in 10000 40000; do echo \"B=$B\"; timeout 200 ./beam2 $B 25 0 1 2>&1|tail -3; done", "t": 1797083955.7742965}
+{"ev": "end", "id": 14, "cpu_s": 24.459940894, "rc": 0, "killed": null, "wall_s": 24.86, "t": 1797083980.635554}
+{"ev": "begin", "id": 15, "limit_s": 192.903118264, "what": "cd /work && gcc -O2 -o dive dive.c && for m in 0 1 2; do ./dive $m 4 1; done", "t": 1797084014.403194}
+{"ev": "end", "id": 15, "cpu_s": 12.128057726, "rc": 0, "killed": null, "wall_s": 12.576, "t": 1797084026.9806564}
+{"ev": "begin", "id": 16, "limit_s": 180.775060538, "what": "cd /work && sed -i 's|if(mode==1) e.sc = p2\\*16 + (int)(rnd()\\&15);|if(mode==1) e.sc=(int)(rnd()\\&0x7fffffff); if(mode==2) e.sc=p2*16+(int)(rnd()\\&4095);|' beam2.c && grep -n \"mode==\" beam2.c && gcc -", "t": 1797084052.8384838}
+{"ev": "end", "id": 16, "cpu_s": 4.618372772, "rc": 0, "killed": null, "wall_s": 4.989, "t": 1797084057.8284283}
+{"ev": "begin", "id": 17, "limit_s": 176.156687766, "what": "cd /work && gcc -O2 -o beam3 beam3.c && timeout 100 ./beam3 200 10 0 1 1 2>&1|tail -4 && python3 verify.py best.txt", "t": 1797084094.934909}
+{"ev": "end", "id": 17, "cpu_s": 3.668191224, "rc": 0, "killed": null, "wall_s": 3.867, "t": 1797084098.8043685}
+{"ev": "begin", "id": 18, "limit_s": 172.488496542, "what": "cd /work && cp beam2.c beam4.c && python3 - <<'EOF'\ns=open('beam4.c').read()\n# add reach_bound + scratch state\ns=s.replace(\"\"\"static void apply(const St*s,St*t,int side,int u,int pn){\"\"\",\n\"\"\"static un", "t": 1797084127.429032}
+{"ev": "end", "id": 18, "cpu_s": 16.370630254, "rc": 134, "killed": null, "wall_s": 16.859, "t": 1797084144.2886195}
+{"ev": "begin", "id": 19, "limit_s": 156.117866288, "what": "cd /work && sed -i 's/apply(s,&scr,side,u,pn)/apply(s,scr,side,u,pn)/; s/reach_bound(&scr)/reach_bound(scr)/' beam4.c && gcc -O2 -o beam4 beam4.c 2>&1|grep -i error; for sd in 1 2; do timeout 100 ./be", "t": 1797084146.2059221}
+{"ev": "end", "id": 19, "cpu_s": 16.699435126, "rc": 0, "killed": null, "wall_s": 17.109, "t": 1797084163.316217}
+{"ev": "begin", "id": 20, "limit_s": 139.418431162, "what": "cd /work && cp beam4.c dbg4.c && python3 - <<'EOF'\ns=open('dbg4.c').read()\ns=s.replace('if(mode==3){ apply(s,scr,side,u,pn); e.sc = reach_bound(scr)*16 + (int)(rnd()&15); }',\n 'if(mode==3){ apply(s,sc", "t": 1797084174.1954205}
+{"ev": "end", "id": 20, "cpu_s": 0.281933442, "rc": 0, "killed": null, "wall_s": 0.332, "t": 1797084174.5283816}
+{"ev": "begin", "id": 21, "limit_s": 139.13649772, "what": "cd /work && cp beam4.c dbg4.c && python3 - <<'EOF'\ns=open('dbg4.c').read()\ns=s.replace('if(mode==3){ apply(s,scr,side,u,pn); e.sc = reach_bound(scr)*16 + (int)(rnd()&15); }',\n 'if(mode==3){ apply(s,sc", "t": 1797084179.1424835}
+{"ev": "end", "id": 21, "cpu_s": 0.49663861, "rc": 0, "killed": null, "wall_s": 0.606, "t": 1797084179.749943}
+{"ev": "begin", "id": 22, "limit_s": 138.63985910999997, "what": "cd /work && for B in 200 600; do echo \"B=$B\"; timeout 100 ./beam4 $B 8 3 1 2>/dev/null; done", "t": 1797084187.6391683}
+{"ev": "end", "id": 22, "cpu_s": 7.696573232, "rc": 0, "killed": null, "wall_s": 8.013, "t": 1797084195.6531415}
+{"ev": "begin", "id": 23, "limit_s": 130.94328587799998, "what": "cd /work && timeout 100 ./beam4 1000 20 3 1 2>&1|tail -3", "t": 1797084209.188594}
+{"ev": "end", "id": 23, "cpu_s": 9.304370808, "rc": 0, "killed": null, "wall_s": 9.569, "t": 1797084218.7584026}
+{"ev": "begin", "id": 24, "limit_s": 121.63891506999998, "what": "cd /work && python3 - <<'EOF'\nP=[tuple(map(int,l.split())) for l in open('best.txt') if l.strip()]\nprint(len(P))\npos={v:i for i,v in enumerate(P)}\n# print z slices, mark path index mod something; show", "t": 1797084250.273299}
+{"ev": "end", "id": 24, "cpu_s": 0.022164332, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1797084250.3360183}
+{"ev": "begin", "id": 25, "limit_s": 121.61675073799998, "what": "cd /work && cp beam4.c beam5.c && python3 - <<'EOF'\ns=open('beam5.c').read()\ns=s.replace(\"\"\"  while(qh<qt){\n    int v=queue_[qh++];\n    for(int k=0;k<6;k++){ int x=nb[v][k];\n      if(!vis[x] && ispot[", "t": 1797084263.3382099}
+{"ev": "end", "id": 25, "cpu_s": 4.500690267, "rc": 0, "killed": null, "wall_s": 4.76, "t": 1797084268.099856}
+{"ev": "begin", "id": 26, "limit_s": 117.11606047099998, "what": "cd /work && cp beam4.c beam6.c && python3 - <<'EOF'\ns=open('beam6.c').read()\ns=s.replace(\"\"\"  int nb_=0;\n  for(int v=0;v<N;v++){\"\"\",\"\"\"  int startv = argc>5? atoi(argv[5]) : -1;\n  int nb_=0;\n  for(int", "t": 1797084304.2878919}
+{"ev": "end", "id": 26, "cpu_s": 10.119389793, "rc": 0, "killed": null, "wall_s": 12.723, "t": 1797084317.0119085}
+{"ev": "begin", "id": 27, "limit_s": 106.99667067799999, "what": "cd /work && python3 - <<'EOF'\ns=open('beam6.c').read()\ns=s.replace(\"\"\"static int bestlen=0; unsigned short bestpath[MAXL];\nstatic void save_best(void){\n  FILE*f=fopen(\"best.txt\",\"w\");\n  for(int i=0;i<", "t": 1797084332.1318872}
+{"ev": "end", "id": 27, "cpu_s": 19.935730762, "rc": 0, "killed": null, "wall_s": 24.281, "t": 1797084356.414255}
+{"ev": "begin", "id": 28, "limit_s": 87.060939916, "what": "cd /work && grep -n \"filebest\" beam6.c | head; gcc -O2 -o beam6 beam6.c; echo \"rc=$?\"; ls -la solution.txt", "t": 1797084361.5105736}
+{"ev": "end", "id": 28, "cpu_s": 0.246426538, "rc": 0, "killed": null, "wall_s": 0.542, "t": 1797084362.0530918}
+{"ev": "begin", "id": 29, "limit_s": 86.81451337799999, "what": "cd /work && sed -n '/static int bestlen/,/^}/p' beam6.c | cat -A | head -8", "t": 1797084363.3861334}
+{"ev": "end", "id": 29, "cpu_s": 0.013172439, "rc": 0, "killed": null, "wall_s": 0.116, "t": 1797084363.5078523}
+{"ev": "begin", "id": 30, "limit_s": 86.801340939, "what": "cd /work && python3 - <<'PY'\nimport re\ns=open('beam6.c').read()\nnew='''static int bestlen=0; unsigned short bestpath[MAXL]; static int filebest=0;\nstatic void wr(const char*fn){\n  FILE*f=fopen(fn,\"w\")", "t": 1797084368.432857}
+{"ev": "end", "id": 30, "cpu_s": 0.056310352, "rc": 0, "killed": null, "wall_s": 0.113, "t": 1797084368.546666}
+{"ev": "begin", "id": 31, "limit_s": 86.745030587, "what": "cd /work && python3 fix.py && gcc -O2 -o beam6 beam6.c && echo OK && sed -n '99,110p' beam6.c", "t": 1797084375.7006042}
+{"ev": "end", "id": 31, "cpu_s": 0.302104146, "rc": 0, "killed": null, "wall_s": 0.566, "t": 1797084376.2675617}
+{"ev": "begin", "id": 32, "limit_s": 86.442926441, "what": "cd /work && timeout 40 ./beam6 600 12 3 7 0 2>&1|tail -1; timeout 60 ./beam6 1200 20 3 7 0 2>&1|tail -1; wc -l solution.txt; python3 verify.py solution.txt", "t": 1797084393.023296}
+{"ev": "end", "id": 32, "cpu_s": 16.905721559, "rc": 0, "killed": null, "wall_s": 25.205, "t": 1797084418.2298808}
+{"ev": "begin", "id": 33, "limit_s": 69.537204882, "what": "cd /work && for s in 1 2 3; do timeout 30 ./beam6 600 7 3 $s 0 2>&1|tail -1; done; wc -l solution.txt; python3 verify.py solution.txt", "t": 1797084421.684991}
+{"ev": "end", "id": 33, "cpu_s": 16.398425415, "rc": 0, "killed": null, "wall_s": 20.63, "t": 1797084442.3158262}
+{"ev": "begin", "id": 34, "limit_s": 53.138779467000006, "what": "cd /work && for s in 1 4 5 6; do timeout 30 ./beam6 600 6 3 $s 0 >/dev/null 2>&1; L=$(wc -l < solution.txt); cp solution.txt sol_$L.txt; echo \"seed $s -> $L\"; done; ls sol_*.txt", "t": 1797084451.866113}
+{"ev": "end", "id": 34, "cpu_s": 23.170508504, "rc": 0, "killed": null, "wall_s": 24.671, "t": 1797084476.5384161}
+{"ev": "begin", "id": 35, "limit_s": 29.96827096300001, "what": "cd /work && cp sol_210.txt solution.txt && python3 verify.py solution.txt && wc -l solution.txt", "t": 1797084478.0286043}
+{"ev": "end", "id": 35, "cpu_s": 0.043927134, "rc": 0, "killed": null, "wall_s": 0.158, "t": 1797084478.1873422}
+{"ev": "begin", "id": 36, "limit_s": 29.92434382900001, "what": "cd /work && timeout 30 ./beam6 1000 18 3 4 0 >/dev/null 2>&1; L=$(wc -l < solution.txt); cp solution.txt sol_$L.txt 2>/dev/null; echo \"got $L\"; cp sol_210.txt solution.txt; python3 verify.py solution.", "t": 1797084481.000838}
+{"ev": "end", "id": 36, "cpu_s": 8.643620321, "rc": 0, "killed": null, "wall_s": 8.924, "t": 1797084489.9257708}
+{"ev": "begin", "id": 37, "limit_s": 21.280723507999994, "what": "cd /work && timeout 25 ./beam6 400 14 3 11 0 >/dev/null 2>&1; L=$(wc -l < solution.txt); echo got=$L; if [ \"$L\" -gt 210 ]; then cp solution.txt sol_$L.txt; cp sol_$L.txt solution.txt; else cp sol_210.", "t": 1797084492.536763}
+{"ev": "end", "id": 37, "cpu_s": 3.535240484, "rc": 0, "killed": null, "wall_s": 3.735, "t": 1797084496.2728624}

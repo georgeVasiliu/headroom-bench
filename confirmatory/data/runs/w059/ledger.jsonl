@@ -1,0 +1,44 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; cat /work/method.md; echo \"-----\"; ls -la /work", "t": 1797086781.6559298}
+{"ev": "end", "id": 0, "cpu_s": 0.008923454, "rc": 0, "killed": null, "wall_s": 0.042, "t": 1797086781.699336}
+{"ev": "begin", "id": 1, "limit_s": 239.991076546, "what": "cat /work/verify.py; echo \"-----\"; cat /work/solution.txt; echo; python3 /work/verify.py /work/solution.txt", "t": 1797086782.788084}
+{"ev": "end", "id": 1, "cpu_s": 0.027604073, "rc": 0, "killed": null, "wall_s": 0.094, "t": 1797086782.8833435}
+{"ev": "begin", "id": 2, "limit_s": 239.963472473, "what": "mkdir -p /work/s && cat > /work/s/search.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n#include <string.h>\n#include <time.h>\n\n#define N 178\nstatic int a[N];\nstatic int C[N];\nstati", "t": 1797086824.4050949}
+{"ev": "end", "id": 2, "cpu_s": 0.009518239, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1797086824.4681377}
+{"ev": "begin", "id": 3, "limit_s": 239.953954234, "what": "cd /work/s && gcc -O2 -o search search.c -lm && ./search leg 5 1 2>&1 | tail -2 && cat /work/best.txt && python3 /work/verify.py /work/best.txt", "t": 1797086838.2706838}
+{"ev": "end", "id": 3, "cpu_s": 0.200097045, "rc": 0, "killed": null, "wall_s": 0.244, "t": 1797086838.515856}
+{"ev": "begin", "id": 4, "limit_s": 239.753857189, "what": "cd /work/s && ./search sa 6 7 40 0.5 2000000 2>&1 | tail -1 && cp /work/best.txt /work/s/sa.txt && python3 /work/verify.py /work/s/sa.txt; ./search ils 6 9 2>&1 | tail -1 && cp /work/best.txt /work/s/", "t": 1797086840.3654215}
+{"ev": "end", "id": 4, "cpu_s": 12.059664738, "rc": 0, "killed": null, "wall_s": 13.668, "t": 1797086854.0346725}
+{"ev": "begin", "id": 5, "limit_s": 227.694192451, "what": "cd /work/s && gcc -O2 -march=native -o s3 search3.c -lm && ./s3 tabu 8 1 2>&1 | tail -1 && cp /work/best.txt t.txt && python3 /work/verify.py t.txt && ./s3 sa 8 2 10 0.2 3000000 2>&1 | tail -1 && cp /", "t": 1797086952.657938}
+{"ev": "end", "id": 5, "cpu_s": 16.210031632, "rc": 0, "killed": null, "wall_s": 16.573, "t": 1797086969.2324646}
+{"ev": "begin", "id": 6, "limit_s": 211.484160819, "what": "cd /work/s && sed -i 's/double legE=bestE;/long long legE=bestE;/' search3.c && gcc -O2 -march=native -o s3 search3.c -lm 2>&1 | grep -c error; for T in 300 1000 3000; do ./s3 sa 5 11 $T $((T/20)) 200", "t": 1797087004.6259928}
+{"ev": "end", "id": 6, "cpu_s": 15.185362609, "rc": 0, "killed": null, "wall_s": 15.45, "t": 1797087020.0768661}
+{"ev": "begin", "id": 7, "limit_s": 196.29879821, "what": "cd /work/s && gcc -O3 -march=native -funroll-loops -o s4 search4.c -lm 2>&1|grep -i error; ./s4 tabu 10 5 6 18 20000 2>&1|tail -1; python3 /work/verify.py /work/best.txt", "t": 1797087056.5527353}
+{"ev": "end", "id": 7, "cpu_s": 10.317684364, "rc": 0, "killed": null, "wall_s": 17.776, "t": 1797087074.329698}
+{"ev": "begin", "id": 8, "limit_s": 185.981113846, "what": "cd /work/s && python3 - <<'EOF'\nimport re\ns=open('search4.c').read()\ns=s.replace(\"\"\"    all_deltas(D);\n    int bj=-1,bd=0;\n    for(int j=0;j<N;j++){\n      if(tabu[j]>=it && E+(long long)D[j]>=runbest)", "t": 1797087077.8581507}
+{"ev": "end", "id": 8, "cpu_s": 10.440133824, "rc": 0, "killed": null, "wall_s": 15.887, "t": 1797087093.745715}
+{"ev": "begin", "id": 9, "limit_s": 175.54098002199999, "what": "cd /work/s && python3 - <<'EOF'\ns=open('search4.c').read()\ns=s.replace(\"\"\"    if(noimp>patience) break;\"\"\",\"\"\"    if(noimp>patience) break;\"\"\")\ns=s.replace(\"\"\"      tabu_run(deadline,&iters,tmin,tmax,", "t": 1797087099.6215355}
+{"ev": "end", "id": 9, "cpu_s": 8.408706952, "rc": 0, "killed": null, "wall_s": 8.542, "t": 1797087108.1645188}
+{"ev": "begin", "id": 10, "limit_s": 167.13227307, "what": "cd /work/s && gcc -O3 -march=native -o st struct.c -lm && ./st 2>&1|tail -1 && python3 /work/verify.py /work/best.txt", "t": 1797087160.0334184}
+{"ev": "end", "id": 10, "cpu_s": 0.311107353, "rc": 0, "killed": null, "wall_s": 0.574, "t": 1797087160.6078482}
+{"ev": "begin", "id": 11, "limit_s": 166.82116571699999, "what": "cd /work/s && sed -i 's/int j=rndint(N), k=rndint(N);/int j=rndint(N); int k=rndint(N);/' polish.c && gcc -O3 -march=native -o pol polish.c -lm 2>&1|grep -iE \"error\" ; ./pol d2 10 3 2>&1|tail -1; pyth", "t": 1797087181.6420972}
+{"ev": "end", "id": 11, "cpu_s": 10.348786373, "rc": 0, "killed": null, "wall_s": 11.125, "t": 1797087192.7683516}
+{"ev": "begin", "id": 12, "limit_s": 156.472379344, "what": "cd /work/s && gcc -O3 -march=native -funroll-loops -o hunt hunt.c -lm 2>&1|grep -iE \" error\" ; ./hunt 25 0.25 7 2>&1|tail -4; python3 /work/verify.py /work/best.txt", "t": 1797087236.96918}
+{"ev": "end", "id": 12, "cpu_s": 25.410591812, "rc": 0, "killed": null, "wall_s": 25.721, "t": 1797087262.6916194}
+{"ev": "begin", "id": 13, "limit_s": 131.061787532, "what": "cd /work/s && cat > chk.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 178\nstatic int aa[3*N+8]; static int C[N]; static long long E;\nstatic long long brute(int*a){long", "t": 1797087311.1524549}
+{"ev": "end", "id": 13, "cpu_s": 0.12211261, "rc": 0, "killed": null, "wall_s": 0.158, "t": 1797087311.3116515}
+{"ev": "begin", "id": 14, "limit_s": 130.939674922, "what": "cd /work/s && gcc -O3 -march=native -funroll-loops -o lns lns.c -lm 2>&1|grep -iE \" error\"; ./lns 15 14 7 1 2>&1|tail -2; python3 /work/verify.py /work/best.txt", "t": 1797087343.6830132}
+{"ev": "end", "id": 14, "cpu_s": 15.234662445, "rc": 0, "killed": null, "wall_s": 15.663, "t": 1797087359.3465185}
+{"ev": "begin", "id": 15, "limit_s": 115.70501247700001, "what": "cd /work/s && python3 - <<'EOF'\ns=open('lns.c').read()\n# add mode support\ns=s.replace('''  if(loadstr(BESTPATH)){ bestE=E; memcpy(best_a,aa+N,N*sizeof(int)); } else bestE=(long long)1<<62;\n  fprintf(s", "t": 1797087376.6880138}
+{"ev": "end", "id": 15, "cpu_s": 12.381099673, "rc": 0, "killed": null, "wall_s": 14.799, "t": 1797087391.4878137}
+{"ev": "begin", "id": 16, "limit_s": 103.323912804, "what": "cd /work/s && sed -i 's/for(int t=0;t<20000;t++)/for(int t=0;t<300;t++)/' skew.c && gcc -O2 -o skew skew.c -lm 2>&1|grep -iE \" error\"; ./skew 4", "t": 1797087459.0823104}
+{"ev": "end", "id": 16, "cpu_s": 4.451771182, "rc": 0, "killed": null, "wall_s": 5.848, "t": 1797087464.931802}
+{"ev": "begin", "id": 17, "limit_s": 98.87214162200002, "what": "cd /work/s && gcc -O3 -march=native -o cont cont.c -lm 2>&1|grep -iE \" error\"; ./lns2 6 20 10 1 0 2>&1|tail -1; ./cont 10 5 2>&1|tail -1; python3 /work/verify.py /work/best.txt", "t": 1797087511.627113}
+{"ev": "end", "id": 17, "cpu_s": 16.347160134, "rc": 0, "killed": null, "wall_s": 16.839, "t": 1797087528.4673235}
+{"ev": "begin", "id": 18, "limit_s": 82.52498148800001, "what": "cd /work/s && gcc -O3 -march=native -o app app.c -lm 2>&1|grep -iE \" error\"; ./app 10 14 3 2>&1|tail -1; python3 /work/verify.py /work/best.txt", "t": 1797087551.424253}
+{"ev": "end", "id": 18, "cpu_s": 10.21513119, "rc": 0, "killed": null, "wall_s": 10.344, "t": 1797087561.7822213}
+{"ev": "begin", "id": 19, "limit_s": 72.30985029800001, "what": "cd /work/s && gcc -O3 -march=native -o gs gs.c -lm 2>&1|grep -iE \" error\"; ./gs 10 150 3 2>&1|tail -1; python3 /work/verify.py /work/best.txt", "t": 1797087602.2891438}
+{"ev": "end", "id": 19, "cpu_s": 10.282700932, "rc": 0, "killed": null, "wall_s": 10.408, "t": 1797087612.6979308}
+{"ev": "begin", "id": 20, "limit_s": 62.027149366, "what": "cd /work/s && ./lns2 45 16 8 7 1 2>&1|tail -1; python3 /work/verify.py /work/best.txt", "t": 1797087616.237218}
+{"ev": "end", "id": 20, "cpu_s": 45.193752789, "rc": 0, "killed": null, "wall_s": 46.023, "t": 1797087662.2607174}
+{"ev": "begin", "id": 21, "limit_s": 16.833396577000002, "what": "cd /work/s && ./lns2 10 18 9 11 0 2>&1|tail -1; cp /work/best.txt /work/solution.txt; python3 /work/verify.py /work/solution.txt; wc -c /work/solution.txt", "t": 1797087665.6480868}
+{"ev": "end", "id": 21, "cpu_s": 10.034084039, "rc": 0, "killed": null, "wall_s": 10.216, "t": 1797087675.8649495}

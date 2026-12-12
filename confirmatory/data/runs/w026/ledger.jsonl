@@ -1,0 +1,20 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ====; cat /work/method.md; echo ====; cat /work/solution.txt; echo ====; cat /work/verify.py", "t": 1797084522.7533555}
+{"ev": "end", "id": 0, "cpu_s": 0.012890514, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797084522.8194253}
+{"ev": "begin", "id": 1, "limit_s": 239.987109486, "what": "cd /work && ls -la && python3 verify.py solution.txt", "t": 1797084673.763977}
+{"ev": "end", "id": 1, "cpu_s": 0.034759406, "rc": 0, "killed": null, "wall_s": 0.184, "t": 1797084673.9487298}
+{"ev": "begin", "id": 2, "limit_s": 239.95235008, "what": "cd /work && gcc -O2 -o snake snake.c 2>&1 | head -20 && ./snake 2000 5 1 t1.txt && python3 verify.py t1.txt", "t": 1797084682.7001538}
+{"ev": "end", "id": 2, "cpu_s": 2.565404344, "rc": 0, "killed": null, "wall_s": 5.333, "t": 1797084688.033784}
+{"ev": "begin", "id": 3, "limit_s": 237.386945736, "what": "cd /work && for g in 0 1 2; do for b in 500 5000; do echo -n \"g=$g b=$b: \"; ./snake $b 4 $g t_$g$b.txt; done; done", "t": 1797084690.0459056}
+{"ev": "end", "id": 3, "cpu_s": 18.939955222, "rc": 0, "killed": null, "wall_s": 23.962, "t": 1797084714.0087974}
+{"ev": "begin", "id": 4, "limit_s": 218.446990514, "what": "cd /work && for b in 20000 100000; do echo -n \"b=$b: \"; ./snake $b 6 1 t_b$b.txt; done", "t": 1797084716.0372167}
+{"ev": "end", "id": 4, "cpu_s": 11.707412934, "rc": 0, "killed": null, "wall_s": 11.984, "t": 1797084728.0222864}
+{"ev": "begin", "id": 5, "limit_s": 206.73957758, "what": "cd /work && gcc -O2 -o snake2 snake2.c && for f in t_*.txt; do echo -n \"$f \"; python3 verify.py $f; done | sort -k2 -n | tail -2", "t": 1797085068.6926596}
+{"ev": "end", "id": 5, "cpu_s": 0.311244005, "rc": 0, "killed": null, "wall_s": 0.382, "t": 1797085069.075503}
+{"ev": "begin", "id": 6, "limit_s": 206.428333575, "what": "cd /work && python3 verify.py t_15000.txt && cp t_15000.txt solution.txt && ./snake2 25 20 r1.txt", "t": 1797085071.0185153}
+{"ev": "end", "id": 6, "cpu_s": 23.965849526, "rc": 0, "killed": null, "wall_s": 24.991, "t": 1797085096.0099041}
+{"ev": "begin", "id": 7, "limit_s": 182.462484049, "what": "cd /work && sed -e 's/bestlen/curlen/g; s/bestpath/curpath/g' snake.c > snake3.c && python3 - <<'EOF'\ns=open('snake3.c').read()\ns=s.replace('static int curlen = 0, curpath[N];','static int curlen = 0,", "t": 1797085104.939692}
+{"ev": "end", "id": 7, "cpu_s": 10.9826639, "rc": 0, "killed": null, "wall_s": 12.087, "t": 1797085117.0282428}
+{"ev": "begin", "id": 8, "limit_s": 171.479820149, "what": "cd /work && ./snake 2000 38 1 a1.txt && ./snake 6000 38 1 a2.txt && ./snake 700 30 1 a3.txt && for f in a1 a2 a3 t_15000; do echo -n \"$f \"; python3 verify.py $f.txt; done", "t": 1797085218.6676972}
+{"ev": "end", "id": 8, "cpu_s": 87.293334475, "rc": 0, "killed": null, "wall_s": 105.435, "t": 1797085324.1038558}
+{"ev": "begin", "id": 9, "limit_s": 84.18648567400001, "what": "cd /work && cp a2.txt solution.txt && python3 verify.py solution.txt", "t": 1797085326.3068924}
+{"ev": "end", "id": 9, "cpu_s": 0.032641497, "rc": 0, "killed": null, "wall_s": 0.168, "t": 1797085326.4753957}

@@ -1,0 +1,24 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; cat /work/method.md", "t": 1797086911.5249057}
+{"ev": "end", "id": 0, "cpu_s": 0.010791751, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1797086911.5919797}
+{"ev": "begin", "id": 1, "limit_s": 239.989208249, "what": "cd /work && ls -la && cat verify.py && cat solution.txt | head -5 && python3 verify.py solution.txt", "t": 1797086949.6500833}
+{"ev": "end", "id": 1, "cpu_s": 0.035156077, "rc": 0, "killed": null, "wall_s": 0.086, "t": 1797086949.736959}
+{"ev": "begin", "id": 2, "limit_s": 239.954052172, "what": "cd /work && gcc -O2 -o search search.c -lm 2>&1 | head -20 && for m in 1 2 3; do timeout 20 ./search $m 5 1; done", "t": 1797087004.2441146}
+{"ev": "end", "id": 2, "cpu_s": 15.081425414, "rc": 0, "killed": null, "wall_s": 15.307, "t": 1797087019.55242}
+{"ev": "begin", "id": 3, "limit_s": 224.872626758, "what": "cd /work && cat >> search2.c << 'EOF'\nEOF\npython3 - << 'PY'\nimport re\nsrc = open('/work/search.c').read()\nextra = r'''\n/* ---------- descent: random first-improvement, strict ---------- */\nstatic void", "t": 1797087053.538601}
+{"ev": "end", "id": 3, "cpu_s": 25.000548874, "rc": 0, "killed": null, "wall_s": 41.487, "t": 1797087095.0267327}
+{"ev": "begin", "id": 4, "limit_s": 199.872077884, "what": "cd /work && python3 - << 'PY'\nsrc = open('/work/search.c').read()\nextra = r'''\n/* ---------- self-avoiding plateau walk ---------- */\n#define HTBITS 19\n#define HTSIZE (1u<<HTBITS)\nstatic unsigned long", "t": 1797087133.2069635}
+{"ev": "end", "id": 4, "cpu_s": 19.134738311, "rc": 0, "killed": null, "wall_s": 20.588, "t": 1797087153.795586}
+{"ev": "begin", "id": 5, "limit_s": 180.73733957299999, "what": "cd /work && python3 - << 'PY'\nsrc = open('/work/search.c').read()\nextra = r'''\n/* ---------- mode 9: noisy descent (constant-T SA) with perturb-from-best ---------- */\nstatic void mode9(double tl, con", "t": 1797087184.0056717}
+{"ev": "end", "id": 5, "cpu_s": 16.431753737, "rc": 0, "killed": null, "wall_s": 18.789, "t": 1797087202.795905}
+{"ev": "begin", "id": 6, "limit_s": 164.305585836, "what": "cd /work && for s in 2 3; do timeout 20 ./search 1 5 $s; done; for s in 2 3; do timeout 20 ./search 9 5 $s 4 2000 6; done", "t": 1797087224.1545331}
+{"ev": "end", "id": 6, "cpu_s": 19.825154045, "rc": 0, "killed": null, "wall_s": 20.076, "t": 1797087244.2318876}
+{"ev": "begin", "id": 7, "limit_s": 144.480431791, "what": "cd /work && python3 - << 'PY'\nsrc = open('/work/search.c').read()\nextra = r'''\n/* ---------- mode 11: plateau walk + perturb-from-best with occasional random restart ---------- */\nstatic void mode11(d", "t": 1797087284.6270094}
+{"ev": "end", "id": 7, "cpu_s": 111.847202381, "rc": 0, "killed": null, "wall_s": 115.632, "t": 1797087400.2605689}
+{"ev": "begin", "id": 8, "limit_s": 32.63322941000001, "what": "cd /work && cat best_m1_1.txt && cp best_m1_1.txt solution.txt && python3 verify.py solution.txt", "t": 1797087421.2888482}
+{"ev": "end", "id": 8, "cpu_s": 0.037343195, "rc": 0, "killed": null, "wall_s": 0.084, "t": 1797087421.3734038}
+{"ev": "begin", "id": 9, "limit_s": 32.59588621500001, "what": "cd /work && python3 - << 'PY'\nsrc = open('/work/search.c').read()\nextra = r'''\n/* ---------- mode 12: tabu search over full neighbourhood ---------- */\nstatic void mode12(double tl, const char*fn, int", "t": 1797087436.500911}
+{"ev": "end", "id": 9, "cpu_s": 2.906744767, "rc": 0, "killed": null, "wall_s": 3.838, "t": 1797087440.340064}
+{"ev": "begin", "id": 10, "limit_s": 29.689141448000015, "what": "cd /work && timeout 26 ./search 12 22 22 10 5000; python3 -c \"\nimport glob\ndef E(s):\n    a=[1 if c=='+' else -1 for c in s]\n    return sum(sum(a[i]*a[i+k] for i in range(178-k))**2 for k in range(1,17", "t": 1797087449.8890014}
+{"ev": "end", "id": 10, "cpu_s": 19.614858363, "rc": 0, "killed": null, "wall_s": 22.088, "t": 1797087471.978447}
+{"ev": "begin", "id": 11, "limit_s": 10.074283085000019, "what": "cd /work && timeout 7 ./search 12 5.5 33 15 8000; python3 -c \"\nimport glob\ndef E(s):\n    a=[1 if c=='+' else -1 for c in s]\n    return sum(sum(a[i]*a[i+k] for i in range(178-k))**2 for k in range(1,17", "t": 1797087483.0616133}
+{"ev": "end", "id": 11, "cpu_s": 4.967769547, "rc": 0, "killed": null, "wall_s": 5.586, "t": 1797087488.649091}

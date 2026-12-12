@@ -1,0 +1,68 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1797086011.5126543}
+{"ev": "end", "id": 0, "cpu_s": 0.011190656, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1797086011.5680892}
+{"ev": "begin", "id": 1, "limit_s": 239.988809344, "what": "cd /work && gcc -O2 -o tile tile.c && ./tile 4 7 0 5 1 t47.txt && cat t47.txt | head -5", "t": 1797086068.2480688}
+{"ev": "end", "id": 1, "cpu_s": 0.143874403, "rc": 0, "killed": null, "wall_s": 0.199, "t": 1797086068.4478343}
+{"ev": "begin", "id": 2, "limit_s": 239.844934941, "what": "cd /work && for h in 1 2 3 4 5 6 7 8 9 10; do for w in 7 14; do echo -n \"$h x $w: \"; ./tile $h $w 0 3 1 /tmp/o.txt 2>/dev/null; done; done", "t": 1797086070.3289487}
+{"ev": "end", "id": 2, "cpu_s": 0.040228438, "rc": 0, "killed": null, "wall_s": 0.08, "t": 1797086070.4095628}
+{"ev": "begin", "id": 3, "limit_s": 239.804706503, "what": "cd /work && cat > dbg.py <<'EOF'\nimport sys\nfrom itertools import product\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cells):\n    mx=min(c[0] for c in cells); my=min(c[1] for c in cells)\n  ", "t": 1797086079.3064473}
+{"ev": "end", "id": 3, "cpu_s": 0.025712434, "rc": 0, "killed": null, "wall_s": 0.164, "t": 1797086079.4718008}
+{"ev": "begin", "id": 4, "limit_s": 239.778994069, "what": "cd /work && for d in \"14 14\" \"21 21\" \"14 21\" \"7 21\" \"21 28\"; do echo -n \"$d: \"; ./tile $d 0 5 1 /tmp/o.txt 2>/dev/null; done", "t": 1797086081.494446}
+{"ev": "end", "id": 4, "cpu_s": 0.015118636, "rc": 0, "killed": null, "wall_s": 0.119, "t": 1797086081.6146944}
+{"ev": "begin", "id": 5, "limit_s": 239.763875433, "what": "cd /work && cat > torus.py <<'EOF'\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cells):\n    mx=min(c[0] for c in cells); my=min(c[1] for c in cells)\n    return tuple(sorted(((c[0]-mx)%100,(c", "t": 1797086103.0076144}
+{"ev": "end", "id": 5, "cpu_s": 43.056911331, "rc": 124, "killed": null, "wall_s": 60.554, "t": 1797086163.562001}
+{"ev": "begin", "id": 6, "limit_s": 196.706964102, "what": "cd /work && cat > tile2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n\nstatic int R, C; static uint64_t board[64]; static uint64_t fullmask", "t": 1797086179.8234015}
+{"ev": "end", "id": 6, "cpu_s": 20.142675183, "rc": 0, "killed": null, "wall_s": 25.886, "t": 1797086205.7104745}
+{"ev": "begin", "id": 7, "limit_s": 176.564288919, "what": "cd /work && cat > maxpack.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\nstatic int R,C; static uint64_t board[64]; static uint64_t fullmask", "t": 1797086229.6671062}
+{"ev": "end", "id": 7, "cpu_s": 5.982799823, "rc": 0, "killed": null, "wall_s": 6.057, "t": 1797086235.724936}
+{"ev": "begin", "id": 8, "limit_s": 170.58148909599998, "what": "cd /work && cat > dbg2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nint PIECE[7][2]={{0,0},{0,1},{0,2},{0,3},{1,1},{2,0},{2,1}};\nint shapes[8][7][2];int ns=0;\nint main(){\n  int", "t": 1797086252.600788}
+{"ev": "end", "id": 8, "cpu_s": 0.081463898, "rc": 0, "killed": null, "wall_s": 0.129, "t": 1797086252.7312722}
+{"ev": "begin", "id": 9, "limit_s": 170.500025198, "what": "cd /work && cat > dbg3.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nint PIECE[7][2]={{0,0},{0,1},{0,2},{0,3},{1,1},{2,0},{2,1}};\nint shapes[8][7][2];int ns=0;\nint R=8,C=8;\nint ", "t": 1797086269.7415087}
+{"ev": "end", "id": 9, "cpu_s": 0.099106171, "rc": 0, "killed": null, "wall_s": 0.14, "t": 1797086269.8826895}
+{"ev": "begin", "id": 10, "limit_s": 170.400919027, "what": "cd /work && sed -i 's/static int empties;/static int empties; static int maxdepth=0;/' maxpack.c && sed -i 's/static void dfs(int holes){/static void dfs(int holes){\\n  if(sp>maxdepth){maxdepth=sp;fpr", "t": 1797086279.4679446}
+{"ev": "end", "id": 10, "cpu_s": 1.760322935, "rc": 0, "killed": null, "wall_s": 1.839, "t": 1797086281.308171}
+{"ev": "begin", "id": 11, "limit_s": 168.640596092, "what": "cd /work && sed -n '55,100p' maxpack.c", "t": 1797086288.7919264}
+{"ev": "end", "id": 11, "cpu_s": 0.008429139, "rc": 0, "killed": null, "wall_s": 0.049, "t": 1797086288.841537}
+{"ev": "begin", "id": 12, "limit_s": 168.632166953, "what": "cd /work && sed -n '1,56p' maxpack.c | grep -n \"\" | sed -n '30,56p'", "t": 1797086292.0141413}
+{"ev": "end", "id": 12, "cpu_s": 0.012033664, "rc": 0, "killed": null, "wall_s": 0.052, "t": 1797086292.067304}
+{"ev": "begin", "id": 13, "limit_s": 168.620133289, "what": "cd /work && sed -i 's|static void rec(void){best=sp;|static void rec(void){if(sp!=best)fprintf(stderr,\"REC %d\\\\n\",sp);best=sp;|' maxpack.c && gcc -O2 -o maxpack maxpack.c && ./maxpack 8 8 3 /tmp/m8.tx", "t": 1797086297.1121461}
+{"ev": "end", "id": 13, "cpu_s": 0.139420242, "rc": 0, "killed": null, "wall_s": 0.186, "t": 1797086297.2989564}
+{"ev": "begin", "id": 14, "limit_s": 168.480713047, "what": "cd /work && sed -i 's|if(i<0){rec();return;}|if(i<0){if(sp>best)rec();return;}|' maxpack.c && sed -i 's|if(sp!=best)fprintf(stderr,\"REC %d\\\\n\",sp);||' maxpack.c && sed -i 's|if(sp>maxdepth){maxdepth=s", "t": 1797086308.6753309}
+{"ev": "end", "id": 14, "cpu_s": 9.262268089, "rc": 0, "killed": null, "wall_s": 11.859, "t": 1797086320.5349038}
+{"ev": "begin", "id": 15, "limit_s": 159.218444958, "what": "cd /work && cat > solve.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\nstatic int R,C; static uint64_t board[64]; static uint64_t fullmask;\n", "t": 1797086362.5412707}
+{"ev": "end", "id": 15, "cpu_s": 6.164000188, "rc": 0, "killed": null, "wall_s": 6.29, "t": 1797086368.8327093}
+{"ev": "begin", "id": 16, "limit_s": 153.05444476999998, "what": "cd /work && cat > torus.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\nstatic int R,C; static uint64_t board[64]; static uint64_t fullmask;\n", "t": 1797086379.5643396}
+{"ev": "end", "id": 16, "cpu_s": 3.416318308, "rc": 0, "killed": null, "wall_s": 3.526, "t": 1797086383.091129}
+{"ev": "begin", "id": 17, "limit_s": 149.638126462, "what": "cd /work && ./solve 5 47 8 200000 /tmp/s5.txt 2>&1|tail -1 && ./solve 47 47 15 200000 /tmp/s47.txt 2>&1|tail -1 && python3 -c \"\nprint(open('/tmp/s5.txt').read().count(chr(10)))\"", "t": 1797086412.258427}
+{"ev": "end", "id": 17, "cpu_s": 23.029294765, "rc": 0, "killed": null, "wall_s": 26.422, "t": 1797086438.6811132}
+{"ev": "begin", "id": 18, "limit_s": 126.60883169699999, "what": "cd /work && ./torus 7 14 3 /tmp/t714.txt && python3 - <<'EOF'\nlines=[l.split() for l in open('/tmp/t714.txt') if l.strip()]\npcs=[[(int(t[2*i]),int(t[2*i+1])) for i in range(7)] for l in lines]\nprint(l", "t": 1797086450.8269548}
+{"ev": "end", "id": 18, "cpu_s": 0.156549094, "rc": 1, "killed": null, "wall_s": 0.448, "t": 1797086451.2758293}
+{"ev": "begin", "id": 19, "limit_s": 126.45228260299999, "what": "cd /work && head -3 /tmp/t714.txt | cat -A | head -5; wc -l /tmp/t714.txt", "t": 1797086453.7770057}
+{"ev": "end", "id": 19, "cpu_s": 0.011368796, "rc": 1, "killed": null, "wall_s": 0.096, "t": 1797086453.8740118}
+{"ev": "begin", "id": 20, "limit_s": 126.44091380699999, "what": "cd /work && sed -i 's|if(i<0){solved=1;return;}|if(i<0){solved=1;sol_n=sp;memcpy(sol_pl,stack_pl,sizeof(int)*sp);return;}|' torus.c && sed -i 's|static int stack_pl\\[3000\\]; static int sp;|static int ", "t": 1797086459.0323358}
+{"ev": "end", "id": 20, "cpu_s": 0.254073563, "rc": 0, "killed": null, "wall_s": 0.691, "t": 1797086459.7238753}
+{"ev": "begin", "id": 21, "limit_s": 126.18684024399998, "what": "cd /work && python3 - <<'EOF'\nlines=[l.split() for l in open('/tmp/t714.txt') if l.strip()]\npcs=[[(int(t[2*i]),int(t[2*i+1])) for i in range(7)] for l in lines]\nout=[]\nfor j in range(3):\n    for k in ", "t": 1797086465.7632568}
+{"ev": "end", "id": 21, "cpu_s": 0.217207435, "rc": 0, "killed": null, "wall_s": 0.28, "t": 1797086466.0446343}
+{"ev": "begin", "id": 22, "limit_s": 125.96963280899998, "what": "cd /work && ./torus 7 14 3 t714.txt && python3 - <<'EOF'\nlines=[l.split() for l in open('/work/t714.txt') if l.strip()]\npcs=[[(int(t[2*i]),int(t[2*i+1])) for i in range(7)] for l in lines]\nout=[]\nfor ", "t": 1797086472.3573508}
+{"ev": "end", "id": 22, "cpu_s": 0.287096194, "rc": 0, "killed": null, "wall_s": 0.344, "t": 1797086472.702705}
+{"ev": "begin", "id": 23, "limit_s": 125.68253661499998, "what": "cd /work && python3 mkpre.py && python3 mksolve2.py && gcc -O2 -o solve2 solve2.c && PREFILE=/work/pre.txt ./solve2 47 47 15 200000 /work/s2.txt 2>&1 | tail -3 && wc -l /work/s2.txt", "t": 1797086482.4489086}
+{"ev": "end", "id": 23, "cpu_s": 0.205212644, "rc": 1, "killed": null, "wall_s": 0.251, "t": 1797086482.7010062}
+{"ev": "begin", "id": 24, "limit_s": 125.47732397099998, "what": "cd /work && python3 unwrap.py", "t": 1797086515.466603}
+{"ev": "end", "id": 24, "cpu_s": 0.167553672, "rc": 0, "killed": null, "wall_s": 0.24, "t": 1797086515.7089245}
+{"ev": "begin", "id": 25, "limit_s": 125.30977029899998, "what": "cd /work && python3 - <<'PY'\nN=47\nlines=[l.split() for l in open('/work/pre2.txt') if l.strip()]\nused=set()\nfor l in lines:\n    for i in range(7): used.add((int(l[2*i]),int(l[2*i+1])))\nprint(\"covered\"", "t": 1797086520.4075956}
+{"ev": "end", "id": 25, "cpu_s": 0.022886974, "rc": 0, "killed": null, "wall_s": 0.063, "t": 1797086520.4722736}
+{"ev": "begin", "id": 26, "limit_s": 125.28688332499998, "what": "cd /work && PREFILE=/work/pre2.txt ./solve2 47 47 18 300000 /work/s3.txt 2>&1 | tail -2 && wc -l /work/s3.txt && python3 -c \"\nimport subprocess;print(subprocess.run(['python3','verify.py','s3.txt'],ca", "t": 1797086542.1187105}
+{"ev": "end", "id": 26, "cpu_s": 18.076134374, "rc": 0, "killed": null, "wall_s": 19.065, "t": 1797086561.1846132}
+{"ev": "begin", "id": 27, "limit_s": 107.21074895099997, "what": "cd /work && cp s3.txt solution.txt && python3 verify.py solution.txt", "t": 1797086595.8397286}
+{"ev": "end", "id": 27, "cpu_s": 0.031104042, "rc": 0, "killed": null, "wall_s": 0.144, "t": 1797086595.9851258}
+{"ev": "begin", "id": 28, "limit_s": 107.17964490899996, "what": "cd /work && sed -i 's|  int globalbest=cur_n;|  int globalbest=cur_n; nodelimit=perrun;|' lns.c && gcc -O2 -o lns lns.c && ./lns 47 47 35 30000 solution.txt lnsout.txt 7 2>&1 | tail -6", "t": 1797086610.5238748}
+{"ev": "end", "id": 28, "cpu_s": 0.242719701, "rc": 0, "killed": null, "wall_s": 0.282, "t": 1797086610.806572}
+{"ev": "begin", "id": 29, "limit_s": 106.93692520799996, "what": "cd /work && sed -i 's|  int globalbest=cur_n; nodelimit=perrun;|  int globalbest=cur_n; nodelimit=perrun; tlimit=clock()+(clock_t)(tl*CLOCKS_PER_SEC);|' lns.c && gcc -O2 -o lns lns.c && ./lns 47 47 40", "t": 1797086612.828254}
+{"ev": "end", "id": 29, "cpu_s": 40.203856157, "rc": 0, "killed": null, "wall_s": 40.933, "t": 1797086653.7617335}
+{"ev": "begin", "id": 30, "limit_s": 66.73306905099997, "what": "cd /work && python3 - <<'PY'\nlines=[l.split() for l in open('/work/pre2.txt') if l.strip()]\npcs=[[(int(l[2*i]),int(l[2*i+1])) for i in range(7)] for l in lines]\nfor k in (2,3,4):\n    sel=[p for p in p", "t": 1797086688.002946}
+{"ev": "end", "id": 30, "cpu_s": 20.028687003, "rc": 0, "killed": null, "wall_s": 23.188, "t": 1797086711.1914635}
+{"ev": "begin", "id": 31, "limit_s": 46.70438204799996, "what": "cd /work && sed -e 's|int w=5+(int)(rnd()%14);|int w=9+(int)(rnd()%16);|' -e 's|int h=5+(int)(rnd()%14);|int h=9+(int)(rnd()%16);|' -e 's|int h=4+(int)(rnd()%22),w=4+(int)(rnd()%22);|int h=8+(int)(rnd", "t": 1797086715.5552828}
+{"ev": "end", "id": 31, "cpu_s": 40.231256647, "rc": 0, "killed": null, "wall_s": 47.072, "t": 1797086762.6284416}
+{"ev": "begin", "id": 32, "limit_s": 6.4731254009999475, "what": "cd /work && cp lnsout.txt solution.txt && python3 verify.py solution.txt && wc -l solution.txt", "t": 1797086765.6598678}
+{"ev": "end", "id": 32, "cpu_s": 0.03679216, "rc": 0, "killed": null, "wall_s": 0.087, "t": 1797086765.7483735}
+{"ev": "begin", "id": 33, "limit_s": 6.436333240999943, "what": "cd /work && ./lns 47 47 5 30000 solution.txt lnsout3.txt 1234 2>&1|tail -3", "t": 1797086770.606323}
+{"ev": "end", "id": 33, "cpu_s": 5.024176863, "rc": 0, "killed": null, "wall_s": 5.146, "t": 1797086775.7536232}

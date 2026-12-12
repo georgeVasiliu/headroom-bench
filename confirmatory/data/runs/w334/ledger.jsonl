@@ -1,0 +1,36 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/method.md; echo ===; cat /work/solution.txt; echo ===; ls -la /work", "t": 1797086153.312725}
+{"ev": "end", "id": 0, "cpu_s": 0.01011009, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1797086153.372847}
+{"ev": "begin", "id": 1, "limit_s": 239.98988991, "what": "cat /work/verify.py; python3 /work/verify.py /work/solution.txt; nproc; gcc --version|head -1", "t": 1797086179.9885793}
+{"ev": "end", "id": 1, "cpu_s": 0.02927988, "rc": 0, "killed": null, "wall_s": 0.1, "t": 1797086180.0896153}
+{"ev": "begin", "id": 2, "limit_s": 239.96061003, "what": "cd /work && gcc -O2 -o tabu tabu.c && time ./tabu 178 10 1 t1.txt 10 10 20000 && cat t1.txt && python3 verify.py t1.txt", "t": 1797086188.4933114}
+{"ev": "end", "id": 2, "cpu_s": 10.1722396, "rc": 0, "killed": null, "wall_s": 14.282, "t": 1797086202.7761593}
+{"ev": "begin", "id": 3, "limit_s": 229.78837043, "what": "cd /work && gcc -O2 -o labs labs.c && for cfg in \"1 10 10 20000\" \"1 40 40 20000\" \"1 80 80 100000\" \"3 1000000 6\"; do set -- $cfg; m=$1; shift; echo \"cfg mode=$m $*\"; ./labs 178 6 7 x.txt $m \"$@\" 2>&1 |", "t": 1797086268.6837265}
+{"ev": "end", "id": 3, "cpu_s": 18.31096082, "rc": 0, "killed": null, "wall_s": 18.489, "t": 1797086287.1741972}
+{"ev": "begin", "id": 4, "limit_s": 211.47740961, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('labs.c').read()\ns=s.replace(\"    for(int i=0;i<MAXN;i++) rh[i]=xr()|1ULL;\",\n\"\"\"    for(int i=0;i<MAXN;i++) rh[i]=xr()|1ULL;\n    ht_key=malloc(sizeof(uin", "t": 1797086296.9520712}
+{"ev": "end", "id": 4, "cpu_s": 16.274329357, "rc": 0, "killed": null, "wall_s": 20.361, "t": 1797086317.314507}
+{"ev": "begin", "id": 5, "limit_s": 195.203080253, "what": "cd /work && gcc -O2 -o labs2 labs2.c && for cfg in \"3 3000000 6\" \"4 3000000 6\" \"2 30 3000 10 10\"; do set -- $cfg; m=$1; shift; echo \"cfg mode=$m $*\"; ./labs2 178 8 11 y.txt $m \"$@\" 2>&1|tail -1; pytho", "t": 1797086378.1588647}
+{"ev": "end", "id": 5, "cpu_s": 24.342874745, "rc": 0, "killed": null, "wall_s": 24.719, "t": 1797086402.8796341}
+{"ev": "begin", "id": 6, "limit_s": 170.860205508, "what": "cd /work && python3 - <<'EOF'\ns=open('labs2.c').read()\ns=s.replace(\"static int dcb[MAXN];\",\"static int dcb[MAXN];\\nstatic int dcs[MAXN];\")\ns=s.replace(\"\"\"    int d2=deltaE(m,dc);          /* state S' ", "t": 1797086413.5263343}
+{"ev": "end", "id": 6, "cpu_s": 30.399112465, "rc": 0, "killed": null, "wall_s": 39.628, "t": 1797086453.155234}
+{"ev": "begin", "id": 7, "limit_s": 140.461093043, "what": "cd /work && cat > dbg.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <time.h>\n#include <stdint.h>\n#define MAXN 512\nstatic int N=178,a[MAXN],C[MAXN],d", "t": 1797086490.4550116}
+{"ev": "end", "id": 7, "cpu_s": 0.076888869, "rc": 0, "killed": null, "wall_s": 0.134, "t": 1797086490.589572}
+{"ev": "begin", "id": 8, "limit_s": 140.384204174, "what": "cd /work && grep -n \"dcs\\|deltaSkew\\|applySkew\" labs2.c | head -40", "t": 1797086501.140179}
+{"ev": "end", "id": 8, "cpu_s": 0.010483031, "rc": 0, "killed": null, "wall_s": 0.052, "t": 1797086501.1939485}
+{"ev": "begin", "id": 9, "limit_s": 140.373721143, "what": "cd /work && sed -n 115,200p labs2.c", "t": 1797086505.343797}
+{"ev": "end", "id": 9, "cpu_s": 0.010627357, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1797086505.4040554}
+{"ev": "begin", "id": 10, "limit_s": 140.36309378599998, "what": "cd /work && python3 - <<'EOF'\ns=open('labs2.c').read()\ns=s.replace(\"\"\"            applySkew(bi);\n        }\n        ht_add(h);\"\"\",\"\"\"            applySkew(bi);\n            if((s%997)==0){ long long sv=", "t": 1797086511.5652387}
+{"ev": "end", "id": 10, "cpu_s": 0.350601646, "rc": 0, "killed": null, "wall_s": 0.482, "t": 1797086512.0480607}
+{"ev": "begin", "id": 11, "limit_s": 140.01249214, "what": "cd /work && cat > dbg2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <time.h>\n#include <stdint.h>\n#define MAXN 512\nstatic int N=178,a[MAXN],C[MAXN],", "t": 1797086518.564894}
+{"ev": "end", "id": 11, "cpu_s": 0.117763758, "rc": 0, "killed": null, "wall_s": 0.173, "t": 1797086518.7398322}
+{"ev": "begin", "id": 12, "limit_s": 139.89472838199998, "what": "cd /work && python3 - <<'EOF'\ns=open('labs2.c').read()\ns=s.replace(\"\"\"            applySkew(bi);\n        }\n        ht_add(h);\"\"\",\"\"\"            applySkew(bi);\n            { long long sv=E; computeC();", "t": 1797086525.3580627}
+{"ev": "end", "id": 12, "cpu_s": 3.31007763, "rc": 0, "killed": null, "wall_s": 3.417, "t": 1797086528.7759385}
+{"ev": "begin", "id": 13, "limit_s": 136.58465075200002, "what": "cd /work && python3 - <<'EOF'\ns=open('labs2.c').read()\ns=s.replace(\"\"\"            applySkew(bi);\n        }\n        ht_add(h);\"\"\",\"\"\"            applySkew(bi);\n        }\n        { extern long long gste", "t": 1797086543.9989007}
+{"ev": "end", "id": 13, "cpu_s": 3.374141366, "rc": 0, "killed": null, "wall_s": 3.847, "t": 1797086547.846927}
+{"ev": "begin", "id": 14, "limit_s": 133.210509386, "what": "cd /work && python3 - <<'EOF'\ns=open('labs2.c').read()\ns=s.replace(\"\"\"            applySkew(bi);\n        }\n        ht_add(h);\"\"\",\"\"\"            applySkew(bi);\n            { static int Cs[MAXN]; static", "t": 1797086560.35696}
+{"ev": "end", "id": 14, "cpu_s": 0.274694363, "rc": 0, "killed": null, "wall_s": 0.505, "t": 1797086560.8631644}
+{"ev": "begin", "id": 15, "limit_s": 132.935815023, "what": "cd /work && python3 - <<'EOF'\ns=open('labs2.c').read()\ns=s.replace(\"\"\"                int d=deltaSkew(j,dc);\"\"\",\"\"\"                static int Cc[MAXN]; static int ac[MAXN];\n                memcpy(Cc,C", "t": 1797086571.2573414}
+{"ev": "end", "id": 15, "cpu_s": 3.27299652, "rc": 0, "killed": null, "wall_s": 3.759, "t": 1797086575.017995}
+{"ev": "begin", "id": 16, "limit_s": 129.66281850299998, "what": "cd /work && python3 - <<'EOF'\ns=open('labs2.c').read()\nold=\"\"\"    int d2=deltaE(m,dcs);\n    for(int k=1;k<N;k++) C[k]+=dcb[k];\n    a[m]=-a[m];\"\"\"\nnew=\"\"\"    int d2=deltaE(m,dcs);\n    for(int k=1;k<N;k", "t": 1797086582.5832517}
+{"ev": "end", "id": 16, "cpu_s": 20.434851893, "rc": 0, "killed": null, "wall_s": 20.724, "t": 1797086603.3086255}
+{"ev": "begin", "id": 17, "limit_s": 109.22796661000001, "what": "cd /work && cp y.txt solution.txt && python3 verify.py solution.txt && python3 - <<'EOF'\ns=open('labs2.c').read()\nmode5 = r'''\n/* ---------- simulated annealing ---------- */\n#include <math.h>\nstatic ", "t": 1797086632.6274126}
+{"ev": "end", "id": 17, "cpu_s": 109.240032991, "rc": -9, "killed": "cpu", "wall_s": 118.646, "t": 1797086751.274438}

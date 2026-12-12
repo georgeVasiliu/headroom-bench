@@ -1,0 +1,26 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && ls -la && cat problem.md", "t": 1797084203.9654028}
+{"ev": "end", "id": 0, "cpu_s": 0.012187643, "rc": 0, "killed": null, "wall_s": 0.063, "t": 1797084204.0291739}
+{"ev": "begin", "id": 1, "limit_s": 239.987812357, "what": "cd /work && cat verify.py", "t": 1797084204.0296633}
+{"ev": "end", "id": 1, "cpu_s": 0.008418021, "rc": 0, "killed": null, "wall_s": 0.048, "t": 1797084204.0779862}
+{"ev": "begin", "id": 2, "limit_s": 239.979394336, "what": "cd /work && cat solution.txt && python3 verify.py solution.txt", "t": 1797084235.180017}
+{"ev": "end", "id": 2, "cpu_s": 0.034069045, "rc": 0, "killed": null, "wall_s": 0.084, "t": 1797084235.2646244}
+{"ev": "begin", "id": 3, "limit_s": 239.945325291, "what": "cd /work && cat > greedy.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n\n#define N 504\n#define W 8\nstatic int X=7,Y=8,Z=9;\nstatic uint64_t a", "t": 1797084255.5600784}
+{"ev": "end", "id": 3, "cpu_s": 0.166725139, "rc": 0, "killed": null, "wall_s": 0.216, "t": 1797084255.7770047}
+{"ev": "begin", "id": 4, "limit_s": 239.778600152, "what": "cd /work && python3 - <<'EOF'\ns=open('greedy.c').read()\ns=s.replace(\"\"\"    int end;\n    if(BIDIR){\"\"\",\"\"\"    int end;\n    if(lo==hi) { if(n1==0) break; end=0; }\n    else if(BIDIR){\"\"\")\nopen('greedy.c'", "t": 1797084258.6619723}
+{"ev": "end", "id": 4, "cpu_s": 0.202541672, "rc": 0, "killed": null, "wall_s": 0.264, "t": 1797084258.9279332}
+{"ev": "begin", "id": 5, "limit_s": 239.57605848, "what": "cd /work && cat > greedy.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n\n#define N 504\n#define W 8\nstatic int X=7,Y=8,Z=9;\nstatic uint64_t a", "t": 1797084272.2147634}
+{"ev": "end", "id": 5, "cpu_s": 0.670395456, "rc": 0, "killed": null, "wall_s": 0.724, "t": 1797084272.9392512}
+{"ev": "begin", "id": 6, "limit_s": 238.905663024, "what": "cd /work && cat > dfs.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n\n#define N 504\n#define W 8\nstatic int X=7,Y=8,Z=9;\nstatic uint64_t adjm", "t": 1797084305.6594489}
+{"ev": "end", "id": 6, "cpu_s": 8.692033275, "rc": 0, "killed": null, "wall_s": 10.554, "t": 1797084316.2149801}
+{"ev": "begin", "id": 7, "limit_s": 230.213629749, "what": "cd /work && cat > lns.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n\n#define N 504\n#define W 8\nstatic int X=7,Y=8,Z=9;\nstatic uint64_t adjm", "t": 1797084344.5889492}
+{"ev": "end", "id": 7, "cpu_s": 8.308828839, "rc": 0, "killed": null, "wall_s": 12.362, "t": 1797084356.952357}
+{"ev": "begin", "id": 8, "limit_s": 221.90480091, "what": "cd /work && cat > v2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#define N 504\n#define W 8\nstatic int X=7,Y=8,Z=9;\nstatic uint64_t adjm[N", "t": 1797084402.2306085}
+{"ev": "end", "id": 8, "cpu_s": 30.417815375, "rc": 0, "killed": null, "wall_s": 41.248, "t": 1797084443.4798837}
+{"ev": "begin", "id": 9, "limit_s": 191.486985535, "what": "cd /work && python3 - <<'EOF'\nP=[tuple(map(int,l.split())) for l in open('/tmp/v.txt')]\nprint(len(P))\n# how many vertices per (x,y) column, and runs\nfrom collections import defaultdict\ncols=defaultdic", "t": 1797084536.7639532}
+{"ev": "end", "id": 9, "cpu_s": 0.034618586, "rc": 1, "killed": null, "wall_s": 0.093, "t": 1797084536.8575053}
+{"ev": "begin", "id": 10, "limit_s": 191.452366949, "what": "cd /work && ls -la /tmp/ | head -20 && ./v2 5 2 0.15 0 1 1 1 /work/b169.txt | tail -1 && head -3 /work/b169.txt", "t": 1797084539.219342}
+{"ev": "end", "id": 10, "cpu_s": 2.015521173, "rc": 0, "killed": null, "wall_s": 2.066, "t": 1797084541.2870224}
+{"ev": "begin", "id": 11, "limit_s": 189.43684577599998, "what": "cd /work && python3 - <<'EOF'\nP=[tuple(map(int,l.split())) for l in open('/work/b169.txt')]\nprint(len(P))\nfrom collections import defaultdict,Counter\ncols=defaultdict(list)\nfor i,(x,y,z) in enumerate(", "t": 1797084543.7411861}
+{"ev": "end", "id": 11, "cpu_s": 0.05933129, "rc": 0, "killed": null, "wall_s": 0.106, "t": 1797084543.849054}
+{"ev": "begin", "id": 12, "limit_s": 189.377514486, "what": "cd /work && cat > sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <math.h>\n#include <time.h>\n#define CX 7\n#define CY 8\n#define CZ 9\n#define NC (CX*", "t": 1797084658.4669034}
+{"ev": "end", "id": 12, "cpu_s": 20.256976302, "rc": 0, "killed": null, "wall_s": 21.108, "t": 1797084679.5762713}

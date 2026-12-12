@@ -1,0 +1,22 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; cat /work/verify.py; echo \"-----\"; cat /work/solution.txt", "t": 1797084727.7734535}
+{"ev": "end", "id": 0, "cpu_s": 0.013649214, "rc": 0, "killed": null, "wall_s": 0.073, "t": 1797084727.8475575}
+{"ev": "begin", "id": 1, "limit_s": 239.986350786, "what": "cd /work && gcc -O2 -o snake snake.c -lm 2>&1 | head -20 && timeout 20 ./snake 5 1 /work/best1.txt 2>&1 | tail -5; python3 verify.py /work/best1.txt", "t": 1797084834.199656}
+{"ev": "end", "id": 1, "cpu_s": 5.229661847, "rc": 0, "killed": null, "wall_s": 5.337, "t": 1797084839.537646}
+{"ev": "begin", "id": 2, "limit_s": 234.75668893900001, "what": "cd /work && gcc -O2 -o snake2 snake2.c -lm && for cfg in \"0 3000 12 0.7\" \"20 3000 12 0.7\" \"60 3000 12 0.7\" \"20 300 12 0.7\" \"100 20000 12 0.7\"; do (./snake2 6 $RANDOM /work/t_$(echo $cfg|tr ' ' '_').tx", "t": 1797084876.5070586}
+{"ev": "end", "id": 2, "cpu_s": 30.275969562, "rc": 0, "killed": null, "wall_s": 8.632, "t": 1797084885.1399229}
+{"ev": "begin", "id": 3, "limit_s": 204.480719377, "what": "cd /work && for cfg in \"30 3000 12 0.7\" \"40 8000 12 0.7\" \"60 3000 20 0.7\" \"30 3000 12 1.5\" \"30 3000 12 0.3\" \"40 1000 6 0.7\"; do (./snake2 6 $RANDOM /work/u_$(echo $cfg|tr ' ' '_').txt $cfg 2>&1 | tail", "t": 1797084890.3363442}
+{"ev": "end", "id": 3, "cpu_s": 36.053156917, "rc": 0, "killed": null, "wall_s": 11.209, "t": 1797084901.5471163}
+{"ev": "begin", "id": 4, "limit_s": 168.42756246, "what": "cd /work && gcc -O2 -o snake3 snake3.c -lm && for cfg in \"20 3000 12 0.3 5\" \"20 3000 12 0.3 20\" \"20 3000 12 0.3 40\" \"10 3000 12 0.3 20\" \"30 3000 12 0.3 20\" \"20 3000 12 0.6 20\"; do (./snake3 6 $RANDOM ", "t": 1797084939.4537294}
+{"ev": "end", "id": 4, "cpu_s": 36.346760649, "rc": 0, "killed": null, "wall_s": 12.308, "t": 1797084951.7628198}
+{"ev": "begin", "id": 5, "limit_s": 132.080801811, "what": "cd /work && sed -i 's/int psub = argc>8? atoi(argv\\[8\\]) : 10;.*/int STALL = argc>8? atoi(argv[8]) : 30000;/' snake3.c && sed -i 's/while(stall<30000)/while(stall<STALL)/' snake3.c && gcc -O2 -o snake", "t": 1797085012.8576057}
+{"ev": "end", "id": 5, "cpu_s": 0.047457071, "rc": 0, "killed": null, "wall_s": 0.095, "t": 1797085012.953376}
+{"ev": "begin", "id": 6, "limit_s": 132.03334474, "what": "cd /work && cp snake2.c snake4.c && sed -i 's/int Kpar = argc>6? atoi(argv\\[6\\]) : 12;/int Kpar = argc>6? atoi(argv[6]) : 12; int STALL = argc>8? atoi(argv[8]) : 30000;/' snake4.c && sed -i 's/while(s", "t": 1797085015.2486446}
+{"ev": "end", "id": 6, "cpu_s": 20.408822894, "rc": 0, "killed": null, "wall_s": 7.145, "t": 1797085022.3944929}
+{"ev": "begin", "id": 7, "limit_s": 111.624521846, "what": "cd /work && sed -i 's/int STALL = argc>8? atoi(argv\\[8\\]) : 30000;/int STALL = argc>8? atoi(argv[8]) : 30000; int UBP = argc>9? atoi(argv[9]) : 50;/' snake4.c && sed -i 's/int usebest = (best>0) \\&\\& ", "t": 1797085029.8956678}
+{"ev": "end", "id": 7, "cpu_s": 24.369117497, "rc": 0, "killed": null, "wall_s": 7.473, "t": 1797085037.369907}
+{"ev": "begin", "id": 8, "limit_s": 87.255404349, "what": "cd /work && for cfg in \"20 3000 12 0.3 3000 50\" \"20 3000 12 0.3 3000 50\" \"20 3000 20 0.3 3000 60\" \"30 5000 12 0.25 3000 50\" \"20 3000 12 0.4 5000 50\" \"20 3000 12 0.3 1000 50\"; do (./snake4 13 $RANDOM /", "t": 1797085062.9254677}
+{"ev": "end", "id": 8, "cpu_s": 78.173987547, "rc": 0, "killed": null, "wall_s": 33.866, "t": 1797085096.7921627}
+{"ev": "begin", "id": 9, "limit_s": 9.081416802000007, "what": "cd /work && gcc -O2 -o snake5 snake5.c -lm && timeout 8 ./snake5 6 12345 /work/solution.txt 20 3000 12 0.3 3000 50 2>&1 | tail -3; cp /work/solution.txt /work/good6.txt; wc -l /work/solution.txt", "t": 1797085161.6457875}
+{"ev": "end", "id": 9, "cpu_s": 6.304647467, "rc": 0, "killed": null, "wall_s": 6.844, "t": 1797085168.490881}
+{"ev": "begin", "id": 10, "limit_s": 2.7767693350000116, "what": "cd /work && timeout 5 ./snake5 2.0 987654 /work/b7.txt 20 3000 12 0.3 3000 50 2>&1 | tail -1; n=$(wc -l < /work/b7.txt 2>/dev/null || echo 0); echo \"b7=$n\"; if [ \"$n\" -gt 192 ]; then cp /work/b7.txt /", "t": 1797085187.3984509}
+{"ev": "end", "id": 10, "cpu_s": 2.012379603, "rc": 0, "killed": null, "wall_s": 2.588, "t": 1797085189.9877563}

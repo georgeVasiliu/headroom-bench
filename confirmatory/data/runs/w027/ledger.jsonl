@@ -1,0 +1,32 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/method.md; echo ---; ls -la /work", "t": 1797087325.6431293}
+{"ev": "end", "id": 0, "cpu_s": 0.012327087, "rc": 0, "killed": null, "wall_s": 0.049, "t": 1797087325.6937811}
+{"ev": "begin", "id": 1, "limit_s": 239.987672913, "what": "cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1797087326.4478533}
+{"ev": "end", "id": 1, "cpu_s": 0.010014173, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1797087326.5070574}
+{"ev": "begin", "id": 2, "limit_s": 239.97765874, "what": "mkdir -p /work/dev && cat > /work/dev/snake.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#ifndef NX\n#define NX 7\n#define NY 8\n#define NZ 9\n#endif\n#define N ", "t": 1797087436.5724034}
+{"ev": "end", "id": 2, "cpu_s": 9.211386606, "rc": 0, "killed": null, "wall_s": 10.35, "t": 1797087446.926486}
+{"ev": "begin", "id": 3, "limit_s": 230.766272134, "what": "cd /work/dev && for nl in 50000 500000 5000000; do ./snake 8 7 $nl; done 2>&1", "t": 1797087452.236711}
+{"ev": "end", "id": 3, "cpu_s": 21.455611099, "rc": 0, "killed": null, "wall_s": 24.455, "t": 1797087476.693044}
+{"ev": "begin", "id": 4, "limit_s": 209.310661035, "what": "cp /work/dev/best.txt /work/solution.txt; python3 /work/verify.py /work/solution.txt; wc -l /work/solution.txt", "t": 1797087533.2314935}
+{"ev": "end", "id": 4, "cpu_s": 0.040329241, "rc": 0, "killed": null, "wall_s": 0.082, "t": 1797087533.3149562}
+{"ev": "begin", "id": 5, "limit_s": 209.27033179400001, "what": "cat > /work/dev/beam.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define NX 7\n#define NY 8\n#define NZ 9\n#define N (NX*NY*NZ)\n#define STRIDE 512\n\nstatic int", "t": 1797087544.1844792}
+{"ev": "end", "id": 5, "cpu_s": 1.739105578, "rc": 0, "killed": null, "wall_s": 1.868, "t": 1797087546.0533764}
+{"ev": "begin", "id": 6, "limit_s": 207.531226216, "what": "cd /work/dev && ./beam 20 20000 1 2>&1 | tail -5; echo ===; ./beam 20 2000 0 2>&1 | tail -3", "t": 1797087553.346846}
+{"ev": "end", "id": 6, "cpu_s": 1.387378735, "rc": 0, "killed": null, "wall_s": 1.517, "t": 1797087554.865055}
+{"ev": "begin", "id": 7, "limit_s": 206.14384748100002, "what": "cat > /work/dev/beam.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define NX 7\n#define NY 8\n#define NZ 9\n#define N (NX*NY*NZ)\n#define STRIDE 512\n\nstatic int", "t": 1797087649.3990908}
+{"ev": "end", "id": 7, "cpu_s": 4.855140845, "rc": 0, "killed": null, "wall_s": 5.056, "t": 1797087654.456398}
+{"ev": "begin", "id": 8, "limit_s": 201.288706636, "what": "cd /work/dev && ./beam 12 50000 0 2>&1 | tail -2; echo ===; ./beam 12 20000 1 2>&1|tail -2; echo ===; ./beam 12 100000 0 2>&1|tail -2", "t": 1797087656.485811}
+{"ev": "end", "id": 8, "cpu_s": 25.555068684, "rc": 0, "killed": null, "wall_s": 26.749, "t": 1797087683.2354624}
+{"ev": "begin", "id": 9, "limit_s": 175.733637952, "what": "cd /work/dev && for s in 1 2 3 4; do ./beam 6 20000 0 $s 2>&1|tail -1; done", "t": 1797087693.1929286}
+{"ev": "end", "id": 9, "cpu_s": 18.634122163, "rc": 0, "killed": null, "wall_s": 19.211, "t": 1797087712.4053323}
+{"ev": "begin", "id": 10, "limit_s": 157.099515789, "what": "cd /work/dev && cp beam_best.txt /work/solution.txt && python3 /work/verify.py /work/solution.txt && python3 - << 'EOF'\np=[tuple(map(int,l.split())) for l in open('/work/dev/beam_best.txt')]\nprint(len", "t": 1797087727.156123}
+{"ev": "end", "id": 10, "cpu_s": 0.048803354, "rc": 0, "killed": null, "wall_s": 0.104, "t": 1797087727.2608085}
+{"ev": "begin", "id": 11, "limit_s": 157.050712435, "what": "cat > /work/dev/beam2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define NX 7\n#define NY 8\n#define NZ 9\n#define N (NX*NY*NZ)\n#define STRIDE 512\n#define B ", "t": 1797087877.4750857}
+{"ev": "end", "id": 11, "cpu_s": 3.688783143, "rc": 0, "killed": null, "wall_s": 3.829, "t": 1797087881.305613}
+{"ev": "begin", "id": 12, "limit_s": 153.361929292, "what": "cd /work/dev && ./beam2 22 60000 0 2>&1|tail -2; echo ===; ./beam2 22 60000 3 2>&1|tail -2", "t": 1797087885.257973}
+{"ev": "end", "id": 12, "cpu_s": 22.29220833, "rc": 0, "killed": null, "wall_s": 22.67, "t": 1797087907.9287663}
+{"ev": "begin", "id": 13, "limit_s": 131.06972096200002, "what": "cd /work/dev && cp beam2_best.txt /work/solution.txt && python3 - << 'EOF'\nimport re\ns=open('/work/dev/beam2.c').read()\ns=s.replace('''  build();\n  Bpow[0]=1;''','''  build();\n  { FILE* f=fopen(\"/work", "t": 1797087925.7520695}
+{"ev": "end", "id": 13, "cpu_s": 39.826083967, "rc": 0, "killed": null, "wall_s": 40.296, "t": 1797087966.0501146}
+{"ev": "begin", "id": 14, "limit_s": 91.24363699500003, "what": "cd /work/dev && ./beam2 72 400000 0 2>&1|tail -3; cp /work/dev/beam2_best.txt /work/solution.txt; python3 /work/verify.py /work/solution.txt", "t": 1797087972.1977155}
+{"ev": "end", "id": 14, "cpu_s": 71.718261815, "rc": 0, "killed": null, "wall_s": 72.562, "t": 1797088044.7614276}
+{"ev": "begin", "id": 15, "limit_s": 19.525375180000026, "what": "cd /work/dev && ./beam2 13 150000 0 99 2>&1|tail -2; cp /work/dev/beam2_best.txt /work/solution.txt; python3 /work/verify.py /work/solution.txt; wc -l /work/solution.txt", "t": 1797088049.2342222}
+{"ev": "end", "id": 15, "cpu_s": 13.060147666, "rc": 0, "killed": null, "wall_s": 13.189, "t": 1797088062.4261034}

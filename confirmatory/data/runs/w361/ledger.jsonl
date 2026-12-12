@@ -1,0 +1,66 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=== METHOD ===\"; cat /work/method.md; echo \"=== LS ===\"; ls -la /work", "t": 1797083908.9893537}
+{"ev": "end", "id": 0, "cpu_s": 0.014958074, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1797083909.048077}
+{"ev": "begin", "id": 1, "limit_s": 239.985041926, "what": "cat /work/verify.py; echo \"=== SOL ===\"; cat /work/solution.txt", "t": 1797083910.8672132}
+{"ev": "end", "id": 1, "cpu_s": 0.012547343, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1797083910.929763}
+{"ev": "begin", "id": 2, "limit_s": 239.972494583, "what": "cd /work && sed -i 's/^static int tabu\\[N+2\\];//' ts.c && sed -i 's/  int id;/  int id;\\n  int tabu[N+2];/' ts.c && sed -i 's/\\btabu\\[/s->tabu[/g; s/s->s->tabu/s->tabu/g' ts.c && grep -n \"tabu\" ts.c", "t": 1797083944.8335931}
+{"ev": "end", "id": 2, "cpu_s": 0.015748577, "rc": 0, "killed": null, "wall_s": 0.067, "t": 1797083944.902092}
+{"ev": "begin", "id": 3, "limit_s": 239.956746006, "what": "cd /work && sed -i '23s/.*/  int tabu[N+2];/' ts.c && sed -n '18,30p' ts.c && gcc -O2 -march=native -o ts ts.c -lpthread -lm && echo OK", "t": 1797083946.0088346}
+{"ev": "end", "id": 3, "cpu_s": 0.208242229, "rc": 0, "killed": null, "wall_s": 0.259, "t": 1797083946.2696586}
+{"ev": "begin", "id": 4, "limit_s": 239.748503777, "what": "cd /work && timeout 30 ./ts 5 4 1 2>&1 | tail -5", "t": 1797083947.4473574}
+{"ev": "end", "id": 4, "cpu_s": 19.802416342, "rc": 0, "killed": null, "wall_s": 5.074, "t": 1797083952.5224812}
+{"ev": "begin", "id": 5, "limit_s": 219.946087435, "what": "cd /work && sed -i 's/const int\\* q=p+i;/const int* q=p+N+i;/; s/const int\\* q=p+bi;/const int* q=p+N+bi;/' ts2.c && grep -n \"q=p\" ts2.c && gcc -O2 -march=native -o ts2 ts2.c -lpthread -lm && timeout ", "t": 1797084033.7757235}
+{"ev": "end", "id": 5, "cpu_s": 0.04459073, "rc": 1, "killed": null, "wall_s": 0.104, "t": 1797084033.880473}
+{"ev": "begin", "id": 6, "limit_s": 219.901496705, "what": "cd /work && sed -i 's/  const int\\* p = s->p;/  int* p = s->p;/' ts2.c && gcc -O2 -march=native -o ts2 ts2.c -lpthread -lm && timeout 30 ./ts2 3 4 1 2>&1 | tail -3", "t": 1797084035.1082265}
+{"ev": "end", "id": 6, "cpu_s": 9.006064676, "rc": 0, "killed": null, "wall_s": 3.2, "t": 1797084038.3096368}
+{"ev": "begin", "id": 7, "limit_s": 210.895432029, "what": "cd /work && gcc -O2 -march=native -o ts3 ts3.c -lpthread -lm && ./ts3 test", "t": 1797084111.647882}
+{"ev": "end", "id": 7, "cpu_s": 0.266001699, "rc": 1, "killed": null, "wall_s": 0.306, "t": 1797084111.955152}
+{"ev": "begin", "id": 8, "limit_s": 210.62943033, "what": "cd /work && sed -i 's|    if(m==2\\*j) R\\[m\\]-=2;|    if(m==2*j) {} |' ts3.c && sed -i 's|    else { int t=m-j; if(t>=1\\&\\&t<=N) R\\[m\\]-=4\\*aj\\*p\\[N+t\\]; }|    { int t=m-j; if(t>=1\\&\\&t<=N) R[m]-=4*aj*", "t": 1797084127.698383}
+{"ev": "end", "id": 8, "cpu_s": 0.202158957, "rc": 1, "killed": null, "wall_s": 0.272, "t": 1797084127.9740617}
+{"ev": "begin", "id": 9, "limit_s": 210.427271373, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('/work/ts3.c').read()\nold=\"\"\"  for(int m=2;m<=2*N;m++){\n    if(m==2*j) {} \n    { int t=m-j; if(t>=1&&t<=N) R[m]-=4*aj*p[N+t]; }\n  }\"\"\"\nnew=\"\"\"  for(int m", "t": 1797084131.73119}
+{"ev": "end", "id": 9, "cpu_s": 60.849015414, "rc": 0, "killed": null, "wall_s": 61.726, "t": 1797084193.458446}
+{"ev": "begin", "id": 10, "limit_s": 149.578255959, "what": "cd /work && timeout 60 ./ts3 5 4 1 2>&1 | tail -2", "t": 1797084195.407281}
+{"ev": "end", "id": 10, "cpu_s": 10.929322009, "rc": 0, "killed": null, "wall_s": 5.07, "t": 1797084200.4781284}
+{"ev": "begin", "id": 11, "limit_s": 138.64893394999999, "what": "cd /work && nproc && python3 - <<'EOF'\ns=open('/work/ts3.c').read()\ns=s.replace(\"static int vtmp[N+2];\\n\",\"\")\ns=s.replace(\"  long iters;\\n} St;\",\"  long iters;\\n  int vtmp[N+2];\\n} St;\")\ns=s.replace(\"", "t": 1797084210.682567}
+{"ev": "end", "id": 11, "cpu_s": 0.068376474, "rc": 1, "killed": null, "wall_s": 0.115, "t": 1797084210.7990572}
+{"ev": "begin", "id": 12, "limit_s": 138.58055747599997, "what": "cd /work && sed -i '77s/vtmp\\[m\\]/s->vtmp[m]/' ts3.c && gcc -O2 -march=native -o ts3 ts3.c -lpthread -lm && timeout 40 ./ts3 3 1 1 2>&1 | tail -2", "t": 1797084214.1871462}
+{"ev": "end", "id": 12, "cpu_s": 3.134261269, "rc": 0, "killed": null, "wall_s": 3.256, "t": 1797084217.4450796}
+{"ev": "begin", "id": 13, "limit_s": 135.446296207, "what": "cd /work && python3 - <<'EOF'\ns=open('/work/ts3.c').read()\ns=s.replace(\"\"\"static void* worker(void*arg){\n  St* s = (St*)arg;\n  int tt_lo = 6 + (s->id%4)*3;\n  int tt_hi = tt_lo + 6;\n  int maxNoImp = 30", "t": 1797084244.6439347}
+{"ev": "end", "id": 13, "cpu_s": 0.02886513, "rc": 0, "killed": null, "wall_s": 0.086, "t": 1797084244.730512}
+{"ev": "begin", "id": 14, "limit_s": 135.41743107699997, "what": "cd /work && python3 - <<'EOF'\ns=open('/work/ts3.c').read()\nold=\"\"\"  double secs = argc>1? atof(argv[1]) : 10.0;\n  int nthreads = argc>2? atoi(argv[2]) : 1;\n  unsigned long long seed = argc>3? strtoull", "t": 1797084247.7301579}
+{"ev": "end", "id": 14, "cpu_s": 0.197329159, "rc": 0, "killed": null, "wall_s": 0.273, "t": 1797084248.0036721}
+{"ev": "begin", "id": 15, "limit_s": 135.22010191799995, "what": "cd /work && for cfg in \"6 12\" \"18 36\" \"40 80\" \"90 180\"; do set -- $cfg; ./ts3 3 7 $1 $2 30000 0 2>&1 >/dev/null | tail -1 | sed \"s/^/tt=$1-$2 /\"; done", "t": 1797084250.325446}
+{"ev": "end", "id": 15, "cpu_s": 11.989195391, "rc": 0, "killed": null, "wall_s": 12.078, "t": 1797084262.4045804}
+{"ev": "begin", "id": 16, "limit_s": 123.23090652699997, "what": "cd /work && ./ts3 10 7 6 12 2000000000 0 2>&1 >/dev/null | tail -1 | sed 's/^/norestart /' ; ./ts3 10 7 6 12 100000 0 2>&1 >/dev/null | tail -1 | sed 's/^/noimp100k /'", "t": 1797084288.2523313}
+{"ev": "end", "id": 16, "cpu_s": 16.331122993, "rc": 0, "killed": null, "wall_s": 20.078, "t": 1797084308.3318024}
+{"ev": "begin", "id": 17, "limit_s": 106.89978353399997, "what": "cd /work && python3 - <<'EOF'\ns=open('/work/ts3.c').read()\ns=s.replace(\"#define N 178\",\"#ifndef N\\n#define N 178\\n#endif\")\n# load persistent best at startup\ns=s.replace(\"\"\"  for(int t=0;t<nthreads;t++", "t": 1797084336.2576118}
+{"ev": "end", "id": 17, "cpu_s": 1.54362036, "rc": 0, "killed": null, "wall_s": 1.629, "t": 1797084337.8884385}
+{"ev": "begin", "id": 18, "limit_s": 105.35616317399996, "what": "cd /work && for n in 40 60 80 120; do gcc -O2 -march=native -DN=$n -o tsn ts3.c -lpthread -lm; ./tsn 2 3 6 12 1000000 0 2>&1 >/dev/null | tail -1 | sed \"s/^/n=$n /\"; done", "t": 1797084342.2919974}
+{"ev": "end", "id": 18, "cpu_s": 6.122813945, "rc": 0, "killed": null, "wall_s": 10.163, "t": 1797084352.4559174}
+{"ev": "begin", "id": 19, "limit_s": 99.23334922899997, "what": "cd /work && cp ts3.c ts4.c && python3 - <<'EOF'\ns=open('/work/ts4.c').read()\n\n# 1. add pairDelta helper after dE_i\ns=s.replace(\"\"\"static void saveGlobal(St*s){\"\"\",\n\"\"\"static inline int pairDelta(St*s,", "t": 1797084396.5869827}
+{"ev": "end", "id": 19, "cpu_s": 0.328860624, "rc": 0, "killed": null, "wall_s": 0.842, "t": 1797084397.4301355}
+{"ev": "begin", "id": 20, "limit_s": 98.90448860499998, "what": "cd /work && python3 - <<'EOF'\ns=open('/work/ts4.c').read()\nold=\"\"\"        /* best 2-flip kick on current state */\n        int bi2=-1,bj2=-1,bv=INT_MAX;\n        for(int i=1;i<=N;i++){\n          int di=", "t": 1797084403.9607084}
+{"ev": "end", "id": 20, "cpu_s": 0.26713719, "rc": 1, "killed": null, "wall_s": 0.723, "t": 1797084404.6874826}
+{"ev": "begin", "id": 21, "limit_s": 98.63735141499998, "what": "cd /work && cat > dbg.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#define N 10\n#define main dontuse\n#include \"ts4.c\"\n#undef main\nint main(){\n  St* s=calloc(1,sizeof(St)); s->rs=12345;\n  for(int i", "t": 1797084427.809816}
+{"ev": "end", "id": 21, "cpu_s": 0.288472909, "rc": 0, "killed": null, "wall_s": 0.564, "t": 1797084428.3744922}
+{"ev": "begin", "id": 22, "limit_s": 98.34887850599998, "what": "cd /work && cat > dbg2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#define N 10\n#define main dontuse\n#include \"ts4.c\"\n#undef main\nint main(){\n  St* s=calloc(1,sizeof(St)); s->rs=12345;\n  for(int ", "t": 1797084436.2407534}
+{"ev": "end", "id": 22, "cpu_s": 0.290747392, "rc": 0, "killed": null, "wall_s": 0.526, "t": 1797084436.7678118}
+{"ev": "begin", "id": 23, "limit_s": 98.05813111399999, "what": "cd /work && python3 - <<'EOF'\ns=open('/work/ts4.c').read()\nold=\"\"\"static inline int pairDelta(St*s,int i,int j){\n  int ai=s->p[N+i], aj=s->p[N+j];\n  int m=i-j; if(m<0) m=-m;\n  return dE_i(s,i)+dE_i(s,", "t": 1797084466.527901}
+{"ev": "end", "id": 23, "cpu_s": 0.250454455, "rc": 0, "killed": null, "wall_s": 0.299, "t": 1797084466.8281093}
+{"ev": "begin", "id": 24, "limit_s": 97.80767665899998, "what": "cd /work && ./ts4 10 11 6 12 30000 0 2>/dev/null | head -1 > sol_tmp.txt && cat sol_tmp.txt && cp sol_tmp.txt solution.txt && python3 verify.py solution.txt && ./ts3 0.1 1 6 12 30000 0 2>&1 >/dev/null", "t": 1797084472.5121272}
+{"ev": "end", "id": 24, "cpu_s": 9.145071572, "rc": 0, "killed": null, "wall_s": 10.236, "t": 1797084482.7519217}
+{"ev": "begin", "id": 25, "limit_s": 88.66260508699997, "what": "cd /work && sed 's/      if(d<bd){ bd=d; bi=i; }/      if(d<bd){ bd=d; bi=i; } else if(d==bd \\&\\& (rnd(s)\\&1)){ bi=i; }/' ts3.c > ts5.c && grep -n \"d==bd\" ts5.c && gcc -O2 -march=native -o ts5 ts5.c -", "t": 1797084504.9534929}
+{"ev": "end", "id": 25, "cpu_s": 20.216838949, "rc": 0, "killed": null, "wall_s": 20.301, "t": 1797084525.255598}
+{"ev": "begin", "id": 26, "limit_s": 68.44576613799998, "what": "cd /work && ./ts5 20 21 20 40 30000 0 2>&1 >/dev/null | tail -1", "t": 1797084555.1070576}
+{"ev": "end", "id": 26, "cpu_s": 19.757705127, "rc": 0, "killed": null, "wall_s": 20.07, "t": 1797084575.177886}
+{"ev": "begin", "id": 27, "limit_s": 48.688061010999974, "what": "cd /work && for n in 40 60; do gcc -O2 -march=native -DN=$n -o tsn ts5.c -lpthread -lm; ./tsn 6 5 6 12 30000 0 2>&1 >/dev/null | tail -1 | sed \"s/^/n=$n /\"; done", "t": 1797084582.4325337}
+{"ev": "end", "id": 27, "cpu_s": 12.387707104, "rc": 0, "killed": null, "wall_s": 12.5, "t": 1797084594.9329073}
+{"ev": "begin", "id": 28, "limit_s": 36.30035390699999, "what": "cd /work && python3 - <<'EOF'\ns=open('/work/ts4.c').read()\nold=\"\"\"    { long stag = iter - lastImp; int extra = (int)(stag/3000); if(extra>40) extra=40;\n      s->tabu[bi] = (int)(iter + tt_lo + rndint", "t": 1797084610.0066805}
+{"ev": "end", "id": 28, "cpu_s": 12.077916319, "rc": 0, "killed": null, "wall_s": 12.316, "t": 1797084622.3238497}
+{"ev": "begin", "id": 29, "limit_s": 24.22243758799999, "what": "cd /work && ./ts6 19 77 6 12 30000 0 2>/dev/null | head -1 > s6.txt && cp s6.txt solution.txt && cat solution.txt && python3 verify.py solution.txt", "t": 1797084628.0078568}
+{"ev": "end", "id": 29, "cpu_s": 17.842829577, "rc": 0, "killed": null, "wall_s": 19.134, "t": 1797084647.1466913}
+{"ev": "begin", "id": 30, "limit_s": 6.379608010999988, "what": "cd /work && ./ts5 4.5 7 6 12 30000 0 >/dev/null 2>&1; cp best.txt solution.txt; head -c 200 solution.txt; echo; python3 verify.py solution.txt", "t": 1797084683.8610568}
+{"ev": "end", "id": 30, "cpu_s": 2.723621096, "rc": 0, "killed": null, "wall_s": 4.681, "t": 1797084688.5454192}
+{"ev": "begin", "id": 31, "limit_s": 3.6559869149999997, "what": "cd /work && ./ts3 2.8 7 6 12 30000 0 >/dev/null 2>&1; python3 -c \"\nimport sys\ns=open('/work/best.txt').read().strip()\na=[1 if c=='+' else -1 for c in s if c in '+-']\nprint('len',len(a))\nN=len(a); E=su", "t": 1797084698.2494316}
+{"ev": "end", "id": 31, "cpu_s": 1.614654733, "rc": 0, "killed": null, "wall_s": 2.917, "t": 1797084701.167799}
+{"ev": "begin", "id": 32, "limit_s": 2.041332181999991, "what": "cd /work && ./ts5 3 99 6 12 30000 0 >/dev/null 2>&1; python3 -c \"\ns=open('/work/best.txt').read().strip()\na=[1 if c=='+' else -1 for c in s if c in '+-']\nprint('len',len(a))\nN=len(a); E=sum(sum(a[i]*a", "t": 1797084706.326094}
+{"ev": "end", "id": 32, "cpu_s": 2.062411306, "rc": -9, "killed": "cpu", "wall_s": 2.121, "t": 1797084708.4477053}

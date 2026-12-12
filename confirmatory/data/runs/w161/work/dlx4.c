@@ -1,0 +1,70 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+static int W,H,NC;
+static const int PX[7]={0,0,0,0,1,2,2};
+static const int PY[7]={0,1,2,3,1,0,1};
+int shapes[8][7][2]; int nshapes=0;
+static int *L,*R,*U,*D,*Cc,*sz,*rowid_;
+static int (*pl)[7]; static int npl=0;
+static int cur[4000],ncur;
+static int bestsol[4000],bestn,best;
+static int holesmax=4;
+static long nodes,nodeLimit; static int stopflag;
+static void addshape(int p[7][2]){int mx=99,my=99;for(int i=0;i<7;i++){if(p[i][0]<mx)mx=p[i][0];if(p[i][1]<my)my=p[i][1];}
+ for(int i=0;i<7;i++){shapes[nshapes][i][0]=p[i][0]-mx;shapes[nshapes][i][1]=p[i][1]-my;}nshapes++;}
+static int hasShape(int p[7][2]){int mx=99,my=99;for(int i=0;i<7;i++){if(p[i][0]<mx)mx=p[i][0];if(p[i][1]<my)my=p[i][1];}
+ for(int s=0;s<nshapes;s++){int c=0;for(int i=0;i<7;i++)for(int j=0;j<7;j++)if(shapes[s][j][0]==p[i][0]-mx&&shapes[s][j][1]==p[i][1]-my)c++;if(c==7)return 1;}return 0;}
+static void buildShapes(){int c7[7][2];for(int i=0;i<7;i++){c7[i][0]=PX[i];c7[i][1]=PY[i];}
+ for(int r=0;r<4;r++){int t[7][2];for(int i=0;i<7;i++){t[i][0]=c7[i][1];t[i][1]=-c7[i][0];}
+  for(int i=0;i<7;i++){c7[i][0]=t[i][0];c7[i][1]=t[i][1];}
+  if(!hasShape(c7))addshape(c7);
+  int m[7][2];for(int i=0;i<7;i++){m[i][0]=-c7[i][0];m[i][1]=c7[i][1];}
+  if(!hasShape(m))addshape(m);}}
+static void cover(int c){L[R[c]]=L[c];R[L[c]]=R[c];
+ for(int i=D[c];i!=c;i=D[i])for(int j=R[i];j!=i;j=R[j]){D[U[j]]=D[j];U[D[j]]=U[j];sz[Cc[j]]--;}}
+static void uncover(int c){for(int i=U[c];i!=c;i=U[i])for(int j=L[i];j!=i;j=L[j]){sz[Cc[j]]++;D[U[j]]=j;U[D[j]]=j;}
+ L[R[c]]=c;R[L[c]]=c;}
+static void saveSol(){FILE*f=fopen("best.txt","w");
+ for(int i=0;i<bestn;i++){int k=bestsol[i];for(int j=0;j<7;j++)fprintf(f,"%d %d ",pl[k][j]%W,pl[k][j]/W);fprintf(f,"\n");}fclose(f);}
+static void search(int pieces,int active,int holes){
+ if(holes>holesmax)return;
+ if(pieces+active/7<=best)return;
+ if(++nodes>nodeLimit){stopflag=1;return;}
+ if(R[0]==0){if(pieces>best){best=pieces;bestn=ncur;memcpy(bestsol,cur,sizeof(int)*ncur);saveSol();fprintf(stderr,"  best=%d (nodes=%ld)\n",best,nodes);}return;}
+ int c=-1,bs=1<<30;
+ for(int j=R[0];j!=0;j=R[j])if(sz[j]<bs){bs=sz[j];c=j;}
+ if(bs==0){cover(c);search(pieces,active-1,holes+1);uncover(c);return;}
+ cover(c);
+ for(int i=D[c];i!=c;i=D[i]){int row=rowid_[i];
+  for(int j=R[i];j!=i;j=R[j])cover(Cc[j]);
+  cur[ncur++]=row;
+  search(pieces+1,active-7,holes);
+  ncur--;
+  for(int j=L[i];j!=i;j=L[j])uncover(Cc[j]);
+  if(stopflag){uncover(c);return;}}
+ uncover(c);
+ if(holes<holesmax){cover(c);search(pieces,active-1,holes+1);uncover(c);}
+}
+int main(int argc,char**argv){
+ W=atoi(argv[1]);H=atoi(argv[2]);nodeLimit=atol(argv[3]);holesmax=atoi(argv[4]);
+ NC=W*H;buildShapes();
+ int maxpl=8*W*H; pl=malloc(sizeof(int)*7*maxpl);
+ for(int s=0;s<nshapes;s++){int w=0,h=0;for(int i=0;i<7;i++){if(shapes[s][i][0]>w)w=shapes[s][i][0];if(shapes[s][i][1]>h)h=shapes[s][i][1];}
+  for(int dx=0;dx+w<W;dx++)for(int dy=0;dy+h<H;dy++){for(int i=0;i<7;i++)pl[npl][i]=(shapes[s][i][1]+dy)*W+(shapes[s][i][0]+dx);npl++;}}
+ int NN=NC+1+npl*7+10;
+ L=malloc(4*NN);R=malloc(4*NN);U=malloc(4*NN);D=malloc(4*NN);Cc=malloc(4*NN);rowid_=malloc(4*NN);
+ sz=malloc(4*(NC+1));
+ R[0]=1;L[0]=NC;
+ for(int i=1;i<=NC;i++){L[i]=i-1;R[i]=(i==NC)?0:i+1;U[i]=D[i]=i;sz[i]=0;Cc[i]=i;}
+ int nodecount=NC+1;
+ for(int r=0;r<npl;r++){int first=nodecount;
+  for(int j=0;j<7;j++){int n=nodecount++;Cc[n]=pl[r][j]+1;rowid_[n]=r;
+   U[n]=U[Cc[n]];D[n]=Cc[n];D[U[Cc[n]]]=n;U[Cc[n]]=n;sz[Cc[n]]++;
+   if(j==0){L[n]=n;R[n]=n;}else{L[n]=L[first];R[n]=first;R[L[first]]=n;L[first]=n;}}}
+ fprintf(stderr,"%dx%d cells=%d pl=%d\n",W,H,NC,npl);
+ best=0;bestn=0;ncur=0;nodes=0;stopflag=0;
+ search(0,NC,0);
+ printf("best=%d nodes=%ld\n",best,nodes);
+ return 0;}

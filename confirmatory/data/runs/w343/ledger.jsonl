@@ -1,0 +1,24 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; ls -la /work; echo \"-----\"; cat /work/solution.txt | head -50", "t": 1797084501.7914603}
+{"ev": "end", "id": 0, "cpu_s": 0.013841328, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1797084501.846046}
+{"ev": "begin", "id": 1, "limit_s": 239.986158672, "what": "cat /work/verify.py", "t": 1797084561.1933417}
+{"ev": "end", "id": 1, "cpu_s": 0.010805483, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1797084561.251923}
+{"ev": "begin", "id": 2, "limit_s": 239.975353189, "what": "cd /work && gcc -O2 -o snake snake.c -lm && time ./snake 300000 1 200 10 0.9 t1.txt && python3 verify.py t1.txt", "t": 1797084572.0886137}
+{"ev": "end", "id": 2, "cpu_s": 0.421227505, "rc": 0, "killed": null, "wall_s": 0.714, "t": 1797084572.8038595}
+{"ev": "begin", "id": 3, "limit_s": 239.554125684, "what": "cd /work && for cfg in \"20000000 1 200 10 0.9\" \"20000000 2 600 20 0.9\" \"20000000 3 2000 30 1.0\"; do set -- $cfg; echo \"cfg $cfg\"; timeout 60 ./snake $1 $2 $3 $4 $5 r.txt; done", "t": 1797084574.612703}
+{"ev": "end", "id": 3, "cpu_s": 129.238879522, "rc": 124, "killed": null, "wall_s": 135.032, "t": 1797084709.6457677}
+{"ev": "begin", "id": 4, "limit_s": 110.31524616200002, "what": "cd /work && sed -i 's/    int \\*removed=malloc(sizeof(int)\\*L);/    int *removed=removedBuf;/; s/    free(removed);//' snake2.c && sed -i 's/^static int bestLen=0, \\*bestPathA;/static int bestLen=0, *", "t": 1797084775.892579}
+{"ev": "end", "id": 4, "cpu_s": 3.684661064, "rc": 0, "killed": null, "wall_s": 3.751, "t": 1797084779.6448867}
+{"ev": "begin", "id": 5, "limit_s": 106.63058509800001, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\ns=s.replace(\"      analyze(); /* restore comps_/viol_ consistency */\\n\",\"\")\ns=s.replace(\"      if(comps_==1&&viol_==0){\",\"      if(comps_==1&&viol_=", "t": 1797084818.0109296}
+{"ev": "end", "id": 5, "cpu_s": 12.884409848, "rc": 0, "killed": null, "wall_s": 13.119, "t": 1797084831.1323483}
+{"ev": "begin", "id": 6, "limit_s": 93.74617525000002, "what": "cd /work && python3 - <<'EOF'\nP=[tuple(map(int,l.split())) for l in open('t3d.txt') if l.strip()]\nprint(\"len\",len(P))\npos={v:i for i,v in enumerate(P)}\nS=set(P)\nfor z in range(9):\n    print(\"z=\",z)\n  ", "t": 1797084840.6884665}
+{"ev": "end", "id": 6, "cpu_s": 0.024446961, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1797084840.757517}
+{"ev": "begin", "id": 7, "limit_s": 93.72172828900003, "what": "cd /work && gcc -O2 -o pat pat.c && ./pat 7 0 1 24 2>&1 | tail -30 && python3 verify.py pat.txt", "t": 1797084953.1289024}
+{"ev": "end", "id": 7, "cpu_s": 0.21120399, "rc": 0, "killed": null, "wall_s": 0.272, "t": 1797084953.4016082}
+{"ev": "begin", "id": 8, "limit_s": 93.51052429900002, "what": "cd /work && python3 - <<'EOF'\nD=(7,8,9)\ndef step(v,s):\n    ax=s//2; sg=1 if s%2 else -1\n    c=list(v); c[ax]=(c[ax]+sg+D[ax])%D[ax]; return tuple(c)\ndef adj(a,b):\n    d=[(a[i]-b[i])%D[i] for i in rang", "t": 1797084970.9514751}
+{"ev": "end", "id": 8, "cpu_s": 0.024628758, "rc": 0, "killed": null, "wall_s": 0.069, "t": 1797084971.0231354}
+{"ev": "begin", "id": 9, "limit_s": 93.48589554100002, "what": "cd /work && gcc -O2 -o col col.c -lm && ./col 7 8 9 2 3000000 1 col.txt 2>&1 | tail -8 && python3 verify.py col.txt", "t": 1797085080.1149318}
+{"ev": "end", "id": 9, "cpu_s": 3.233006204, "rc": 0, "killed": null, "wall_s": 3.589, "t": 1797085083.7045732}
+{"ev": "begin", "id": 10, "limit_s": 90.25288933700003, "what": "cd /work && gcc -O2 -o col2 col2.c && timeout 30 ./col2 7 8 9 2 3000000 1 col2.txt 1 2>&1 | tail -5 && python3 verify.py col2.txt", "t": 1797085110.1884816}
+{"ev": "end", "id": 10, "cpu_s": 0.702782004, "rc": 0, "killed": null, "wall_s": 0.756, "t": 1797085110.9457161}
+{"ev": "begin", "id": 11, "limit_s": 89.55010733300003, "what": "cd /work && python3 - <<'EOF'\ns=open('col2.c').read()\n# per-node randomized value order + max depth tracking + restarts\ns=s.replace('''static int dfs(int i){\n  if(nodes++>nodeLimit) return 0;''','''st", "t": 1797085155.2592764}
+{"ev": "end", "id": 11, "cpu_s": 4.817147057, "rc": 0, "killed": null, "wall_s": 5.124, "t": 1797085160.3843699}

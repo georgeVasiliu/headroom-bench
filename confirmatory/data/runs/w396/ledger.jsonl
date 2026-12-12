@@ -1,0 +1,38 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ----; cat /work/verify.py; echo ----; cat /work/solution.txt", "t": 1797085374.7497141}
+{"ev": "end", "id": 0, "cpu_s": 0.014992027, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1797085374.8239472}
+{"ev": "begin", "id": 1, "limit_s": 239.985007973, "what": "cd /work && gcc -O2 -o sa sa.c -lm 2>&1 | head -20 && ./sa enum 5", "t": 1797085729.8427975}
+{"ev": "end", "id": 1, "cpu_s": 0.298520072, "rc": 0, "killed": null, "wall_s": 0.353, "t": 1797085730.1970716}
+{"ev": "begin", "id": 2, "limit_s": 239.686487901, "what": "cd /work && python3 - <<'EOF'\nn=10\n# cyclic Z_10\nwith open('z10.txt','w') as f:\n    for i in range(n): f.write(' '.join(str((i+j)%n) for j in range(n))+'\\n')\n# dihedral D_10 order 10: elements 0..4 ro", "t": 1797085743.1246018}
+{"ev": "end", "id": 2, "cpu_s": 0.035901353, "rc": 139, "killed": null, "wall_s": 0.081, "t": 1797085743.206379}
+{"ev": "begin", "id": 3, "limit_s": 239.650586548, "what": "cd /work && cat d10.txt && echo --- && wc -w d10.txt", "t": 1797085746.7202952}
+{"ev": "end", "id": 3, "cpu_s": 0.010585673, "rc": 0, "killed": null, "wall_s": 0.049, "t": 1797085746.7712386}
+{"ev": "begin", "id": 4, "limit_s": 239.640000875, "what": "cd /work && python3 - <<'EOF'\ndef make(n,m,fn):\n    def mul(a,b):\n        sa,ka=divmod(a,m); sb,kb=divmod(b,m)\n        if sa==0 and sb==0: return (ka+kb)%m\n        if sa==0 and sb==1: return m+(ka+kb)", "t": 1797085749.6000197}
+{"ev": "end", "id": 4, "cpu_s": 0.025092608, "rc": 0, "killed": null, "wall_s": 0.063, "t": 1797085749.665664}
+{"ev": "begin", "id": 5, "limit_s": 239.614908267, "what": "cd /work && time ./sa sa 10 2000000 2.0 0.05 1 d10.txt o10a.txt", "t": 1797085751.6411362}
+{"ev": "end", "id": 5, "cpu_s": 2.719750021, "rc": 0, "killed": null, "wall_s": 2.8, "t": 1797085754.4421387}
+{"ev": "begin", "id": 6, "limit_s": 236.895158246, "what": "cd /work && python3 -c \"\nrows=[list(map(int,l.split())) for l in open('o10a.txt') if l.strip()]\nprint(len(rows), [len(r) for r in rows])\nok=all(sorted(r)==list(range(10)) for r in rows) and all(sorted", "t": 1797085770.0288153}
+{"ev": "end", "id": 6, "cpu_s": 0.01842863, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797085770.095051}
+{"ev": "begin", "id": 7, "limit_s": 236.876729616, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\ns=s.replace(\"\"\"      if(delta>=0 || rndd()<exp((double)delta/T)){\n        total+=delta;\n        if(total>besttot){ besttot=total; memcpy(bestL,L,siz", "t": 1797085774.3056295}
+{"ev": "end", "id": 7, "cpu_s": 0.511780897, "rc": 0, "killed": null, "wall_s": 0.59, "t": 1797085774.8970957}
+{"ev": "begin", "id": 8, "limit_s": 236.364948719, "what": "cd /work && cat > dbg.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define MAXN 32\nstatic int N=10;\nstatic int L[MAXN][MAXN], cnt[MAXN][MAXN];\nstatic int total;\nstatic int coun", "t": 1797085784.1774676}
+{"ev": "end", "id": 8, "cpu_s": 0.08775191, "rc": 0, "killed": null, "wall_s": 0.133, "t": 1797085784.3109944}
+{"ev": "begin", "id": 9, "limit_s": 236.277196809, "what": "cd /work && python3 - <<'EOF'\ns=open('dbg.c').read()\n# add column and symbol move tests after row test loop\nadd = r'''\n  srand(11);\n  for(int it=0;it<200;it++){\n    int c1=rand()%N,c2=rand()%N; if(c1=", "t": 1797085791.5875897}
+{"ev": "end", "id": 9, "cpu_s": 0.150663319, "rc": 0, "killed": null, "wall_s": 0.192, "t": 1797085791.7808864}
+{"ev": "begin", "id": 10, "limit_s": 236.12653349, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\ns=s.replace(\"for(int i=0;i<na;i++){ int code=aff[i]; cnt[code/MAXN][code%MAXN]=oa[i]; }\",\n            \"for(int i=0;i<na;i++){ int code=aff[i]; int a", "t": 1797085796.5260344}
+{"ev": "end", "id": 10, "cpu_s": 2.160902644, "rc": 0, "killed": null, "wall_s": 2.232, "t": 1797085798.7595146}
+{"ev": "begin", "id": 11, "limit_s": 233.965630846, "what": "cd /work && for args in \"5 0.02 3000000 1 d10.txt\" \"10 0.02 3000000 2 z10.txt\" \"2 0.02 3000000 3 z10.txt\" \"20 0.05 3000000 4 d10.txt\"; do set -- $args; ./sa sa 10 $3 $1 $2 $4 $5 x.txt | tail -1; done", "t": 1797085832.1560583}
+{"ev": "end", "id": 11, "cpu_s": 12.477599535, "rc": 0, "killed": null, "wall_s": 12.607, "t": 1797085844.764488}
+{"ev": "begin", "id": 12, "limit_s": 221.488031311, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\nwalk = r'''\n  if(!strcmp(argv[1],\"walk\")){\n    /* walk N steps seed in out */\n    N=atoi(argv[2]); long steps=atol(argv[3]);\n    rs=(unsigned long l", "t": 1797085866.7755718}
+{"ev": "end", "id": 12, "cpu_s": 3.942487954, "rc": 0, "killed": null, "wall_s": 4.037, "t": 1797085870.8132036}
+{"ev": "begin", "id": 13, "limit_s": 217.54554335699999, "what": "cd /work && python3 -c \"\nfor n in [6,7,8,9,10,12]:\n    open('z%d.txt'%n,'w').write('\\n'.join(' '.join(str((i+j)%n) for j in range(n)) for i in range(n))+'\\n')\n\" && for n in 6 7 8 9 10; do ./sa walk $n", "t": 1797085891.5846436}
+{"ev": "end", "id": 13, "cpu_s": 5.824405521, "rc": 0, "killed": null, "wall_s": 5.921, "t": 1797085897.506228}
+{"ev": "begin", "id": 14, "limit_s": 211.721137836, "what": "cd /work && cp d20.txt solution.txt && ./sa count 20 solution.txt && for s in 1 2; do ./sa sa 20 800000 6 0.1 $s r20.txt o20_$s.txt | tail -1; done; for s in 3 4; do ./sa walk 20 400 9$s z20.txt w$s.t", "t": 1797085944.4203405}
+{"ev": "end", "id": 14, "cpu_s": 22.601853279, "rc": 0, "killed": null, "wall_s": 23.141, "t": 1797085967.5621834}
+{"ev": "begin", "id": 15, "limit_s": 189.11928455700001, "what": "cd /work && for s in 11 12 13; do ./sa sa 10 2500000 4 0.03 $s d10.txt p10_$s.txt | tail -1; done; for s in 14 15; do ./sa sa 10 2500000 15 0.05 $s z10.txt p10_$s.txt | tail -1; done", "t": 1797085982.186936}
+{"ev": "end", "id": 15, "cpu_s": 13.608700495, "rc": 0, "killed": null, "wall_s": 13.899, "t": 1797085996.0869067}
+{"ev": "begin", "id": 16, "limit_s": 175.510584062, "what": "cd /work && for s in 21 22; do ./sa sa 20 2000000 2.0 0.4 $s d20.txt q20_$s.txt | tail -1; done; ./sa double 10 2 0 d10.txt dd20.txt; ./sa count 20 dd20.txt", "t": 1797086010.2708704}
+{"ev": "end", "id": 16, "cpu_s": 13.90456385, "rc": 0, "killed": null, "wall_s": 14.111, "t": 1797086024.3837175}
+{"ev": "begin", "id": 17, "limit_s": 161.60602021199998, "what": "cd /work && for s in 31 32; do ./sa sa 20 2500000 5 0.3 $s d20.txt h20_$s.txt | tail -1; done", "t": 1797086040.9767983}
+{"ev": "end", "id": 17, "cpu_s": 20.213469407, "rc": 0, "killed": null, "wall_s": 20.807, "t": 1797086061.7843592}
+{"ev": "begin", "id": 18, "limit_s": 141.39255080499998, "what": "cd /work && cat solution.txt | head -3 && ./sa count 20 solution.txt", "t": 1797086065.1059895}
+{"ev": "end", "id": 18, "cpu_s": 0.012832175, "rc": 0, "killed": null, "wall_s": 0.073, "t": 1797086065.1798775}

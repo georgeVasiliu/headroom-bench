@@ -1,0 +1,22 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/method.md; echo ---; cat /work/solution.txt", "t": 1797085330.9294572}
+{"ev": "end", "id": 0, "cpu_s": 0.010848182, "rc": 0, "killed": null, "wall_s": 0.105, "t": 1797085331.0358052}
+{"ev": "begin", "id": 1, "limit_s": 239.989151818, "what": "cd /work && sed -n 1,80p verify.py", "t": 1797085539.4244616}
+{"ev": "end", "id": 1, "cpu_s": 0.01220227, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1797085539.4933515}
+{"ev": "begin", "id": 2, "limit_s": 239.976949548, "what": "cd /work && gcc -O2 -o mk mk.c && ./mk && cp group.txt solution.txt && python3 verify.py solution.txt", "t": 1797085556.474942}
+{"ev": "end", "id": 2, "cpu_s": 0.103368389, "rc": 0, "killed": null, "wall_s": 0.142, "t": 1797085556.6183496}
+{"ev": "begin", "id": 3, "limit_s": 239.873581159, "what": "cd /work && cat > t2.c <<'EOF'\n#include <stdio.h>\n#define N 20\nint L[N][N];\nint main(){\n  for(int r=0;r<N;r++){int x=r/4,h=r%4;for(int c=0;c<N;c++){int y=c/4,g=c%4;int s=(h==0)?1:-1;int x2=((x+s*y)%5+", "t": 1797085602.4961116}
+{"ev": "end", "id": 3, "cpu_s": 0.071378607, "rc": 0, "killed": null, "wall_s": 0.119, "t": 1797085602.6204288}
+{"ev": "begin", "id": 4, "limit_s": 239.802202552, "what": "cd /work && cat > t3.c <<'EOF'\n#include <stdio.h>\n#define N 20\nint L[N][N];\nint main(){\n  for(int r=0;r<N;r++){int x=r/4,h=r%4;for(int c=0;c<N;c++){int y=c/4,g=c%4;int s=(h==0)?1:-1;int x2=((x+s*y)%5+", "t": 1797085607.688205}
+{"ev": "end", "id": 4, "cpu_s": 0.065079882, "rc": 0, "killed": null, "wall_s": 0.11, "t": 1797085607.799129}
+{"ev": "begin", "id": 5, "limit_s": 239.73712267, "what": "cd /work && cat > t4.c <<'EOF'\n#include <stdio.h>\n#define N 20\nint L[N][N];\nint main(){\n  for(int r=0;r<N;r++){int x=r/4,h=r%4;for(int c=0;c<N;c++){int y=c/4,g=c%4;int s=(h==0)?1:-1;int x2=((x+s*y)%5+", "t": 1797085610.7359564}
+{"ev": "end", "id": 5, "cpu_s": 0.079118582, "rc": 0, "killed": null, "wall_s": 0.127, "t": 1797085610.8639565}
+{"ev": "begin", "id": 6, "limit_s": 239.658004088, "what": "cd /work && gcc -O2 -o sa sa.c -lm 2>&1 | head -5 && ./sa 10 1 15 b10.txt 1 && ./sa 20 1 25 b20.txt 1", "t": 1797085824.2033343}
+{"ev": "end", "id": 6, "cpu_s": 40.181975592, "rc": 0, "killed": null, "wall_s": 40.494, "t": 1797085864.6983504}
+{"ev": "begin", "id": 7, "limit_s": 199.476028496, "what": "cd /work && python3 verify.py b20.txt && python3 verify.py b10.txt && cp b20.txt solution.txt && python3 verify.py solution.txt", "t": 1797085924.185309}
+{"ev": "end", "id": 7, "cpu_s": 0.053600258, "rc": 1, "killed": null, "wall_s": 0.097, "t": 1797085924.2834287}
+{"ev": "begin", "id": 8, "limit_s": 199.422428238, "what": "cd /work && ls && sed -i 's/long best=total(), cur=best;/long best=total(), cur=best; save(out);/' sa.c && gcc -O2 -o sa sa.c -lm && for s in 1 2 3 4; do ./sa 20 $s 28 c$s.txt 1; done; for s in 1 2 3 ", "t": 1797085944.005379}
+{"ev": "end", "id": 8, "cpu_s": 112.281190465, "rc": 0, "killed": null, "wall_s": 114.212, "t": 1797086058.2184303}
+{"ev": "begin", "id": 9, "limit_s": 87.141237773, "what": "cd /work && cp c1.txt solution.txt && sed -i 's/double T0=N\\*1.2, T1=0.02;/double T0=atof(argv[6]), T1=0.02;/' sa.c && gcc -O2 -o sa2 sa.c -lm && ./sa2 20 7 24 d1.txt 1 3.0 && ./sa2 20 11 24 d2.txt 2 ", "t": 1797086078.0273237}
+{"ev": "end", "id": 9, "cpu_s": 57.669960839, "rc": -9, "killed": "wall", "wall_s": 80.018, "t": 1797086158.0478618}
+{"ev": "begin", "id": 10, "limit_s": 29.471276934000002, "what": "cd /work && ./sa2 20 23 24 e1.txt 1 8.0", "t": 1797086163.5769484}
+{"ev": "end", "id": 10, "cpu_s": 24.01684322, "rc": 0, "killed": null, "wall_s": 31.529, "t": 1797086195.1096878}

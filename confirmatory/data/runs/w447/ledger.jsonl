@@ -1,0 +1,26 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; ls -la /work; echo ---; cat /work/solution.txt", "t": 1797087211.5608222}
+{"ev": "end", "id": 0, "cpu_s": 0.011821976, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1797087211.6260228}
+{"ev": "begin", "id": 1, "limit_s": 239.988178024, "what": "cat /work/verify.py", "t": 1797087211.6266332}
+{"ev": "end", "id": 1, "cpu_s": 0.00722619, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1797087211.6850445}
+{"ev": "begin", "id": 2, "limit_s": 239.980951834, "what": "cd /work && python3 - <<'EOF'\n# quick sanity: upper bound reasoning check, and graph build\nDIMS=(7,8,9)\ndef idx(v): return v[0]+7*(v[1]+8*v[2])\nn=504\nadj=[[] for _ in range(n)]\nfor x in range(7):\n for", "t": 1797087261.7566006}
+{"ev": "end", "id": 2, "cpu_s": 0.021780195, "rc": 0, "killed": null, "wall_s": 0.142, "t": 1797087261.8995779}
+{"ev": "begin", "id": 3, "limit_s": 239.959171639, "what": "cd /work && gcc -O2 -o dfs1 dfs1.c && ./dfs1 1 5 2000 t1.txt && ./dfs1 2 5 200000 t2.txt && ./dfs1 3 5 10000000 t3.txt", "t": 1797087280.845439}
+{"ev": "end", "id": 3, "cpu_s": 15.237918987, "rc": 0, "killed": null, "wall_s": 15.476, "t": 1797087296.3225389}
+{"ev": "begin", "id": 4, "limit_s": 224.721252652, "what": "cd /work && python3 verify.py t1.txt && python3 - <<'EOF'\nDIMS=(7,8,9)\nP=[tuple(map(int,l.split())) for l in open('/work/t1.txt') if l.strip()]\nS=set(P); m=len(P)\nprint(\"m\",m)\n# lines\ndef line_id(k,v)", "t": 1797087303.2530017}
+{"ev": "end", "id": 4, "cpu_s": 0.045546605, "rc": 0, "killed": null, "wall_s": 0.099, "t": 1797087303.353495}
+{"ev": "begin", "id": 5, "limit_s": 224.675706047, "what": "cd /work && gcc -O2 -o ils ils.c && ./ils 1 20 20 b20.txt && ./ils 2 20 40 b40.txt && ./ils 3 20 0 b0.txt", "t": 1797087332.836257}
+{"ev": "end", "id": 5, "cpu_s": 60.136583819, "rc": 0, "killed": null, "wall_s": 62.946, "t": 1797087395.7828128}
+{"ev": "begin", "id": 6, "limit_s": 164.539122228, "what": "cd /work && gcc -O2 -o ils2 ils2.c && ./ils2 1 15 20 0 0 1 a.txt && ./ils2 2 15 20 2 2 20 b.txt && ./ils2 3 15 5 1 0 5 c.txt", "t": 1797087485.9004972}
+{"ev": "end", "id": 6, "cpu_s": 15.151196343, "rc": 139, "killed": null, "wall_s": 16.092, "t": 1797087501.9928172}
+{"ev": "begin", "id": 7, "limit_s": 149.38792588500002, "what": "cd /work && python3 verify.py a.txt && python3 - <<'EOF'\nP=[tuple(map(int,l.split())) for l in open('/work/a.txt') if l.strip()]\nprint(len(P))\nS=set(P)\nfor z in range(9):\n    print(\"z=\",z)\n    for y i", "t": 1797087536.652851}
+{"ev": "end", "id": 7, "cpu_s": 0.045257992, "rc": 0, "killed": null, "wall_s": 0.096, "t": 1797087536.7500744}
+{"ev": "begin", "id": 8, "limit_s": 149.342667893, "what": "cd /work && gcc -O2 -o lns lns.c && ./lns 1 15 300 15 L1.txt && ./lns 2 15 80 15 L2.txt", "t": 1797087637.7769032}
+{"ev": "end", "id": 8, "cpu_s": 30.188379018, "rc": 0, "killed": null, "wall_s": 30.886, "t": 1797087668.663575}
+{"ev": "begin", "id": 9, "limit_s": 119.15428887499999, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('lns.c').read()\nold=\"\"\"static void mdfs(void){\n  if(--mid_budget < 0) return;\n  int head=path[m-1];\n  if(adjac(head,bpiece[0])){\n    int tot = m + nb;\n  ", "t": 1797087685.404761}
+{"ev": "end", "id": 9, "cpu_s": 30.24539282, "rc": 0, "killed": null, "wall_s": 30.647, "t": 1797087716.0530932}
+{"ev": "begin", "id": 10, "limit_s": 88.90889605499999, "what": "cd /work && python3 - <<'EOF'\nP=[tuple(map(int,l.split())) for l in open('/work/L1.txt') if l.strip()]\nprint(\"len\",len(P))\nimport collections\n# direction sequence\nd=[]\nfor a,b in zip(P,P[1:]):\n    for", "t": 1797087748.6012042}
+{"ev": "end", "id": 10, "cpu_s": 0.024319305, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1797087748.6614897}
+{"ev": "begin", "id": 11, "limit_s": 88.88457674999998, "what": "cd /work && python3 verify.py L1.txt && cp L1.txt solution.txt && python3 verify.py solution.txt", "t": 1797087901.9143817}
+{"ev": "end", "id": 11, "cpu_s": 0.051991084, "rc": 0, "killed": null, "wall_s": 0.094, "t": 1797087902.0095603}
+{"ev": "begin", "id": 12, "limit_s": 88.83258566599997, "what": "cd /work && sed -i 's|adj2\\[i\\]\\[c++\\]=x+((y+1)%b)\\*b;|adj2[i][c++]=x+((y+1)%a)*b;|; s|adj2\\[i\\]\\[c++\\]=x+((y+b-1)%b)\\*b;|adj2[i][c++]=x+((y+a-1)%a)*b;|' construct.c && gcc -O2 -o construct construct.", "t": 1797087924.7929556}
+{"ev": "end", "id": 12, "cpu_s": 7.990668257, "rc": 0, "killed": null, "wall_s": 8.121, "t": 1797087932.9153597}

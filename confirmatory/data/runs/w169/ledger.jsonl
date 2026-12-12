@@ -1,0 +1,26 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ====; cat /work/method.md; echo ====; cat /work/solution.txt | head -50; echo ====; ls -la /work", "t": 1797086859.966518}
+{"ev": "end", "id": 0, "cpu_s": 0.016132107, "rc": 0, "killed": null, "wall_s": 0.052, "t": 1797086860.0196748}
+{"ev": "begin", "id": 1, "limit_s": 239.983867893, "what": "cat /work/verify.py; python3 -c \"\ns=open('/work/solution.txt').read().strip()\nprint(len(s))\nimport itertools\na=[1 if c=='+' else -1 for c in s]\nn=len(a)\nC=[sum(a[i]*a[i+k] for i in range(n-k)) for k i", "t": 1797086884.9561794}
+{"ev": "end", "id": 1, "cpu_s": 0.02634512, "rc": 0, "killed": null, "wall_s": 0.082, "t": 1797086885.0393379}
+{"ev": "begin", "id": 2, "limit_s": 239.957522773, "what": "cd /work && gcc -O2 -march=native -o labs labs.c && timeout 20 ./labs 1 ; cat bestE.txt; head -c 200 best.txt", "t": 1797086897.950801}
+{"ev": "end", "id": 2, "cpu_s": 19.994716241, "rc": 0, "killed": null, "wall_s": 20.174, "t": 1797086918.1260283}
+{"ev": "begin", "id": 3, "limit_s": 219.962806532, "what": "cd /work && gcc -O3 -march=native -funroll-loops -o labs labs.c && timeout 40 ./labs 7 15 8 16 30000; cat bestE.txt", "t": 1797086945.4179978}
+{"ev": "end", "id": 3, "cpu_s": 15.201678234, "rc": 0, "killed": null, "wall_s": 15.51, "t": 1797086960.9287133}
+{"ev": "begin", "id": 4, "limit_s": 204.76112829800002, "what": "cd /work && cat > test.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define MAXN 512\nstatic int n=13;\nstatic short A[3*MAXN]; static int C[MAXN]; static long long E;\nstatic uns", "t": 1797086971.3483424}
+{"ev": "end", "id": 4, "cpu_s": 0.093108349, "rc": 0, "killed": null, "wall_s": 0.13, "t": 1797086971.4788334}
+{"ev": "begin", "id": 5, "limit_s": 204.668019949, "what": "cd /work && sed -i 's/static int n = 178;/static int n = 178;\\nstatic int NN = 178;/' labs.c && python3 - <<'EOF'\ns=open('/work/labs.c').read()\ns=s.replace('    rs ^= (unsigned long long)seed','    if", "t": 1797086978.1630054}
+{"ev": "end", "id": 5, "cpu_s": 20.232462677, "rc": 0, "killed": null, "wall_s": 20.519, "t": 1797086998.6827893}
+{"ev": "begin", "id": 6, "limit_s": 184.435557272, "what": "cd /work && rm -f best.txt bestE.txt && gcc -O3 -march=native -funroll-loops -o labs2 labs2.c && ./labs2 11 15 10 20 0 100000000 178 ; cat bestE.txt", "t": 1797087020.5721498}
+{"ev": "end", "id": 6, "cpu_s": 15.211207928, "rc": 0, "killed": null, "wall_s": 15.428, "t": 1797087036.0011134}
+{"ev": "begin", "id": 7, "limit_s": 169.22434934400002, "what": "cd /work && for cfg in \"21 12 30 60 0 100000000\" \"22 12 60 120 0 100000000\" \"23 12 5 10 1 100000000\"; do ./labs2 $cfg 178; done; cat bestE.txt", "t": 1797087051.396746}
+{"ev": "end", "id": 7, "cpu_s": 36.014284817, "rc": 0, "killed": null, "wall_s": 50.179, "t": 1797087101.5765119}
+{"ev": "begin", "id": 8, "limit_s": 133.21006452700001, "what": "cd /work && gcc -O3 -march=native -funroll-loops -o labs3 labs3.c && ./labs3 5 20 200000 178; cat bestE.txt", "t": 1797087141.5833783}
+{"ev": "end", "id": 8, "cpu_s": 20.244380032, "rc": 0, "killed": null, "wall_s": 22.175, "t": 1797087163.759109}
+{"ev": "begin", "id": 9, "limit_s": 112.96568449500002, "what": "cd /work && cp best.txt general_best.txt && cp bestE.txt general_bestE.txt && python3 - <<'EOF'\ns=open('/work/labs4.c').read()\ns=s.replace(\"\"\"    clock_t t0 = clock();\n    iter = 0;\"\"\",\"\"\"    if (argc", "t": 1797087275.061915}
+{"ev": "end", "id": 9, "cpu_s": 0.543933198, "rc": 1, "killed": null, "wall_s": 0.592, "t": 1797087275.6543593}
+{"ev": "begin", "id": 10, "limit_s": 112.42175129700001, "what": "cd /work && cat > dbg.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\nint main(){\n  int n=178,m=89; short a[178];\n  unsigned long long rs=12345;\n  for(int i=0;i<m;i++){rs^=rs<<13;rs^=rs>>7;rs^=rs<<17", "t": 1797087285.9918547}
+{"ev": "end", "id": 10, "cpu_s": 0.058310371, "rc": 0, "killed": null, "wall_s": 0.265, "t": 1797087286.2573297}
+{"ev": "begin", "id": 11, "limit_s": 112.36344092600001, "what": "cd /work && python3 - <<'EOF'\ns=open('/work/labs3.c').read()\n# stall as argv[5], start-from-best-with-kick option\ns=s.replace('    long long L = atoll(argv[3]);','    long long L = atoll(argv[3]);\\n  ", "t": 1797087413.9311597}
+{"ev": "end", "id": 11, "cpu_s": 90.310988789, "rc": 0, "killed": null, "wall_s": 94.448, "t": 1797087508.3809195}
+{"ev": "begin", "id": 12, "limit_s": 22.05245213699999, "what": "cd /work && python3 -c \"\ns=open('best.txt').read().strip()\nopen('solution.txt','w').write(s+'\\n')\nprint(s)\n\" && ./labs3 103 17 300000 178 150000; python3 -c \"\ns=open('best.txt').read().strip()\nopen('s", "t": 1797087512.9118001}
+{"ev": "end", "id": 12, "cpu_s": 17.051412495, "rc": 0, "killed": null, "wall_s": 17.554, "t": 1797087530.4662251}

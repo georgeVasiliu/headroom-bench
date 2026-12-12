@@ -1,0 +1,20 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; ls -la /work; echo ---; cat /work/solution.txt | head -50", "t": 1797083622.0504165}
+{"ev": "end", "id": 0, "cpu_s": 0.015917358, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1797083622.1092627}
+{"ev": "begin", "id": 1, "limit_s": 239.984082642, "what": "cat /work/verify.py; nproc; gcc --version | head -1", "t": 1797083767.2372859}
+{"ev": "end", "id": 1, "cpu_s": 0.017028916, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1797083767.2951255}
+{"ev": "begin", "id": 2, "limit_s": 239.967053726, "what": "cd /work && gcc -O2 -o snake snake.c && time ./snake 5 1 b1.txt 25 6 && python3 verify.py b1.txt", "t": 1797083782.2639666}
+{"ev": "end", "id": 2, "cpu_s": 5.21243957, "rc": 0, "killed": null, "wall_s": 5.387, "t": 1797083787.651808}
+{"ev": "begin", "id": 3, "limit_s": 234.754614156, "what": "cd /work && for tr in 3 6 12 20; do for rp in 10 30 60; do ./snake 4 7 b_${tr}_${rp}.txt $rp $tr 2>&1 | tr '\\n' ' '; echo \" TR=$tr RP=$rp\"; done; done", "t": 1797083793.1501026}
+{"ev": "end", "id": 3, "cpu_s": 48.052871447, "rc": 0, "killed": null, "wall_s": 58.539, "t": 1797083851.6898086}
+{"ev": "begin", "id": 4, "limit_s": 186.701742709, "what": "cd /work && gcc -O2 -o snake2 snake2.c && for B in 30 100 300 1000; do ./snake2 5 3 b2_$B.txt 25 12 $B 2>&1 | tr '\\n' ' '; echo \"B=$B\"; done", "t": 1797083977.6753457}
+{"ev": "end", "id": 4, "cpu_s": 20.161058532, "rc": 0, "killed": null, "wall_s": 22.279, "t": 1797083999.9556034}
+{"ev": "begin", "id": 5, "limit_s": 166.540684177, "what": "cd /work && python3 - <<'EOF'\nimport collections\nP=[tuple(map(int,l.split())) for l in open('b2_30.txt') if l.strip()]\nprint(len(P))\nfor k,name in enumerate('xyz'):\n    c=collections.Counter(p[k] for ", "t": 1797084038.7241046}
+{"ev": "end", "id": 5, "cpu_s": 0.033258233, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1797084038.802117}
+{"ev": "begin", "id": 6, "limit_s": 166.507425944, "what": "cd /work && gcc -O2 -o d2 d2.c && ./d2 8 1 25 6 2>&1 | tail -5", "t": 1797084198.175556}
+{"ev": "end", "id": 6, "cpu_s": 8.218666254, "rc": 0, "killed": null, "wall_s": 8.362, "t": 1797084206.538901}
+{"ev": "begin", "id": 7, "limit_s": 158.28875969, "what": "cd /work && python3 - <<'EOF'\nP=[tuple(map(int,l.split())) for l in open('b2_30.txt') if l.strip()]\nm=len(P)\npos={v:i for i,v in enumerate(P)}\ndef nbrs(v):\n    out=[]\n    for k in range(3):\n        fo", "t": 1797084347.245999}
+{"ev": "end", "id": 7, "cpu_s": 0.021999212, "rc": 0, "killed": null, "wall_s": 0.131, "t": 1797084347.3773751}
+{"ev": "begin", "id": 8, "limit_s": 158.266760478, "what": "cd /work && ./snake2 120 99 /work/solution.txt 25 12 30 2>&1 | tail -2 && python3 verify.py /work/solution.txt", "t": 1797084350.3879986}
+{"ev": "end", "id": 8, "cpu_s": 120.033072762, "rc": 0, "killed": null, "wall_s": 137.666, "t": 1797084488.054609}
+{"ev": "begin", "id": 9, "limit_s": 38.23368771600002, "what": "cd /work && cp b2_30.txt solution.txt && python3 verify.py solution.txt", "t": 1797084490.5756373}
+{"ev": "end", "id": 9, "cpu_s": 0.029553676, "rc": 0, "killed": null, "wall_s": 0.075, "t": 1797084490.6516583}

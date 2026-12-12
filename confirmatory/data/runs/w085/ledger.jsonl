@@ -1,0 +1,30 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1797084931.9166071}
+{"ev": "end", "id": 0, "cpu_s": 0.01343304, "rc": 0, "killed": null, "wall_s": 0.052, "t": 1797084931.970419}
+{"ev": "begin", "id": 1, "limit_s": 239.98656696, "what": "mkdir -p /work/c && cat > /work/c/g1.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define NX 7\n#define NY 8\n#define NZ 9\n#define N (NX*NY*NZ)\nint idx(int x,int y,int z){return ", "t": 1797084950.8474617}
+{"ev": "end", "id": 1, "cpu_s": 0.130861411, "rc": 0, "killed": null, "wall_s": 0.234, "t": 1797084951.0827699}
+{"ev": "begin", "id": 2, "limit_s": 239.855705549, "what": "cd /work/c && time ./g1 0 2000000", "t": 1797084963.3243234}
+{"ev": "end", "id": 2, "cpu_s": 5.520789631, "rc": 0, "killed": null, "wall_s": 5.589, "t": 1797084968.914457}
+{"ev": "begin", "id": 3, "limit_s": 234.334915918, "what": "cat > /work/c/dfs.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define NX 7\n#define NY 8\n#define NZ 9\n#define N (NX*NY*NZ)\nint idx(int x,int y,int z){return x*NY*NZ+y*NZ+z;}\nin", "t": 1797085002.7579656}
+{"ev": "end", "id": 3, "cpu_s": 0.12373747, "rc": 0, "killed": null, "wall_s": 0.192, "t": 1797085002.950815}
+{"ev": "begin", "id": 4, "limit_s": 234.211178448, "what": "cat > /work/c/mc.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define NX 7\n#define NY 8\n#define NZ 9\n#define N (NX*NY*NZ)\nint idx(int x,int y,int z){return x*NY*NZ+y*NZ+z;}\nint", "t": 1797085012.9998925}
+{"ev": "end", "id": 4, "cpu_s": 0.147279362, "rc": 0, "killed": null, "wall_s": 0.2, "t": 1797085013.2003074}
+{"ev": "begin", "id": 5, "limit_s": 234.063899086, "what": "cd /work/c && time ./mc 3000 1 | tail -5; echo ===; time ./mc 800 3 | tail -5; echo ===; time ./mc 400 8 | tail -3", "t": 1797085015.5167644}
+{"ev": "end", "id": 5, "cpu_s": 5.776837437, "rc": 0, "killed": null, "wall_s": 5.951, "t": 1797085021.4692974}
+{"ev": "begin", "id": 6, "limit_s": 228.287061649, "what": "cat > /work/c/lns.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define NX 7\n#define NY 8\n#define NZ 9\n#define N (NX*NY*NZ)\nint idx(int x,int y,int z){return x*NY*NZ+y*NZ+z;}\nin", "t": 1797085051.9083328}
+{"ev": "end", "id": 6, "cpu_s": 0.18848621, "rc": 0, "killed": null, "wall_s": 0.243, "t": 1797085052.152401}
+{"ev": "begin", "id": 7, "limit_s": 228.098575439, "what": "cat > /work/c/lns2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define NX 7\n#define NY 8\n#define NZ 9\n#define N (NX*NY*NZ)\nint idx(int x,int y,int z){return x*NY*NZ+y*NZ+z;}\ni", "t": 1797085060.483458}
+{"ev": "end", "id": 7, "cpu_s": 0.54007476, "rc": 0, "killed": null, "wall_s": 0.592, "t": 1797085061.0774643}
+{"ev": "begin", "id": 8, "limit_s": 227.558500679, "what": "cat > /work/c/lns3.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define NX 7\n#define NY 8\n#define NZ 9\n#define N (NX*NY*NZ)\nint idx(int x,int y,int z){return x*NY*NZ+y*NZ+z;}\ni", "t": 1797085090.459723}
+{"ev": "end", "id": 8, "cpu_s": 35.784795447, "rc": 0, "killed": null, "wall_s": 36.544, "t": 1797085127.0055482}
+{"ev": "begin", "id": 9, "limit_s": 191.773705232, "what": "cd /work/c && wc -l best.txt && cp best.txt /work/solution.txt && python3 /work/verify.py /work/solution.txt", "t": 1797085129.7741086}
+{"ev": "end", "id": 9, "cpu_s": 0.031572051, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1797085129.84658}
+{"ev": "begin", "id": 10, "limit_s": 191.74213318099999, "what": "cat > /work/c/lns4.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define NX 7\n#define NY 8\n#define NZ 9\n#define N (NX*NY*NZ)\nint idx(int x,int y,int z){return x*NY*NZ+y*NZ+z;}\ni", "t": 1797085144.3150856}
+{"ev": "end", "id": 10, "cpu_s": 0.158462791, "rc": 0, "killed": null, "wall_s": 0.206, "t": 1797085144.5221658}
+{"ev": "begin", "id": 11, "limit_s": 191.58367039, "what": "cd /work/c && (time ./lns4 800000 1 60 3 oA.txt b201.txt | tail -2) 2>&1 | tail -3; (time ./lns4 450000 2 25 2 oB.txt b201.txt | tail -2) 2>&1|tail -3; (time ./lns4 1200000 1 12 1 oC.txt b201.txt | ta", "t": 1797085146.9519439}
+{"ev": "end", "id": 11, "cpu_s": 54.943749012, "rc": 0, "killed": null, "wall_s": 56.194, "t": 1797085203.1471395}
+{"ev": "begin", "id": 12, "limit_s": 136.639921378, "what": "cd /work/c && wc -l oA.txt oB.txt oC.txt && for f in oA.txt oB.txt oC.txt; do python3 /work/verify.py $f; done", "t": 1797085204.3142784}
+{"ev": "end", "id": 12, "cpu_s": 0.070108685, "rc": 0, "killed": null, "wall_s": 0.122, "t": 1797085204.437373}
+{"ev": "begin", "id": 13, "limit_s": 136.56981269300002, "what": "cd /work/c && cp oA.txt /work/solution.txt && python3 /work/verify.py /work/solution.txt && cp oA.txt b214.txt", "t": 1797085206.5224674}
+{"ev": "end", "id": 13, "cpu_s": 0.032977987, "rc": 0, "killed": null, "wall_s": 0.075, "t": 1797085206.5982614}
+{"ev": "begin", "id": 14, "limit_s": 136.536834706, "what": "cd /work/c && (time ./lns4 600000 1 120 5 oD.txt b214.txt|tail -2) 2>&1|tail -3; (time ./lns4 400000 1 250 8 oE.txt b214.txt|tail -2) 2>&1|tail -3; wc -l oD.txt oE.txt", "t": 1797085209.8075686}
+{"ev": "end", "id": 14, "cpu_s": 136.546812467, "rc": -9, "killed": "cpu", "wall_s": 141.467, "t": 1797085351.2758148}
