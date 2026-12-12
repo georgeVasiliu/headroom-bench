@@ -1,0 +1,30 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; cat /work/solution.txt; echo \"-----\"; wc -l /work/verify.py", "t": 1797097614.6251926}
+{"ev": "end", "id": 0, "cpu_s": 0.011524022, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1797097614.6863408}
+{"ev": "begin", "id": 1, "limit_s": 239.988475978, "what": "cat /work/verify.py", "t": 1797097615.5603244}
+{"ev": "end", "id": 1, "cpu_s": 0.008391323, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1797097615.6191585}
+{"ev": "begin", "id": 2, "limit_s": 239.980084655, "what": "cd /work && cat > explore.py <<'EOF'\nimport random\nN=650\ndef energy(x):\n    E=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d,N+1,d):\n            t+=x[i-1]\n            E+=t*t\n    ret", "t": 1797097660.2888594}
+{"ev": "end", "id": 2, "cpu_s": 0.141424161, "rc": 0, "killed": null, "wall_s": 0.389, "t": 1797097660.678914}
+{"ev": "begin", "id": 3, "limit_s": 239.838660494, "what": "cd /work && cat > explore2.py <<'EOF'\nimport random, math\nN=650\ndef energy(x):\n    E=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d,N+1,d):\n            t+=x[i-1]\n            E+=t*t\n", "t": 1797097670.5253801}
+{"ev": "end", "id": 3, "cpu_s": 0.14812481, "rc": 0, "killed": null, "wall_s": 0.189, "t": 1797097670.714894}
+{"ev": "begin", "id": 4, "limit_s": 239.690535684, "what": "cd /work && python3 -c \"import numpy; print(numpy.__version__)\"", "t": 1797097686.624272}
+{"ev": "end", "id": 4, "cpu_s": 0.101136775, "rc": 0, "killed": null, "wall_s": 0.149, "t": 1797097686.7738225}
+{"ev": "begin", "id": 5, "limit_s": 239.589398909, "what": "cd /work && cat > build.py <<'EOF'\nimport numpy as np, math\nN=650\ndef buildA():\n    A=np.zeros((N+1,N+1),dtype=np.int64)\n    for d in range(1,N+1):\n        M=N//d\n        idx=np.arange(1,M+1)*d\n      ", "t": 1797097691.4044793}
+{"ev": "end", "id": 5, "cpu_s": 0.184809558, "rc": 0, "killed": null, "wall_s": 0.236, "t": 1797097691.6419816}
+{"ev": "begin", "id": 6, "limit_s": 239.404589351, "what": "cd /work && cat > build2.py <<'EOF'\nimport numpy as np\nN=650\nA=np.zeros((N+1,N+1),dtype=np.int64)\nfor d in range(1,N+1):\n    M=N//d\n    idx=np.arange(1,M+1)*d\n    C=np.zeros((M,M),dtype=np.int64)\n    ", "t": 1797097694.431707}
+{"ev": "end", "id": 6, "cpu_s": 0.141914069, "rc": 0, "killed": null, "wall_s": 0.184, "t": 1797097694.6171384}
+{"ev": "begin", "id": 7, "limit_s": 239.262675282, "what": "cd /work && cat > ls1.py <<'EOF'\nimport numpy as np, sys, time\nN=650\nA=np.load('A.npy')\nAdiag=np.diag(A).copy()\ndef E(x): return int(x@A@x)\ndef descend(x):\n    x=x.copy()\n    h=A@x-Adiag*x\n    Ecur=E(", "t": 1797097698.2154748}
+{"ev": "end", "id": 7, "cpu_s": 0.124930223, "rc": 0, "killed": null, "wall_s": 0.17, "t": 1797097698.3883202}
+{"ev": "begin", "id": 8, "limit_s": 239.137745059, "what": "cd /work && cat > ls2.py <<'EOF'\nimport numpy as np\nN=650\nA=np.load('A.npy'); Adiag=np.diag(A).copy()\ndef E(x): return int(x@A@x)\ndef descend(x, maxit=200000):\n    x=x.copy(); h=A@x-Adiag*x; Ecur=E(x)", "t": 1797097703.9196956}
+{"ev": "end", "id": 8, "cpu_s": 0.109799729, "rc": 0, "killed": null, "wall_s": 0.168, "t": 1797097704.0892084}
+{"ev": "begin", "id": 9, "limit_s": 239.02794533, "what": "cd /work && cat > dbg.py <<'EOF'\nimport numpy as np\nrng=np.random.default_rng(1)\nn=8\nB=rng.integers(0,5,(n,n)); B=(B+B.T)//2\nx=rng.integers(0,2,n)*2-1\nAdiag=np.diag(B).copy()\nh=B@x-Adiag*x\nEcur=x@B@x\n", "t": 1797097709.7526572}
+{"ev": "end", "id": 9, "cpu_s": 0.108055032, "rc": 0, "killed": null, "wall_s": 0.154, "t": 1797097709.9078567}
+{"ev": "begin", "id": 10, "limit_s": 238.919890298, "what": "cd /work && cat > dbg2.py <<'EOF'\nimport numpy as np\nrng=np.random.default_rng(1)\nn=8\nB=rng.integers(0,5,(n,n)); B=(B+B.T)//2\nx=rng.integers(0,2,n)*2-1\nprint(\"B\",B); print(\"x\",x)\nprint(\"E\",x@B@x)\nfor ", "t": 1797097720.3545144}
+{"ev": "end", "id": 10, "cpu_s": 0.093221088, "rc": 0, "killed": null, "wall_s": 0.141, "t": 1797097720.4960988}
+{"ev": "begin", "id": 11, "limit_s": 238.82666921, "what": "cd /work && python3 -c \"\nimport numpy as np\nrng=np.random.default_rng(1)\nn=8\nB=rng.integers(0,5,(n,n)); B=(B+B.T)//2\nx=rng.integers(0,2,n)*2-1\nprint(np.trace(B), x@B@x, np.trace(B)+np.sum(x*(B@x-np.di", "t": 1797097727.0422394}
+{"ev": "end", "id": 11, "cpu_s": 0.115475653, "rc": 0, "killed": null, "wall_s": 0.169, "t": 1797097727.212491}
+{"ev": "begin", "id": 12, "limit_s": 238.711193557, "what": "cd /work && python3 -c \"\nimport numpy as np\nrng=np.random.default_rng(1)\nn=8\nB=rng.integers(0,5,(n,n)); B=(B+B.T)//2\nx=rng.integers(0,2,n)*2-1\nprint('x',x)\ny=x.copy(); y[0]=-y[0]\nprint('y',y)\nprint(x@", "t": 1797097730.4109726}
+{"ev": "end", "id": 12, "cpu_s": 0.103696705, "rc": 0, "killed": null, "wall_s": 0.15, "t": 1797097730.5621698}
+{"ev": "begin", "id": 13, "limit_s": 238.607496852, "what": "cd /work && cat > ls3.py <<'EOF'\nimport numpy as np\nN=650\nA=np.load('A.npy'); Adiag=np.diag(A).copy()\ndef E(x): return int(x@A@x)\ndef descend(x, maxit=300000):\n    x=x.copy(); h=A@x-Adiag*x; Ecur=E(x)", "t": 1797097736.668304}
+{"ev": "end", "id": 13, "cpu_s": 0.122490089, "rc": 0, "killed": null, "wall_s": 0.164, "t": 1797097736.8332973}
+{"ev": "begin", "id": 14, "limit_s": 238.485006763, "what": "cd /work && python3 -c \"\nimport numpy as np\nA=np.load('A.npy')\nnp.save('Amat.npy',A[1:,1:].astype(np.int32))\nprint(A[1:,1:].max(), A[1:,1:].sum())\n\" && cat > sa.c <<'EOF'\n#include <stdio.h>\n#include <", "t": 1797097751.6093922}
+{"ev": "end", "id": 14, "cpu_s": 238.489716569, "rc": -9, "killed": "cpu", "wall_s": 1218.99, "t": 1797098970.6001441}

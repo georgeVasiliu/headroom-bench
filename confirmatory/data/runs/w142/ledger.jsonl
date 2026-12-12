@@ -1,0 +1,10 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/method.md; echo ===; ls -la /work", "t": 1797098144.684388}
+{"ev": "end", "id": 0, "cpu_s": 0.014412245, "rc": 0, "killed": null, "wall_s": 0.069, "t": 1797098144.754808}
+{"ev": "begin", "id": 1, "limit_s": 239.985587755, "what": "cat /work/verify.py; echo ===; cat /work/solution.txt; python3 /work/verify.py /work/solution.txt", "t": 1797098145.6191082}
+{"ev": "end", "id": 1, "cpu_s": 0.0380644, "rc": 0, "killed": null, "wall_s": 0.087, "t": 1797098145.7070336}
+{"ev": "begin", "id": 2, "limit_s": 239.947523355, "what": "cd /work && cat > small.c << 'EOF'\n#include <stdio.h>\n#include <string.h>\nint n, L[10][10], best=0;\nint cnt(){int c=0;for(int r1=0;r1<n;r1++)for(int r2=r1+1;r2<n;r2++)for(int c1=0;c1<n;c1++)for(int c2", "t": 1797098342.1488736}
+{"ev": "end", "id": 2, "cpu_s": 0.230853928, "rc": 0, "killed": null, "wall_s": 0.278, "t": 1797098342.4274342}
+{"ev": "begin", "id": 3, "limit_s": 239.716669427, "what": "cd /work && cat > enum6.c << 'EOF'\n#include <stdio.h>\n#include <string.h>\n#include <stdlib.h>\nint n, best=0, bestL[8][8];\nint L[8][8]; // rows are permutations\nint colcnt[8][8]; // colcnt[c][s]\nint pe", "t": 1797098461.8834488}
+{"ev": "end", "id": 3, "cpu_s": 0.157139668, "rc": 0, "killed": null, "wall_s": 0.221, "t": 1797098462.105937}
+{"ev": "begin", "id": 4, "limit_s": 239.559529759, "what": "cd /work && sed -i 's/memcpy(L\\[r\\],pm,sizeof pm);/memcpy(L[r],pm,sizeof(int)*n);/; s/memcpy(bestL,L,sizeof L);/memcpy(bestL,L,sizeof(int)*n*n);/; s/memcpy(L\\[0\\],perms\\[0\\],sizeof perms\\[0\\]);/memcpy", "t": 1797098466.9254346}
+{"ev": "end", "id": 4, "cpu_s": 239.56262952, "rc": -9, "killed": "cpu", "wall_s": 245.994, "t": 1797098712.920008}

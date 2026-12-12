@@ -1,0 +1,22 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=== METHOD ===\"; cat /work/method.md", "t": 1797098061.9248621}
+{"ev": "end", "id": 0, "cpu_s": 0.009898965, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1797098061.9792547}
+{"ev": "begin", "id": 1, "limit_s": 239.990101035, "what": "cd /work && ls -la && cat verify.py && echo \"=== SOL ===\" && cat solution.txt", "t": 1797098266.6422937}
+{"ev": "end", "id": 1, "cpu_s": 0.014667652, "rc": 0, "killed": null, "wall_s": 0.08, "t": 1797098266.7232072}
+{"ev": "begin", "id": 2, "limit_s": 239.975433383, "what": "mkdir -p /work/c && cat > /work/c/il.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define N 20\ntypedef struct { int a[N][N]; } LS;\n\nstatic int scoreLS(LS *L)", "t": 1797098478.8666234}
+{"ev": "end", "id": 2, "cpu_s": 0.121968586, "rc": 1, "killed": null, "wall_s": 0.164, "t": 1797098479.0317664}
+{"ev": "begin", "id": 3, "limit_s": 239.853464797, "what": "cat > /work/c/il.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define N 20\ntypedef struct { int a[N][N]; } LS;\nstatic int pos[N][N];\nstatic int scoreLS(LS *L", "t": 1797098484.6983287}
+{"ev": "end", "id": 3, "cpu_s": 0.139654797, "rc": 0, "killed": null, "wall_s": 0.194, "t": 1797098484.8942006}
+{"ev": "begin", "id": 4, "limit_s": 239.71381, "what": "cat > /work/c/sa.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define N 20\ntypedef struct { int a[N][N]; } LS;\nstatic int pos[N][N];\nstatic int pairscore(LS*", "t": 1797098498.2887661}
+{"ev": "end", "id": 4, "cpu_s": 0.044039667, "rc": 1, "killed": null, "wall_s": 0.101, "t": 1797098498.3909266}
+{"ev": "begin", "id": 5, "limit_s": 239.669770333, "what": "cd /work/c && sed -i 's/static int pos\\[N\\]\\[N\\];/static int pos[N];/' sa.c && gcc -O2 -o sa sa.c -lm && ./sa d20.txt 300000 12345 out1.txt 2.0 0.3 | tail -15", "t": 1797098500.0493414}
+{"ev": "end", "id": 5, "cpu_s": 0.630294216, "rc": 0, "killed": null, "wall_s": 0.685, "t": 1797098500.7358136}
+{"ev": "begin", "id": 6, "limit_s": 239.039476117, "what": "cd /work/c && sed -i 's|if(L->a\\[r2\\]\\[pos\\[y\\]\\]==x) t++;|if(L->a[r2][pos[y]]==x \\&\\& pos[y]>c) t++;|' sa.c && gcc -O2 -o sa sa.c -lm && ./sa d20.txt 300000 12345 out1.txt 2.0 0.3 | tail -8", "t": 1797098503.2968981}
+{"ev": "end", "id": 6, "cpu_s": 0.53897757, "rc": 0, "killed": null, "wall_s": 0.585, "t": 1797098503.8827603}
+{"ev": "begin", "id": 7, "limit_s": 238.500498547, "what": "cd /work/c && sed -i 's|if(tot>bests){|if(0)\\{|' sa.c && sed -i 's|double T=T0\\*pow(T1/T0,frac);|double T=T0*pow(T1/T0,frac); if(it%stage==0) fprintf(stderr,\"it %ld T %.2f cur %d best %d\\\\n\",it,T,tot,", "t": 1797098508.0319352}
+{"ev": "end", "id": 7, "cpu_s": 0.639024539, "rc": 0, "killed": null, "wall_s": 0.71, "t": 1797098508.743547}
+{"ev": "begin", "id": 8, "limit_s": 237.861474008, "what": "cd /work/c && cat > dbg.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define N 20\ntypedef struct { int a[N][N]; } LS;\nstatic int pos[N];\nstatic int pairscore", "t": 1797098516.6534376}
+{"ev": "end", "id": 8, "cpu_s": 0.105781697, "rc": 0, "killed": null, "wall_s": 0.16, "t": 1797098516.8145754}
+{"ev": "begin", "id": 9, "limit_s": 237.755692311, "what": "cd /work/c && sed -i 's|int delta=newsum-oldsum;|int delta=newsum-oldsum; static long cnt=0; if(cnt<10){fprintf(stderr,\"mv r1=%d r2=%d k=%d old=%d new=%d d=%d\\\\n\",r1,r2,k,oldsum,newsum,delta);cnt++;}|", "t": 1797098525.7314093}
+{"ev": "end", "id": 9, "cpu_s": 0.197997941, "rc": 0, "killed": null, "wall_s": 0.255, "t": 1797098525.9881096}
+{"ev": "begin", "id": 10, "limit_s": 237.55769437, "what": "cd /work/c && sed -i 's|if(0){|if(tot>bests){|' sa.c && sed -i 's| if(it%stage==0) fprintf(stderr,\"it %ld T %.2f cur %d best %d\\\\n\",it,T,tot,bests);||' sa.c && sed -i 's| static long cnt=0; if(cnt<10)", "t": 1797098530.9840655}
+{"ev": "end", "id": 10, "cpu_s": 8.588765137, "rc": 0, "killed": null, "wall_s": 8.661, "t": 1797098539.6464207}

@@ -1,0 +1,20 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/method.md; echo ===; cat /work/solution.txt; echo ===; cat /work/verify.py", "t": 1797099759.9583929}
+{"ev": "end", "id": 0, "cpu_s": 0.012145497, "rc": 0, "killed": null, "wall_s": 0.117, "t": 1797099760.07688}
+{"ev": "begin", "id": 1, "limit_s": 239.987854503, "what": "cd /work && cat > rect.py << 'EOF'\nimport sys\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef orients():\n    s=set()\n    cur=P[:]\n    for _ in range(4):\n        cur=[(y,-x) for x,y in cur]\n        f", "t": 1797099774.3306093}
+{"ev": "end", "id": 1, "cpu_s": 0.030735591, "rc": 0, "killed": null, "wall_s": 0.179, "t": 1797099774.510302}
+{"ev": "begin", "id": 2, "limit_s": 239.957118912, "what": "cd /work && cat > sq55.py << 'EOF'\nimport itertools\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef orients():\n    s=set(); cur=P[:]\n    for _ in range(4):\n        cur=[(y,-x) for x,y in cur]\n      ", "t": 1797099785.1805987}
+{"ev": "end", "id": 2, "cpu_s": 0.03805133, "rc": 0, "killed": null, "wall_s": 0.226, "t": 1797099785.4078546}
+{"ev": "begin", "id": 3, "limit_s": 239.919067582, "what": "cd /work && cat > strip.py << 'EOF'\nimport sys, random, time\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef orients():\n    s=set(); cur=P[:]\n    for _ in range(4):\n        cur=[(y,-x) for x,y in cu", "t": 1797099808.3891807}
+{"ev": "end", "id": 3, "cpu_s": 0.215317501, "rc": 0, "killed": null, "wall_s": 0.271, "t": 1797099808.661416}
+{"ev": "begin", "id": 4, "limit_s": 239.703750081, "what": "cd /work && cat > build.py << 'EOF'\nfrom strip import solve, region, OR\ndef block(W,H,ox,oy,holes=0,seed=1):\n    r=solve(region(W,H,ox,oy),holes,timelimit=30.0,seed=seed)\n    assert r, (W,H,ox,oy)\n   ", "t": 1797099815.5290465}
+{"ev": "end", "id": 4, "cpu_s": 0.570398901, "rc": 0, "killed": null, "wall_s": 0.64, "t": 1797099816.1701875}
+{"ev": "begin", "id": 5, "limit_s": 239.13335118, "what": "cd /work && python3 -c \"\nfrom strip import solve, region\nr=solve(region(7,7,0,0),0,timelimit=30.0,seed=1)\ncells=sorted(region(7,7,0,0))\nps=[[cells[i] for i in p] for p in r]\nprint(len(ps))\nfor p in ps", "t": 1797099821.153509}
+{"ev": "end", "id": 5, "cpu_s": 0.031865633, "rc": 0, "killed": null, "wall_s": 0.07, "t": 1797099821.2248263}
+{"ev": "begin", "id": 6, "limit_s": 239.101485547, "what": "cd /work && python3 -c \"\nfrom strip import solve, region, OR\nimport strip\nr=solve(region(7,7,0,0),0,timelimit=30.0,seed=1)\nprint(r)\n\"", "t": 1797099829.433643}
+{"ev": "end", "id": 6, "cpu_s": 0.032266331, "rc": 0, "killed": null, "wall_s": 0.075, "t": 1797099829.5093777}
+{"ev": "begin", "id": 7, "limit_s": 239.069219216, "what": "cd /work && python3 -c \"\nimport strip\nfrom strip import OR\nprint(OR)\n\"", "t": 1797099837.205584}
+{"ev": "end", "id": 7, "cpu_s": 0.021339072, "rc": 0, "killed": null, "wall_s": 0.07, "t": 1797099837.2763627}
+{"ev": "begin", "id": 8, "limit_s": 239.047880144, "what": "cd /work && python3 -c \"\nimport random,time,sys\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\nimport strip\nfrom strip import OR\ncells=sorted([(x,y) for y in range(7) for x in range(7)])\nidx={c:i for i", "t": 1797099841.470576}
+{"ev": "end", "id": 8, "cpu_s": 0.07627788, "rc": 1, "killed": null, "wall_s": 0.116, "t": 1797099841.5881062}
+{"ev": "begin", "id": 9, "limit_s": 238.971602264, "what": "cd /work && cat > dlx.py << 'EOF'\nimport sys, time\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef orients():\n    s=set(); cur=P[:]\n    for _ in range(4):\n        cur=[(y,-x) for x,y in cur]\n       ", "t": 1797099854.956479}
+{"ev": "end", "id": 9, "cpu_s": 238.987226036, "rc": -9, "killed": "cpu", "wall_s": 260.461, "t": 1797100115.4184067}

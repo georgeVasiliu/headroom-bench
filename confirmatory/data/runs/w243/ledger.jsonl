@@ -1,0 +1,28 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=====METHOD=====\"; cat /work/method.md; echo \"=====SOLUTION=====\"; cat /work/solution.txt", "t": 1797100465.866201}
+{"ev": "end", "id": 0, "cpu_s": 0.011618391, "rc": 0, "killed": null, "wall_s": 0.052, "t": 1797100465.9208522}
+{"ev": "begin", "id": 1, "limit_s": 239.988381609, "what": "cd /work && cat > il.py <<'EOF'\nimport sys, itertools, random\ndef count(L,n=20):\n    # count intercalates via tau: for each row pair, tau = sigma_s^{-1}sigma_r as perm on cols\n    c=0\n    for r in ran", "t": 1797100668.3179061}
+{"ev": "end", "id": 1, "cpu_s": 0.021683802, "rc": 0, "killed": null, "wall_s": 0.073, "t": 1797100668.3915908}
+{"ev": "begin", "id": 2, "limit_s": 239.966697807, "what": "cd /work && cat >> il.py <<'EOF'\ndef brute(L,n=20):\n    c=0\n    for r1 in range(n):\n        for r2 in range(r1+1,n):\n            for c1 in range(n):\n                for c2 in range(c1+1,n):\n          ", "t": 1797100673.453096}
+{"ev": "end", "id": 2, "cpu_s": 0.026725014, "rc": 0, "killed": null, "wall_s": 0.07, "t": 1797100673.524624}
+{"ev": "begin", "id": 3, "limit_s": 239.939972793, "what": "cd /work && cat > dbg.py <<'EOF'\nexec(open('il.py').read().split('def brute')[0])\nL=dihedral()\nn=20\ndef cnt_tau(L,r,s):\n    pos=[0]*n\n    for cc in range(n): pos[L[s][cc]]=cc\n    tau=[pos[L[r][cc]] fo", "t": 1797100678.119457}
+{"ev": "end", "id": 3, "cpu_s": 0.026647369, "rc": 0, "killed": null, "wall_s": 0.083, "t": 1797100678.2033918}
+{"ev": "begin", "id": 4, "limit_s": 239.913325424, "what": "cd /work && cat > sq.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define N 20\nstatic int L[N][N];\nstatic int tau[N][N][N];\nstatic int cnt[N][N];\nstatic long ", "t": 1797100759.270952}
+{"ev": "end", "id": 4, "cpu_s": 3.977212176, "rc": 0, "killed": null, "wall_s": 4.05, "t": 1797100763.322298}
+{"ev": "begin", "id": 5, "limit_s": 235.936113248, "what": "cd /work && cat > enum6.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\nint n=6;\nint L[8][8];\nint best=-1; long long total=0; int bestL[8][8];\nint cntic(){\n  int c=0;\n  for(int r=0;r<n;r++)for(int s=", "t": 1797100834.99467}
+{"ev": "end", "id": 5, "cpu_s": 0.080456681, "rc": 0, "killed": null, "wall_s": 0.123, "t": 1797100835.1182027}
+{"ev": "begin", "id": 6, "limit_s": 235.855656567, "what": "cd /work && cat > e2.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\nint n=6;\nint L[8][8];\nint usedc[8][8];\nlong long tot=0; int best=-1; int bestL[8][8];\nint cntic(){\n  int c=0;\n  for(int r=0;r<n;r+", "t": 1797100842.646321}
+{"ev": "end", "id": 6, "cpu_s": 0.085225322, "rc": 0, "killed": null, "wall_s": 0.128, "t": 1797100842.7752023}
+{"ev": "begin", "id": 7, "limit_s": 235.770431245, "what": "cd /work && cat > tw.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 20\nint L[N][N];\nint cntic(){\n  int c=0;\n  for(int r=0;r<N;r++)for(int s=r+1;s<N;s++){\n    int pos[N]", "t": 1797100896.552694}
+{"ev": "end", "id": 7, "cpu_s": 0.610341601, "rc": 0, "killed": null, "wall_s": 0.67, "t": 1797100897.2231236}
+{"ev": "begin", "id": 8, "limit_s": 235.160089644, "what": "cd /work && cat > sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define MAXN 32\nstatic int N;\nstatic int L[MAXN][MAXN];\nstatic int tau[MAXN][MAXN][MAXN];\nst", "t": 1797100911.760228}
+{"ev": "end", "id": 8, "cpu_s": 13.255811923, "rc": 0, "killed": null, "wall_s": 13.412, "t": 1797100925.1730375}
+{"ev": "begin", "id": 9, "limit_s": 221.904277721, "what": "cd /work && ./sa 10 r10.txt 4000000 1 && ./sa 12 r12.txt 4000000 1 && ./sa 20 r20.txt 2000000 1", "t": 1797100962.0177941}
+{"ev": "end", "id": 9, "cpu_s": 20.476253987, "rc": 0, "killed": null, "wall_s": 20.795, "t": 1797100982.8141515}
+{"ev": "begin", "id": 10, "limit_s": 201.428023734, "what": "cd /work && cat r12.txt && cat > an.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\nint N; int L[32][32];\nint main(int argc,char**argv){\n  FILE*f=fopen(argv[1],\"r\"); N=atoi(argv[2]);\n  for(int r=0;r<", "t": 1797100995.3495018}
+{"ev": "end", "id": 10, "cpu_s": 0.07766143, "rc": 0, "killed": null, "wall_s": 0.12, "t": 1797100995.4706633}
+{"ev": "begin", "id": 11, "limit_s": 201.350362304, "what": "cd /work && cat > an2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nint N; int L[32][32];\nint pos_[32];\nint cntp(int r,int s){int c2=0; for(int c=0;c<N;c++)pos_[L[s][c]]=c; for(", "t": 1797101018.172115}
+{"ev": "end", "id": 11, "cpu_s": 0.101985552, "rc": 0, "killed": null, "wall_s": 0.298, "t": 1797101018.470797}
+{"ev": "begin", "id": 12, "limit_s": 201.248376752, "what": "cd /work && cat > an3.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\nint N; int L[32][32];\nint main(int argc,char**argv){\n  FILE*f=fopen(argv[1],\"r\"); N=atoi(argv[2]);\n  for(int r=0;r<N;r++)for(int ", "t": 1797101058.7211137}
+{"ev": "end", "id": 12, "cpu_s": 0.075019095, "rc": 0, "killed": null, "wall_s": 0.115, "t": 1797101058.8371878}
+{"ev": "begin", "id": 13, "limit_s": 201.173357657, "what": "cd /work && cat > an4.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\nint N; int L[32][32];\nint comp(int*a,int*b,int*c,int n){for(int i=0;i<n;i++)c[i]=b[a[i]];return 0;}\nint main(int argc,char**argv)", "t": 1797101082.5725415}
+{"ev": "end", "id": 13, "cpu_s": 0.097463347, "rc": 0, "killed": null, "wall_s": 0.14, "t": 1797101082.7139142}

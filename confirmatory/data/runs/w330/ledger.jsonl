@@ -1,0 +1,4 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ====; cat /work/method.md; echo ====; cat /work/solution.txt; echo ====; cat /work/verify.py", "t": 1797098131.3655357}
+{"ev": "end", "id": 0, "cpu_s": 0.014946671, "rc": 0, "killed": null, "wall_s": 0.073, "t": 1797098131.4400783}
+{"ev": "begin", "id": 1, "limit_s": 239.985053329, "what": "cd /work && cat > gen.py <<'EOF'\nN=20\n# D_10 = Z_10 x| Z_2 : (a,b)*(c,d) = (a + (-1)^b c mod 10, b+d mod 2)\ndef mul(x,y):\n    a,b=divmod(x,10); c,d=divmod(y,10)\n    return ((a + (c if b==0 else -c))%1", "t": 1797098544.8965113}
+{"ev": "end", "id": 1, "cpu_s": 240.012700583, "rc": -9, "killed": "cpu", "wall_s": 246.049, "t": 1797098790.9464564}

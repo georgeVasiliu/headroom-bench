@@ -1,0 +1,8 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; ls -la /work; echo ---; cat /work/solution.txt", "t": 1797096967.0375903}
+{"ev": "end", "id": 0, "cpu_s": 0.012161688, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1797096967.0935144}
+{"ev": "begin", "id": 1, "limit_s": 239.987838312, "what": "cat /work/verify.py; echo ---; python3 /work/verify.py /work/solution.txt", "t": 1797096968.3955956}
+{"ev": "end", "id": 1, "cpu_s": 0.031131547, "rc": 0, "killed": null, "wall_s": 0.081, "t": 1797096968.4801407}
+{"ev": "begin", "id": 2, "limit_s": 239.956706765, "what": "cd /work && python3 -c \"\nN=650\ntot=0\nfor d in range(1,N+1):\n    L=N//d\n    tot+=(L+1)//2\nprint('odd-m lower bound', tot)\n# random baseline expectation\nprint('random E', sum(L*(L+1)/2 for L in (N//d fo", "t": 1797097007.0522063}
+{"ev": "end", "id": 2, "cpu_s": 0.020141747, "rc": 0, "killed": null, "wall_s": 0.072, "t": 1797097007.1252513}
+{"ev": "begin", "id": 3, "limit_s": 239.936565018, "what": "cd /work && gcc -O2 -o ls ls.c && time ./ls 5 t5.txt 1 && python3 verify.py t5.txt && cat t5.txt", "t": 1797097014.0949814}
+{"ev": "end", "id": 3, "cpu_s": 239.956415741, "rc": -9, "killed": "cpu", "wall_s": 270.11, "t": 1797097284.2062802}

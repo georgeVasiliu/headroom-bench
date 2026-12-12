@@ -1,0 +1,24 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=== METHOD ===\"; cat /work/method.md; echo \"=== LS ===\"; ls -la /work", "t": 1797100562.2459185}
+{"ev": "end", "id": 0, "cpu_s": 0.012917293, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1797100562.3070395}
+{"ev": "begin", "id": 1, "limit_s": 239.987082707, "what": "cat /work/verify.py; echo \"=== SOL ===\"; cat /work/solution.txt", "t": 1797100563.010375}
+{"ev": "end", "id": 1, "cpu_s": 0.008975946, "rc": 0, "killed": null, "wall_s": 0.051, "t": 1797100563.0618703}
+{"ev": "begin", "id": 2, "limit_s": 239.978106761, "what": "cd /work && cat > base.py <<'EOF'\nimport itertools\nN=20\ndef count(L):\n    c=0\n    for r1 in range(N):\n        a=L[r1]\n        for r2 in range(r1+1,N):\n            b=L[r2]\n            for c1 in range(N", "t": 1797100930.5555975}
+{"ev": "end", "id": 2, "cpu_s": 0.027794422, "rc": 0, "killed": null, "wall_s": 0.08, "t": 1797100930.637017}
+{"ev": "begin", "id": 3, "limit_s": 239.950312339, "what": "cd /work && python3 -c \"\nN=20\ndef dmul(x,y):\n    a,b=x; c,d=y\n    return ((a + (c if b==0 else -c))%10, (b+d)%2)\nel=[(k,e) for k in range(10) for e in range(2)]\nidx={e:i for i,e in enumerate(el)}\nL=[[", "t": 1797100937.0807822}
+{"ev": "end", "id": 3, "cpu_s": 0.024605269, "rc": 0, "killed": null, "wall_s": 0.074, "t": 1797100937.1558764}
+{"ev": "begin", "id": 4, "limit_s": 239.92570707, "what": "cd /work && python3 -c \"\ndef mk(n, mul, el):\n    idx={e:i for i,e in enumerate(el)}\n    return [[idx[mul(el[i],el[j])] for j in range(n)] for i in range(n)]\ndef count(L):\n    n=len(L); pos=[[0]*n for ", "t": 1797100977.4230208}
+{"ev": "end", "id": 4, "cpu_s": 0.025560947, "rc": 0, "killed": null, "wall_s": 0.079, "t": 1797100977.502874}
+{"ev": "begin", "id": 5, "limit_s": 239.900146123, "what": "cd /work && python3 -c \"\ndef naive(L):\n    n=len(L); t=0\n    for r1 in range(n):\n        for r2 in range(r1+1,n):\n            for c1 in range(n):\n                for c2 in range(c1+1,n):\n             ", "t": 1797100996.0625288}
+{"ev": "end", "id": 5, "cpu_s": 0.024714989, "rc": 0, "killed": null, "wall_s": 0.086, "t": 1797100996.1504364}
+{"ev": "begin", "id": 6, "limit_s": 239.875431134, "what": "cd /work && python3 -c \"\nfrom collections import Counter\ndef mk(n, mul, el):\n    idx={e:i for i,e in enumerate(el)}\n    return [[idx[mul(el[i],el[j])] for j in range(n)] for i in range(n)]\ndef dmul(m)", "t": 1797101000.9321268}
+{"ev": "end", "id": 6, "cpu_s": 0.030381159, "rc": 0, "killed": null, "wall_s": 0.075, "t": 1797101001.007937}
+{"ev": "begin", "id": 7, "limit_s": 239.845049975, "what": "cd /work && gcc -O2 -o sa sa.c -lm 2>&1 | head -5 && ./sa 10 8 1 b10.txt 2>&1 | tail -5 && python3 verify.py b10.txt", "t": 1797101053.965395}
+{"ev": "end", "id": 7, "cpu_s": 8.261820878, "rc": 0, "killed": null, "wall_s": 8.409, "t": 1797101062.3751776}
+{"ev": "begin", "id": 8, "limit_s": 231.58322909700001, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('sa2.c').read()\ns=s.replace(\"for(int a=0;a<k;a++)for(int b=0;b<k;b++) oldv[a][b]=L[rows[a]][b];\",\n            \"for(int a=0;a<k;a++)for(int b=0;b<N;b++) o", "t": 1797101107.8564324}
+{"ev": "end", "id": 8, "cpu_s": 6.396102335, "rc": 0, "killed": null, "wall_s": 6.505, "t": 1797101114.362183}
+{"ev": "begin", "id": 9, "limit_s": 225.187126762, "what": "cd /work && python3 - <<'EOF'\ns=open('sa2.c').read()\ns=s.replace(\"\"\"    T = 2.5/(1.0+ (double)it/40000.0);\n    if(T<0.12) T=0.12;\"\"\",\n\"\"\"    { long long per = 400000; double frac = (double)(it % per)/", "t": 1797101155.9292634}
+{"ev": "end", "id": 9, "cpu_s": 27.269293872, "rc": 0, "killed": null, "wall_s": 27.885, "t": 1797101183.8153214}
+{"ev": "begin", "id": 10, "limit_s": 197.91783289, "what": "cd /work && cp d20.txt solution.txt && ./sa3 20 150 7 b20.txt d20.txt 2>&1 | tail -2", "t": 1797101187.2353914}
+{"ev": "end", "id": 10, "cpu_s": 150.013786115, "rc": 0, "killed": null, "wall_s": 151.383, "t": 1797101338.6191907}
+{"ev": "begin", "id": 11, "limit_s": 47.90404677500001, "what": "cd /work && python3 verify.py solution.txt", "t": 1797101340.632774}
+{"ev": "end", "id": 11, "cpu_s": 0.02574786, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1797101340.6996984}

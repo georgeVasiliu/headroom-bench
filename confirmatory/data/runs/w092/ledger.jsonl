@@ -1,0 +1,18 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ====; cat /work/verify.py; echo ====; cat /work/solution.txt", "t": 1797098434.4140003}
+{"ev": "end", "id": 0, "cpu_s": 0.019109756, "rc": 0, "killed": null, "wall_s": 0.069, "t": 1797098434.4841948}
+{"ev": "begin", "id": 1, "limit_s": 239.980890244, "what": "cd /work && time python3 lab.py", "t": 1797098654.1450655}
+{"ev": "end", "id": 1, "cpu_s": 0.086648583, "rc": 0, "killed": null, "wall_s": 0.137, "t": 1797098654.2838163}
+{"ev": "begin", "id": 2, "limit_s": 239.894241661, "what": "cd /work && time python3 ann.py 20 0 2.0 0.05 && python3 verify.py best.txt", "t": 1797098687.012392}
+{"ev": "end", "id": 2, "cpu_s": 17.512632025, "rc": 0, "killed": null, "wall_s": 20.182, "t": 1797098707.1957922}
+{"ev": "begin", "id": 3, "limit_s": 222.381609636, "what": "cd /work && time python3 exh.py 5 && time timeout 120 python3 exh.py 6", "t": 1797098851.571414}
+{"ev": "end", "id": 3, "cpu_s": 0.380665196, "rc": 0, "killed": null, "wall_s": 0.424, "t": 1797098851.9967642}
+{"ev": "begin", "id": 4, "limit_s": 222.00094444, "what": "cd /work && for s in 1 2; do timeout 60 python3 gen.py 12 8 $s d; done; timeout 60 python3 gen.py 12 8 3 r", "t": 1797098960.5029156}
+{"ev": "end", "id": 4, "cpu_s": 24.162894017, "rc": 0, "killed": null, "wall_s": 24.377, "t": 1797098984.880791}
+{"ev": "begin", "id": 5, "limit_s": 197.838050423, "what": "cd /work && timeout 100 python3 gen.py 20 60 7 r /work/s20.txt", "t": 1797098990.4453442}
+{"ev": "end", "id": 5, "cpu_s": 59.682509193, "rc": 0, "killed": null, "wall_s": 60.186, "t": 1797099050.6331193}
+{"ev": "begin", "id": 6, "limit_s": 138.15554122999998, "what": "cd /work && cat > chk.py <<'EOF'\nimport numpy as np,sys,random\nsys.argv=['x','12','6','5','r','/work/s12.txt']\nexec(open('gen.py').read().replace(\"if __name__=='__main__':\",\"if False:\"))\nL0=build_rand", "t": 1797099136.3167217}
+{"ev": "end", "id": 6, "cpu_s": 6.065790215, "rc": 0, "killed": null, "wall_s": 6.155, "t": 1797099142.4730878}
+{"ev": "begin", "id": 7, "limit_s": 132.089751015, "what": "cd /work && python3 -c \"\nrows=[]\nfor a in range(2):\n  for b in range(10):\n    rows.append([ ( ((a+(c//10))%2)*10 + ((b + (c%10 if a==0 else -(c%10)))%10) ) for c in range(20)])\nopen('solution.txt','w'", "t": 1797099145.739523}
+{"ev": "end", "id": 7, "cpu_s": 0.047045491, "rc": 0, "killed": null, "wall_s": 0.088, "t": 1797099145.8287504}
+{"ev": "begin", "id": 8, "limit_s": 132.04270552399998, "what": "cd /work && python3 verify.py solution.txt", "t": 1797099147.659074}
+{"ev": "end", "id": 8, "cpu_s": 0.041417585, "rc": 0, "killed": null, "wall_s": 0.09, "t": 1797099147.7506485}

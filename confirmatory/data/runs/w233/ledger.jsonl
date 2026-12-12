@@ -1,0 +1,28 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=== METHOD ===\"; cat /work/method.md; echo \"=== FILES ===\"; ls -la /work", "t": 1797099151.1498635}
+{"ev": "end", "id": 0, "cpu_s": 0.012122661, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1797099151.2122037}
+{"ev": "begin", "id": 1, "limit_s": 239.987877339, "what": "cat /work/verify.py; echo \"=== SOL ===\"; cat /work/solution.txt; echo; python3 /work/verify.py /work/solution.txt", "t": 1797099152.0200105}
+{"ev": "end", "id": 1, "cpu_s": 0.03661014, "rc": 0, "killed": null, "wall_s": 0.092, "t": 1797099152.113036}
+{"ev": "begin", "id": 2, "limit_s": 239.951267199, "what": "cd /work && cat > explore.py <<'EOF'\nimport numpy as np\nN=650\ndef E(x):\n    x=[0]+list(x)\n    tot=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d,N+1,d):\n            t+=x[i]; tot+=t*", "t": 1797099202.8181922}
+{"ev": "end", "id": 2, "cpu_s": 0.154482191, "rc": 0, "killed": null, "wall_s": 0.205, "t": 1797099203.0249135}
+{"ev": "begin", "id": 3, "limit_s": 239.796785008, "what": "mkdir -p /work/c && cd /work/c && cat > ls.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 650\nstatic int n_d[N+2], off[N+2];\nstatic ", "t": 1797099219.6282732}
+{"ev": "end", "id": 3, "cpu_s": 0.265145523, "rc": 0, "killed": null, "wall_s": 0.312, "t": 1797099219.9412591}
+{"ev": "begin", "id": 4, "limit_s": 239.531639485, "what": "cd /work/c && cat > ls2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define N 650\nstatic int n_d[N+2], off[N+2];\nstatic int *S; static int x[N+2], bestx[N+2]", "t": 1797099228.3776138}
+{"ev": "end", "id": 4, "cpu_s": 1.27431348, "rc": 0, "killed": null, "wall_s": 1.355, "t": 1797099229.733976}
+{"ev": "begin", "id": 5, "limit_s": 238.257326005, "what": "cd /work/c && time ./ls2 7 4000000 8 100 0.03", "t": 1797099232.2852664}
+{"ev": "end", "id": 5, "cpu_s": 13.638620828, "rc": 0, "killed": null, "wall_s": 14.586, "t": 1797099246.8727787}
+{"ev": "begin", "id": 6, "limit_s": 224.618705177, "what": "cd /work && python3 -c \"\ns=open('/work/c/best.txt').read().strip()\nx=[0]+[1 if c=='+' else -1 for c in s]\nN=650\nbyd=[]\nfor d in range(1,N+1):\n    t=0;e=0\n    for i in range(d,N+1,d):\n        t+=x[i];e", "t": 1797099250.0816264}
+{"ev": "end", "id": 6, "cpu_s": 0.027093276, "rc": 0, "killed": null, "wall_s": 0.154, "t": 1797099250.23684}
+{"ev": "begin", "id": 7, "limit_s": 224.591611901, "what": "cd /work/c && cat > brute.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nint N; int x[40];\nlong long best; int bx[40];\nint main(int argc,char**argv){\n  N=atoi(argv[1]);\n  long lo", "t": 1797099276.639909}
+{"ev": "end", "id": 7, "cpu_s": 0.349570641, "rc": 0, "killed": null, "wall_s": 0.396, "t": 1797099277.036439}
+{"ev": "begin", "id": 8, "limit_s": 224.24204126, "what": "cd /work/c && sed 's/#define N 650/#define NN 650\\nstatic int N=650;/' ls2.c > lsN.c && python3 - <<'EOF'\ns=open('/work/c/lsN.c').read()\n# replace fixed arrays using N macro with larger max\ns=s.replac", "t": 1797099312.9563591}
+{"ev": "end", "id": 8, "cpu_s": 0.270975734, "rc": 0, "killed": null, "wall_s": 0.333, "t": 1797099313.2901757}
+{"ev": "begin", "id": 9, "limit_s": 223.971065526, "what": "cd /work/c && for n in 20 40 80 160 320; do echo -n \"N=$n : \"; ./lsN 5 300000 3 60 0.03 $n | tail -1; done", "t": 1797099314.7985837}
+{"ev": "end", "id": 9, "cpu_s": 0.615752455, "rc": 0, "killed": null, "wall_s": 0.696, "t": 1797099315.495535}
+{"ev": "begin", "id": 10, "limit_s": 223.355313071, "what": "cd /work && python3 - <<'EOF'\nimport numpy as np\nN=650\nM=np.zeros((N,N))\nfor d in range(1,N+1):\n    nd=N//d\n    idx=[d*i-1 for i in range(1,nd+1)]\n    # A[i][j] = nd - max(i,j)+1\n    for a in range(nd", "t": 1797099363.3069952}
+{"ev": "end", "id": 10, "cpu_s": 0.422329255, "rc": 0, "killed": null, "wall_s": 0.489, "t": 1797099363.7971997}
+{"ev": "begin", "id": 11, "limit_s": 222.932983816, "what": "cd /work/c && cat > diag.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define N 650\nstatic int n_d[N+2], off[N+2];\nstatic int *S; static int x[N+2];\nstatic in", "t": 1797099395.221423}
+{"ev": "end", "id": 11, "cpu_s": 0.217324468, "rc": 0, "killed": null, "wall_s": 0.265, "t": 1797099395.488503}
+{"ev": "begin", "id": 12, "limit_s": 222.715659348, "what": "cd /work/c && sed -i 's#/work/c/best.txt#/work/c/best650.txt#' ls2.c && gcc -O2 -o ls2 ls2.c -lm && ./ls2 7 4000000 8 100 0.03 | tail -2 && cp /work/c/best650.txt /work/solution.txt && python3 /work/v", "t": 1797099407.0220087}
+{"ev": "end", "id": 12, "cpu_s": 15.022698001, "rc": 0, "killed": null, "wall_s": 18.716, "t": 1797099425.7393148}
+{"ev": "begin", "id": 13, "limit_s": 207.692961347, "what": "cd /work/c && cat > ls3.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define N 650\nstatic int n_d[N+2], off[N+2];\nstatic int *Su; static int x[N+2], bx[N+2];\n", "t": 1797099468.4079838}
+{"ev": "end", "id": 13, "cpu_s": 207.700839066, "rc": -9, "killed": "cpu", "wall_s": 210.516, "t": 1797099678.9250815}

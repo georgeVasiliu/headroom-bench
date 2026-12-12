@@ -1,0 +1,26 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ----; cat /work/method.md; echo ----; ls -la /work; echo ----; cat /work/solution.txt", "t": 1797100552.9138865}
+{"ev": "end", "id": 0, "cpu_s": 0.015038854, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1797100552.9721777}
+{"ev": "begin", "id": 1, "limit_s": 239.984961146, "what": "cd /work && cat verify.py && python3 verify.py solution.txt", "t": 1797100755.7181613}
+{"ev": "end", "id": 1, "cpu_s": 0.037358072, "rc": 0, "killed": null, "wall_s": 0.085, "t": 1797100755.804356}
+{"ev": "begin", "id": 2, "limit_s": 239.947603074, "what": "cd /work && cat > chk.py <<'EOF'\nN=20\ndef cnt(L):\n    tot=0\n    for r1 in range(N):\n        for r2 in range(r1+1,N):\n            for c1 in range(N):\n                for c2 in range(c1+1,N):\n          ", "t": 1797100792.1988676}
+{"ev": "end", "id": 2, "cpu_s": 0.024932462, "rc": 0, "killed": null, "wall_s": 0.076, "t": 1797100792.2765007}
+{"ev": "begin", "id": 3, "limit_s": 239.922670612, "what": "cd /work && python3 -c \"\nN=20\ndef mul(x,y):\n    a,b=divmod(x,2); c,d=divmod(y,2)\n    return ((a + (c if b==0 else (-c)%10))%10)*2 + (b+d)%2\nL=[[mul(x,y) for y in range(N)] for x in range(N)]\nopen('sol", "t": 1797100795.0580003}
+{"ev": "end", "id": 3, "cpu_s": 0.041790306, "rc": 0, "killed": null, "wall_s": 0.093, "t": 1797100795.1517985}
+{"ev": "begin", "id": 4, "limit_s": 239.880880306, "what": "cd /work && gcc -O2 -o sa sa.c -lm && timeout 40 ./sa \"\" 2.0 0.02 2000000 | tail -20", "t": 1797100864.209748}
+{"ev": "end", "id": 4, "cpu_s": 0.142775076, "rc": 0, "killed": null, "wall_s": 0.198, "t": 1797100864.4085968}
+{"ev": "begin", "id": 5, "limit_s": 239.73810523, "what": "cd /work && python3 -c \"\nN=20\ndef mul(x,y):\n    a,b=divmod(x,2); c,d=divmod(y,2)\n    return ((a + (c if b==0 else (-c)%10))%10)*2 + (b+d)%2\nL=[[mul(x,y) for y in range(N)] for x in range(N)]\nopen('d10", "t": 1797100867.013893}
+{"ev": "end", "id": 5, "cpu_s": 21.883270565, "rc": 0, "killed": null, "wall_s": 22.363, "t": 1797100889.3779895}
+{"ev": "begin", "id": 6, "limit_s": 217.854834665, "what": "cd /work && cat > t.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 20\nstatic int L[N][N], pos[N][N];\nstatic int score(void){\n  int tot=0;\n  for(int r=0;r<N;r++) for(int", "t": 1797100897.8702855}
+{"ev": "end", "id": 6, "cpu_s": 0.084942949, "rc": 0, "killed": null, "wall_s": 0.128, "t": 1797100897.999563}
+{"ev": "begin", "id": 7, "limit_s": 217.769891716, "what": "cd /work && sed -i 's/if((it\\&0xFFFFF)==0){ printf/if(it<8){ printf/' sa.c && sed -i 's/\"it %ld cur %d best %d T %.3f\\\\n\",it,cur,bestScore,T/\"it %ld cur %d ns %d best %d T %.3f isT %d ok %d\\\\n\",it,cur", "t": 1797100905.713567}
+{"ev": "end", "id": 7, "cpu_s": 0.129891042, "rc": 0, "killed": null, "wall_s": 0.188, "t": 1797100905.902283}
+{"ev": "begin", "id": 8, "limit_s": 217.640000674, "what": "cd /work && gcc -O2 -o sr sr.c -lm 2>/dev/null && (timeout 25 ./sr 10 - b10.txt 3000000 30 0.05 2>&1 | tail -3) && python3 -c \"\nN=10\nL=[list(map(int,l.split())) for l in open('b10.txt')]\ndef cnt(L,n):", "t": 1797101145.5107388}
+{"ev": "end", "id": 8, "cpu_s": 4.018223708, "rc": 0, "killed": null, "wall_s": 4.183, "t": 1797101149.6952379}
+{"ev": "begin", "id": 9, "limit_s": 213.621776966, "what": "cd /work && (timeout 120 ./sr 20 d10.txt b20.txt 12000000 25 0.05 2>&1 | tail -2); python3 verify.py b20.txt", "t": 1797101153.9463615}
+{"ev": "end", "id": 9, "cpu_s": 101.74089245, "rc": 0, "killed": null, "wall_s": 102.816, "t": 1797101256.7631743}
+{"ev": "begin", "id": 10, "limit_s": 111.88088451599998, "what": "cd /work && for T in \"8 0.01\" \"40 0.05\" \"2 0.005\"; do set -- $T; timeout 25 ./sr 10 - x10.txt 8000000 $1 $2 2>&1 | grep -E \"best|final\" | tail -1; done", "t": 1797101263.0865846}
+{"ev": "end", "id": 10, "cpu_s": 31.112231946, "rc": 0, "killed": null, "wall_s": 31.458, "t": 1797101294.545464}
+{"ev": "begin", "id": 11, "limit_s": 80.76865256999997, "what": "cd /work && (timeout 75 ./sr 20 d10.txt b21.txt 10000000 300 0.05 2>&1 | grep -E \"best|final\" | tail -2); python3 verify.py b21.txt 2>/dev/null | tail -1", "t": 1797101300.290003}
+{"ev": "end", "id": 11, "cpu_s": 74.446861194, "rc": 0, "killed": null, "wall_s": 75.078, "t": 1797101375.369589}
+{"ev": "begin", "id": 12, "limit_s": 6.321791375999965, "what": "cd /work && python3 verify.py solution.txt", "t": 1797101378.2911801}
+{"ev": "end", "id": 12, "cpu_s": 0.028561968, "rc": 0, "killed": null, "wall_s": 0.069, "t": 1797101378.3619554}

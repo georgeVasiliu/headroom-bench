@@ -1,0 +1,40 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1797099882.8201382}
+{"ev": "end", "id": 0, "cpu_s": 0.012237217, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1797099882.8778958}
+{"ev": "begin", "id": 1, "limit_s": 239.987762783, "what": "cd /work && cat > rect.py << 'EOF'\nimport sys\nPIECE=((0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1))\ndef norm(cells):\n    mx=min(c[0] for c in cells); my=min(c[1] for c in cells)\n    return tuple(sorted((c", "t": 1797099895.2100158}
+{"ev": "end", "id": 1, "cpu_s": 0.023929196, "rc": 0, "killed": null, "wall_s": 0.163, "t": 1797099895.3759747}
+{"ev": "begin", "id": 2, "limit_s": 239.963833587, "what": "cd /work && cat > rect2.py << 'EOF'\nimport sys\nsys.setrecursionlimit(10000)\nPIECE=((0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1))\ndef norm(cells):\n    mx=min(c[0] for c in cells); my=min(c[1] for c in cel", "t": 1797099898.7692864}
+{"ev": "end", "id": 2, "cpu_s": 49.242775155, "rc": 124, "killed": null, "wall_s": 60.087, "t": 1797099958.8572967}
+{"ev": "begin", "id": 3, "limit_s": 190.721058432, "what": "cd /work && cat > rect3.py << 'EOF'\nimport sys\nPIECE=((0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1))\ndef norm(cells):\n    mx=min(c[0] for c in cells); my=min(c[1] for c in cells)\n    return tuple(sorted((", "t": 1797099965.7893798}
+{"ev": "end", "id": 3, "cpu_s": 0.075231389, "rc": 0, "killed": null, "wall_s": 0.29, "t": 1797099966.0797904}
+{"ev": "begin", "id": 4, "limit_s": 190.645827043, "what": "cd /work && cat > inv.py << 'EOF'\nfrom fractions import Fraction as F\nfrom itertools import product\nPIECE=((0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1))\ndef norm(cells):\n    mx=min(c[0] for c in cells); ", "t": 1797099984.2208443}
+{"ev": "end", "id": 4, "cpu_s": 8.393711395, "rc": 0, "killed": null, "wall_s": 9.886, "t": 1797099994.107497}
+{"ev": "begin", "id": 5, "limit_s": 182.252115648, "what": "cd /work && cat > pack.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define N 47\n#define NN (N*N)\n#define MAXP 30000\n\nint SHP[8][7][2]; int nsh=0;\nint pcell", "t": 1797100045.9196584}
+{"ev": "end", "id": 5, "cpu_s": 20.882829607, "rc": 0, "killed": null, "wall_s": 36.15, "t": 1797100082.0723379}
+{"ev": "begin", "id": 6, "limit_s": 161.369286041, "what": "cd /work && sed -i 's|  if((NN-pos-(4-holes))%7!=0) return 0;||' pack.c && sed -i 's|    if(r==-2){ /\\*node limit\\*/ }|    if(r==-2){}|' pack.c && sed -i 's|else { fprintf(stderr,\"restart %d exhausted", "t": 1797100094.3360445}
+{"ev": "end", "id": 6, "cpu_s": 16.023299009, "rc": 0, "killed": null, "wall_s": 16.83, "t": 1797100111.1670566}
+{"ev": "begin", "id": 7, "limit_s": 145.34598703199998, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && cat > rect.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\nstatic int W,H,NN;\n#define ", "t": 1797100144.283266}
+{"ev": "end", "id": 7, "cpu_s": 30.633330014, "rc": 0, "killed": null, "wall_s": 30.967, "t": 1797100175.2517054}
+{"ev": "begin", "id": 8, "limit_s": 114.712657018, "what": "cd /work && sed -i 's|    if(res==-2){}|    if(res==-2){}else{printf(\"%dx%d: EXHAUSTED nodes=%lld\\\\n\",W,H,nodes);break;}|' rect.c && gcc -O2 -o rect rect.c && for sz in \"7 4\" \"7 14\" \"14 21\" \"21 21\" \"2", "t": 1797100180.215392}
+{"ev": "end", "id": 8, "cpu_s": 3.385256354, "rc": 0, "killed": null, "wall_s": 3.539, "t": 1797100183.7554862}
+{"ev": "begin", "id": 9, "limit_s": 111.32740066400001, "what": "cd /work && cat > tor.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\nstatic int W,H,NN;\n#define MAXP 40000\nint pcells[MAXP][7]; int pn=0;\nint pstart[4000]; int", "t": 1797100228.2005937}
+{"ev": "end", "id": 9, "cpu_s": 29.29213291, "rc": 0, "killed": null, "wall_s": 29.53, "t": 1797100257.7318425}
+{"ev": "begin", "id": 10, "limit_s": 82.03526775400002, "what": "cd /work && timeout 10 ./tor 7 14 1 30000000 t714.txt && python3 -c \"\nlines=[list(map(int,l.split())) for l in open('t714.txt')]\ng=[[-1]*7 for _ in range(14)]\nfor i,l in enumerate(lines):\n    for j in", "t": 1797100307.4971795}
+{"ev": "end", "id": 10, "cpu_s": 0.025130863, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1797100307.5701156}
+{"ev": "begin", "id": 11, "limit_s": 82.01013689100003, "what": "cd /work && cat > prof.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#define N 47\n#define NN (N*N)\n#define HBITS 24\n#define HSIZE (1u<<HBI", "t": 1797100354.9898996}
+{"ev": "end", "id": 11, "cpu_s": 0.959576041, "rc": 0, "killed": null, "wall_s": 1.023, "t": 1797100356.01395}
+{"ev": "begin", "id": 12, "limit_s": 81.05056085000004, "what": "cd /work && cat > dp.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#define N 47\n#define NN (N*N)\n#define HBITS 25\n#define HSIZE (1u<<HBITS", "t": 1797100406.5491652}
+{"ev": "end", "id": 12, "cpu_s": 1.05597426, "rc": 0, "killed": null, "wall_s": 1.12, "t": 1797100407.6707332}
+{"ev": "begin", "id": 13, "limit_s": 79.99458659000004, "what": "cd /work && cat > gr.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#define N 47\n#define NN (N*N)\nunsigned char board[NN];\nint pcells[20000", "t": 1797100468.8800576}
+{"ev": "end", "id": 13, "cpu_s": 25.854360013, "rc": 0, "killed": null, "wall_s": 26.156, "t": 1797100495.0367334}
+{"ev": "begin", "id": 14, "limit_s": 54.14022657700005, "what": "cd /work && cp greedy_best.txt solution.txt && cat > ls.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#define N 47\n#define NN (N*N)\nunsign", "t": 1797100513.346481}
+{"ev": "end", "id": 14, "cpu_s": 22.930609996, "rc": 0, "killed": null, "wall_s": 23.149, "t": 1797100536.496179}
+{"ev": "begin", "id": 15, "limit_s": 31.209616581000034, "what": "cd /work && cat > lns.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#define N 47\n#define NN (N*N)\nunsigned char board[NN];\nint pcells[2000", "t": 1797100571.0470426}
+{"ev": "end", "id": 15, "cpu_s": 0.00865677, "rc": 0, "killed": null, "wall_s": 0.05, "t": 1797100571.0976527}
+{"ev": "begin", "id": 16, "limit_s": 31.200959811000047, "what": "cd /work && cat > lns.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#define N 47\n#define NN (N*N)\nunsigned char board[NN]; int inbox[NN];\n", "t": 1797100584.297938}
+{"ev": "end", "id": 16, "cpu_s": 1.000245613, "rc": 0, "killed": null, "wall_s": 1.069, "t": 1797100585.367975}
+{"ev": "begin", "id": 17, "limit_s": 30.200714198000043, "what": "cd /work && python3 - << 'EOF'\ns=open('lns.c').read()\ns=s.replace(\"\"\"  int p=region[k];\n  int s=pstart[p],e=pstart[p+1];\n  int start=\"\"\",\"\"\"  int p=region[k];\n  int s=pstart[p],e=pstart[p+1];\n  if(e==", "t": 1797100589.1435237}
+{"ev": "end", "id": 17, "cpu_s": 19.078187185, "rc": 0, "killed": null, "wall_s": 19.249, "t": 1797100608.393457}
+{"ev": "begin", "id": 18, "limit_s": 11.122527013000052, "what": "cd /work && cat > lns2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#define N 47\n#define NN (N*N)\nunsigned char board[NN]; int inbox[NN];", "t": 1797100629.2933767}
+{"ev": "end", "id": 18, "cpu_s": 9.134699915, "rc": 0, "killed": null, "wall_s": 9.286, "t": 1797100638.580683}
+{"ev": "begin", "id": 19, "limit_s": 1.9878270980000536, "what": "cd /work && cp lns2_best.txt solution.txt && wc -l solution.txt", "t": 1797100641.5596583}
+{"ev": "end", "id": 19, "cpu_s": 0.011157326, "rc": 0, "killed": null, "wall_s": 0.052, "t": 1797100641.6127658}

@@ -1,0 +1,22 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1797098465.8800929}
+{"ev": "end", "id": 0, "cpu_s": 0.012149744, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1797098465.9526122}
+{"ev": "begin", "id": 1, "limit_s": 239.987850256, "what": "mkdir -p /work && cd /work && cat > sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define N 20\nstatic int L[N][N], inv[N][N];\nstatic int ", "t": 1797098600.6943846}
+{"ev": "end", "id": 1, "cpu_s": 0.896935905, "rc": 0, "killed": null, "wall_s": 1.066, "t": 1797098601.761613}
+{"ev": "begin", "id": 2, "limit_s": 239.090914351, "what": "cd /work && cp best.txt solution.txt && python3 - <<'EOF'\nL=[list(map(int,l.split())) for l in open('best.txt') if l.strip()]\nN=20\ndef pcnt(a,b):\n    inva={a[c]:c for c in range(N)}\n    sig=[b[inva[s]", "t": 1797098626.4635313}
+{"ev": "end", "id": 2, "cpu_s": 0.035715422, "rc": 0, "killed": null, "wall_s": 0.082, "t": 1797098626.5469406}
+{"ev": "begin", "id": 3, "limit_s": 239.055198929, "what": "cd /work && python3 verify.py solution.txt && head -3 best.txt && python3 -c \"\nL=[list(map(int,l.split())) for l in open('best.txt') if l.strip()]\nprint(len(L), len(L[0]))\nprint(sorted(set(sum(L,[])))", "t": 1797098630.0398896}
+{"ev": "end", "id": 3, "cpu_s": 0.052213146, "rc": 0, "killed": null, "wall_s": 0.1, "t": 1797098630.1423073}
+{"ev": "begin", "id": 4, "limit_s": 239.002985783, "what": "cd /work && cat > t.c <<'EOF'\n#include <stdio.h>\n#define N 20\nint L[N][N], inv[N][N];\nint pcnt(int r1,int r2){\n    int cnt=0;\n    for(int s=0;s<N;s++){\n        int t=L[r2][inv[r1][s]];\n        if(t>s ", "t": 1797098648.9402492}
+{"ev": "end", "id": 4, "cpu_s": 0.134005754, "rc": 0, "killed": null, "wall_s": 0.221, "t": 1797098649.162785}
+{"ev": "begin", "id": 5, "limit_s": 238.868980029, "what": "cd /work && cat > dbg.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define N 20\nstatic int L[N][N], inv[N][N];\nstatic int pc[N][N];\nstatic long total;\nstatic ", "t": 1797098660.8204281}
+{"ev": "end", "id": 5, "cpu_s": 0.096645028, "rc": 1, "killed": null, "wall_s": 0.154, "t": 1797098660.9753954}
+{"ev": "begin", "id": 6, "limit_s": 238.772335001, "what": "cd /work && cat > sa2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 20\nstatic int L[N][N], inv[N][N];\nstatic int pc[N][N];\nstatic l", "t": 1797098671.99444}
+{"ev": "end", "id": 6, "cpu_s": 37.76063028, "rc": 0, "killed": null, "wall_s": 41.243, "t": 1797098713.239499}
+{"ev": "begin", "id": 7, "limit_s": 201.011704721, "what": "cd /work && cat > enum.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define MAXN 8\nint n;\nint L[MAXN][MAXN];\nint pos[MAXN][MAXN]; // pos[r][s]\nint best=-1;\nint bestL[MAXN][MAXN", "t": 1797098772.4876382}
+{"ev": "end", "id": 7, "cpu_s": 0.046085657, "rc": 127, "killed": null, "wall_s": 0.095, "t": 1797098772.5834608}
+{"ev": "begin", "id": 8, "limit_s": 200.965619064, "what": "cd /work && cat > enum.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define MAXN 9\nint n;\nint L[MAXN][MAXN];\nint pos[MAXN][MAXN];\nint best=-1;\nint bestL[MAXN][MAXN];\nlong nodes", "t": 1797098779.908579}
+{"ev": "end", "id": 8, "cpu_s": 2.487926174, "rc": 0, "killed": null, "wall_s": 2.582, "t": 1797098782.4916718}
+{"ev": "begin", "id": 9, "limit_s": 198.47769289000001, "what": "cd /work && cat > enum2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define MAXN 9\nint n;\nint L[MAXN][MAXN];\nint pos[MAXN][MAXN];\nint best=-1;\nint bestL[MAXN][MAXN];\nlong node", "t": 1797098794.2430668}
+{"ev": "end", "id": 9, "cpu_s": 0.122601741, "rc": 0, "killed": null, "wall_s": 0.176, "t": 1797098794.4196706}
+{"ev": "begin", "id": 10, "limit_s": 198.355091149, "what": "cd /work && cat > gen.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define MAXN 20\nstatic int N;\nstatic int L[MAXN][MAXN], inv[MAXN][MAXN];\n", "t": 1797098869.349093}
+{"ev": "end", "id": 10, "cpu_s": 9.420023236, "rc": 0, "killed": null, "wall_s": 9.547, "t": 1797098878.8974283}

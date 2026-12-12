@@ -1,0 +1,8 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1797099654.7787886}
+{"ev": "end", "id": 0, "cpu_s": 0.010675607, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1797099654.8358078}
+{"ev": "begin", "id": 1, "limit_s": 239.989324393, "what": "cd /work && cat > q.py << 'EOF'\nimport random\nN=650\ndef E(x):\n    tot=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d,N+1,d):\n            t+=x[i-1]\n            tot+=t*t\n    return to", "t": 1797099702.9305506}
+{"ev": "end", "id": 1, "cpu_s": 0.023231409, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797099702.9978473}
+{"ev": "begin", "id": 2, "limit_s": 239.966092984, "what": "cd /work && cat > sa.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define N 650\nstatic int x[N+1];\nstatic int Ld[N+1], off[N+1];\nstatic in", "t": 1797099744.5349276}
+{"ev": "end", "id": 2, "cpu_s": 0.189711831, "rc": 0, "killed": null, "wall_s": 0.233, "t": 1797099744.7690835}
+{"ev": "begin", "id": 3, "limit_s": 239.776381153, "what": "cd /work && for m in 0 1 2; do ./sa 3 $m 7 b$m.txt; done", "t": 1797099746.2173078}
+{"ev": "end", "id": 3, "cpu_s": 239.795794405, "rc": -9, "killed": "cpu", "wall_s": 255.923, "t": 1797100002.1409717}

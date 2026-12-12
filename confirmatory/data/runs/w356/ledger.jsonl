@@ -1,0 +1,20 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ====; cat /work/method.md; echo ====; ls -la /work", "t": 1797099086.783021}
+{"ev": "end", "id": 0, "cpu_s": 0.009766096, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1797099086.8391001}
+{"ev": "begin", "id": 1, "limit_s": 239.990233904, "what": "cat /work/verify.py; echo ====; cat /work/solution.txt", "t": 1797099087.5335834}
+{"ev": "end", "id": 1, "cpu_s": 0.011611944, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1797099087.5965135}
+{"ev": "begin", "id": 2, "limit_s": 239.97862196, "what": "cd /work && cat > rect.py <<'EOF'\nimport sys\nfrom collections import defaultdict\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef orient(P):\n    shapes=set(); cur=list(P)\n    for _ in range(4):\n     ", "t": 1797099136.042939}
+{"ev": "end", "id": 2, "cpu_s": 0.662530706, "rc": 0, "killed": null, "wall_s": 0.708, "t": 1797099136.7520816}
+{"ev": "begin", "id": 3, "limit_s": 239.316091254, "what": "cd /work && cat > pack.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\nstatic int N;\nstatic int NC;\n#define K 7\n#define MAXPL 60000\n\nstatic int shp[8][K][2], ns", "t": 1797099185.7913008}
+{"ev": "end", "id": 3, "cpu_s": 20.036947572, "rc": 0, "killed": null, "wall_s": 20.236, "t": 1797099206.0288763}
+{"ev": "begin", "id": 4, "limit_s": 219.279143682, "what": "cd /work && for a in \"4 2 2\" \"5 3 4\" \"6 4 8\" \"7 6 7\" \"7 7 0\" \"14 27 7\"; do set -- $a; echo \"=== N=$1 target=$2 holes=$3\"; timeout 12 ./pack $1 $2 $3 6 7 /tmp/o.txt 2>&1 | tail -3; done", "t": 1797099226.4194477}
+{"ev": "end", "id": 4, "cpu_s": 0.338021016, "rc": 0, "killed": null, "wall_s": 0.408, "t": 1797099226.8289804}
+{"ev": "begin", "id": 5, "limit_s": 218.941122666, "what": "cd /work && for N in 5 6 7 8 9 10; do for k in $(seq $((N*N/7)) -1 1); do h=$((N*N-7*k)); r=$(timeout 8 ./pack $N $k $h 3 7 /tmp/o.txt 2>&1 | grep -c \"^\\[best\"); if [ \"$r\" != \"0\" ]; then echo \"N=$N ma", "t": 1797099229.8230982}
+{"ev": "end", "id": 5, "cpu_s": 0.57251934, "rc": 0, "killed": null, "wall_s": 0.628, "t": 1797099230.4562654}
+{"ev": "begin", "id": 6, "limit_s": 218.368603326, "what": "cd /work && python3 -c \"\nimport importlib\nfor m in ['numpy','scipy','pulp','ortools','networkx','sympy']:\n    try:\n        importlib.import_module(m); print(m,'yes')\n    except Exception as e: print(m", "t": 1797099259.1312673}
+{"ev": "end", "id": 6, "cpu_s": 0.215399357, "rc": 0, "killed": null, "wall_s": 0.456, "t": 1797099259.5888784}
+{"ev": "begin", "id": 7, "limit_s": 218.153203969, "what": "cd /work && cat > lp.py <<'EOF'\nimport numpy as np, itertools\nfrom scipy.optimize import linprog\nfrom scipy.sparse import lil_matrix, csr_matrix\nN=47\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef ", "t": 1797099267.973589}
+{"ev": "end", "id": 7, "cpu_s": 7.13185842, "rc": 0, "killed": null, "wall_s": 7.404, "t": 1797099275.3781254}
+{"ev": "begin", "id": 8, "limit_s": 211.021345549, "what": "cd /work && cat > milp.py <<'EOF'\nimport numpy as np, sys, json\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nfrom scipy.sparse import lil_matrix, csr_matrix\nN=47\nP=[(0,0),(0,1),(0,2),(0,3", "t": 1797099293.7759898}
+{"ev": "end", "id": 8, "cpu_s": 100.761187033, "rc": 0, "killed": null, "wall_s": 101.081, "t": 1797099394.8581593}
+{"ev": "begin", "id": 9, "limit_s": 110.26015851599999, "what": "cd /work && cat > torus.py <<'EOF'\nimport sys\nfrom collections import defaultdict\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef orient(P):\n    shapes=set(); cur=list(P)\n    for _ in range(4):\n    ", "t": 1797099411.6036267}
+{"ev": "end", "id": 9, "cpu_s": 110.266326597, "rc": -9, "killed": "cpu", "wall_s": 116.067, "t": 1797099527.6717997}
