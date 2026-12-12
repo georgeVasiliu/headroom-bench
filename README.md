@@ -2,7 +2,7 @@
 
 Does a written "process skill" make an AI coding agent find better solutions than the same agent with no method, a brainstorm instruction, or one sentence of advice?
 
-**Status: harness built, tasks screened, experiment pre-registered, no confirmatory result yet.**
+**Status: confirmatory experiment done. No instruction beat the plain agent** ([result](confirmatory/RESULTS.md)). Replication on a stronger model is next.
 
 ## How it is measured
 
@@ -40,4 +40,4 @@ sudo env "PATH=$PATH" HEADROOM_API_KEY=... python3 -m headroom.solve \
 
 ## Next
 
-Confirmatory experiment, 480 runs: [`confirmatory/PREREG.md`](confirmatory/PREREG.md). Later: the same harness for software-workflow skills.
+Confirmatory experiment, 480 runs: [plan](confirmatory/PREREG.md), [result](confirmatory/RESULTS.md). Later: the same harness for software-workflow skills.
