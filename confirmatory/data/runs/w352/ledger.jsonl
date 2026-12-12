@@ -1,0 +1,24 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1797076024.0873468}
+{"ev": "end", "id": 0, "cpu_s": 0.011073148, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1797076024.149245}
+{"ev": "begin", "id": 1, "limit_s": 239.988926852, "what": "mkdir -p /work/w && cat > /work/w/enum.py <<'EOF'\nimport sys\nfrom itertools import permutations\n\ndef count_inter(L,N):\n    cnt=0\n    for r1 in range(N):\n        a=L[r1]\n        for r2 in range(r1+1,N)", "t": 1797076297.9578154}
+{"ev": "end", "id": 1, "cpu_s": 0.035837688, "rc": 1, "killed": null, "wall_s": 0.091, "t": 1797076298.0497506}
+{"ev": "begin", "id": 2, "limit_s": 239.953089164, "what": "cd /work/w && sed -i '/rem=\\[s for s/d; /avail=\\[\\]/d; /ok=True/d; /for c in range(1,N):/,+1d' enum.py && sed -n '20,40p' enum.py && timeout 120 python3 enum.py 5", "t": 1797076299.2738435}
+{"ev": "end", "id": 2, "cpu_s": 0.031546802, "rc": 1, "killed": null, "wall_s": 0.082, "t": 1797076299.3564656}
+{"ev": "begin", "id": 3, "limit_s": 239.921542362, "what": "cd /work/w && cat > enum.py <<'EOF'\nimport sys\nfrom collections import Counter\n\ndef count_inter(L,N):\n    cnt=0\n    for r1 in range(N):\n        a=L[r1]\n        for r2 in range(r1+1,N):\n            b=L", "t": 1797076301.9882388}
+{"ev": "end", "id": 3, "cpu_s": 0.250175304, "rc": 0, "killed": null, "wall_s": 0.298, "t": 1797076302.2879956}
+{"ev": "begin", "id": 4, "limit_s": 239.671367058, "what": "cd /work/w && cat > ls.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define MAXN 40\nint N;\nint L[MAXN][MAXN];\nint colpos[MAXN][MAXN];\nint r", "t": 1797076732.3185782}
+{"ev": "end", "id": 4, "cpu_s": 0.275277173, "rc": 0, "killed": null, "wall_s": 0.322, "t": 1797076732.6423721}
+{"ev": "begin", "id": 5, "limit_s": 239.396089885, "what": "cd /work/w && cat > ls2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define MAXN 40\nint N,L[MAXN][MAXN],colpos[MAXN][MAXN],rowpos[MAXN][MAXN],kk[MAXN][MAXN];", "t": 1797076744.8049939}
+{"ev": "end", "id": 5, "cpu_s": 8.745191743, "rc": 0, "killed": null, "wall_s": 8.835, "t": 1797076753.6408956}
+{"ev": "begin", "id": 6, "limit_s": 230.650898142, "what": "cd /work/w && ./ls2 6 1 1 1 0.5 | head -1; ./ls2 10 1 1 1 0.5 | head -1; ./ls2 20 1 1 1 0.5 | head -1", "t": 1797076756.2129006}
+{"ev": "end", "id": 6, "cpu_s": 0.017945735, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1797076756.272113}
+{"ev": "begin", "id": 7, "limit_s": 230.632952407, "what": "cd /work/w && ./ls2 20 1 1 1 0.5 | tail -20 > /work/solution.txt && cat /work/solution.txt | head -3 && python3 /work/verify.py /work/solution.txt", "t": 1797076760.2914834}
+{"ev": "end", "id": 7, "cpu_s": 0.04055919, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1797076760.371164}
+{"ev": "begin", "id": 8, "limit_s": 230.592393217, "what": "cd /work/w && for s in 1 2 3 4; do timeout 40 ./ls2 20 3000000 $s 1 1.5 | head -1; done", "t": 1797076762.6519449}
+{"ev": "end", "id": 8, "cpu_s": 94.382726576, "rc": 0, "killed": null, "wall_s": 97.113, "t": 1797076859.7680748}
+{"ev": "begin", "id": 9, "limit_s": 136.209666641, "what": "cd /work/w && (timeout 45 ./ls2 20 4000000 9 1 4.0 | head -1) & (timeout 45 ./ls2 20 4000000 7 0 1.0 | head -1); wait", "t": 1797076876.1405506}
+{"ev": "end", "id": 9, "cpu_s": 29.762077173, "rc": 0, "killed": null, "wall_s": 30.075, "t": 1797076906.2170446}
+{"ev": "begin", "id": 10, "limit_s": 106.44758946800002, "what": "cd /work/w && timeout 50 ./ls2 20 5000000 5 1 8.0 | head -1", "t": 1797076909.907691}
+{"ev": "end", "id": 10, "cpu_s": 42.567744861, "rc": 0, "killed": null, "wall_s": 42.959, "t": 1797076952.867784}
+{"ev": "begin", "id": 11, "limit_s": 63.879844607000024, "what": "cd /work && python3 verify.py solution.txt", "t": 1797076954.638549}
+{"ev": "end", "id": 11, "cpu_s": 0.032441681, "rc": 0, "killed": null, "wall_s": 0.079, "t": 1797076954.7184377}

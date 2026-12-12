@@ -1,0 +1,72 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/method.md; echo ---; ls -la /work", "t": 1797075409.9273822}
+{"ev": "end", "id": 0, "cpu_s": 0.015524519, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1797075409.9950006}
+{"ev": "begin", "id": 1, "limit_s": 239.984475481, "what": "cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1797075410.6862218}
+{"ev": "end", "id": 1, "cpu_s": 0.011067251, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1797075410.7402756}
+{"ev": "begin", "id": 2, "limit_s": 239.97340823, "what": "cd /work && python3 verify.py solution.txt && python3 - <<'EOF'\nimport random\nN=650\ndef E(x):\n    e=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d,N+1,d):\n            t+=x[i-1]; e+=", "t": 1797075432.056652}
+{"ev": "end", "id": 2, "cpu_s": 0.041165035, "rc": 0, "killed": null, "wall_s": 0.095, "t": 1797075432.1533499}
+{"ev": "begin", "id": 3, "limit_s": 239.932243195, "what": "mkdir -p /work/c && cat > /work/c/sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define N 650\nstatic int b[N+1][N+1];\nstatic long long a[", "t": 1797075446.7140524}
+{"ev": "end", "id": 3, "cpu_s": 0.149773964, "rc": 0, "killed": null, "wall_s": 0.343, "t": 1797075447.0574887}
+{"ev": "begin", "id": 4, "limit_s": 239.782469231, "what": "cd /work/c && ./sa 1 0 1 1 1 /work/solution.txt /tmp/x.txt 2>&1 | tail -3", "t": 1797075449.499687}
+{"ev": "end", "id": 4, "cpu_s": 0.011287871, "rc": 0, "killed": null, "wall_s": 0.093, "t": 1797075449.5976055}
+{"ev": "begin", "id": 5, "limit_s": 239.77118136, "what": "cd /work && python3 - <<'EOF'\nN=650\nx=[0]+[1 if i%2==1 else -1 for i in range(1,N+1)]  # x1=+1\ndef Edir(x):\n    e=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d,N+1,d):\n            ", "t": 1797075454.1193933}
+{"ev": "end", "id": 5, "cpu_s": 0.095683682, "rc": 0, "killed": null, "wall_s": 0.14, "t": 1797075454.2608843}
+{"ev": "begin", "id": 6, "limit_s": 239.675497678, "what": "cd /work/c && sed -i 's|for(int i=1;i<=L;i++) a\\[i\\*d\\] += (long long)L\\*(L+1)/2;|for(int i=1;i<=L;i++) a[i*d] += (long long)(L-i+1);|' sa.c && gcc -O2 -o sa sa.c -lm && ./sa 1 0 1 1 1 /work/solution.", "t": 1797075456.9229896}
+{"ev": "end", "id": 6, "cpu_s": 0.124695202, "rc": 0, "killed": null, "wall_s": 0.168, "t": 1797075457.092164}
+{"ev": "begin", "id": 7, "limit_s": 239.550802476, "what": "cd /work/c && time ./sa 1 3000 50 0.5 3 /tmp/none /tmp/b1.txt 2>&1|tail -5", "t": 1797075458.37035}
+{"ev": "end", "id": 7, "cpu_s": 0.011745758, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1797075458.4237812}
+{"ev": "begin", "id": 8, "limit_s": 239.539056718, "what": "cd /work/c && time ./sa 1 3000 50 0.5 3 \"\" /tmp/b1.txt 2>&1|tail -5", "t": 1797075459.77307}
+{"ev": "end", "id": 8, "cpu_s": 0.100430106, "rc": 0, "killed": null, "wall_s": 0.143, "t": 1797075459.9176195}
+{"ev": "begin", "id": 9, "limit_s": 239.438626612, "what": "cd /work/c && for cfg in \"20 0.3\" \"50 0.5\" \"100 1\" \"200 2\" \"50 5\"; do set -- $cfg; echo \"== T0=$1 T1=$2\"; ./sa 7 20000 30 $1 $2 8 \"\" /tmp/b_$1_$2.txt 2>&1|tail -2; done", "t": 1797075463.5482244}
+{"ev": "end", "id": 9, "cpu_s": 0.024271454, "rc": 0, "killed": null, "wall_s": 0.126, "t": 1797075463.674906}
+{"ev": "begin", "id": 10, "limit_s": 239.414355158, "what": "cd /work/c && ./sa 7 20000 30 20 0.3 8 \"\" /tmp/bt.txt 2>&1|tail -3; echo \"rc=$?\"", "t": 1797075468.012641}
+{"ev": "end", "id": 10, "cpu_s": 0.010108998, "rc": 0, "killed": null, "wall_s": 0.1, "t": 1797075468.113224}
+{"ev": "begin", "id": 11, "limit_s": 239.40424616, "what": "cd /work/c && cat > dbg.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\nint main(int argc,char**argv){for(int i=0;i<argc;i++)printf(\"%d:[%s]\\n\",i,argv[i]); return 0;}\nEOF\ngcc -o dbg dbg.c && ./dbg 7 ", "t": 1797075472.6731322}
+{"ev": "end", "id": 11, "cpu_s": 0.041599989, "rc": 0, "killed": null, "wall_s": 0.115, "t": 1797075472.788995}
+{"ev": "begin", "id": 12, "limit_s": 239.362646171, "what": "cd /work/c && for cfg in \"20 0.3\" \"50 0.5\" \"100 1\" \"300 2\" \"1000 10\"; do set -- $cfg; echo \"== T0=$1 T1=$2\"; ./sa 7 20000 $1 $2 8 \"\" /tmp/b_$1_$2.txt 2>&1|tail -2; done", "t": 1797075475.440069}
+{"ev": "end", "id": 12, "cpu_s": 12.866554474, "rc": 0, "killed": null, "wall_s": 13.809, "t": 1797075489.2504952}
+{"ev": "begin", "id": 13, "limit_s": 226.496091697, "what": "cd /work/c && for cfg in \"2000 20\" \"4000 40\" \"8000 80\"; do set -- $cfg; echo \"== T0=$1\"; ./sa 7 20000 $1 $2 8 \"\" /tmp/c_$1.txt 2>&1|tail -1; done", "t": 1797075492.02563}
+{"ev": "end", "id": 13, "cpu_s": 32.942623814, "rc": 0, "killed": null, "wall_s": 33.454, "t": 1797075525.4807293}
+{"ev": "begin", "id": 14, "limit_s": 193.553467883, "what": "cat > /work/c/ts.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n\n#define N 650\nstatic int b[N+1][N+1];\nstatic long long a[N+1];\nstatic int x[N+1], bestx[N+1], c", "t": 1797075543.5583808}
+{"ev": "end", "id": 14, "cpu_s": 1.063372324, "rc": 0, "killed": null, "wall_s": 1.181, "t": 1797075544.7407477}
+{"ev": "begin", "id": 15, "limit_s": 192.490095559, "what": "cd /work/c && for t in 8 12 20 30 50; do echo \"== tenure $t\"; ./ts 3 1000000 $t 3 /tmp/t_$t.txt \"\" 2>&1|tail -1; done", "t": 1797075547.288954}
+{"ev": "end", "id": 15, "cpu_s": 12.897968377, "rc": 0, "killed": null, "wall_s": 14.225, "t": 1797075561.5149786}
+{"ev": "begin", "id": 16, "limit_s": 179.592127182, "what": "cd /work && python3 - <<'EOF'\ns=open('/tmp/t_12.txt').read().strip()\nx=[0]+[1 if c=='+' else -1 for c in s]\nN=650\ntot=0; per=[]\nfor d in range(1,N+1):\n    t=0;e=0\n    for i in range(d,N+1,d):\n        ", "t": 1797075568.2145283}
+{"ev": "end", "id": 16, "cpu_s": 0.030831202, "rc": 1, "killed": null, "wall_s": 0.094, "t": 1797075568.3094687}
+{"ev": "begin", "id": 17, "limit_s": 179.56129598, "what": "ls /work /work/c; ls /tmp | head", "t": 1797075569.4433846}
+{"ev": "end", "id": 17, "cpu_s": 0.009555349, "rc": 0, "killed": null, "wall_s": 0.079, "t": 1797075569.523655}
+{"ev": "begin", "id": 18, "limit_s": 179.551740631, "what": "cd /work/c && for s in 11 22 33; do ./ts $s 2000000 12 2 /work/c/best_$s.txt \"\" 2>&1|tail -1; done; ls -la /work/c/*.txt", "t": 1797075572.672659}
+{"ev": "end", "id": 18, "cpu_s": 10.079219953, "rc": 0, "killed": null, "wall_s": 12.802, "t": 1797075585.4758897}
+{"ev": "begin", "id": 19, "limit_s": 169.472520678, "what": "cd /work && python3 - <<'EOF'\ns=open('/work/c/best_33.txt').read().strip()\nx=[0]+[1 if c=='+' else -1 for c in s]\nN=650\nper=[]\nfor d in range(1,N+1):\n    t=0;e=0\n    for i in range(d,N+1,d):\n        t", "t": 1797075595.4457128}
+{"ev": "end", "id": 19, "cpu_s": 0.026443396, "rc": 0, "killed": null, "wall_s": 0.074, "t": 1797075595.5207188}
+{"ev": "begin", "id": 20, "limit_s": 169.44607728199998, "what": "cat > /work/c/its.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n\n#define N 650\nstatic int b[N+1][N+1];\nstatic long long a[N+1];\nstatic int x[N+1], bestx[N+1];\n", "t": 1797075613.0303416}
+{"ev": "end", "id": 20, "cpu_s": 4.395217698, "rc": 0, "killed": null, "wall_s": 7.935, "t": 1797075620.966778}
+{"ev": "begin", "id": 21, "limit_s": 165.050859584, "what": "cd /work/c && python3 - <<'EOF'\ns=open('its.c').read()\ns=s.replace(\"\"\"static void kick(int k){\n    for(int t=0;t<k;t++){ int p=1+(int)(rnd64()%N); do_flip(p); }\n}\"\"\",\"\"\"static long long kick(int k){\n ", "t": 1797075625.673201}
+{"ev": "end", "id": 21, "cpu_s": 4.23625515, "rc": 0, "killed": null, "wall_s": 4.658, "t": 1797075630.3319495}
+{"ev": "begin", "id": 22, "limit_s": 160.814604434, "what": "cat > /work/c/lns.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n\n#define N 650\nstatic int b[N+1][N+1];\nstatic long long a[N+1];\nstatic int x[N+1], bestx[N+1], ", "t": 1797075675.3661177}
+{"ev": "end", "id": 22, "cpu_s": 5.889444935, "rc": 0, "killed": null, "wall_s": 5.982, "t": 1797075681.3487425}
+{"ev": "begin", "id": 23, "limit_s": 154.925159499, "what": "cd /work/c && for cfg in \"50 1500\" \"200 5000\" \"350 9000\"; do set -- $cfg; echo \"== K=$1 inner=$2\"; timeout 7 ./lns 7 200000000 $1 $2 /work/c/Lk$1.txt /work/c/L1.txt 10 2>&1|tail -1; done", "t": 1797075688.3330257}
+{"ev": "end", "id": 23, "cpu_s": 20.513589069, "rc": 0, "killed": null, "wall_s": 21.073, "t": 1797075709.4073622}
+{"ev": "begin", "id": 24, "limit_s": 134.41157042999998, "what": "cat > /work/c/kopt.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n\n#define N 650\nstatic int b[N+1][N+1];\nstatic long long a[N+1];\nstatic int x[N+1], bestx[N+1];", "t": 1797075726.6326876}
+{"ev": "end", "id": 24, "cpu_s": 15.120055343, "rc": 0, "killed": null, "wall_s": 17.523, "t": 1797075744.1570168}
+{"ev": "begin", "id": 25, "limit_s": 119.29151508699998, "what": "cd /work && cp /work/c/Lk50.txt solution.txt && python3 verify.py solution.txt && nproc", "t": 1797075755.7946684}
+{"ev": "end", "id": 25, "cpu_s": 0.027383206, "rc": 0, "killed": null, "wall_s": 0.156, "t": 1797075755.9513426}
+{"ev": "begin", "id": 26, "limit_s": 119.26413188099998, "what": "cd /work/c && timeout 20 ./lns 100 200000000 50 1500 /work/c/A1.txt /work/c/Lk50.txt 10 2>&1|tail -2; echo \"---\"; timeout 20 ./lns 200 200000000 40 1200 /work/c/A2.txt /work/c/A1.txt 10 2>&1|tail -2", "t": 1797075763.906342}
+{"ev": "end", "id": 26, "cpu_s": 35.189569305, "rc": 0, "killed": null, "wall_s": 40.075, "t": 1797075803.9824154}
+{"ev": "begin", "id": 27, "limit_s": 84.07456257599998, "what": "cd /work && cp /work/c/A1.txt solution.txt && python3 verify.py solution.txt; cd /work/c && timeout 18 ./its 999 400000 40 12 /work/c/I1.txt \"\" 2>&1|grep -E \"round\"|tail -3", "t": 1797075815.1307595}
+{"ev": "end", "id": 27, "cpu_s": 13.098573264, "rc": 0, "killed": null, "wall_s": 15.374, "t": 1797075830.5072055}
+{"ev": "begin", "id": 28, "limit_s": 70.97598931199997, "what": "cd /work && cp /work/c/I1.txt solution.txt && python3 verify.py solution.txt", "t": 1797075832.1366508}
+{"ev": "end", "id": 28, "cpu_s": 0.030409732, "rc": 0, "killed": null, "wall_s": 0.182, "t": 1797075832.3228712}
+{"ev": "begin", "id": 29, "limit_s": 70.94557957999996, "what": "cd /work/c && timeout 22 ./its 1234 300000 70 12 /work/c/I2.txt /work/c/I1.txt 2>&1|grep -E \"round\"|tail -2", "t": 1797075835.0169303}
+{"ev": "end", "id": 29, "cpu_s": 17.194880599, "rc": 0, "killed": null, "wall_s": 18.271, "t": 1797075853.2888093}
+{"ev": "begin", "id": 30, "limit_s": 53.75069898099997, "what": "cd /work && cp /work/c/I2.txt solution.txt && python3 verify.py solution.txt; cd /work/c && timeout 20 ./its 555 300000 70 12 /work/c/I3.txt /work/c/I2.txt 2>&1|grep -E \"round\"|tail -2", "t": 1797075855.144957}
+{"ev": "end", "id": 30, "cpu_s": 17.688533738, "rc": 0, "killed": null, "wall_s": 19.209, "t": 1797075874.3544378}
+{"ev": "begin", "id": 31, "limit_s": 36.06216524299998, "what": "cd /work && cp /work/c/I3.txt solution.txt && python3 verify.py solution.txt; cd /work/c && timeout 16 ./its 777 300000 70 12 /work/c/I4.txt /work/c/I3.txt 2>&1|grep -E \"round\"|tail -2", "t": 1797075878.2990496}
+{"ev": "end", "id": 31, "cpu_s": 11.373534121, "rc": 0, "killed": null, "wall_s": 16.096, "t": 1797075894.396529}
+{"ev": "begin", "id": 32, "limit_s": 24.688631121999975, "what": "cd /work && cp /work/c/I4.txt solution.txt && python3 verify.py solution.txt; cd /work/c && timeout 15 ./its 3141 300000 70 12 /work/c/I5.txt /work/c/I4.txt 2>&1|grep -E \"round\"|tail -2", "t": 1797075896.838609}
+{"ev": "end", "id": 32, "cpu_s": 13.884437219, "rc": 0, "killed": null, "wall_s": 15.183, "t": 1797075912.022923}
+{"ev": "begin", "id": 33, "limit_s": 10.80419390299997, "what": "cd /work && cp /work/c/I5.txt solution.txt && python3 verify.py solution.txt; cd /work/c && timeout 9 ./its 4242 150000 120 12 /work/c/I6.txt /work/c/I5.txt 2>&1|grep -E \"round\"|tail -1", "t": 1797075914.589777}
+{"ev": "end", "id": 33, "cpu_s": 8.931679582, "rc": 0, "killed": null, "wall_s": 9.085, "t": 1797075923.6756444}
+{"ev": "begin", "id": 34, "limit_s": 1.8725143209999828, "what": "cat > /work/c/pol.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 650\nstatic int b[N+1][N+1]; static long long a[N+1]; static int x[N+1],bx[N+1]; static long long g[N+1]", "t": 1797075932.9450743}
+{"ev": "end", "id": 34, "cpu_s": 0.161627609, "rc": 0, "killed": null, "wall_s": 0.208, "t": 1797075933.153967}
+{"ev": "begin", "id": 35, "limit_s": 1.71088671199999, "what": "cd /work/c && timeout 1.2 ./its 8888 150000 20 12 /work/solution.txt /work/solution.txt 2>&1|grep round|tail -1", "t": 1797075936.8884716}
+{"ev": "end", "id": 35, "cpu_s": 0.912959015, "rc": 0, "killed": null, "wall_s": 1.262, "t": 1797075938.1518626}

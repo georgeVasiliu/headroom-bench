@@ -1,0 +1,32 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo \"=== METHOD ===\" && cat method.md && echo \"=== FILES ===\" && ls -la", "t": 1797076869.8104036}
+{"ev": "end", "id": 0, "cpu_s": 0.012776599, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1797076869.8734493}
+{"ev": "begin", "id": 1, "limit_s": 239.987223401, "what": "cd /work && cat verify.py && echo \"=== SOL ===\" && cat solution.txt && python3 verify.py solution.txt", "t": 1797076870.7308476}
+{"ev": "end", "id": 1, "cpu_s": 0.033578341, "rc": 0, "killed": null, "wall_s": 0.082, "t": 1797076870.8145387}
+{"ev": "begin", "id": 2, "limit_s": 239.95364506, "what": "cd /work && cat > gen.py << 'EOF'\nimport itertools\nN=20\ndef score(L):\n    cnt=0\n    for r1 in range(N):\n        a=L[r1]\n        for r2 in range(r1+1,N):\n            b=L[r2]\n            for c1 in range", "t": 1797077108.3310153}
+{"ev": "end", "id": 2, "cpu_s": 0.02769808, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1797077108.4097319}
+{"ev": "begin", "id": 3, "limit_s": 239.92594698, "what": "cd /work && cat > sa.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n#include <string.h>\n#define N 20\nstatic int L[N][N], T[N][N], best[N][N];\nstatic long long bestScore=0;\nstatic ", "t": 1797077200.8080661}
+{"ev": "end", "id": 3, "cpu_s": 1.222318899, "rc": 0, "killed": null, "wall_s": 1.28, "t": 1797077202.089195}
+{"ev": "begin", "id": 4, "limit_s": 238.703628081, "what": "cd /work && cat > mkrand.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#define N 20\nstatic int L[N][N],T2[N][N];\nstatic unsigned long long rs=1234567ULL;\nstatic inline unsigned long long xr(){ rs^", "t": 1797077261.4878385}
+{"ev": "end", "id": 4, "cpu_s": 0.179887304, "rc": 0, "killed": null, "wall_s": 0.235, "t": 1797077261.7238317}
+{"ev": "begin", "id": 5, "limit_s": 238.523740777, "what": "cd /work && cat > mkrand.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#define N 20\nstatic int L[N][N];\nstatic unsigned long long rs=1234567ULL;\nstatic inline unsigned long long xr(){ rs^=rs<<13; ", "t": 1797077265.5770893}
+{"ev": "end", "id": 5, "cpu_s": 0.185421202, "rc": 0, "killed": null, "wall_s": 0.511, "t": 1797077266.0904148}
+{"ev": "begin", "id": 6, "limit_s": 238.338319575, "what": "cd /work && (./sa 2000000 3 0.02 0 d20.txt > o1.txt 2>&1 &  ./sa 2000000 15 0.05 0 d20.txt > o2.txt 2>&1 & ./sa 2000000 40 0.1 0 d20.txt > o3.txt 2>&1 & ./sa 2000000 120 0.2 0 d20.txt > o4.txt 2>&1 & ", "t": 1797077268.044892}
+{"ev": "end", "id": 6, "cpu_s": 39.996326216, "rc": 0, "killed": null, "wall_s": 26.181, "t": 1797077294.229106}
+{"ev": "begin", "id": 7, "limit_s": 198.341993359, "what": "cd /work && cat > small.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nint n;\nint L[10][10];\nint colUsed[10][10]; // colUsed[c][sym]\nlong long best=0, count=0;\nint bestL[10][10]", "t": 1797077370.986313}
+{"ev": "end", "id": 7, "cpu_s": 0.099408141, "rc": 0, "killed": null, "wall_s": 0.14, "t": 1797077371.1275136}
+{"ev": "begin", "id": 8, "limit_s": 198.242585218, "what": "cd /work && cat > small.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nint n;\nint L[12][12];\nint colUsed[12][12];\nint rowUsed[12][12];\nlong long cntSq=0, best=0;\nint bestL[12][1", "t": 1797077375.6241193}
+{"ev": "end", "id": 8, "cpu_s": 0.088213777, "rc": 0, "killed": null, "wall_s": 0.126, "t": 1797077375.751137}
+{"ev": "begin", "id": 9, "limit_s": 198.154371441, "what": "cd /work && cat > sa2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n#include <string.h>\n#define MX 24\nint n;\nint L[MX][MX],TT[MX][MX],best[MX][MX];\nlong long bestScore=0;\nunsigne", "t": 1797077399.670938}
+{"ev": "end", "id": 9, "cpu_s": 0.405211187, "rc": 0, "killed": null, "wall_s": 0.473, "t": 1797077400.1455457}
+{"ev": "begin", "id": 10, "limit_s": 197.749160254, "what": "cd /work && for f in \"z8 8\" \"d8 8\" \"d10 10\" \"d12 12\" \"z16 16\" \"d16 16\"; do set -- $f; ./sa2 $2 1 1 1 0 $1.txt; done", "t": 1797077402.7089207}
+{"ev": "end", "id": 10, "cpu_s": 0.016874147, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1797077402.7714574}
+{"ev": "begin", "id": 11, "limit_s": 197.732286107, "what": "cd /work && sed -i 's/savebest(\"sb.txt\")/{char nm[64]; sprintf(nm,\"sb_%d_%d.txt\",n,restart); savebest(nm);}/' sa2.c && gcc -O2 -o sa2 sa2.c -lm && (\n./sa2 12 3000000 5 0.02 0 d12.txt > a1 & ./sa2 12 3", "t": 1797077407.5793116}
+{"ev": "end", "id": 11, "cpu_s": 53.43901434, "rc": 0, "killed": null, "wall_s": 30.937, "t": 1797077438.5180562}
+{"ev": "begin", "id": 12, "limit_s": 144.293271767, "what": "cd /work && cp d20.txt solution.txt && python3 verify.py solution.txt && cat > sc.py << 'EOF'\nimport sys\ndef score(L):\n    n=len(L); c=0\n    for r1 in range(n):\n        a=L[r1]\n        for r2 in range", "t": 1797077448.4814105}
+{"ev": "end", "id": 12, "cpu_s": 0.051258495, "rc": 0, "killed": null, "wall_s": 0.091, "t": 1797077448.573502}
+{"ev": "begin", "id": 13, "limit_s": 144.242013272, "what": "cd /work && python3 - << 'EOF'\ns=open('sa2.c').read()\nold=\"\"\"        for(i=0;i<n;i++){int q[MX];for(j=0;j<n;j++)q[j]=j;for(j=n-1;j>0;j--){int k=rnd(j+1);int t=q[j];q[j]=q[k];q[k]=t;}\n            for(j", "t": 1797077474.5132053}
+{"ev": "end", "id": 13, "cpu_s": 60.336744991, "rc": 0, "killed": null, "wall_s": 21.073, "t": 1797077495.5874145}
+{"ev": "begin", "id": 14, "limit_s": 83.90526828099999, "what": "cd /work && (./sa2 20 3000000 9 0.05 0 d20.txt > f1 & ./sa2 20 3000000 9 0.05 1 d20.txt > f2 & ./sa2 20 3000000 7 0.05 2 d20.txt > f3 & ./sa2 20 3000000 20 0.05 3 d20.txt > f4 & wait); cat f1 f2 f3 f4", "t": 1797077511.2836943}
+{"ev": "end", "id": 14, "cpu_s": 65.273618412, "rc": 0, "killed": null, "wall_s": 39.548, "t": 1797077550.832436}
+{"ev": "begin", "id": 15, "limit_s": 18.631649869, "what": "cd /work && python3 - << 'EOF'\ns=open('sa2.c').read()\ns=s.replace(\"static inline int contrib(int i,int j){\",\"int PERF=1;\\nstatic inline int contrib(int i,int j){\",1)\ns=s.replace(\"    return cnt>>1;\\n}", "t": 1797077597.4731226}
+{"ev": "end", "id": 15, "cpu_s": 18.67439378, "rc": -9, "killed": "cpu", "wall_s": 9.632, "t": 1797077607.1062102}

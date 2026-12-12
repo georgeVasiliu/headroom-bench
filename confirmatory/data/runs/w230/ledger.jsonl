@@ -1,0 +1,58 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1797077549.8247745}
+{"ev": "end", "id": 0, "cpu_s": 0.009755824, "rc": 0, "killed": null, "wall_s": 0.082, "t": 1797077549.9077976}
+{"ev": "begin", "id": 1, "limit_s": 239.990244176, "what": "cd /work && gcc -O2 -o dlx dlx.c && timeout 60 ./dlx 4 1 3000000 /work/s1.txt; echo \"exit=$?\"; ls -l /work/s1.txt 2>/dev/null && python3 verify.py s1.txt", "t": 1797077651.109137}
+{"ev": "end", "id": 1, "cpu_s": 15.155904072, "rc": 2, "killed": null, "wall_s": 15.388, "t": 1797077666.498043}
+{"ev": "begin", "id": 2, "limit_s": 224.834340104, "what": "cd /work && sed -i 's|for(int i=nRows-1;i>0;i--){int j=(int)(rnd()%(unsigned)(i+1));int t=rowCells\\[i\\]\\[0\\];rowCells\\[i\\]\\[0\\]=rowCells\\[j\\]\\[0\\];rowCells\\[j\\]\\[0\\]=t;}|/*roworder*/|' tilrect.c && gc", "t": 1797077695.4808693}
+{"ev": "end", "id": 2, "cpu_s": 0.387245356, "rc": 1, "killed": null, "wall_s": 0.429, "t": 1797077695.9110398}
+{"ev": "begin", "id": 3, "limit_s": 224.447094748, "what": "cd /work && for W in 4 5 6 7 8 9 10 11 12 13 14; do for H in 4 5 6 7 8 9 10 11 12 13 14; do if [ $((W*H%7)) -eq 0 ]; then timeout 3 ./tilrect $W $H 0 400000 2>/dev/null | grep TILED; fi; done; done", "t": 1797077703.0370066}
+{"ev": "end", "id": 3, "cpu_s": 2.898749898, "rc": 1, "killed": null, "wall_s": 2.921, "t": 1797077705.9584875}
+{"ev": "begin", "id": 4, "limit_s": 221.54834485, "what": "cd /work && python3 -c \"import numpy; print(numpy.__version__)\"; python3 -c \"import scipy; print(scipy.__version__)\" 2>&1 | tail -1; python3 -c \"import pulp\" 2>&1|tail -1", "t": 1797077724.408277}
+{"ev": "end", "id": 4, "cpu_s": 0.202160736, "rc": 0, "killed": null, "wall_s": 0.248, "t": 1797077724.656996}
+{"ev": "begin", "id": 5, "limit_s": 221.346184114, "what": "cd /work && cat > lp.py <<'EOF'\nimport numpy as np\nfrom scipy.optimize import linprog\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(a for a,b in c); my=min(b for a,b in c)\n    ", "t": 1797077729.9159408}
+{"ev": "end", "id": 5, "cpu_s": 2.604405287, "rc": 0, "killed": null, "wall_s": 2.671, "t": 1797077732.5884752}
+{"ev": "begin", "id": 6, "limit_s": 218.741778827, "what": "cd /work && sed -e 's|for(int ty=0;ty+h<H;ty++)for(int tx=0;tx+w<W;tx++){|for(int ty=0;ty<H;ty++)for(int tx=0;tx<W;tx++){|' -e 's|for(int i=0;i<7;i++){int x=tx+ori\\[o\\]\\[i\\]\\[0\\],y=ty+ori\\[o\\]\\[i\\]\\[1", "t": 1797077761.434963}
+{"ev": "end", "id": 6, "cpu_s": 1.024123425, "rc": 139, "killed": null, "wall_s": 1.288, "t": 1797077762.7242262}
+{"ev": "begin", "id": 7, "limit_s": 217.717655402, "what": "cd /work && timeout 60 python3 torus7.py 7 7", "t": 1797077814.350497}
+{"ev": "end", "id": 7, "cpu_s": 0.103988181, "rc": 0, "killed": null, "wall_s": 0.329, "t": 1797077814.6798377}
+{"ev": "begin", "id": 8, "limit_s": 217.61366722100001, "what": "cd /work && cat > inv.py <<'EOF'\nfrom itertools import product\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(a for a,b in c); my=min(b for a,b in c)\n    return tuple(sorted((a-", "t": 1797077850.0087745}
+{"ev": "end", "id": 8, "cpu_s": 0.037149662, "rc": 0, "killed": null, "wall_s": 0.103, "t": 1797077850.1127496}
+{"ev": "begin", "id": 9, "limit_s": 217.576517559, "what": "cd /work && (timeout 40 ./dlx 11 1 5000000 /work/s11.txt > /dev/null 2>/tmp/a1; echo \"b11 exit=$?\" ) & (timeout 40 ./dlx 109 1 3000000 /work/s109.txt >/dev/null 2>/tmp/a2; echo \"b109 exit=$?\") & (time", "t": 1797077882.1708593}
+{"ev": "end", "id": 9, "cpu_s": 67.78977524, "rc": 0, "killed": null, "wall_s": 40.069, "t": 1797077922.2408895}
+{"ev": "begin", "id": 10, "limit_s": 149.786742319, "what": "cd /work && python3 - <<'EOF'\ns=open('lns.c').read()\nold=\"\"\"    candN=0;\n    stampCnt++; /* reuse slotStamp for placement dedupe */\n    for(int ci=0;ci<nreg;ci++){\n      int c=regCell[ci];\n      for(i", "t": 1797077995.1671467}
+{"ev": "end", "id": 10, "cpu_s": 1.230561227, "rc": 0, "killed": null, "wall_s": 1.319, "t": 1797077996.486955}
+{"ev": "begin", "id": 11, "limit_s": 148.55618109200003, "what": "cd /work && ls -l b1.txt 2>/dev/null; python3 - <<'EOF'\ns=open('lns.c').read()\ns=s.replace(\"\"\"    bestCnt=0;curCnt=0;dfsNodes=0;dfsLimit=nodeLim;\n    dfs();\"\"\",\"\"\"    bestCnt=0;curCnt=0;dfsNodes=0;dfs", "t": 1797078007.9224713}
+{"ev": "end", "id": 11, "cpu_s": 0.262935085, "rc": 0, "killed": null, "wall_s": 0.32, "t": 1797078008.2439482}
+{"ev": "begin", "id": 12, "limit_s": 148.29324600700002, "what": "cd /work && python3 - <<'EOF'\ns=open('lns.c').read()\ns=s.replace(\"\"\"    bestCnt=nrem-1+ (allowEq?0:1); /* if allowEq: bestCnt=nrem-1 so equal solutions accepted */\n    bestCnt=nrem-1; if(!allowEq) bes", "t": 1797078048.237706}
+{"ev": "end", "id": 12, "cpu_s": 1.157134842, "rc": 0, "killed": null, "wall_s": 2.336, "t": 1797078050.5798385}
+{"ev": "begin", "id": 13, "limit_s": 147.13611116500002, "what": "cd /work && gcc -O1 -g -fsanitize=address -o lnsA lns.c 2>&1|tail -3 && timeout 60 ./lnsA 1 200 5000 /work/b1.txt 6 16 1 2>&1 | head -30", "t": 1797078055.5422814}
+{"ev": "end", "id": 13, "cpu_s": 0.664599877, "rc": 0, "killed": null, "wall_s": 0.964, "t": 1797078056.5069869}
+{"ev": "begin", "id": 14, "limit_s": 146.47151128800002, "what": "cd /work && python3 - <<'EOF'\ns=open('lns.c').read()\nold=s[s.index(\"void dfs(void){\"):s.index(\"int main(\")]\nnew='''void dfs(void){\n  if(++nodes>nodeLim) return;\n  if(R_[0]==0){ if(curCnt>bestCnt){best", "t": 1797078074.9735453}
+{"ev": "end", "id": 14, "cpu_s": 0.48701055, "rc": 0, "killed": null, "wall_s": 0.536, "t": 1797078075.5129876}
+{"ev": "begin", "id": 15, "limit_s": 145.984500738, "what": "cd /work && python3 - <<'EOF'\ns=open('lns.c').read()\ns=s.replace(\"\"\"    curCnt=0; nodes=0;\n    dfs();\"\"\",\"\"\"    curCnt=0; nodes=0;\n    dfs();\n    if(it<12) fprintf(stderr,\"it=%lld nreg=%d candN=%d nre", "t": 1797078084.5366573}
+{"ev": "end", "id": 15, "cpu_s": 0.31829331, "rc": 0, "killed": null, "wall_s": 0.386, "t": 1797078084.9234617}
+{"ev": "begin", "id": 16, "limit_s": 145.666207428, "what": "cd /work && python3 - <<'EOF'\ns=open('lns.c').read()\ns=s.replace(\"\"\"void dfs(void){\n  if(++nodes>nodeLim) return;\"\"\",\"\"\"long long dbgN=0;\nvoid dfs(void){\n  if(++nodes>nodeLim) return;\n  if(dbgN<40){db", "t": 1797078099.2275445}
+{"ev": "end", "id": 16, "cpu_s": 0.34271998, "rc": 0, "killed": null, "wall_s": 0.399, "t": 1797078099.627692}
+{"ev": "begin", "id": 17, "limit_s": 145.32348744800004, "what": "cd /work && python3 - <<'EOF'\ns=open('lns.c').read()\ns=s.replace(\"\"\"    if(nodes>nodeLim) break;\n    i=nxt;\n  }\n  uncoverC(bc);\"\"\",\"\"\"    if(nodes>nodeLim) break;\n    i=nxt;\n  }\n  if(nodes<=nodeLim) d", "t": 1797078119.4681826}
+{"ev": "end", "id": 17, "cpu_s": 1.684692824, "rc": 0, "killed": null, "wall_s": 1.753, "t": 1797078121.2222548}
+{"ev": "begin", "id": 18, "limit_s": 143.638794624, "what": "cd /work && python3 - <<'EOF'\ns=open('lns.c').read()\ns=s.replace(\"\"\"    curCnt=0; nodes=0;\n    dfs();\"\"\",\"\"\"    curCnt=0; nodes=0;\n    dfs();\n    if(it<12) fprintf(stderr,\"it=%lld nreg=%d candN=%d nre", "t": 1797078124.0080116}
+{"ev": "end", "id": 18, "cpu_s": 0.337465895, "rc": 0, "killed": null, "wall_s": 0.592, "t": 1797078124.6015837}
+{"ev": "begin", "id": 19, "limit_s": 143.30132872900003, "what": "cd /work && python3 - <<'EOF'\ns=open('lns.c').read()\ns=s.replace(\"\"\"    if(nrem==0) continue;\"\"\",\"\"\"    if(it<6) fprintf(stderr,\"TOP it=%lld w=%d h=%d x0=%d y0=%d nrem=%d\\\\n\",it,w,h,x0,y0,nrem);\n    i", "t": 1797078132.5639138}
+{"ev": "end", "id": 19, "cpu_s": 0.325474622, "rc": 0, "killed": null, "wall_s": 0.651, "t": 1797078133.2154214}
+{"ev": "begin", "id": 20, "limit_s": 142.97585410700003, "what": "cd /work && python3 - <<'EOF'\ns=open('lns.c').read()\ns=s.replace(\"\"\"      for(int i=0;i<MAXSLOT;i++) used[i]=0;\n      int newn=nslots;\"\"\",\"\"\"      int newn=nslots;\"\"\")\ns=s.replace(\"\"\"      nslots=newn", "t": 1797078140.9797204}
+{"ev": "end", "id": 20, "cpu_s": 5.171311606, "rc": 0, "killed": null, "wall_s": 5.305, "t": 1797078146.2863016}
+{"ev": "begin", "id": 21, "limit_s": 137.80454250100001, "what": "cd /work && python3 - <<'EOF'\ns=open('lns.c').read()\ns=s.replace(\"\"\"    int w=winMin+rndInt(winMax-winMin+1), h=winMin+rndInt(winMax-winMin+1);\n    int x0=rndInt(N-w+1), y0=rndInt(N-h+1);\"\"\",\n\"\"\"    i", "t": 1797078157.5698547}
+{"ev": "end", "id": 21, "cpu_s": 37.360266083, "rc": 0, "killed": null, "wall_s": 50.95, "t": 1797078208.5204127}
+{"ev": "begin", "id": 22, "limit_s": 100.44427641800002, "what": "cd /work && cp t_5000.txt solution.txt && python3 verify.py solution.txt && for r in \"7 21\" \"7 28\" \"7 35\" \"21 7\" \"28 7\" \"14 21\" \"21 14\" \"35 7\"; do timeout 3 ./tilrect $r 0 500000 2>/dev/null; done", "t": 1797078219.9104176}
+{"ev": "end", "id": 22, "cpu_s": 1.796994039, "rc": 1, "killed": null, "wall_s": 1.899, "t": 1797078221.8098032}
+{"ev": "begin", "id": 23, "limit_s": 98.64728237900002, "what": "cd /work && (timeout 8 ./lns 11 1000000 2000 /work/cA.txt 5 10 1 2>&1 | tail -2 | sed 's/^/A /') & (timeout 8 ./lns 12 1000000 20000 /work/cB.txt 8 14 1 2>&1|tail -2|sed 's/^/B /') & wait; for f in cA", "t": 1797078236.8848083}
+{"ev": "end", "id": 23, "cpu_s": 6.717199612, "rc": 0, "killed": null, "wall_s": 8.205, "t": 1797078245.0906165}
+{"ev": "begin", "id": 24, "limit_s": 91.93008276700002, "what": "cd /work && python3 - <<'EOF'\ns=open('lns.c').read()\n# add offs[] and w/h arrays for orientation -> placement index\ns=s.replace(\"int ORI[8][7][2]; int nOr=0;\",\"int ORI[8][7][2]; int nOr=0;\\nint ORIoff", "t": 1797078256.3539383}
+{"ev": "end", "id": 24, "cpu_s": 0.376370532, "rc": 0, "killed": null, "wall_s": 0.439, "t": 1797078256.7944005}
+{"ev": "begin", "id": 25, "limit_s": 91.553712235, "what": "cd /work && python3 - <<'EOF'\ns=open('lns.c').read()\ns=s.replace(\"\"\"  /* greedy init with contact heuristic */\n  for(int y=0;y<N;y++)for(int x=0;x<N;x++){\"\"\",\"\"\"  /* greedy init with contact heuristic", "t": 1797078259.1114266}
+{"ev": "end", "id": 25, "cpu_s": 0.704263998, "rc": 0, "killed": null, "wall_s": 0.787, "t": 1797078259.8992531}
+{"ev": "begin", "id": 26, "limit_s": 90.84944823700002, "what": "cd /work && (timeout 35 ./lns 31 5000000 2000 /work/r1.txt 5 10 1 /work/solution.txt 2>/work/r1.log) & (timeout 35 ./lns 32 5000000 3000 /work/r2.txt 6 12 1 /work/solution.txt 2>/work/r2.log) & wait; ", "t": 1797078264.8460157}
+{"ev": "end", "id": 26, "cpu_s": 65.634287162, "rc": 0, "killed": null, "wall_s": 35.137, "t": 1797078299.9837208}
+{"ev": "begin", "id": 27, "limit_s": 25.215161075000026, "what": "cd /work && cp r1.txt solution.txt && python3 verify.py solution.txt && timeout 16 ./lns 41 5000000 2000 /work/r3.txt 5 10 1 /work/solution.txt 2>/work/r3.log; tail -2 r3.log; python3 verify.py r3.txt", "t": 1797078303.564633}
+{"ev": "end", "id": 27, "cpu_s": 15.610032806, "rc": 0, "killed": null, "wall_s": 16.179, "t": 1797078319.7444336}
+{"ev": "begin", "id": 28, "limit_s": 9.605128269000033, "what": "cd /work && timeout 6 ./lns 51 5000000 2000 /work/r4.txt 5 10 1 /work/solution.txt 2>/work/r4.log; tail -1 r4.log; python3 - <<'EOF'\nimport shutil\nn0=len([l for l in open('/work/solution.txt') if l.st", "t": 1797078323.9132488}
+{"ev": "end", "id": 28, "cpu_s": 6.023195645, "rc": 0, "killed": null, "wall_s": 6.107, "t": 1797078330.0212858}

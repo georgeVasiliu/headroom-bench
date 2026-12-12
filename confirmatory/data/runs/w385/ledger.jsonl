@@ -1,0 +1,20 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/verify.py; echo ===; ls -la /work; echo ===; cat /work/solution.txt", "t": 1797076241.7342517}
+{"ev": "end", "id": 0, "cpu_s": 0.013901671, "rc": 0, "killed": null, "wall_s": 0.051, "t": 1797076241.7867937}
+{"ev": "begin", "id": 1, "limit_s": 239.986098329, "what": "mkdir -p /work/c && cd /work/c && cat > enum6.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\nint n;\nint L[10][10];\nint colused[10][10];\nlong long cnt=0; int maxi=-1; int bestL[10][10];\nint icount(){", "t": 1797076627.1501555}
+{"ev": "end", "id": 1, "cpu_s": 0.096050987, "rc": 0, "killed": null, "wall_s": 0.138, "t": 1797076627.2897153}
+{"ev": "begin", "id": 2, "limit_s": 239.890047342, "what": "cd /work/c && cat > sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define N 20\ntypedef unsigned char u8;\nstatic u8 L[N][N], pos[N][N];\nstatic u8 bestL[N][N]", "t": 1797076645.1135497}
+{"ev": "end", "id": 2, "cpu_s": 0.358844187, "rc": 0, "killed": null, "wall_s": 0.404, "t": 1797076645.5184572}
+{"ev": "begin", "id": 3, "limit_s": 239.53120315500001, "what": "cd /work/c && cat > gsa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define MAXN 32\ntypedef unsigned char u8;\nstatic int n;\nstatic u8 L[MAXN][MAXN], pos[MAXN", "t": 1797076712.0206113}
+{"ev": "end", "id": 3, "cpu_s": 0.00925746, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1797076712.0861504}
+{"ev": "begin", "id": 4, "limit_s": 239.521945695, "what": "cd /work/c && cat > gsa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define MAXN 24\ntypedef unsigned char u8;\nstatic int n;\nstatic u8 L[MAXN][MAXN], pos[MAXN", "t": 1797076723.0496373}
+{"ev": "end", "id": 4, "cpu_s": 3.920367665, "rc": 0, "killed": null, "wall_s": 4.01, "t": 1797076727.06058}
+{"ev": "begin", "id": 5, "limit_s": 235.60157803, "what": "cd /work/c && cat > dbg.c <<'EOF'\n#define DEBUG\nEOF\nsed 's/int main(int argc,char\\*\\*argv){/int main(int argc,char**argv){/' gsa.c > gsa2.c\npython3 - <<'PY'\ns=open('/work/c/gsa2.c').read()\ns=s.replace", "t": 1797076746.8452954}
+{"ev": "end", "id": 5, "cpu_s": 0.273504079, "rc": 1, "killed": null, "wall_s": 0.332, "t": 1797076747.1787362}
+{"ev": "begin", "id": 6, "limit_s": 235.328073951, "what": "cd /work/c && gcc -O2 -o t t.c && ./t 2>&1 | head -20", "t": 1797076783.6823184}
+{"ev": "end", "id": 6, "cpu_s": 0.172677566, "rc": 0, "killed": null, "wall_s": 0.257, "t": 1797076783.9407153}
+{"ev": "begin", "id": 7, "limit_s": 235.155396385, "what": "cd /work/c && sed -i 's|static void fixpos(){for(int r=0;r<n;r++)for(int c=0;c<n;c++){pos\\[r\\]\\[L\\[r\\]\\[c\\]\\]=c;posT\\[c\\]\\[L\\[r\\]\\[c\\]\\]=r;}}|static void fixpos(){for(int r=0;r<n;r++)for(int c=0;c<n;c", "t": 1797076788.5241075}
+{"ev": "end", "id": 7, "cpu_s": 6.003348055, "rc": 0, "killed": null, "wall_s": 6.093, "t": 1797076794.618623}
+{"ev": "begin", "id": 8, "limit_s": 229.15204833, "what": "cd /work/c && for T in 1.5 3 6 12; do ./gsa 10 5000000 11 $T 0.02 dihedral /dev/null 3; done; echo \"--- n=12\"; for T in 2 5 10; do ./gsa 12 5000000 12 $T 0.02 dihedral /dev/null 3; done", "t": 1797076800.9826639}
+{"ev": "end", "id": 8, "cpu_s": 37.76515267, "rc": 0, "killed": null, "wall_s": 39.792, "t": 1797076840.7760117}
+{"ev": "begin", "id": 9, "limit_s": 191.38689566, "what": "cd /work/c && time ./gsa 20 6000000 21 3 0.02 dihedral /work/c/b20a.txt 1", "t": 1797076846.5733159}
+{"ev": "end", "id": 9, "cpu_s": 11.932891974, "rc": 0, "killed": null, "wall_s": 12.163, "t": 1797076858.7377675}

@@ -1,0 +1,56 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; ls -la /work; echo \"-----\"; cat /work/solution.txt", "t": 1797075486.1228766}
+{"ev": "end", "id": 0, "cpu_s": 0.010606693, "rc": 0, "killed": null, "wall_s": 0.05, "t": 1797075486.1735604}
+{"ev": "begin", "id": 1, "limit_s": 239.989393307, "what": "cat /work/verify.py; echo ---; cd /work && python3 -c \"\nN=650\nimport math\ntot=0\ncnt=0\nfor d in range(1,N+1):\n    Nd=N//d\n    tot+=Nd*(Nd+1)//2\n    cnt+=1\nprint('random expected E', tot)\nprint('lower b", "t": 1797075516.1541154}
+{"ev": "end", "id": 1, "cpu_s": 0.025457156, "rc": 0, "killed": null, "wall_s": 0.067, "t": 1797075516.2218645}
+{"ev": "begin", "id": 2, "limit_s": 239.963936151, "what": "cd /work && python3 -c \"\nimport random\nN=650\ndef E(x):\n    # x list 1-indexed\n    tot=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d,N+1,d):\n            t+=x[i]; tot+=t*t\n    return", "t": 1797075520.013267}
+{"ev": "end", "id": 2, "cpu_s": 0.02563297, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1797075520.0911126}
+{"ev": "begin", "id": 3, "limit_s": 239.938303181, "what": "cd /work && python3 -c \"\nimport random\nN=650\nrandom.seed(1)\nx=[0]+[random.choice([1,-1]) for i in range(N)]\nt=0;s=0\nfor m in range(1,N+1):\n    t+=x[m]; s+=t*t\nprint('d=1 energy',s)\ntot=0\nfor d in rang", "t": 1797075525.2386181}
+{"ev": "end", "id": 3, "cpu_s": 0.021682904, "rc": 0, "killed": null, "wall_s": 0.072, "t": 1797075525.3120844}
+{"ev": "begin", "id": 4, "limit_s": 239.916620277, "what": "cd /work && python3 -c \"\nimport random\nN=650\nvals=[]\nfor seed in range(10):\n    random.seed(seed)\n    x=[0]+[random.choice([1,-1]) for i in range(N)]\n    tot=0\n    for d in range(1,N+1):\n        t=0\n ", "t": 1797075527.819338}
+{"ev": "end", "id": 4, "cpu_s": 0.029984895, "rc": 0, "killed": null, "wall_s": 0.075, "t": 1797075527.8955276}
+{"ev": "begin", "id": 5, "limit_s": 239.886635382, "what": "cd /work && python3 -c \"import numpy; print(numpy.__version__)\"; gcc --version | head -1", "t": 1797075531.28456}
+{"ev": "end", "id": 5, "cpu_s": 0.099628794, "rc": 0, "killed": null, "wall_s": 0.148, "t": 1797075531.43647}
+{"ev": "begin", "id": 6, "limit_s": 239.787006588, "what": "cd /work && python3 -c \"\nimport numpy as np\nN=650\nQ=np.zeros((N+1,N+1),dtype=np.int64)\nfor d in range(1,N+1):\n    Nd=N//d\n    ks=[k*d for k in range(1,Nd+1)]\n    for a,k in enumerate(ks):\n        for ", "t": 1797075534.7960703}
+{"ev": "end", "id": 6, "cpu_s": 0.360740277, "rc": 0, "killed": null, "wall_s": 0.426, "t": 1797075535.2233407}
+{"ev": "begin", "id": 7, "limit_s": 239.426266311, "what": "cd /work && gcc -O2 -o opt opt.c -lm && ./opt 20 1 && cat bestE.txt", "t": 1797075569.4912114}
+{"ev": "end", "id": 7, "cpu_s": 15.846750811, "rc": 0, "killed": null, "wall_s": 20.307, "t": 1797075589.8073442}
+{"ev": "begin", "id": 8, "limit_s": 223.5795155, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && cat best.txt && python3 -c \"\nN=650\ns=open('/work/best.txt').read().strip()\nx=[0]+[1 if c=='+' else -1 for c in s]\n# per-d ener", "t": 1797075595.5493007}
+{"ev": "end", "id": 8, "cpu_s": 0.043019769, "rc": 0, "killed": null, "wall_s": 0.094, "t": 1797075595.6439447}
+{"ev": "begin", "id": 9, "limit_s": 223.536495731, "what": "cd /work && python3 -c \"\ns=open('best.txt').read().strip()\nprint(len(s))\nx=[0]+[1 if c=='+' else -1 for c in s]\nN=650\ntot=0\nfor d in range(1,N+1):\n    t=0\n    for i in range(d,N+1,d):\n        t+=x[i];", "t": 1797075605.962677}
+{"ev": "end", "id": 9, "cpu_s": 0.023199004, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797075606.028215}
+{"ev": "begin", "id": 10, "limit_s": 223.513296727, "what": "cd /work && cat > dbg.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\n#include <stdlib.h>\n#define N 650\n#define MAXN (N+2)\nstatic int Q[MAXN][MAXN];\nstatic long long g[MAXN];\nint main(){\n  for(int d=", "t": 1797075613.891059}
+{"ev": "end", "id": 10, "cpu_s": 0.063495437, "rc": 0, "killed": null, "wall_s": 0.239, "t": 1797075614.1305423}
+{"ev": "begin", "id": 11, "limit_s": 223.44980129, "what": "cd /work && sed -i 's/Q\\[a\\*d\\]\\[b\\*d\\] += Nd-mx;/Q[a*d][b*d] += Nd-mx+1;/' opt.c && grep -n \"Nd-mx\" opt.c && gcc -O2 -o opt opt.c -lm && ./opt 15 1 | tail -3 && ./dbg && cat bestE.txt", "t": 1797075617.1195967}
+{"ev": "end", "id": 11, "cpu_s": 13.399598104, "rc": 0, "killed": null, "wall_s": 15.282, "t": 1797075632.4022546}
+{"ev": "begin", "id": 12, "limit_s": 210.050203186, "what": "cd /work && gcc -O2 -o opt2 opt2.c -lm && for t in \"8 18\" \"30 60\" \"80 160\"; do ./opt2 6 7 $t 30000 4000 | tail -1; done; cat bestE.txt", "t": 1797075655.0618122}
+{"ev": "end", "id": 12, "cpu_s": 17.942086417, "rc": 0, "killed": null, "wall_s": 18.167, "t": 1797075673.2303674}
+{"ev": "begin", "id": 13, "limit_s": 192.108116769, "what": "cd /work && for t in \"80 160\" \"200 400\"; do ./opt2 8 11 $t 1000000 1000000 | tail -1; done; cat bestE.txt", "t": 1797075676.6279402}
+{"ev": "end", "id": 13, "cpu_s": 15.616422852, "rc": 0, "killed": null, "wall_s": 16.058, "t": 1797075692.6869483}
+{"ev": "begin", "id": 14, "limit_s": 176.491693917, "what": "cd /work && python3 -c \"\nN=650\ns=open('best.txt').read().strip()\nx=[0]+[1 if c=='+' else -1 for c in s]\nrows=[]\ntot=0\nfor d in range(1,N+1):\n    t=0;e=0;mx=0\n    for i in range(d,N+1,d):\n        t+=x[", "t": 1797075696.7062979}
+{"ev": "end", "id": 14, "cpu_s": 0.022720549, "rc": 0, "killed": null, "wall_s": 0.083, "t": 1797075696.791235}
+{"ev": "begin", "id": 15, "limit_s": 176.468973368, "what": "cd /work && python3 - <<'EOF'\nsrc=open('opt3.c').read()\nold=src[src.index('  } else {\\n    /* mode 3'):src.index('  save();\\n  return 0;')]\nnew='''  } else {\n    /* mode 3: LNS from best, repeatedly *", "t": 1797075775.0307262}
+{"ev": "end", "id": 15, "cpu_s": 1.183839908, "rc": 0, "killed": null, "wall_s": 1.637, "t": 1797075776.6686084}
+{"ev": "begin", "id": 16, "limit_s": 175.28513346, "what": "cd /work && sed -i 's/if(val<bestv){ bestv=val; bestmask=t; }/if(val<bestv){ bestv=val; bestmask=t^(t>>1); }/' opt3.c && grep -n \"bestmask=\" opt3.c && gcc -O2 -o lnstest lnstest.c -lm && ./lnstest | t", "t": 1797075780.626299}
+{"ev": "end", "id": 16, "cpu_s": 1.11296304, "rc": 0, "killed": null, "wall_s": 1.59, "t": 1797075782.2169335}
+{"ev": "begin", "id": 17, "limit_s": 174.17217042, "what": "cd /work && gcc -O2 -o opt3 opt3.c -lm && ./opt3 6 0 5 30 60 4000 16 && ./opt3 6 1 5 30 60 4000 16 && ./opt3 6 3 5 30 60 4000 16 && cat bestE.txt", "t": 1797075784.5549226}
+{"ev": "end", "id": 17, "cpu_s": 13.485721729, "rc": 0, "killed": null, "wall_s": 18.517, "t": 1797075803.0732048}
+{"ev": "begin", "id": 18, "limit_s": 160.686448691, "what": "cd /work && gcc -O2 -o opt4 opt4.c -lm && ./opt4 6 3 16 400 30 60 2000 0 && ./opt4 6 4 20 300 30 60 2000 0 && ./opt4 6 5 12 600 30 60 2000 0 && cat bestE.txt", "t": 1797075824.9916098}
+{"ev": "end", "id": 18, "cpu_s": 15.857075801, "rc": 0, "killed": null, "wall_s": 18.329, "t": 1797075843.3258333}
+{"ev": "begin", "id": 19, "limit_s": 144.82937289, "what": "cd /work && gcc -O2 -o opt5 opt5.c -lm && ./opt5 7 3 14 250 30 60 2000 0 && ./opt5 7 4 14 250 30 60 2000 25 && cat bestE.txt", "t": 1797075869.4625883}
+{"ev": "end", "id": 19, "cpu_s": 11.519747483, "rc": 0, "killed": null, "wall_s": 14.337, "t": 1797075883.800794}
+{"ev": "begin", "id": 20, "limit_s": 133.309625407, "what": "cd /work && python3 - <<'EOF'\nsrc=open('opt4.c').read()\nold=src[src.index('    for(int i=0;i<k;i++){\\n      int n;\\n      do{\\n        int r=rnd(100);'):src.index('      used[n]=1; idx[i]=n;')]\nnew=''", "t": 1797075922.302295}
+{"ev": "end", "id": 20, "cpu_s": 19.767538785, "rc": 0, "killed": null, "wall_s": 21.312, "t": 1797075943.6156487}
+{"ev": "begin", "id": 21, "limit_s": 113.542086622, "what": "cd /work && ./opt6 5 21 20 400 30 60 2000 2 && ./opt6 5 22 22 400 30 60 2000 2 && cat bestE.txt", "t": 1797075946.5249023}
+{"ev": "end", "id": 21, "cpu_s": 9.917557747, "rc": 0, "killed": null, "wall_s": 10.196, "t": 1797075956.721463}
+{"ev": "begin", "id": 22, "limit_s": 103.62452887500001, "what": "cd /work && gcc -O2 -o opt7 opt7.c -lm && ./opt7 8 31 20 10 18 2000 30 && cat bestE.txt", "t": 1797075976.3890195}
+{"ev": "end", "id": 22, "cpu_s": 8.068332668, "rc": 0, "killed": null, "wall_s": 8.259, "t": 1797075984.6493893}
+{"ev": "begin", "id": 23, "limit_s": 95.556196207, "what": "cd /work && python3 - <<'EOF'\nsrc=open('opt7.c').read()\ni=src.index('  long long sweeps=0, kicks=0;')\nj=src.index('  printf(\"sweeps')\nnew='''  long long descents=0, rounds=0;\n  while(now()-t0<tlimit){", "t": 1797076003.3218646}
+{"ev": "end", "id": 23, "cpu_s": 7.132311716, "rc": 0, "killed": null, "wall_s": 7.273, "t": 1797076010.5953653}
+{"ev": "begin", "id": 24, "limit_s": 88.423884491, "what": "cd /work && python3 - <<'EOF'\nsrc=open('opt8.c').read()\nold='''      for(int s=1; s<=N; s+=stride){\n        int st=s; if(st+kb-1>N) st=N-kb+1;'''\nnew='''      int off=rnd(stride);\n      for(int s=1+of", "t": 1797076022.6295547}
+{"ev": "end", "id": 24, "cpu_s": 58.385160663, "rc": 0, "killed": null, "wall_s": 60.251, "t": 1797076082.8817937}
+{"ev": "begin", "id": 25, "limit_s": 30.038723828000002, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt", "t": 1797076092.8685136}
+{"ev": "end", "id": 25, "cpu_s": 0.03151979, "rc": 0, "killed": null, "wall_s": 0.173, "t": 1797076093.04582}
+{"ev": "begin", "id": 26, "limit_s": 30.007204037999998, "what": "cd /work && ./opt8 24 91 20 10 16 2000 5 && cat bestE.txt", "t": 1797076096.1479194}
+{"ev": "end", "id": 26, "cpu_s": 22.302229488, "rc": 0, "killed": null, "wall_s": 24.093, "t": 1797076120.2429373}
+{"ev": "begin", "id": 27, "limit_s": 7.704974550000003, "what": "cd /work && ./opt6 6 101 20 400 30 60 2000 2; cat bestE.txt; cp best.txt solution.txt", "t": 1797076122.4667578}
+{"ev": "end", "id": 27, "cpu_s": 5.943841075, "rc": 0, "killed": null, "wall_s": 6.07, "t": 1797076128.5383258}

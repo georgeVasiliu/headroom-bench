@@ -1,0 +1,42 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ----; cat /work/method.md; echo ----; ls -la /work", "t": 1797077489.3670716}
+{"ev": "end", "id": 0, "cpu_s": 0.009778607, "rc": 0, "killed": null, "wall_s": 0.069, "t": 1797077489.437448}
+{"ev": "begin", "id": 1, "limit_s": 239.990221393, "what": "cat /work/verify.py; echo ----; cat /work/solution.txt", "t": 1797077490.17639}
+{"ev": "end", "id": 1, "cpu_s": 0.009408005, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1797077490.2426548}
+{"ev": "begin", "id": 2, "limit_s": 239.980813388, "what": "mkdir -p /work/c && cat > /work/c/dfs.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define NX 7\n#define NY 8\n#define NZ 9\n#define NV (NX*NY*NZ)\n\nstatic int ", "t": 1797077521.4880502}
+{"ev": "end", "id": 2, "cpu_s": 0.144205965, "rc": 0, "killed": null, "wall_s": 0.707, "t": 1797077522.1964438}
+{"ev": "begin", "id": 3, "limit_s": 239.836607423, "what": "cd /work/c && time ./dfs 300000000 1 && python3 /work/verify.py /work/best.txt", "t": 1797077523.9452713}
+{"ev": "end", "id": 3, "cpu_s": 6.115148805, "rc": 0, "killed": null, "wall_s": 7.308, "t": 1797077531.2542043}
+{"ev": "begin", "id": 4, "limit_s": 233.721458618, "what": "cat > /work/c/dfs2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define NX 7\n#define NY 8\n#define NZ 9\n#define NV (NX*NY*NZ)\n\nstatic int nbr[NV][6];\nstatic ", "t": 1797077552.4889657}
+{"ev": "end", "id": 4, "cpu_s": 42.337785767, "rc": 0, "killed": null, "wall_s": 42.879, "t": 1797077595.3696113}
+{"ev": "begin", "id": 5, "limit_s": 191.383672851, "what": "cd /work/c && ./dfs 400000000 3 && python3 /work/verify.py /work/best.txt && head -3 /work/best.txt", "t": 1797077626.0367608}
+{"ev": "end", "id": 5, "cpu_s": 7.905513473, "rc": 0, "killed": null, "wall_s": 8.064, "t": 1797077634.1021245}
+{"ev": "begin", "id": 6, "limit_s": 183.478159378, "what": "cat > /work/c/ils.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define NX 7\n#define NY 8\n#define NZ 9\n#define NV (NX*NY*NZ)\n#define CAP (2*NV+8)\n\nstatic int", "t": 1797077645.5639877}
+{"ev": "end", "id": 6, "cpu_s": 0.032160876, "rc": 1, "killed": null, "wall_s": 0.085, "t": 1797077645.649934}
+{"ev": "begin", "id": 7, "limit_s": 183.445998502, "what": "cd /work/c && sed -i 's/setstate/loadpath/g' ils.c && gcc -O2 -o ils ils.c && time ./ils 200000000 20000 30 0.05 1 5", "t": 1797077646.825542}
+{"ev": "end", "id": 7, "cpu_s": 39.469989974, "rc": 0, "killed": null, "wall_s": 40.019, "t": 1797077686.8457334}
+{"ev": "begin", "id": 8, "limit_s": 143.976008528, "what": "cd /work/c && sed -i 's/growbudget=1000000000LL;/growbudget=3000000LL;/' ils.c && gcc -O2 -o ils ils.c && time ./ils 20000000 5000 30 0.05 1 5", "t": 1797077689.4500375}
+{"ev": "end", "id": 8, "cpu_s": 0.916818529, "rc": 0, "killed": null, "wall_s": 0.999, "t": 1797077690.4524598}
+{"ev": "begin", "id": 9, "limit_s": 143.059189999, "what": "cd /work/c && cat > dbg.c << 'EOF'\n#include <stdio.h>\nint main(){return 0;}\nEOF\nsed 's|growbudget=atoll(argv\\[2\\]); grownodes=0;|fprintf(stderr,\"initial best=%d\\\\n\",bestglobal); growbudget=atoll(argv[", "t": 1797077698.6596584}
+{"ev": "end", "id": 9, "cpu_s": 0.353662077, "rc": 0, "killed": null, "wall_s": 0.434, "t": 1797077699.0951204}
+{"ev": "begin", "id": 10, "limit_s": 142.705527922, "what": "cd /work/c && python3 - << 'EOF'\ns=open('ils.c').read()\ns=s.replace(\"for(int i=nc-1;i>0;i--){int j=rand()%(i+1);int t=c[i];c[i]=c[j];c[j]=t;}\",\n            \"for(int i=nc-1;i>0;i--){int j=rand()%(i+1);", "t": 1797077702.4415884}
+{"ev": "end", "id": 10, "cpu_s": 1.037820801, "rc": 0, "killed": null, "wall_s": 1.143, "t": 1797077703.5852733}
+{"ev": "begin", "id": 11, "limit_s": 141.667707121, "what": "cd /work/c && sed -i 's/growbudget=3000000LL;/growbudget=atoll(getenv(\"INITB\")?getenv(\"INITB\"):\"3000000\");/' ils.c && gcc -O2 -o ils ils.c && for cfg in \"5000 30 0.05 1\" \"20000 60 0.05 1\" \"2000 15 0.0", "t": 1797077706.312075}
+{"ev": "end", "id": 11, "cpu_s": 13.001068913, "rc": 0, "killed": null, "wall_s": 13.23, "t": 1797077719.543472}
+{"ev": "begin", "id": 12, "limit_s": 128.666638208, "what": "cd /work/c && for cfg in \"10000 40 0.05 1\" \"5000 30 0.15 1\" \"5000 30 0.0 1\" \"20000 100 0.05 1\"; do echo \"== $cfg\"; INITB=20000000 ./ils 100000000 $cfg 13; done", "t": 1797077722.2520597}
+{"ev": "end", "id": 12, "cpu_s": 17.111429694, "rc": 0, "killed": null, "wall_s": 17.403, "t": 1797077739.656429}
+{"ev": "begin", "id": 13, "limit_s": 111.55520851400001, "what": "cd /work/c && echo \"== 50000 150\"; INITB=30000000 ./ils 100000000 50000 150 0.05 1 17; echo \"== 40000 80\"; INITB=30000000 ./ils 100000000 40000 80 0.05 1 19", "t": 1797077746.0222762}
+{"ev": "end", "id": 13, "cpu_s": 9.179567098, "rc": 0, "killed": null, "wall_s": 9.442, "t": 1797077755.4656985}
+{"ev": "begin", "id": 14, "limit_s": 102.37564141600001, "what": "cd /work/c && python3 - << 'EOF'\ns=open('ils.c').read()\nold=\"\"\"    int k=1+rand()%K; if(k>d-2) k=d-2; if(k<1) k=1;\"\"\"\nnew=\"\"\"    if(rand()%2){int i=lo,j=hi-1;while(i<j){int t=arr[i];arr[i]=arr[j];arr[", "t": 1797077773.2864473}
+{"ev": "end", "id": 14, "cpu_s": 5.650476054, "rc": 0, "killed": null, "wall_s": 5.801, "t": 1797077779.0886843}
+{"ev": "begin", "id": 15, "limit_s": 96.72516536200001, "what": "cd /work/c && python3 - << 'EOF'\ns=open('ils.c').read()\nold=\"\"\"  /* initial: random greedy descent from (0,0,0) */\"\"\"\nnew=\"\"\"  {FILE*f=fopen(\"/work/best.txt\",\"r\"); if(f){int n=0,ch; while((ch=fgetc(f)", "t": 1797077784.7156012}
+{"ev": "end", "id": 15, "cpu_s": 0.270233715, "rc": 0, "killed": null, "wall_s": 0.489, "t": 1797077785.2054236}
+{"ev": "begin", "id": 16, "limit_s": 96.45493164700002, "what": "cd /work/c && sed -i 's/  bestglobal=0; blo=bhi=0;/  blo=bhi=0;/' ils.c && grep -n \"bestglobal\" ils.c | head -20 && gcc -O2 -o ils ils.c && ./ils 1000000 20000 100 0.05 1 1 && wc -l /work/best.txt", "t": 1797077789.5366185}
+{"ev": "end", "id": 16, "cpu_s": 0.267621303, "rc": 0, "killed": null, "wall_s": 0.322, "t": 1797077789.8597639}
+{"ev": "begin", "id": 17, "limit_s": 96.18731034400002, "what": "cd /work/c && INITB=30000000 ./ils 350000000 20000 100 0.05 1 101; INITB=30000000 ./ils 350000000 30000 120 0.05 1 202; INITB=30000000 ./ils 350000000 15000 80 0.05 1 303", "t": 1797077792.821137}
+{"ev": "end", "id": 17, "cpu_s": 47.428535352, "rc": 0, "killed": null, "wall_s": 53.239, "t": 1797077846.0616198}
+{"ev": "begin", "id": 18, "limit_s": 48.75877499200004, "what": "cd /work/c && python3 - << 'EOF'\ns=open('ils.c').read()\nold=\"\"\"  int n=bhi-blo; memcpy(cur,bar+blo,sizeof(int)*n); curlo=0; curhi=n;\n  loadpath(cur,0,n);\"\"\"\nnew=\"\"\"  int n=bhi-blo; memcpy(cur,bar+blo,", "t": 1797077854.3305538}
+{"ev": "end", "id": 18, "cpu_s": 36.394616685, "rc": 0, "killed": null, "wall_s": 40.329, "t": 1797077894.660809}
+{"ev": "begin", "id": 19, "limit_s": 12.364158307000025, "what": "cd /work && cp best.txt solution.txt && wc -l solution.txt", "t": 1797077898.764062}
+{"ev": "end", "id": 19, "cpu_s": 0.01107074, "rc": 0, "killed": null, "wall_s": 0.087, "t": 1797077898.8518217}
+{"ev": "begin", "id": 20, "limit_s": 12.353087567000017, "what": "cd /work/c && INITB=20000000 timeout 8 ./ils 150000000 25000 60 0.05 1 4242 2>&1 | tail -2; cd /work && a=$(wc -l < best.txt); b=$(wc -l < solution.txt); echo \"$a $b\"; if [ \"$a\" -gt \"$b\" ]; then cp be", "t": 1797077903.2639394}
+{"ev": "end", "id": 20, "cpu_s": 7.215222197, "rc": 0, "killed": null, "wall_s": 7.428, "t": 1797077910.6932144}

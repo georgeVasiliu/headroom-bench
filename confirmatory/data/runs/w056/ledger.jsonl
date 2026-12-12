@@ -1,0 +1,6 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=== METHOD ===\"; cat /work/method.md; echo \"=== SOL ===\"; cat /work/solution.txt; echo \"=== LS ===\"; ls -la /work", "t": 1797078394.0127401}
+{"ev": "end", "id": 0, "cpu_s": 0.011289106, "rc": 0, "killed": null, "wall_s": 0.086, "t": 1797078394.100234}
+{"ev": "begin", "id": 1, "limit_s": 239.988710894, "what": "cat /work/verify.py", "t": 1797078529.9010184}
+{"ev": "end", "id": 1, "cpu_s": 0.010004208, "rc": 0, "killed": null, "wall_s": 0.113, "t": 1797078530.0151703}
+{"ev": "begin", "id": 2, "limit_s": 239.978706686, "what": "cd /work && gcc -O2 -o solver solver.c && ./solver 8 1 | tail -3 && python3 verify.py best.txt", "t": 1797078563.0986335}
+{"ev": "end", "id": 2, "cpu_s": 8.189843729, "rc": 0, "killed": null, "wall_s": 8.327, "t": 1797078571.426742}

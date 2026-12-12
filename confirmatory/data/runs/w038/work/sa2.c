@@ -1,0 +1,78 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+#include <time.h>
+#define N 650
+static int Ld[N+1],off[N+1],Sarr[8000],Tarr[8000],cnt[N+1];
+static int divs[N+1][32],ndiv[N+1];
+static signed char x[N+1];
+static unsigned long long rs=88172645463325252ULL;
+static inline unsigned long long rnd(){rs^=rs<<13;rs^=rs>>7;rs^=rs<<17;return rs;}
+static inline double rnd01(){return (rnd()>>11)*(1.0/9007199254740992.0);}
+static inline int rndint(int n){return (int)(rnd()%(unsigned)n);}
+static long long fullE(void){long long e=0;for(int d=1;d<=N;d++){int t=0;for(int i=d;i<=N;i+=d){t+=x[i];e+=(long long)t*t;}}return e;}
+static void initTab(void){
+  int tot=1;
+  for(int d=1;d<=N;d++){Ld[d]=N/d;off[d]=tot;tot+=Ld[d]+1;}
+  for(int i=1;i<=N;i++){ndiv[i]=0;for(int d=1;d<=i;d++)if(i%d==0)divs[i][ndiv[i]++]=d;}
+  for(int i=1;i<=N;i++){int c=0;for(int t=0;t<ndiv[i];t++){int d=divs[i][t];c+=Ld[d]-i/d+1;}cnt[i]=c;}
+}
+static void buildS(void){
+  for(int d=1;d<=N;d++){int t=0,o=off[d];
+    for(int m=1;m<=Ld[d];m++){t+=x[m*d];Sarr[o+m]=t;}
+    t=0;for(int m=Ld[d];m>=1;m--){t+=Sarr[o+m];Tarr[o+m]=t;}}
+}
+static inline long long delta_of(int i){
+  long long P=0;
+  for(int t=0;t<ndiv[i];t++){int d=divs[i][t];P+=Tarr[off[d]+i/d];}
+  return 4LL*(cnt[i]-(long long)x[i]*P);
+}
+static inline void doflip(int i){
+  int v=x[i];
+  for(int t=0;t<ndiv[i];t++){
+    int d=divs[i][t],k=i/d,o=off[d],L=Ld[d];
+    for(int m=k;m<=L;m++)Sarr[o+m]-=2*v;
+    int tt=0;
+    for(int m=L;m>=1;m--){tt+=Sarr[o+m];Tarr[o+m]=tt;}
+  }
+  x[i]=-v;
+}
+static char best[N+1]; static long long bestE=1LL<<60;
+static void savebest(void){FILE*f=fopen("/work/best.txt","w");for(int i=1;i<=N;i++)fputc(best[i]==1?'+':'-',f);fputc('\n',f);fclose(f);}
+static long long E_global;
+static long long greedy(void){int imp=1;while(imp){imp=0;for(int i=1;i<=N;i++){long long dd=delta_of(i);if(dd<0){E_global+=dd;doflip(i);imp=1;}}}return 0;}
+int main(int argc,char**argv){
+  initTab();
+  rs=(argc>1?strtoull(argv[1],0,10):1)*6364136223846793005ULL+1442695040888963407ULL;
+  double t_end=argc>2?atof(argv[2]):20.0;
+  double T0=argc>3?atof(argv[3]):200.0, T1=argc>4?atof(argv[4]):0.5;
+  const char*initf=argc>5?argv[5]:0;
+  clock_t c0=clock();
+  if(initf){FILE*f=fopen(initf,"r");int c,i=1;while((c=fgetc(f))!=EOF&&i<=N){if(c=='+')x[i++]=1;else if(c=='-')x[i++]=-1;}fclose(f);for(;i<=N;i++)x[i]=1;}
+  else for(int i=1;i<=N;i++)x[i]=(rnd()&1)?1:-1;
+  buildS();E_global=fullE();
+  long long e0=E_global;
+  greedy();
+  printf("start=%lld greedy=%lld\n",e0,E_global);
+  if(E_global<bestE){bestE=E_global;memcpy(best,x,sizeof(x));savebest();}
+  long long iters=0; double el=0; double lastimp=0;
+  while(1){
+    el=(double)(clock()-c0)/CLOCKS_PER_SEC;
+    if(el>t_end)break;
+    double T=T0*pow(T1/T0,el/t_end);
+    int i=1+rndint(N);
+    long long dd=delta_of(i);
+    if(dd<=0||rnd01()<exp(-(double)dd/T)){
+      E_global+=dd;doflip(i);
+      if(E_global<bestE){bestE=E_global;memcpy(best,x,sizeof(x));savebest();lastimp=el;}
+    }
+    iters++;
+  }
+  printf("iters=%lld bestE=%lld\n",iters,bestE);
+  memcpy(x,best,sizeof(x));buildS();E_global=fullE();
+  greedy();
+  if(E_global<bestE){bestE=E_global;memcpy(best,x,sizeof(x));savebest();}
+  printf("final bestE=%lld  check=%lld\n",bestE,fullE());
+  return 0;
+}

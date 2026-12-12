@@ -1,0 +1,22 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo \"=====METHOD=====\" && cat method.md && echo \"=====LS=====\" && ls -la", "t": 1797075945.0136282}
+{"ev": "end", "id": 0, "cpu_s": 0.008840535, "rc": 0, "killed": null, "wall_s": 0.045, "t": 1797075945.0596454}
+{"ev": "begin", "id": 1, "limit_s": 239.991159465, "what": "cd /work && cat verify.py && echo \"=====\" && cat solution.txt && python3 verify.py solution.txt", "t": 1797075945.9570818}
+{"ev": "end", "id": 1, "cpu_s": 0.030279205, "rc": 0, "killed": null, "wall_s": 0.075, "t": 1797075946.0332527}
+{"ev": "begin", "id": 2, "limit_s": 239.96088026, "what": "cd /work && cat > gen.py <<'EOF'\nimport itertools\nN=20\n# dihedral group D20: elements r^i (i in Z10) and r^i s. index: i for rotations, 10+i for reflections\ndef mul(a,b):\n    # a=(i,0/1) meaning r^i o", "t": 1797076341.1163707}
+{"ev": "end", "id": 2, "cpu_s": 0.041654079, "rc": 0, "killed": null, "wall_s": 0.081, "t": 1797076341.1987302}
+{"ev": "begin", "id": 3, "limit_s": 239.919226181, "what": "cd /work && cp d20.txt solution.txt && python3 verify.py solution.txt", "t": 1797076342.7170837}
+{"ev": "end", "id": 3, "cpu_s": 0.032986475, "rc": 0, "killed": null, "wall_s": 0.083, "t": 1797076342.8014717}
+{"ev": "begin", "id": 4, "limit_s": 239.886239706, "what": "cd /work && gcc -O2 -o sa sa.c -lm 2>&1 | head -5 && ./sa 6 1 2000000 1.0 0.05 rand t6.txt && cat t6.txt", "t": 1797076358.0565722}
+{"ev": "end", "id": 4, "cpu_s": 0.72266401, "rc": 0, "killed": null, "wall_s": 0.796, "t": 1797076358.854052}
+{"ev": "begin", "id": 5, "limit_s": 239.163575696, "what": "cd /work && cat > g.py <<'EOF'\nimport sys\nn=int(sys.argv[1]); kind=sys.argv[2]; out=sys.argv[3]\nif kind=='cyc': L=[[(r+c)%n for c in range(n)] for r in range(n)]\nelif kind=='dih':\n    m=n//2\n    def m", "t": 1797076361.78221}
+{"ev": "end", "id": 5, "cpu_s": 0.789753667, "rc": 0, "killed": null, "wall_s": 0.856, "t": 1797076362.6410754}
+{"ev": "begin", "id": 6, "limit_s": 238.373822029, "what": "cd /work && python3 verify.py d6.txt && cat d6.txt", "t": 1797076366.6066155}
+{"ev": "end", "id": 6, "cpu_s": 0.034217997, "rc": 0, "killed": null, "wall_s": 0.088, "t": 1797076366.6956747}
+{"ev": "begin", "id": 7, "limit_s": 238.339604032, "what": "cd /work && cat > sc.py <<'EOF'\nimport sys\ndef score(L):\n    n=len(L); cnt=0\n    for r1 in range(n):\n        for r2 in range(r1+1,n):\n            a=L[r1]; b=L[r2]\n            for c1 in range(n):\n     ", "t": 1797076368.6951845}
+{"ev": "end", "id": 7, "cpu_s": 0.06077736, "rc": 0, "killed": null, "wall_s": 0.102, "t": 1797076368.798591}
+{"ev": "begin", "id": 8, "limit_s": 238.278826672, "what": "cd /work && time ./sa 20 1 3000000 1.5 0.1 d20.txt o1.txt", "t": 1797076391.2898533}
+{"ev": "end", "id": 8, "cpu_s": 12.033016352, "rc": 0, "killed": null, "wall_s": 12.221, "t": 1797076403.5124574}
+{"ev": "begin", "id": 9, "limit_s": 226.24581032, "what": "cd /work && python3 g.py 8 cyc c8.txt && python3 g.py 10 dih d10.txt && python3 g.py 12 dih d12.txt && python3 g.py 8 dih d8.txt && for f in c8 d8 d10 d12; do echo -n \"$f: \"; python3 sc.py $f.txt; don", "t": 1797076435.954263}
+{"ev": "end", "id": 9, "cpu_s": 7.895835084, "rc": 0, "killed": null, "wall_s": 7.993, "t": 1797076443.9488463}
+{"ev": "begin", "id": 10, "limit_s": 218.349975236, "what": "cd /work && ./sa 20 7 4000000 8.0 0.2 rand o2.txt && ./sa 20 11 4000000 3.0 0.1 d20.txt o3.txt", "t": 1797076472.888584}
+{"ev": "end", "id": 10, "cpu_s": 48.339921678, "rc": 0, "killed": null, "wall_s": 48.892, "t": 1797076521.782027}

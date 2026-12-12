@@ -1,0 +1,52 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ----; cat /work/method.md; echo ----; ls -la /work", "t": 1797078465.5746944}
+{"ev": "end", "id": 0, "cpu_s": 0.014135631, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1797078465.6323822}
+{"ev": "begin", "id": 1, "limit_s": 239.985864369, "what": "cat /work/verify.py; echo ----; cat /work/solution.txt; echo ----; python3 -c \"import scipy; print(scipy.__version__)\" 2>&1 | tail -1; python3 -c \"import numpy; print(numpy.__version__)\" 2>&1|tail -1;", "t": 1797078476.7919538}
+{"ev": "end", "id": 1, "cpu_s": 0.245174402, "rc": 0, "killed": null, "wall_s": 0.298, "t": 1797078477.0904253}
+{"ev": "begin", "id": 2, "limit_s": 239.740689967, "what": "cd /work && cat > enum.py <<'EOF'\nimport numpy as np, time\nN=47\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(p[0] for p in c); my=min(p[1] for p in c)\n    return tuple(sorted(", "t": 1797078492.3363187}
+{"ev": "end", "id": 2, "cpu_s": 0.058899216, "rc": 1, "killed": null, "wall_s": 0.12, "t": 1797078492.4570777}
+{"ev": "begin", "id": 3, "limit_s": 239.681790751, "what": "cd /work && rm -f enum.py && cat > penum.py <<'EOF'\nimport numpy as np, pickle\nfrom scipy.sparse import csr_matrix\nfrom scipy.optimize import linprog\nN=47\npl=pickle.load(open('pl.pkl','rb'))\nn=len(pl)", "t": 1797078496.3132992}
+{"ev": "end", "id": 3, "cpu_s": 0.698702953, "rc": 1, "killed": null, "wall_s": 0.742, "t": 1797078497.0565484}
+{"ev": "begin", "id": 4, "limit_s": 238.983087798, "what": "cd /work && cat > gen.py <<'EOF'\nimport pickle\nN=47\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(p[0] for p in c); my=min(p[1] for p in c)\n    return tuple(sorted((p[0]-mx,p[1", "t": 1797078500.7961009}
+{"ev": "end", "id": 4, "cpu_s": 43.998278968, "rc": 0, "killed": null, "wall_s": 44.538, "t": 1797078545.3348832}
+{"ev": "begin", "id": 5, "limit_s": 194.98480883, "what": "mkdir -p /work/c && cat > /work/c/pack.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define N 47\n#define NC (N*N)\n#define MAXP 320\n\nstatic int offs[8][7][6][", "t": 1797078638.7841196}
+{"ev": "end", "id": 5, "cpu_s": 0.215955489, "rc": 0, "killed": null, "wall_s": 0.262, "t": 1797078639.0475416}
+{"ev": "begin", "id": 6, "limit_s": 194.768853341, "what": "cd /work/c && timeout 30 ./pack 5 12345 2>&1 | tail -8 && python3 /work/verify.py /work/sol_c.txt", "t": 1797078642.9100878}
+{"ev": "end", "id": 6, "cpu_s": 5.040660229, "rc": 0, "killed": null, "wall_s": 5.131, "t": 1797078648.0423121}
+{"ev": "begin", "id": 7, "limit_s": 189.72819311199999, "what": "cat > /work/c/pack2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define N 47\n#define NC (N*N)\n#define MAXP 320\n\nstatic int offs[8][7][6][2];\nstatic int grid", "t": 1797078683.962833}
+{"ev": "end", "id": 7, "cpu_s": 0.695105336, "rc": 0, "killed": null, "wall_s": 0.773, "t": 1797078684.73745}
+{"ev": "begin", "id": 8, "limit_s": 189.033087776, "what": "cd /work/c && sed 's|nodeLimit=1500+rnd(3500);|nodeLimit=1500+rnd(3500); if(iter<4) fprintf(stderr,\"DBG nSaved=%d actCount=%d nfreeAct=%d pn=%d\\\\n\",nSaved,actCount,nfreeAct,pn);|; s|if(bestPn>basePn){", "t": 1797078700.8001292}
+{"ev": "end", "id": 8, "cpu_s": 0.510842494, "rc": 0, "killed": null, "wall_s": 0.567, "t": 1797078701.3680744}
+{"ev": "begin", "id": 9, "limit_s": 188.522245282, "what": "cat > /work/c/pack3.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define N 47\n#define NC (N*N)\n#define MAXP 320\n\nstatic int offs[8][7][6][2];\nstatic int grid", "t": 1797078744.8084905}
+{"ev": "end", "id": 9, "cpu_s": 7.839646931, "rc": 0, "killed": null, "wall_s": 7.972, "t": 1797078752.781507}
+{"ev": "begin", "id": 10, "limit_s": 180.682598351, "what": "cat > /work/c/pack4.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define N 47\n#define NC (N*N)\n#define MAXP 320\n\nstatic int offs[8][7][6][2];\nstatic int grid", "t": 1797078782.676183}
+{"ev": "end", "id": 10, "cpu_s": 10.290510778, "rc": 0, "killed": null, "wall_s": 10.467, "t": 1797078793.1441338}
+{"ev": "begin", "id": 11, "limit_s": 170.392087573, "what": "cd /work/c && sed 's|if((iter&1023)==0) fprintf|if(iter<6) fprintf(stderr,\"DBG old=%d base=%d bestLocal=%d nSaved=%d\\\\n\",oldTotal,base,bestLocal,nSaved); if((iter\\&1023)==0) fprintf|' pack4.c > d4.c &", "t": 1797078800.41125}
+{"ev": "end", "id": 11, "cpu_s": 2.285215962, "rc": 0, "killed": null, "wall_s": 2.35, "t": 1797078802.7626867}
+{"ev": "begin", "id": 12, "limit_s": 168.106871611, "what": "cd /work/c && sed 's|if((iter&1023)==0) fprintf|if(iter<6) fprintf(stderr,\"DBG s=%d x0=%d y0=%d old=%d base=%d nSaved=%d\\\\n\",s,x0,y0,oldTotal,base,nSaved); if((iter\\&1023)==0) fprintf|' pack4.c > d5.c", "t": 1797078811.0028472}
+{"ev": "end", "id": 12, "cpu_s": 1.964155456, "rc": 0, "killed": null, "wall_s": 2.035, "t": 1797078813.039841}
+{"ev": "begin", "id": 13, "limit_s": 166.14271615500002, "what": "cat > /work/c/tile.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define MAXW 20\n#define MAXH 20\nstatic int W,H;\nstatic int offs[8][7][6][2];\nstatic int grid[MAXW*MAXH];\nstatic ", "t": 1797078838.1328182}
+{"ev": "end", "id": 13, "cpu_s": 0.127807083, "rc": 0, "killed": null, "wall_s": 0.177, "t": 1797078838.310858}
+{"ev": "begin", "id": 14, "limit_s": 166.01490907200002, "what": "cd /work/c && sed 's|int P\\[7\\]\\[2\\]={{0,0},{0,1},{0,2},{0,3},{1,1},{2,0},{2,1}};|int P[7][2]={{0,0},{1,0},{2,0},{3,0},{4,0},{5,0},{6,0}};|' tile.c > tilebar.c && gcc -O2 -o tilebar tilebar.c && timeo", "t": 1797078856.779006}
+{"ev": "end", "id": 14, "cpu_s": 0.221662185, "rc": 0, "killed": null, "wall_s": 0.278, "t": 1797078857.059046}
+{"ev": "begin", "id": 15, "limit_s": 165.793246887, "what": "cd /work && cat > dual.py <<'EOF'\nimport numpy as np\nfrom scipy.optimize import linprog\nN=47\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(p[0] for p in c); my=min(p[1] for p i", "t": 1797078866.8715491}
+{"ev": "end", "id": 15, "cpu_s": 0.85842779, "rc": 0, "killed": null, "wall_s": 0.914, "t": 1797078867.7864819}
+{"ev": "begin", "id": 16, "limit_s": 164.934819097, "what": "cd /work && sed -i 's/bounds=\\[(None,None)\\]\\*nv/bounds=[(0,None)]*nv/' dual.py && python3 dual.py", "t": 1797078876.092494}
+{"ev": "end", "id": 16, "cpu_s": 0.807199519, "rc": 0, "killed": null, "wall_s": 0.877, "t": 1797078876.9706504}
+{"ev": "begin", "id": 17, "limit_s": 164.127619578, "what": "cd /work && cat > d2.py <<'EOF'\nimport numpy as np\nfrom scipy.optimize import linprog\nN=47\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(p[0] for p in c); my=min(p[1] for p in ", "t": 1797078883.2509086}
+{"ev": "end", "id": 17, "cpu_s": 0.883583199, "rc": 0, "killed": null, "wall_s": 0.953, "t": 1797078884.2054224}
+{"ev": "begin", "id": 18, "limit_s": 163.24403637900002, "what": "cd /work && sed -i 's/bounds=\\[(0,None)\\]\\*nv/bounds=[(0,1)]*nv/' dual.py && python3 dual.py", "t": 1797078890.2598877}
+{"ev": "end", "id": 18, "cpu_s": 0.837070294, "rc": 0, "killed": null, "wall_s": 1.069, "t": 1797078891.3298821}
+{"ev": "begin", "id": 19, "limit_s": 162.40696608500002, "what": "cat > /work/c/pack5.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 47\n#define NC (N*N)\n#define MAXP 320\nstatic int offs[8][7][6][2];\nstatic int grid[N", "t": 1797078916.0897307}
+{"ev": "end", "id": 19, "cpu_s": 5.21062099, "rc": 0, "killed": null, "wall_s": 5.278, "t": 1797078921.3684747}
+{"ev": "begin", "id": 20, "limit_s": 157.19634509500003, "what": "cat > /work/c/torus.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define MX 40\nstatic int W,H;\nstatic int offs[8][7][6][2];\nstatic int grid[MX*MX];\nstatic long nodes; static lo", "t": 1797078962.6659026}
+{"ev": "end", "id": 20, "cpu_s": 59.632060081, "rc": 0, "killed": null, "wall_s": 60.157, "t": 1797079022.8236253}
+{"ev": "begin", "id": 21, "limit_s": 97.56428501400003, "what": "cat > /work/c/final.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 47\n#define NC (N*N)\n#define MAXP 330\nstatic int shp[8][7][2]; static int nsh;\nstati", "t": 1797079047.8367054}
+{"ev": "end", "id": 21, "cpu_s": 0.928508912, "rc": 0, "killed": null, "wall_s": 1.004, "t": 1797079048.8423934}
+{"ev": "begin", "id": 22, "limit_s": 96.63577610200002, "what": "cd /work && cat > bound.py <<'EOF'\nimport numpy as np\nfrom scipy.optimize import linprog\ncaps=np.array([576,552,552,529],float)  # A=(0,0) B=(0,1) C=(1,0) D=(1,1)\nV=[(3,3,0,1),(3,3,1,0),(3,1,3,0),(3,0", "t": 1797079097.7820706}
+{"ev": "end", "id": 22, "cpu_s": 0.78727485, "rc": 0, "killed": null, "wall_s": 0.854, "t": 1797079098.6371584}
+{"ev": "begin", "id": 23, "limit_s": 95.84850125200003, "what": "cat > /work/c/f2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 47\n#define NC (N*N)\n#define MAXP 330\nstatic int offs[8][7][6][2];\nstatic int grid[NC],", "t": 1797079134.8441415}
+{"ev": "end", "id": 23, "cpu_s": 45.35396893, "rc": 0, "killed": null, "wall_s": 45.761, "t": 1797079180.6065562}
+{"ev": "begin", "id": 24, "limit_s": 50.494532322000026, "what": "cd /work/c && for s in 1 2 3 4 5 6 7 8; do timeout 20 ./pack4 1.2 $s >/dev/null 2>&1; cp /work/sol_c.txt /work/c/s$s.txt; done; cd /work && for s in 1 2 3 4 5 6 7 8; do echo -n \"$s: \"; python3 verify.", "t": 1797079211.503525}
+{"ev": "end", "id": 24, "cpu_s": 9.965518071, "rc": 0, "killed": null, "wall_s": 10.144, "t": 1797079221.6487353}
+{"ev": "begin", "id": 25, "limit_s": 40.529014251000035, "what": "cd /work && cp c/s8.txt solution.txt && python3 verify.py solution.txt", "t": 1797079223.1646106}
+{"ev": "end", "id": 25, "cpu_s": 0.037819242, "rc": 0, "killed": null, "wall_s": 0.086, "t": 1797079223.2513545}

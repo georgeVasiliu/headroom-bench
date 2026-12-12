@@ -1,0 +1,32 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1797076893.3392138}
+{"ev": "end", "id": 0, "cpu_s": 0.011628615, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1797076893.3955512}
+{"ev": "begin", "id": 1, "limit_s": 239.988371385, "what": "cd /work && gcc -O2 -o snake snake.c && ./snake 10 1 && python3 verify.py solution.txt", "t": 1797076932.7545688}
+{"ev": "end", "id": 1, "cpu_s": 10.223223178, "rc": 0, "killed": null, "wall_s": 10.307, "t": 1797076943.0630083}
+{"ev": "begin", "id": 2, "limit_s": 229.765148207, "what": "cd /work && gcc -O2 -o snake2 snake2.c && ./snake2 15 7 200000 && python3 verify.py solution.txt", "t": 1797077016.1257882}
+{"ev": "end", "id": 2, "cpu_s": 15.173183418, "rc": 0, "killed": null, "wall_s": 15.411, "t": 1797077031.5374591}
+{"ev": "begin", "id": 3, "limit_s": 214.591964789, "what": "cd /work && sed -i 's/static long long nodes = 0, budget = 0;/static long long nodes = 0, budget = 0, totalNodes = 0;/' snake2.c && sed -i 's/if(++nodes > budget){ aborted=1; return; }/if(++nodes > bu", "t": 1797077035.8623328}
+{"ev": "end", "id": 3, "cpu_s": 15.203695334, "rc": 0, "killed": null, "wall_s": 15.354, "t": 1797077051.2174568}
+{"ev": "begin", "id": 4, "limit_s": 199.388269455, "what": "cd /work && gcc -O2 -o snake3 snake3.c && ./snake3 12 3 300 4 && python3 verify.py solution.txt && ./snake3 12 5 1000 2 && python3 verify.py solution.txt", "t": 1797077087.0092921}
+{"ev": "end", "id": 4, "cpu_s": 0.360440649, "rc": 0, "killed": null, "wall_s": 0.483, "t": 1797077087.4930592}
+{"ev": "begin", "id": 5, "limit_s": 199.027828806, "what": "cd /work && python3 - <<'EOF'\ns=open('/work/snake3.c').read()\ns=s.replace(\"\"\"  int level=0;\n  while(nbeam>0 && now()-T0<TLIM){\"\"\",\"\"\"  int level=0;\n  int restart=0;\n  while(now()-T0<TLIM){\n   restart+", "t": 1797077093.6690264}
+{"ev": "end", "id": 5, "cpu_s": 10.156324181, "rc": 0, "killed": null, "wall_s": 10.328, "t": 1797077103.9977276}
+{"ev": "begin", "id": 6, "limit_s": 188.871504625, "what": "cd /work && ./snake3 8 21 4000 2 && python3 verify.py solution.txt && cp solution.txt s_w4000n2.txt && ./snake3 8 22 4000 8 && python3 verify.py solution.txt && cp solution.txt s_w4000n8.txt", "t": 1797077120.3268044}
+{"ev": "end", "id": 6, "cpu_s": 16.065436743, "rc": 0, "killed": null, "wall_s": 16.49, "t": 1797077136.8181355}
+{"ev": "begin", "id": 7, "limit_s": 172.806067882, "what": "cd /work && cp s_w4000n2.txt solution.txt; python3 - <<'EOF'\ns=open('/work/snake2.c').read()\ns=s.replace(\"\"\"  long long it=0;\n  while(now()-T0<TLIM*0.10){ greedy_random(); it++; }\"\"\",\"\"\"  /* load init", "t": 1797077176.7043223}
+{"ev": "end", "id": 7, "cpu_s": 12.193279319, "rc": 0, "killed": null, "wall_s": 12.472, "t": 1797077189.1769912}
+{"ev": "begin", "id": 8, "limit_s": 160.612788563, "what": "cd /work && gcc -O2 -o snake5 snake5.c && ./snake5 6 41 1000 3 0 && python3 verify.py solution.txt && ./snake5 10 42 300 3 60 && python3 verify.py solution.txt", "t": 1797077209.1055746}
+{"ev": "end", "id": 8, "cpu_s": 16.239447259, "rc": 0, "killed": null, "wall_s": 16.718, "t": 1797077225.8254433}
+{"ev": "begin", "id": 9, "limit_s": 144.373341304, "what": "cd /work && ./snake5 10 43 150 1 1000 && python3 verify.py solution.txt", "t": 1797077237.1061943}
+{"ev": "end", "id": 9, "cpu_s": 10.042203194, "rc": 0, "killed": null, "wall_s": 10.568, "t": 1797077247.674932}
+{"ev": "begin", "id": 10, "limit_s": 134.33113811, "what": "cd /work && python3 - <<'EOF'\ns=open('/work/snake5.c').read()\n# replace selection block with per-parent capped selection\nold = s[s.index(\"      if(nc>W){\"):s.index(\"      Elem*t=bufA;\")]\nnew = \"\"\"    ", "t": 1797077262.3134043}
+{"ev": "end", "id": 10, "cpu_s": 8.213280801, "rc": 0, "killed": null, "wall_s": 10.545, "t": 1797077272.8598332}
+{"ev": "begin", "id": 11, "limit_s": 126.11785730900002, "what": "cd /work && ./snake6 8 61 6000 2 0 2 && python3 verify.py solution.txt && ./snake6 7 62 200 1 400 2 && python3 verify.py solution.txt", "t": 1797077305.1655598}
+{"ev": "end", "id": 11, "cpu_s": 15.06090031, "rc": 0, "killed": null, "wall_s": 15.468, "t": 1797077320.6344192}
+{"ev": "begin", "id": 12, "limit_s": 111.05695699900002, "what": "cd /work && python3 - <<'EOF'\ns=open('/work/snake6.c').read()\nold=\"\"\"    restart++; level=0; nbeam=0;\n    for(int s=0;s<N;s++){\"\"\"\nnew=\"\"\"    restart++; level=0; nbeam=0;\n    if(bestLen>20 && (xr()&1)", "t": 1797077342.7438078}
+{"ev": "end", "id": 12, "cpu_s": 8.232367854, "rc": 0, "killed": null, "wall_s": 8.42, "t": 1797077351.1648068}
+{"ev": "begin", "id": 13, "limit_s": 102.82458914500003, "what": "cd /work && ./snake6 45 101 2000 3 0 1000 && cp solution.txt cand6.txt && ./snake7 45 102 2000 3 0 1000 && cp solution.txt cand7.txt; python3 verify.py cand6.txt; python3 verify.py cand7.txt", "t": 1797077367.2107656}
+{"ev": "end", "id": 13, "cpu_s": 90.074304958, "rc": 0, "killed": null, "wall_s": 92.183, "t": 1797077459.3953264}
+{"ev": "begin", "id": 14, "limit_s": 12.750284187000034, "what": "cd /work && cp cand6.txt solution.txt && python3 verify.py solution.txt", "t": 1797077469.332192}
+{"ev": "end", "id": 14, "cpu_s": 0.034350337, "rc": 0, "killed": null, "wall_s": 0.076, "t": 1797077469.4091134}
+{"ev": "begin", "id": 15, "limit_s": 12.715933850000027, "what": "cd /work && sed 's#/work/solution.txt#/work/cand8.txt#' snake6.c > snake8.c && gcc -O2 -o snake8 snake8.c && ./snake8 8 777 2500 4 0 2 && python3 - <<'EOF'\nimport subprocess\ndef sc(p):\n    return subp", "t": 1797077472.771411}
+{"ev": "end", "id": 15, "cpu_s": 8.245550043, "rc": 0, "killed": null, "wall_s": 8.488, "t": 1797077481.261121}

@@ -1,0 +1,44 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1797076959.1799421}
+{"ev": "end", "id": 0, "cpu_s": 0.012914532, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1797076959.2383778}
+{"ev": "begin", "id": 1, "limit_s": 239.987085468, "what": "cd /work && gcc -O2 -o lns lns.c 2>&1 | head -20 && for mode in 0 1 2 5; do for T in 3 12; do ./lns 4 7 $T $mode /tmp/b_${mode}_${T}.txt 2>&1 | tr '\\n' ' '; echo \" mode=$mode T=$T\"; done; done", "t": 1797077065.165014}
+{"ev": "end", "id": 1, "cpu_s": 13.425709862, "rc": 0, "killed": null, "wall_s": 13.646, "t": 1797077078.81172}
+{"ev": "begin", "id": 2, "limit_s": 226.561375606, "what": "cd /work && ./lns 2 7 3 0 /tmp/x.txt; echo \"exit=$?\"; wc -l /tmp/x.txt; python3 verify.py /tmp/x.txt", "t": 1797077082.8100429}
+{"ev": "end", "id": 2, "cpu_s": 0.479337546, "rc": 0, "killed": null, "wall_s": 0.516, "t": 1797077083.327697}
+{"ev": "begin", "id": 3, "limit_s": 226.08203806, "what": "cd /work && gcc -O1 -g -fsanitize=address -o lnsa lns.c && ./lnsa 2 7 3 0 /tmp/x.txt 2>&1 | head -30", "t": 1797077088.0187128}
+{"ev": "end", "id": 3, "cpu_s": 1.22643609, "rc": 0, "killed": null, "wall_s": 1.294, "t": 1797077089.3135874}
+{"ev": "begin", "id": 4, "limit_s": 224.85560197, "what": "cd /work && cat > dbg.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#define N 504\nstatic int adjv[N][6];\nstatic unsigned char inpath[N];\nst", "t": 1797077107.0030224}
+{"ev": "end", "id": 4, "cpu_s": 1.009958282, "rc": 0, "killed": null, "wall_s": 1.054, "t": 1797077108.0581586}
+{"ev": "begin", "id": 5, "limit_s": 223.845643688, "what": "cd /work && python3 - <<'EOF'\nsrc=open('dbg.c').read()\nnew_main='''int main(){\n  build(); lo=hi=N; rs=777; int bestlen=0; int bestbuf[N];\n  long iter=0, stag=0;\n  for(;;){\n    if(iter>3000000) break;\n", "t": 1797077116.6685867}
+{"ev": "end", "id": 5, "cpu_s": 8.258077302, "rc": 1, "killed": null, "wall_s": 8.38, "t": 1797077125.049684}
+{"ev": "begin", "id": 6, "limit_s": 215.587566386, "what": "cd /work && gcc -O1 -g -fsanitize=address,undefined -o dbg2a dbg2.c && ./dbg2a 2>&1 | head -20", "t": 1797077134.2756941}
+{"ev": "end", "id": 6, "cpu_s": 79.350274402, "rc": 0, "killed": null, "wall_s": 80.397, "t": 1797077214.6734507}
+{"ev": "begin", "id": 7, "limit_s": 136.237291984, "what": "cd /work && python3 - <<'EOF'\ns=open('lns.c').read()\ns=s.replace(\"  if(mlen()==0){ addf(rnd(N)); }\",\"  if(mlen()==0){ lo=hi=N; addf(rnd(N)); }\")\ns=s.replace(\"if(rnd(64)==0){ lo=hi=N; memset\",\"if(rnd(6", "t": 1797077224.0173576}
+{"ev": "end", "id": 7, "cpu_s": 8.058080057, "rc": 0, "killed": null, "wall_s": 8.646, "t": 1797077232.66603}
+{"ev": "begin", "id": 8, "limit_s": 128.17921192699998, "what": "cd /work && ./lns 3 11 3 1 /tmp/y.txt; echo \"exit=$?\"; wc -l /tmp/y.txt 2>/dev/null; python3 verify.py /tmp/y.txt", "t": 1797077235.6928375}
+{"ev": "end", "id": 8, "cpu_s": 0.381800711, "rc": 0, "killed": null, "wall_s": 0.506, "t": 1797077236.2001538}
+{"ev": "begin", "id": 9, "limit_s": 127.797411216, "what": "cd /work && sed -n '40,105p' lns.c", "t": 1797077238.0669007}
+{"ev": "end", "id": 9, "cpu_s": 0.010464118, "rc": 0, "killed": null, "wall_s": 0.088, "t": 1797077238.1588056}
+{"ev": "begin", "id": 10, "limit_s": 127.786947098, "what": "cd /work && gcc -O2 -o lns lns.c && for cfg in \"3 1\" \"10 1\" \"3 0\" \"30 5\"; do set -- $cfg; ./lns 5 11 $1 $2 /tmp/b_$1_$2.txt 2>&1|tr '\\n' ' '; echo \"T=$1 mode=$2 $(python3 verify.py /tmp/b_$1_$2.txt)\";", "t": 1797077257.4913328}
+{"ev": "end", "id": 10, "cpu_s": 20.261911671, "rc": 0, "killed": null, "wall_s": 23.32, "t": 1797077280.8118386}
+{"ev": "begin", "id": 11, "limit_s": 107.525035427, "what": "cd /work && python3 - <<'EOF'\ns=open('lns.c').read()\n# add rebuild_from_best after save()\nreb='''\nstatic void rebuild_from_best(void){\n  lo=hi=0; memset(inpath,0,N); memset(cnt,0,sizeof(cnt));\n  for(i", "t": 1797077300.0227768}
+{"ev": "end", "id": 11, "cpu_s": 20.237133365, "rc": 0, "killed": null, "wall_s": 20.408, "t": 1797077320.4321096}
+{"ev": "begin", "id": 12, "limit_s": 87.287902062, "what": "cd /work && gcc -O2 -o beam beam.c 2>&1|head -5 && time ./beam 300 40 5 10 /tmp/beam1.txt && python3 verify.py /tmp/beam1.txt", "t": 1797077439.405315}
+{"ev": "end", "id": 12, "cpu_s": 0.163465784, "rc": 139, "killed": null, "wall_s": 0.216, "t": 1797077439.6229372}
+{"ev": "begin", "id": 13, "limit_s": 87.12443627799999, "what": "cd /work && gcc -O1 -g -fsanitize=address -o beama beam.c 2>&1|head -5 && ./beama 20 5 5 2 /tmp/beam2.txt 2>&1|head -14", "t": 1797077445.8012989}
+{"ev": "end", "id": 13, "cpu_s": 0.342216586, "rc": 0, "killed": null, "wall_s": 0.394, "t": 1797077446.1966991}
+{"ev": "begin", "id": 14, "limit_s": 86.78221969199998, "what": "cd /work && sed -i 's/int maxc=W\\*12+8;/int maxc=W*12+N+16;/' beam.c && gcc -O2 -o beam beam.c && time ./beam 300 40 5 12 /tmp/beam1.txt && python3 verify.py /tmp/beam1.txt", "t": 1797077448.8094058}
+{"ev": "end", "id": 14, "cpu_s": 0.166962761, "rc": 139, "killed": null, "wall_s": 0.214, "t": 1797077449.024385}
+{"ev": "begin", "id": 15, "limit_s": 86.61525693099998, "what": "cd /work && gcc -O1 -g -fsanitize=address -o beama beam.c && ./beama 300 40 5 3 /tmp/beam2.txt 2>&1|head -14", "t": 1797077451.6919928}
+{"ev": "end", "id": 15, "cpu_s": 0.375864659, "rc": 0, "killed": null, "wall_s": 0.42, "t": 1797077452.1128862}
+{"ev": "begin", "id": 16, "limit_s": 86.23939227199998, "what": "cd /work && sed -n '30,50p;105,120p' beam.c | cat -n", "t": 1797077457.4977634}
+{"ev": "end", "id": 16, "cpu_s": 0.0107397, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1797077457.555573}
+{"ev": "begin", "id": 17, "limit_s": 86.22865257199999, "what": "cd /work && python3 - <<'EOF'\ns=open('beam.c').read()\ns=s.replace(\"cu[nc]=u;cside[nc]=0;cpar[nc]=i;csc[nc]=l*64+(f>63?63:f);\",\"cu[nc]=u;cside[nc]=2;cpar[nc]=i;csc[nc]=l*64+(f>63?63:f);\")\ns=s.replace(\"", "t": 1797077471.0029147}
+{"ev": "end", "id": 17, "cpu_s": 1.4041588, "rc": 0, "killed": null, "wall_s": 1.464, "t": 1797077472.4683278}
+{"ev": "begin", "id": 18, "limit_s": 84.82449377199998, "what": "cd /work && ./lns 8 21 30 5 /tmp/d1.txt 2>&1|tr '\\n' ' '; echo \"T=30 $(python3 verify.py /tmp/d1.txt)\"; ./lns 8 21 100 5 /tmp/d2.txt 2>&1|tr '\\n' ' '; echo \"T=100 $(python3 verify.py /tmp/d2.txt)\"", "t": 1797077483.3093424}
+{"ev": "end", "id": 18, "cpu_s": 16.061495847, "rc": 0, "killed": null, "wall_s": 16.427, "t": 1797077499.7373524}
+{"ev": "begin", "id": 19, "limit_s": 68.76299792499998, "what": "cd /work && ./beam 600 40 7 8 /tmp/e1.txt 2>&1|tr '\\n' ' '; echo \"$(python3 verify.py /tmp/e1.txt)\"; ./beam 1200 50 7 20 /tmp/e2.txt 2>&1|tr '\\n' ' '; echo \"$(python3 verify.py /tmp/e2.txt)\"", "t": 1797077532.1731622}
+{"ev": "end", "id": 19, "cpu_s": 8.365267793, "rc": 0, "killed": null, "wall_s": 9.812, "t": 1797077541.9885154}
+{"ev": "begin", "id": 20, "limit_s": 60.39773013199999, "what": "cd /work && python3 - <<'EOF'\ns=open('lns.c').read()\nold=\"\"\"    int *cd = side?candB:candA; int nc = side?cB:cA;\n    int pick;\n    if(mode&1){\"\"\"\nnew=\"\"\"    int *cd = side?candB:candA; int nc = side?c", "t": 1797077607.0370615}
+{"ev": "end", "id": 20, "cpu_s": 18.233013233, "rc": 0, "killed": null, "wall_s": 18.45, "t": 1797077625.4884477}
+{"ev": "begin", "id": 21, "limit_s": 42.164716898999984, "what": "cd /work && ./lns3 19 101 30 13 /tmp/g1.txt 2>&1|tr '\\n' ' '; echo \"A $(wc -l < /tmp/g1.txt)\"; ./lns3 18 202 15 13 /tmp/g2.txt 2>&1|tr '\\n' ' '; echo \"B $(wc -l < /tmp/g2.txt)\"; a=$(wc -l < /tmp/g1.tx", "t": 1797077632.9375267}
+{"ev": "end", "id": 21, "cpu_s": 37.046044568, "rc": 0, "killed": null, "wall_s": 37.535, "t": 1797077670.4740236}

@@ -1,0 +1,12 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo \"-----\" && ls -la && echo \"-----\" && cat solution.txt", "t": 1797076905.18501}
+{"ev": "end", "id": 0, "cpu_s": 0.012346616, "rc": 0, "killed": null, "wall_s": 0.052, "t": 1797076905.2383304}
+{"ev": "begin", "id": 1, "limit_s": 239.987653384, "what": "cd /work && cat verify.py", "t": 1797076905.2386372}
+{"ev": "end", "id": 1, "cpu_s": 0.008882768, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1797076905.2980347}
+{"ev": "begin", "id": 2, "limit_s": 239.978770616, "what": "cd /work && gcc -O2 -o snake snake.c && ./snake 10 1 && head -3 best.txt && wc -l best.txt", "t": 1797076966.4630442}
+{"ev": "end", "id": 2, "cpu_s": 10.036159459, "rc": 0, "killed": null, "wall_s": 10.184, "t": 1797076976.6485023}
+{"ev": "begin", "id": 3, "limit_s": 229.942611157, "what": "cd /work && sed -i 's|  fprintf(stderr,\"best=%d iters=%lld\\\\n\",blen,iter);|  fprintf(stderr,\"best=%d iters=%lld\\\\n\",blen,iter);|' snake.c && cat > prog.py <<'EOF'\nEOF\npython3 - <<'PY'\nimport re\ns=open", "t": 1797077034.6282568}
+{"ev": "end", "id": 3, "cpu_s": 39.73922608, "rc": 0, "killed": null, "wall_s": 40.196, "t": 1797077074.8250048}
+{"ev": "begin", "id": 4, "limit_s": 190.203385077, "what": "cd /work && wc -l best.txt && python3 - <<'PY'\nP=[tuple(map(int,l.split())) for l in open('best.txt') if l.strip()]\nprint(\"len\",len(P))\nfrom collections import Counter\ndirs=Counter(); cells=Counter();", "t": 1797077273.1163893}
+{"ev": "end", "id": 4, "cpu_s": 0.025453168, "rc": 0, "killed": null, "wall_s": 0.136, "t": 1797077273.2534013}
+{"ev": "begin", "id": 5, "limit_s": 190.177931909, "what": "cd /work && gcc -O2 -o beam beam.c && ./beam 8 2000 1 5 && python3 verify.py best.txt && wc -l best.txt", "t": 1797077418.246493}
+{"ev": "end", "id": 5, "cpu_s": 7.670646011, "rc": 0, "killed": null, "wall_s": 8.351, "t": 1797077426.5977864}
