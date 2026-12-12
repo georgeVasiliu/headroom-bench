@@ -1,0 +1,22 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/method.md; echo ===; ls -la /work", "t": 1797091757.0413692}
+{"ev": "end", "id": 0, "cpu_s": 0.013750363, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1797091757.0954583}
+{"ev": "begin", "id": 1, "limit_s": 239.986249637, "what": "cat /work/verify.py; echo ===; cat /work/solution.txt; echo ===; python3 /work/verify.py /work/solution.txt", "t": 1797091757.8657095}
+{"ev": "end", "id": 1, "cpu_s": 0.034174728, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1797091757.943835}
+{"ev": "begin", "id": 2, "limit_s": 239.952074909, "what": "cd /work && cat > enum5.py << 'EOF'\nimport itertools, sys\n\ndef count_inter(L,n):\n    # per row pair, count 2-cycles of tau: z -> L[r2][pos_r1[z]]\n    cnt=0\n    pos=[[0]*n for _ in range(n)]\n    for r ", "t": 1797092028.0655437}
+{"ev": "end", "id": 2, "cpu_s": 0.032910498, "rc": 0, "killed": null, "wall_s": 0.098, "t": 1797092028.16393}
+{"ev": "begin", "id": 3, "limit_s": 239.919164411, "what": "cd /work && cat > build.py << 'EOF'\ndef count_inter(L,n):\n    cnt=0\n    pos=[[0]*n for _ in range(n)]\n    for r in range(n):\n        for c in range(n):\n            pos[r][L[r][c]]=c\n    for r1 in rang", "t": 1797092039.5235512}
+{"ev": "end", "id": 3, "cpu_s": 0.042973136, "rc": 0, "killed": null, "wall_s": 0.137, "t": 1797092039.661349}
+{"ev": "begin", "id": 4, "limit_s": 239.876191275, "what": "cd /work && cat > sa.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n\nstatic int n;\nstatic int L[24][24], pos[24][24], colpos[24][24];\nstatic int k[24][24];\nsta", "t": 1797092069.6108997}
+{"ev": "end", "id": 4, "cpu_s": 0.151858557, "rc": 0, "killed": null, "wall_s": 0.194, "t": 1797092069.8058827}
+{"ev": "begin", "id": 5, "limit_s": 239.724332718, "what": "cd /work && python3 - << 'EOF'\ns=open('sa.c').read()\nold = \"\"\"  int ncyc=0;\n  int start[24]; int cyc[24][24]; int cyclen[24];\n  for(int r=0;r<n;r++){ if(!cycvis[r]){ int c0=r; int len=0; int cur=r; wh", "t": 1797092073.465191}
+{"ev": "end", "id": 5, "cpu_s": 0.175062176, "rc": 0, "killed": null, "wall_s": 0.218, "t": 1797092073.6846507}
+{"ev": "begin", "id": 6, "limit_s": 239.549270542, "what": "cd /work && time ./sa 10 1 d10.txt t10.txt 200000 0.8 0.02 2>&1 | tail -5; python3 verify.py t10.txt", "t": 1797092075.7598329}
+{"ev": "end", "id": 6, "cpu_s": 0.426321434, "rc": 0, "killed": null, "wall_s": 0.477, "t": 1797092076.238391}
+{"ev": "begin", "id": 7, "limit_s": 239.122949108, "what": "cd /work && for T0 in 0.5 1.0 2.0; do for T1 in 0.05 0.2; do for seed in 1 2; do ./sa 10 $seed d10.txt t10_${T0}_${T1}_${seed}.txt 1500000 $T0 $T1 2>/dev/null; done; done; done; ls -la t10_*.txt | hea", "t": 1797092079.455723}
+{"ev": "end", "id": 7, "cpu_s": 36.845070866, "rc": 0, "killed": null, "wall_s": 39.423, "t": 1797092118.8798356}
+{"ev": "begin", "id": 8, "limit_s": 202.27787824199999, "what": "cd /work && cat > enum6.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nstatic int n;\nstatic int L[8][8];\nstatic int best=0; static int bestL[8][8];\nstatic long long cnt=0;\nstati", "t": 1797092141.6236415}
+{"ev": "end", "id": 8, "cpu_s": 0.087467078, "rc": 0, "killed": null, "wall_s": 0.13, "t": 1797092141.7551265}
+{"ev": "begin", "id": 9, "limit_s": 202.190411164, "what": "cd /work && cat > sa2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n\nstatic int n;\nstatic int L[24][24], pos[24][24], colpos[24][24];\nstatic int k[24][24];\nst", "t": 1797092206.61552}
+{"ev": "end", "id": 9, "cpu_s": 18.652024456, "rc": 0, "killed": null, "wall_s": 18.817, "t": 1797092225.4334476}
+{"ev": "begin", "id": 10, "limit_s": 183.538386708, "what": "cd /work && cp prod_sol.txt solution.txt && python3 verify.py solution.txt && cp prod_sol.txt best20.txt && echo banked", "t": 1797092435.517194}
+{"ev": "end", "id": 10, "cpu_s": 0.038048007, "rc": 0, "killed": null, "wall_s": 0.103, "t": 1797092435.621491}

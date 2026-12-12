@@ -1,0 +1,1 @@
+bestE=2745 children=243 iters=12150000

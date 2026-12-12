@@ -1,0 +1,1 @@
+bestE=2825 runs=227 iters=11307168 rate=1413264/s

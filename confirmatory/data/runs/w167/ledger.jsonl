@@ -1,0 +1,40 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/method.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1797088080.4134593}
+{"ev": "end", "id": 0, "cpu_s": 0.015539572, "rc": 0, "killed": null, "wall_s": 0.074, "t": 1797088080.4883966}
+{"ev": "begin", "id": 1, "limit_s": 239.984460428, "what": "cat > /work/labs.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <stdint.h>\n\n#define N 178\n#define MAXEXT (4*N+10)\n\nstatic int a[N], C[N], bestA[N];\nst", "t": 1797088139.8466456}
+{"ev": "end", "id": 1, "cpu_s": 20.276489786, "rc": 0, "killed": null, "wall_s": 20.495, "t": 1797088160.3432214}
+{"ev": "begin", "id": 2, "limit_s": 219.707970642, "what": "cat > /work/labs2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <stdint.h>\n\n#define N 178\n#define MAXEXT (4*N+10)\nstatic int a[N], C[N], bestA[N];\nst", "t": 1797088191.1625986}
+{"ev": "end", "id": 2, "cpu_s": 45.239774169, "rc": 0, "killed": null, "wall_s": 45.709, "t": 1797088236.8727598}
+{"ev": "begin", "id": 3, "limit_s": 174.468196473, "what": "python3 - << 'EOF'\nimport random\nfor N in [10,11,12,13]:\n    for sign in [0,1]:\n        a=[random.choice([-1,1]) for _ in range(N)]\n        # impose a[N-1-i] = (-1)**(i+sign) * a[i] maybe\n        b=a[", "t": 1797088242.6857119}
+{"ev": "end", "id": 3, "cpu_s": 0.026899112, "rc": 0, "killed": null, "wall_s": 0.07, "t": 1797088242.7567427}
+{"ev": "begin", "id": 4, "limit_s": 174.441297361, "what": "python3 - << 'EOF'\nimport random\nN=12\na=[random.choice([-1,1]) for _ in range(N)]\nb=a[:]\nfor i in range(N//2):\n    b[N-1-i]=((-1)**i)*b[i]\nprint(b)\nfor k in range(1,N):\n    C=sum(b[i]*b[i+k] for i in ", "t": 1797088257.9945483}
+{"ev": "end", "id": 4, "cpu_s": 0.031035658, "rc": 0, "killed": null, "wall_s": 0.075, "t": 1797088258.0703807}
+{"ev": "begin", "id": 5, "limit_s": 174.410261703, "what": "python3 - << 'EOF'\nimport random\nfor trial in range(5):\n    N=12; sign=0\n    a=[random.choice([-1,1]) for _ in range(N)]\n    b=a[:]\n    for i in range(N//2):\n        b[N-1-i]=((-1)**(i+sign))*b[i]\n   ", "t": 1797088262.435925}
+{"ev": "end", "id": 5, "cpu_s": 0.023064344, "rc": 0, "killed": null, "wall_s": 0.075, "t": 1797088262.5123596}
+{"ev": "begin", "id": 6, "limit_s": 174.38719735900003, "what": "python3 - << 'EOF'\nimport random\nN=12\nb=[random.choice([-1,1]) for _ in range(N)]\nfor i in range(N//2): b[N-1-i]=((-1)**i)*b[i]\nprint('b',b)\nfor k in [2,4,6]:\n    terms=[b[i]*b[i+k] for i in range(N-k", "t": 1797088270.0337842}
+{"ev": "end", "id": 6, "cpu_s": 0.024925802, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1797088270.1025627}
+{"ev": "begin", "id": 7, "limit_s": 174.362271557, "what": "cat > /work/sa.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <stdint.h>\n#include <math.h>\n#define N 178\n#define MAXEXT (4*N+10)\nstatic int a[N], C[N]", "t": 1797088327.661106}
+{"ev": "end", "id": 7, "cpu_s": 60.221098927, "rc": 0, "killed": null, "wall_s": 68.091, "t": 1797088395.7527685}
+{"ev": "begin", "id": 8, "limit_s": 114.14117263000001, "what": "cat > /work/legendre.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 178\nstatic int p=179;\nstatic int leg[179];\nstatic long long energy(int*a,int n){l", "t": 1797088411.8464928}
+{"ev": "end", "id": 8, "cpu_s": 0.217423363, "rc": 0, "killed": null, "wall_s": 0.271, "t": 1797088412.1184332}
+{"ev": "begin", "id": 9, "limit_s": 113.92374926700002, "what": "cat > /work/labs3.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <stdint.h>\n#define N 178\n#define MAXEXT (4*N+10)\nstatic int a[N], C[N], bestA[N];\nsta", "t": 1797088442.986359}
+{"ev": "end", "id": 9, "cpu_s": 40.242729375, "rc": 0, "killed": null, "wall_s": 40.67, "t": 1797088483.6570916}
+{"ev": "begin", "id": 10, "limit_s": 73.68101989200002, "what": "cat > /work/struct.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 178\nstatic int jacobi(int a,int n){int t=1; a%=n; while(a){while((a&1)==0){a>>=1; if(((n&7)==3)||((n&", "t": 1797088518.218784}
+{"ev": "end", "id": 10, "cpu_s": 8.555347278, "rc": 0, "killed": null, "wall_s": 8.708, "t": 1797088526.9281862}
+{"ev": "begin", "id": 11, "limit_s": 65.12567261400002, "what": "cp /work/best.txt /work/best178.txt; cp /work/bestE.txt /work/bestE178.txt\nfor NN in 60 100; do sed -e \"s/#define N 178/#define N $NN/\" -e \"s#/work/best.txt#/tmp/best$NN.txt#g\" -e \"s#/work/bestE.txt#/", "t": 1797088534.6865034}
+{"ev": "end", "id": 11, "cpu_s": 10.792347769, "rc": 0, "killed": null, "wall_s": 10.867, "t": 1797088545.5541296}
+{"ev": "begin", "id": 12, "limit_s": 54.33332484500002, "what": "/work/labs3 20 12 20000 555 | head -1; cat /work/bestE.txt", "t": 1797088578.9053218}
+{"ev": "end", "id": 12, "cpu_s": 20.014550046, "rc": 0, "killed": null, "wall_s": 20.141, "t": 1797088599.0474308}
+{"ev": "begin", "id": 13, "limit_s": 34.31877479900001, "what": "cat > /work/labs5.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <stdint.h>\n#define N 178\n#define OFF N\n#define ASZ (3*N+10)\nstatic int a[N], C[N], be", "t": 1797088624.618709}
+{"ev": "end", "id": 13, "cpu_s": 4.688502121, "rc": -9, "killed": "wall", "wall_s": 25.013, "t": 1797088649.6327264}
+{"ev": "begin", "id": 14, "limit_s": 29.63027267800001, "what": "cat > /work/labs6.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <stdint.h>\n#define N 178\n#define OFF N\n#define ASZ (3*N+10)\nstatic int a[N], C[N], be", "t": 1797088667.3955472}
+{"ev": "end", "id": 14, "cpu_s": 5.210605602, "rc": 0, "killed": null, "wall_s": 6.017, "t": 1797088673.414199}
+{"ev": "begin", "id": 15, "limit_s": 24.419667076000025, "what": "cat > /work/affine.c << 'EOF'\n#include <stdio.h>\n#include <string.h>\n#define N 178\n#define P 179\nstatic int chi[P];\nstatic long long energy(int*a){long long E=0;for(int k=1;k<N;k++){int c=0;for(int i=", "t": 1797088692.3058412}
+{"ev": "end", "id": 15, "cpu_s": 0.290241191, "rc": 0, "killed": null, "wall_s": 0.756, "t": 1797088693.0621078}
+{"ev": "begin", "id": 16, "limit_s": 24.129425885000018, "what": "cat > /work/labs7.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <stdint.h>\n#define N 178\n#define OFF N\n#define ASZ (3*N+10)\nstatic int a[N], C[N], be", "t": 1797088707.7185817}
+{"ev": "end", "id": 16, "cpu_s": 20.184214031, "rc": 0, "killed": null, "wall_s": 21.252, "t": 1797088728.9716477}
+{"ev": "begin", "id": 17, "limit_s": 3.945211854000007, "what": "cat > /work/twoopt.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 178\n#define OFF N\n#define ASZ (3*N+10)\nstatic int a[N], C[N], bestA[N], atemp[N], C", "t": 1797088774.4412358}
+{"ev": "end", "id": 17, "cpu_s": 0.181836703, "rc": 0, "killed": null, "wall_s": 0.229, "t": 1797088774.671807}
+{"ev": "begin", "id": 18, "limit_s": 3.7633751510000195, "what": "cat > /work/threeopt.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 178\n#define OFF N\n#define ASZ (3*N+10)\nstatic int a[N], C[N], bestA[N];\nstatic lo", "t": 1797088786.1525989}
+{"ev": "end", "id": 18, "cpu_s": 0.278837346, "rc": 0, "killed": null, "wall_s": 0.344, "t": 1797088786.497935}
+{"ev": "begin", "id": 19, "limit_s": 3.4845378050000306, "what": "cat > /work/affine2.c << 'EOF'\n#include <stdio.h>\n#include <string.h>\n#include <time.h>\n#include <stdlib.h>\n#define N 178\nstatic int primes[]={181,191,193,197,199,211,223,227,229,233};\nstatic long lon", "t": 1797088795.689455}
+{"ev": "end", "id": 19, "cpu_s": 2.688655197, "rc": 0, "killed": null, "wall_s": 4.219, "t": 1797088799.908854}

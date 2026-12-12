@@ -1,0 +1,68 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; ls -la /work; echo ===; cat /work/solution.txt", "t": 1797090230.417513}
+{"ev": "end", "id": 0, "cpu_s": 0.012009843, "rc": 0, "killed": null, "wall_s": 0.123, "t": 1797090230.5419917}
+{"ev": "begin", "id": 1, "limit_s": 239.987990157, "what": "cat /work/verify.py", "t": 1797090242.4708931}
+{"ev": "end", "id": 1, "cpu_s": 0.007768804, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797090242.5366325}
+{"ev": "begin", "id": 2, "limit_s": 239.980221353, "what": "mkdir -p /work/c && cat > /work/c/rect.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\n#include <stdlib.h>\nint W,H;\nint base[7][2]={{0,0},{0,1},{0,2},{0,3},{1,1},{2,0},{2,1}};\nint ori[8][7][2]; int n", "t": 1797090256.5427456}
+{"ev": "end", "id": 2, "cpu_s": 0.09914863, "rc": 0, "killed": null, "wall_s": 0.328, "t": 1797090256.8713984}
+{"ev": "begin", "id": 3, "limit_s": 239.881072723, "what": "cd /work/c && sed -i 's/  mkori();/  mkori();\\n  printf(\"nori=%d\\\\n\",nori);/' rect.c && gcc -O2 -o rect rect.c && timeout 120 ./rect 20", "t": 1797090258.5805519}
+{"ev": "end", "id": 3, "cpu_s": 0.09219276, "rc": 0, "killed": null, "wall_s": 0.318, "t": 1797090258.89979}
+{"ev": "begin", "id": 4, "limit_s": 239.788879963, "what": "cd /work/c && cat > san.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\n#include <stdlib.h>\nint W,H;\nint base[7][2]={{0,0},{1,0},{0,1},{0,0},{0,0},{0,0},{0,0}};\nint ncell=3;\nint ori[8][7][2]; int nor", "t": 1797090269.5036507}
+{"ev": "end", "id": 4, "cpu_s": 0.105201077, "rc": 0, "killed": null, "wall_s": 0.356, "t": 1797090269.8638167}
+{"ev": "begin", "id": 5, "limit_s": 239.683678886, "what": "cd /work/c && cat > tor.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\n#include <stdlib.h>\nint W,H;\nint base[7][2]={{0,0},{0,1},{0,2},{0,3},{1,1},{2,0},{2,1}};\nint ori[8][7][2]; int nori=0;\nint grid", "t": 1797090276.0023906}
+{"ev": "end", "id": 5, "cpu_s": 79.554644161, "rc": 124, "killed": null, "wall_s": 100.344, "t": 1797090376.3475127}
+{"ev": "begin", "id": 6, "limit_s": 160.129034725, "what": "cd /work/c && cat > sol.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n#define N 47\n#define MAXP 320\n\nint ori[8][7][2], nori=0;\nint base[7][2]={{0,0},{0,1},{0,2},{0,3},{1,1},{2,", "t": 1797090420.681557}
+{"ev": "end", "id": 6, "cpu_s": 0.321532534, "rc": 0, "killed": null, "wall_s": 0.391, "t": 1797090421.0739548}
+{"ev": "begin", "id": 7, "limit_s": 159.807502191, "what": "cd /work/c && sed -i 's/signed char bd\\[N\\]\\[N\\]/short bd[N][N]/g; s/bd\\[y\\]\\[x\\]!=-1/bd[y][x]!=-1/g; s/signed char p=bd\\[y\\]\\[x\\]/short p=bd[y][x]/; s/(signed char)np/np/; s/(signed char)i/i/; s/sign", "t": 1797090429.9024327}
+{"ev": "end", "id": 7, "cpu_s": 0.402816828, "rc": 0, "killed": null, "wall_s": 0.459, "t": 1797090430.362577}
+{"ev": "begin", "id": 8, "limit_s": 159.404685363, "what": "cd /work/c && cat > s2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n#define N 47\n#define MAXP 320\n\nint ori[8][7][2], nori=0;\nint base[7][2]={{0,0},{0,1},{0,2},{0,3},{1,1},{2,0", "t": 1797090457.3536325}
+{"ev": "end", "id": 8, "cpu_s": 0.188537375, "rc": 0, "killed": null, "wall_s": 0.238, "t": 1797090457.5924966}
+{"ev": "begin", "id": 9, "limit_s": 159.216147988, "what": "cd /work/c && timeout 40 ./s2 50 1; echo \"exit=$?\"", "t": 1797090459.4354331}
+{"ev": "end", "id": 9, "cpu_s": 0.012796544, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1797090459.502439}
+{"ev": "begin", "id": 10, "limit_s": 159.20335144400002, "what": "cd /work/c && sed -i 's/if(x0<2)x0=2; if(y0<2)y0=2; if(x1>N-3)x1=N-3; if(y1>N-3)y1=N-3;/if(x0<3)x0=3; if(y0<3)y0=3; if(x1>N-4)x1=N-4; if(y1>N-4)y1=N-4;/; s/for(int yy=y0-2;yy<=y1+2;yy++)for(int xx=x0-", "t": 1797090467.990812}
+{"ev": "end", "id": 10, "cpu_s": 0.546169464, "rc": 0, "killed": null, "wall_s": 0.991, "t": 1797090468.9832313}
+{"ev": "begin", "id": 11, "limit_s": 158.65718198000002, "what": "cd /work/c && sed -i 's|    fprintf(stderr,\"it %lld best %d\\\\n\",it,bestn);|    fprintf(stderr,\"it %lld best %d np %d savenp %d\\\\n\",it,bestn,np,savenp);|' s2.c && gcc -O2 -o s2 s2.c && timeout 60 ./s2 ", "t": 1797090474.613053}
+{"ev": "end", "id": 11, "cpu_s": 2.278576401, "rc": 0, "killed": null, "wall_s": 3.746, "t": 1797090478.35983}
+{"ev": "begin", "id": 12, "limit_s": 156.378605579, "what": "cd /work/c && cat > dp.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint ori[8][7][2], nori=0;\nint base[7][2]={{0,0},{0,1},{0,2},{0,3},{1,1},{2,0},{2,1}};\nint cmp2(const void*a", "t": 1797090581.133105}
+{"ev": "end", "id": 12, "cpu_s": 0.007631658, "rc": 0, "killed": null, "wall_s": 0.092, "t": 1797090581.2257416}
+{"ev": "begin", "id": 13, "limit_s": 156.37097392100003, "what": "cd /work/c && cat > dp.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint ori[8][7][2], nori=0;\nint base[7][2]={{0,0},{0,1},{0,2},{0,3},{1,1},{2,0},{2,1}};\nint cmp2(const void*a", "t": 1797090589.5614007}
+{"ev": "end", "id": 13, "cpu_s": 0.007227224, "rc": 0, "killed": null, "wall_s": 0.099, "t": 1797090589.6607523}
+{"ev": "begin", "id": 14, "limit_s": 156.363746697, "what": "cd /work/c && gcc -O2 -o dp2 dp2.c && timeout 100 ./dp2 7 47 /work/c/s7.txt 2>&1 | tail -6", "t": 1797090608.01817}
+{"ev": "end", "id": 14, "cpu_s": 0.160775214, "rc": 0, "killed": null, "wall_s": 0.411, "t": 1797090608.4301558}
+{"ev": "begin", "id": 15, "limit_s": 156.202971483, "what": "cd /work/c && for t in \"3 4\" \"4 7\" \"7 7\" \"4 14\" \"7 14\"; do echo -n \"$t : \"; timeout 60 ./dp2 $t /tmp/o.txt 2>/dev/null | tail -1; done", "t": 1797090618.078337}
+{"ev": "end", "id": 15, "cpu_s": 0.023516501, "rc": 0, "killed": null, "wall_s": 0.075, "t": 1797090618.1550002}
+{"ev": "begin", "id": 16, "limit_s": 156.179454982, "what": "cd /work/c && for t in \"3 4\" \"4 7\" \"7 7\" \"4 14\" \"7 14\" \"5 47\"; do echo -n \"$t : \"; timeout 60 ./dp2 $t /tmp/o.txt 2>&1 | grep \"opt(\"; done", "t": 1797090619.6739604}
+{"ev": "end", "id": 16, "cpu_s": 0.027976216, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1797090619.7434993}
+{"ev": "begin", "id": 17, "limit_s": 156.15147876600003, "what": "cd /work/c && sed -i 's/    if(ori\\[o\\]\\[k\\]\\[0\\]!=0||ori\\[o\\]\\[k\\]\\[1\\]!=y)continue;/    if(ori[o][k][0]!=0)continue;/' dp2.c && gcc -O2 -o dp2 dp2.c && for t in \"3 4\" \"4 7\" \"7 7\" \"4 14\" \"7 14\" \"5 47", "t": 1797090630.6616547}
+{"ev": "end", "id": 17, "cpu_s": 0.3203351, "rc": 0, "killed": null, "wall_s": 0.349, "t": 1797090631.0113788}
+{"ev": "begin", "id": 18, "limit_s": 155.831143666, "what": "cd /work/c && for h in 8 10 12; do echo \"=== h=$h\"; timeout 60 ./dp2 $h 47 /tmp/o.txt 2>&1 | awk '/states=/{split($2,a,\"=\");if(a[2]>m)m=a[2]} /opt\\(/{print} END{print \"maxstates\",m}'; done", "t": 1797090666.5207276}
+{"ev": "end", "id": 18, "cpu_s": 47.815645788, "rc": 0, "killed": null, "wall_s": 76.014, "t": 1797090742.5358424}
+{"ev": "begin", "id": 19, "limit_s": 108.01549787800002, "what": "cd /work/c && cat > tor2.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\n#include <stdlib.h>\nint W,H;\nint base[7][2]={{0,0},{0,1},{0,2},{0,3},{1,1},{2,0},{2,1}};\nint ori[8][7][2]; int nori=0;\nint gri", "t": 1797090760.2706172}
+{"ev": "end", "id": 19, "cpu_s": 1.301477176, "rc": 0, "killed": null, "wall_s": 1.367, "t": 1797090761.638988}
+{"ev": "begin", "id": 20, "limit_s": 106.71402070200003, "what": "cd /work/c && time (./dp2 8 47 /work/c/s8.txt 2>/dev/null; ) 2>&1 | tail -4; wc -l /work/c/s8.txt", "t": 1797090796.0456588}
+{"ev": "end", "id": 20, "cpu_s": 0.542778082, "rc": 0, "killed": null, "wall_s": 0.591, "t": 1797090796.6370754}
+{"ev": "begin", "id": 21, "limit_s": 106.17124262000002, "what": "cd /work/c && ./dp2 8 47 /work/c/s8.txt 2>&1 | tail -3; wc -l /work/c/s8.txt; head -2 /work/c/s8.txt", "t": 1797090798.7272277}
+{"ev": "end", "id": 21, "cpu_s": 0.520058658, "rc": 0, "killed": null, "wall_s": 0.594, "t": 1797090799.3228645}
+{"ev": "begin", "id": 22, "limit_s": 105.651183962, "what": "cd /work/c && gcc -O2 -o dp3 dp3.c && timeout 100 ./dp3 1 8 8 2>&1 | tail -20", "t": 1797090864.2670152}
+{"ev": "end", "id": 22, "cpu_s": 8.249483976, "rc": 0, "killed": null, "wall_s": 8.397, "t": 1797090872.6656322}
+{"ev": "begin", "id": 23, "limit_s": 97.40169998600001, "what": "cd /work/c && python3 - <<'EOF'\nimport re\ns=open('dp3.c').read()\nold=\"\"\"    qsort(buf,bn,sizeof(KV),cmpKV);\n    int m=0;\n    for(int i=0;i<bn;i++){\n      if(m>0 && buf[i].key==buf[m-1].key){ if(buf[i]", "t": 1797090880.2392735}
+{"ev": "end", "id": 23, "cpu_s": 0.710882117, "rc": 0, "killed": null, "wall_s": 0.76, "t": 1797090881.0006561}
+{"ev": "begin", "id": 24, "limit_s": 96.690817869, "what": "cd /work/c && timeout 60 ./dp3 1 5 8; echo \"exit=$?\"", "t": 1797090882.7131152}
+{"ev": "end", "id": 24, "cpu_s": 0.421262748, "rc": 0, "killed": null, "wall_s": 0.471, "t": 1797090883.185768}
+{"ev": "begin", "id": 25, "limit_s": 96.269555121, "what": "cd /work/c && gcc -g -O0 -o dp3d dp3.c 2>/dev/null && ulimit -s unlimited; gdb -batch -ex run -ex bt --args ./dp3d 1 5 8 2>&1 | tail -20", "t": 1797090890.3525052}
+{"ev": "end", "id": 25, "cpu_s": 1.391601244, "rc": 0, "killed": null, "wall_s": 1.51, "t": 1797090891.863609}
+{"ev": "begin", "id": 26, "limit_s": 94.87795387700001, "what": "cd /work/c && python3 - <<'EOF'\ns=open('dp3.c').read()\ns=s.replace(\"\"\"  KV *cur=malloc(sizeof(KV)*cap); KV *nxt=malloc(sizeof(KV)*cap);\n  cur[0].key=0;cur[0].val=0;int nc=1;\"\"\",\n\"\"\"  KV *cur0=malloc(s", "t": 1797090894.955455}
+{"ev": "end", "id": 26, "cpu_s": 10.250853072, "rc": 0, "killed": null, "wall_s": 10.385, "t": 1797090905.3412886}
+{"ev": "begin", "id": 27, "limit_s": 84.627100805, "what": "cd /work/c && python3 - <<'EOF'\ns=open('dp3.c').read()\ns=s.replace(\"\"\"  free(cur0); free(nxt0);\n  return best;\"\"\",\"\"\"  free(cur0); free(nxt0);\n  if(best>=0) maps[0][0].val=best;\n  return best;\"\"\")\nope", "t": 1797090918.7786198}
+{"ev": "end", "id": 27, "cpu_s": 10.258570473, "rc": 0, "killed": null, "wall_s": 10.38, "t": 1797090929.1591775}
+{"ev": "begin", "id": 28, "limit_s": 74.368530332, "what": "cd /work/c && python3 - <<'EOF'\ns=open('dp3.c').read()\ns=s.replace('    if(found<0){fprintf(stderr,\"recon fail at col %d\\\\n\",x);return -1;}',\n'''    if(found<0){fprintf(stderr,\"recon fail at col %d wa", "t": 1797090936.6519492}
+{"ev": "end", "id": 28, "cpu_s": 1.862581068, "rc": 0, "killed": null, "wall_s": 1.954, "t": 1797090938.6094546}
+{"ev": "begin", "id": 29, "limit_s": 72.50594926400001, "what": "cd /work/c && python3 - <<'EOF'\ns=open('dp3.c').read()\ns=s.replace(\"  if(best>=0) maps[0][0].val=best;\\n\",\"\")\n# replace band_reconstruct entirely\ni=s.index(\"int band_reconstruct(int y0,int h,int w){\")", "t": 1797090960.8255475}
+{"ev": "end", "id": 29, "cpu_s": 4.677911024, "rc": 0, "killed": null, "wall_s": 4.804, "t": 1797090965.6307347}
+{"ev": "begin", "id": 30, "limit_s": 67.82803824000001, "what": "cd /work/c && sed -i 's/  int best=lookup(0,0);/  int best=lookup(w,0);/' dp3.c && gcc -O2 -o dp3 dp3.c 2>&1|grep -iE \"error\"; timeout 40 ./dp3 1 5 8 2>&1|tail -8", "t": 1797090969.3913012}
+{"ev": "end", "id": 30, "cpu_s": 5.894615696, "rc": 0, "killed": null, "wall_s": 6.003, "t": 1797090975.3951826}
+{"ev": "begin", "id": 31, "limit_s": 61.933422544000024, "what": "cd /work/c && python3 - <<'EOF'\ns=open('dp3.c').read()\nold=\"\"\"    int commitTo = (y0+h>=NB)? NB : y0+step; /* commit pieces fully above commitTo */\n    for(int i=0;i<band_np;i++){\n      Pc p=band_pcs[", "t": 1797090986.3386052}
+{"ev": "end", "id": 31, "cpu_s": 4.598686635, "rc": 0, "killed": null, "wall_s": 4.714, "t": 1797090991.053776}
+{"ev": "begin", "id": 32, "limit_s": 57.33473590900002, "what": "cd /work/c && sed -i 's/  int step=BHh-3;/  int step=BHh;/' dp3.c && gcc -O2 -o dp3 dp3.c 2>&1|grep -iE \"error\"; timeout 50 ./dp3 7 35 8 2>&1|tail -8; wc -l best.txt; cp best.txt /work/solution.txt; p", "t": 1797090997.8580291}
+{"ev": "end", "id": 32, "cpu_s": 36.064617067, "rc": 0, "killed": null, "wall_s": 36.932, "t": 1797091034.7916505}
+{"ev": "begin", "id": 33, "limit_s": 21.270118842000016, "what": "cd /work/c && timeout 25 ./dp3 3 0.5 9 2>&1|tail -9; wc -l best.txt; python3 /work/verify.py best.txt", "t": 1797091046.024402}
+{"ev": "end", "id": 33, "cpu_s": 15.913152114, "rc": 0, "killed": null, "wall_s": 17.892, "t": 1797091063.9175227}

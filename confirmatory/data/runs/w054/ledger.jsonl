@@ -1,0 +1,38 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=== METHOD ===\"; cat /work/method.md; echo \"=== LS ===\"; ls -la /work", "t": 1797088808.8005366}
+{"ev": "end", "id": 0, "cpu_s": 0.011471699, "rc": 0, "killed": null, "wall_s": 0.114, "t": 1797088808.9157984}
+{"ev": "begin", "id": 1, "limit_s": 239.988528301, "what": "cat /work/verify.py; echo \"=== SOL ===\"; cat /work/solution.txt; echo; python3 /work/verify.py /work/solution.txt", "t": 1797088810.7248032}
+{"ev": "end", "id": 1, "cpu_s": 0.045550635, "rc": 0, "killed": null, "wall_s": 0.218, "t": 1797088810.9438047}
+{"ev": "begin", "id": 2, "limit_s": 239.942977666, "what": "cd /work && gcc -O2 -o labs labs.c -lm 2>&1 | head -20 && timeout 12 ./labs 1 3 7 /work/b1.txt 2>&1 | tail -20", "t": 1797088878.8961952}
+{"ev": "end", "id": 2, "cpu_s": 0.035692915, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1797088878.974592}
+{"ev": "begin", "id": 3, "limit_s": 239.907284751, "what": "cd /work && sed -i 's/#include <math.h>/#include <math.h>\\n#include <time.h>/' labs.c && gcc -O2 -o labs labs.c -lm 2>&1 | head -5; timeout 14 ./labs 1 4 7 /work/b1.txt 2>&1 | tail -20; cat /work/b1.t", "t": 1797088880.1668}
+{"ev": "end", "id": 3, "cpu_s": 4.297717722, "rc": 0, "killed": null, "wall_s": 4.406, "t": 1797088884.5736296}
+{"ev": "begin", "id": 4, "limit_s": 235.609567029, "what": "cd /work && for m in 3 2 0; do echo \"== mode $m\"; timeout 20 ./labs $m 6 11 /work/t$m.txt 2>&1 | tail -3; done", "t": 1797088902.1826599}
+{"ev": "end", "id": 4, "cpu_s": 18.044220531, "rc": 0, "killed": null, "wall_s": 18.253, "t": 1797088920.436434}
+{"ev": "begin", "id": 5, "limit_s": 217.565346498, "what": "cd /work && for f in t3 t0 t2; do python3 verify.py $f.txt; done; python3 -c \"\ns=open('t3.txt').read().split()[0]\na=[1 if c=='+' else -1 for c in s]\nn=len(a); E=sum(sum(a[i]*a[i+k] for i in range(n-k)", "t": 1797088968.850567}
+{"ev": "end", "id": 5, "cpu_s": 0.115074842, "rc": 0, "killed": null, "wall_s": 0.326, "t": 1797088969.1816432}
+{"ev": "begin", "id": 6, "limit_s": 217.450271656, "what": "cd /work && python3 - <<'EOF'\nsrc=open('labs2.c').read()\ntest='''\n    if (mode==8){\n        for (int trial=0; trial<300; trial++){\n            rand_init(1); long E0=E;\n            int j=1+(int)(xr()%(", "t": 1797089017.9940302}
+{"ev": "end", "id": 6, "cpu_s": 0.971805089, "rc": 0, "killed": null, "wall_s": 1.023, "t": 1797089019.0186386}
+{"ev": "begin", "id": 7, "limit_s": 216.478466567, "what": "cd /work && for t in \"2 5 21 /work/a2.txt 10 5000\" \"3 5 22 /work/a3.txt 10 5000\" \"1 5 23 /work/a1.txt 600 0.05\" \"5 5 24 /work/a5.txt 5 40\"; do echo \"== $t\"; timeout 20 ./labs2 $t 2>&1 | tail -2; done", "t": 1797089021.3605971}
+{"ev": "end", "id": 7, "cpu_s": 20.053540659, "rc": 0, "killed": null, "wall_s": 20.907, "t": 1797089042.268533}
+{"ev": "begin", "id": 8, "limit_s": 196.424925908, "what": "cd /work && python3 - <<'EOF'\nsrc=open('labs3.c').read()\nsrc=src.replace(\"            for(int p=0;p<n;p++) tabuUntil_p_unused: ;\\n\",\"            memset(htab,0,sizeof(htab));\\n\")\nsrc=src.replace(\"#defi", "t": 1797089115.350085}
+{"ev": "end", "id": 8, "cpu_s": 0.456389238, "rc": 1, "killed": null, "wall_s": 0.516, "t": 1797089115.867488}
+{"ev": "begin", "id": 9, "limit_s": 195.96853667, "what": "cd /work && python3 - <<'EOF'\nsrc=open('labs3.c').read()\nsrc=src.replace(\"                apply_single((int)(xr()%(unsigned)n));\\n            }\\n            /* verify E and Cint */\",\n\"                ", "t": 1797089118.9954925}
+{"ev": "end", "id": 9, "cpu_s": 12.683838996, "rc": 0, "killed": null, "wall_s": 13.74, "t": 1797089132.7365587}
+{"ev": "begin", "id": 10, "limit_s": 183.284697674, "what": "cd /work && python3 - <<'EOF'\nsrc=open('labs3.c').read()\nsrc=src.replace(\"                for(int t=0;t<6;t++) apply_single((int)(xr()%(unsigned)n));\\n            }\",\n\"                for(int t=0;t<6;", "t": 1797089137.199855}
+{"ev": "end", "id": 10, "cpu_s": 12.765787952, "rc": 0, "killed": null, "wall_s": 13.197, "t": 1797089150.3980732}
+{"ev": "begin", "id": 11, "limit_s": 170.518909722, "what": "cd /work && python3 - <<'EOF'\nsrc=open('labs3.c').read()\nsrc=src.replace(\"static uint64_t htab[HASHSIZE];\",\"static uint64_t htab[HASHSIZE];\\nstatic long long totalsteps=0;\")\nsrc=src.replace(\"         ", "t": 1797089174.5837214}
+{"ev": "end", "id": 11, "cpu_s": 16.93006976, "rc": 0, "killed": null, "wall_s": 21.615, "t": 1797089196.1998553}
+{"ev": "begin", "id": 12, "limit_s": 153.588839962, "what": "cd /work && python3 - <<'EOF'\nsrc=open('labs3.c').read()\nsrc=src.replace(\"for(int t=0;t<6;t++) apply_single((int)(xr()%(unsigned)n));\",\"int npert = 3+(int)(xr()%20);\\n                for(int t=0;t<npe", "t": 1797089222.3565958}
+{"ev": "end", "id": 12, "cpu_s": 6.718770975, "rc": 0, "killed": null, "wall_s": 10.961, "t": 1797089233.318269}
+{"ev": "begin", "id": 13, "limit_s": 146.87006898700002, "what": "cd /work && sed -e 's/static float af\\[NMAX\\], arf\\[NMAX\\], Cf\\[NMAX\\];/static short af[NMAX], arf[NMAX], Cf[NMAX];/' \\\n -e 's/Cf\\[k\\]=(float)c;/Cf[k]=(short)c;/' -e 's/Cf\\[k\\]=(float)Cint\\[k\\];/Cf[k]", "t": 1797089241.3486023}
+{"ev": "end", "id": 13, "cpu_s": 5.924598796, "rc": 0, "killed": null, "wall_s": 9.556, "t": 1797089250.9062707}
+{"ev": "begin", "id": 14, "limit_s": 140.94547019100003, "what": "cd /work && cp c.txt solution.txt && python3 verify.py solution.txt", "t": 1797089259.9000895}
+{"ev": "end", "id": 14, "cpu_s": 0.02866476, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1797089259.9781137}
+{"ev": "begin", "id": 15, "limit_s": 140.916805431, "what": "cd /work && python3 - <<'EOF'\nsrc=open('labs4.c').read()\nsrc=src.replace(\"    if (ap<0) curhash ^= zob[p];\",\"    curhash ^= zob[p];\")\nsrc=src.replace(\"\"\"                long bd=1L<<60; int bp=-1;\n    ", "t": 1797089285.5011806}
+{"ev": "end", "id": 15, "cpu_s": 5.859668707, "rc": 0, "killed": null, "wall_s": 6.056, "t": 1797089291.5578067}
+{"ev": "begin", "id": 16, "limit_s": 135.05713672400003, "what": "cd /work && timeout 60 ./labs5 0 40 101 /work/r1.txt 10 30000 2>&1|tail -3; echo ---; timeout 60 ./labs5 0 40 202 /work/r2.txt 18 60000 2>&1|tail -3; echo ---; for f in r1 r2 d; do echo -n \"$f: \"; pyt", "t": 1797089296.0148919}
+{"ev": "end", "id": 16, "cpu_s": 80.087132467, "rc": 0, "killed": null, "wall_s": 80.793, "t": 1797089376.8085144}
+{"ev": "begin", "id": 17, "limit_s": 54.97000425700003, "what": "cd /work && timeout 55 ./labs5 0 38 777 /work/r3.txt 15 300000 /work/d.txt 2>&1|tail -4; echo ---; for f in r1 r2 r3 d; do echo -n \"$f: \"; python3 verify.py $f.txt; done", "t": 1797089404.8973281}
+{"ev": "end", "id": 17, "cpu_s": 38.093291299, "rc": 0, "killed": null, "wall_s": 39.995, "t": 1797089444.892722}
+{"ev": "begin", "id": 18, "limit_s": 16.87671295800004, "what": "cd /work && cp d.txt solution.txt && timeout 25 ./labs5 0 12 4242 /work/r4.txt 10 3000 /work/d.txt 2>&1|tail -3; echo ---; for f in r1 r2 r3 r4 d; do echo -n \"$f \"; python3 verify.py $f.txt; done", "t": 1797089458.0703557}
+{"ev": "end", "id": 18, "cpu_s": 12.148867126, "rc": 0, "killed": null, "wall_s": 12.66, "t": 1797089470.7310994}

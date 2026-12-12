@@ -1,0 +1,20 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=====VERIFY=====\"; cat /work/verify.py; echo \"=====SOL=====\"; cat /work/solution.txt; ls -la /work", "t": 1797089496.136678}
+{"ev": "end", "id": 0, "cpu_s": 0.012840659, "rc": 0, "killed": null, "wall_s": 0.063, "t": 1797089496.2017126}
+{"ev": "begin", "id": 1, "limit_s": 239.987159341, "what": "cd /work && cat > t.py <<'EOF'\nN=20\ndef count(L):\n    tot=0\n    for r1 in range(N):\n        a=L[r1]\n        for r2 in range(r1+1,N):\n            b=L[r2]\n            s=set()\n            for c in range(", "t": 1797089718.8673012}
+{"ev": "end", "id": 1, "cpu_s": 0.028140771, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1797089718.9302156}
+{"ev": "begin", "id": 2, "limit_s": 239.95901857, "what": "cd /work && gcc -O2 -o sa sa.c -lm 2>&1 | head -20 && time ./sa 1 5 1 b1.txt && python3 verify.py b1.txt", "t": 1797089781.4946094}
+{"ev": "end", "id": 2, "cpu_s": 8.254724188, "rc": 0, "killed": null, "wall_s": 8.334, "t": 1797089789.8296466}
+{"ev": "begin", "id": 3, "limit_s": 231.704294382, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('sa.c').read()\nold_start=s.index('static long partsum(void){')\nold_end=s.index('/* ---------- moves')\nnew='''static int ismod[N];\nstatic long partsum(voi", "t": 1797089870.3666408}
+{"ev": "end", "id": 3, "cpu_s": 8.649446841, "rc": 0, "killed": null, "wall_s": 8.734, "t": 1797089879.1017907}
+{"ev": "begin", "id": 4, "limit_s": 223.05484754100002, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\ns=s.replace(\"      if(total>hist[hi]) hist[hi]=total;\",\"      hist[hi]=total;\")\n# output filename arg + load mode\ns=s.replace('int lahc_len = argc>4", "t": 1797089887.916211}
+{"ev": "end", "id": 4, "cpu_s": 0.059830242, "rc": 1, "killed": null, "wall_s": 0.105, "t": 1797089888.0215657}
+{"ev": "begin", "id": 5, "limit_s": 222.995017299, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\ns=s.replace('static long besttotal; static int bestL[N][N];','static long besttotal; static int bestL[N][N]; static const char *OUTFN=\"/work/curbest", "t": 1797089890.20768}
+{"ev": "end", "id": 5, "cpu_s": 32.504356637, "rc": 0, "killed": null, "wall_s": 32.759, "t": 1797089922.9678667}
+{"ev": "begin", "id": 6, "limit_s": 190.49066066199998, "what": "cd /work && gcc -O2 -o enum enum.c && ./enum 4 && ./enum 5 && ./enum 6", "t": 1797089946.9505234}
+{"ev": "end", "id": 6, "cpu_s": 0.102958247, "rc": 0, "killed": null, "wall_s": 0.15, "t": 1797089947.1016123}
+{"ev": "begin", "id": 7, "limit_s": 190.387702415, "what": "cd /work && cp r1.txt solution.txt && python3 verify.py solution.txt && python3 - <<'EOF'\ns=open('sa.c').read()\na=s.index('  long *hist=malloc')\nb=s.index('  /* greedy polish')\nnew='''  long *hist=mal", "t": 1797090046.738818}
+{"ev": "end", "id": 7, "cpu_s": 35.870009157, "rc": 0, "killed": null, "wall_s": 36.258, "t": 1797090082.9985168}
+{"ev": "begin", "id": 8, "limit_s": 154.517693258, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\ns=s.replace('if(mode==5){ acc = (dl>=0)','if(mode==5||mode==3){ acc = (dl>=0)')\ns=s.replace('if(mode==5){ T*=0.985;','if(mode==5||mode==3){ T*=0.985", "t": 1797090106.0631511}
+{"ev": "end", "id": 8, "cpu_s": 98.631199574, "rc": 0, "killed": null, "wall_s": 104.4, "t": 1797090210.4646177}
+{"ev": "begin", "id": 9, "limit_s": 55.886493684000015, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\nins='''  if(mode==6){\n    int K = argc>7? atoi(argv[7]) : 15; long noimp; int kk; long rounds=0;\n    while(1){\n      double el=(double)(clock()-t0)/", "t": 1797090257.9646423}
+{"ev": "end", "id": 9, "cpu_s": 55.29484189, "rc": 0, "killed": null, "wall_s": 70.376, "t": 1797090328.3417265}

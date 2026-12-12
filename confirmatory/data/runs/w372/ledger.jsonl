@@ -1,0 +1,46 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=== METHOD ===\"; cat /work/method.md; echo \"=== FILES ===\"; ls -la /work", "t": 1797090745.346274}
+{"ev": "end", "id": 0, "cpu_s": 0.010899903, "rc": 0, "killed": null, "wall_s": 0.112, "t": 1797090745.4598823}
+{"ev": "begin", "id": 1, "limit_s": 239.989100097, "what": "cat /work/verify.py; echo \"=== SOL ===\"; cat /work/solution.txt", "t": 1797090746.3157117}
+{"ev": "end", "id": 1, "cpu_s": 0.00852314, "rc": 0, "killed": null, "wall_s": 0.095, "t": 1797090746.4118285}
+{"ev": "begin", "id": 2, "limit_s": 239.980576957, "what": "cat > /work/ledger.md <<'EOF'\n# Ledger\nB1: 315 pieces (floor(2209/7)=315, 4 cells unused) is achievable. status: open\nB2: A DFS that fills the first empty cell (row-major) with <=4 holes is fast enoug", "t": 1797090765.1877232}
+{"ev": "end", "id": 2, "cpu_s": 0.007758144, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1797090765.242986}
+{"ev": "begin", "id": 3, "limit_s": 239.972818813, "what": "mkdir -p /work/c && cat > /work/c/solve.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n\n#define N 47\n#define NC (N*N)\n#define MAXP 60000\n\nst", "t": 1797090781.0791094}
+{"ev": "end", "id": 3, "cpu_s": 0.164350425, "rc": 0, "killed": null, "wall_s": 0.208, "t": 1797090781.28891}
+{"ev": "begin", "id": 4, "limit_s": 239.808468388, "what": "cd /work/c && timeout 20 ./solve 5 100000000 12345 4 2>&1 | tail -20", "t": 1797090782.7692616}
+{"ev": "end", "id": 4, "cpu_s": 3.649119292, "rc": 0, "killed": null, "wall_s": 3.756, "t": 1797090786.525978}
+{"ev": "begin", "id": 5, "limit_s": 236.159349096, "what": "cd /work/c && sed -e 's/#define N 47/#ifndef NVAL\\n#define NVAL 47\\n#endif\\n#define N NVAL/' -e 's/best_%d.txt/best_%d_%d.txt/; s/bestPieces);/bestPieces,N);/' solve.c > solveN.c && gcc -O2 -DNVAL=21 ", "t": 1797090799.3992226}
+{"ev": "end", "id": 5, "cpu_s": 14.053735235, "rc": 0, "killed": null, "wall_s": 14.247, "t": 1797090813.6472259}
+{"ev": "begin", "id": 6, "limit_s": 222.105613861, "what": "cd /work/c && cat > tile.py <<'EOF'\nimport sys\nfrom functools import lru_cache\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef orient():\n    cur=list(P); out=set()\n    for _ in range(4):\n        for", "t": 1797090820.8695478}
+{"ev": "end", "id": 6, "cpu_s": 0.03627173, "rc": 0, "killed": null, "wall_s": 0.09, "t": 1797090820.960637}
+{"ev": "begin", "id": 7, "limit_s": 222.069342131, "what": "cd /work/c && sed -i 's/for dy in range(H-hmax):/for dy in range(H-hmax+1):/; s/for dx in range(W-wmax):/for dx in range(W-wmax+1):/' tile.py && timeout 120 python3 tile.py", "t": 1797090823.1658773}
+{"ev": "end", "id": 7, "cpu_s": 0.041130485, "rc": 1, "killed": null, "wall_s": 0.079, "t": 1797090823.2462041}
+{"ev": "begin", "id": 8, "limit_s": 222.028211646, "what": "cd /work/c && cat > lns.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n\n#ifndef BW\n#define BW 47\n#endif\n#ifndef BH\n#define BH 47\n#endif\n#def", "t": 1797090883.224374}
+{"ev": "end", "id": 8, "cpu_s": 0.500692908, "rc": 0, "killed": null, "wall_s": 0.566, "t": 1797090883.7916508}
+{"ev": "begin", "id": 9, "limit_s": 221.527518738, "what": "cd /work/c && timeout 30 ./lns21 10 12345 200000 8 14 2>&1 | tail -12", "t": 1797090886.0829794}
+{"ev": "end", "id": 9, "cpu_s": 9.852574784, "rc": 0, "killed": null, "wall_s": 10.056, "t": 1797090896.140967}
+{"ev": "begin", "id": 10, "limit_s": 211.674943954, "what": "cd /work/c && python3 - <<'EOF'\nsrc=open('lns.c').read()\nold_start=src.index('/* ---------- window packer ---------- */')\nold_end=src.index('/* pack window, returns count; solution in wbestSol */')\nne", "t": 1797090907.9870882}
+{"ev": "end", "id": 10, "cpu_s": 10.484731162, "rc": 0, "killed": null, "wall_s": 10.604, "t": 1797090918.5925915}
+{"ev": "begin", "id": 11, "limit_s": 201.190212792, "what": "cd /work/c && python3 - <<'EOF'\nsrc=open('lns.c').read()\nsrc=src.replace('''    clock_gettime(CLOCK_MONOTONIC,&T0);\n    initOri();''','''    clock_gettime(CLOCK_MONOTONIC,&T0);\n    initOri();\n    if(a", "t": 1797090926.1654346}
+{"ev": "end", "id": 11, "cpu_s": 25.866117142, "rc": 1, "killed": null, "wall_s": 26.226, "t": 1797090952.3922575}
+{"ev": "begin", "id": 12, "limit_s": 175.32409565, "what": "cd /work/c && cat > lns2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n\n#ifndef BW\n#define BW 47\n#endif\n#ifndef BH\n#define BH 47\n#endif\n#de", "t": 1797091009.2587664}
+{"ev": "end", "id": 12, "cpu_s": 8.094997055, "rc": 0, "killed": null, "wall_s": 8.622, "t": 1797091017.8821847}
+{"ev": "begin", "id": 13, "limit_s": 167.229098595, "what": "cd /work/c && python3 -c \"import numpy,scipy;print('ok')\" 2>&1 | head -2; timeout 45 ./lns2 40 12345 20000 8 12 2>&1 | tail -6; python3 -c \"\nimport subprocess\nprint(subprocess.run(['python3','/work/ve", "t": 1797091035.1253633}
+{"ev": "end", "id": 13, "cpu_s": 38.019833194, "rc": 0, "killed": null, "wall_s": 40.23, "t": 1797091075.3560452}
+{"ev": "begin", "id": 14, "limit_s": 129.209265401, "what": "cd /work/c && sed -i 's/static int8_t bd\\[NC\\];/static int16_t bd[NC];/' lns2.c && gcc -O2 -o lns2 lns2.c && gcc -O2 -DBW=21 -DBH=21 -o lns2_21 lns2.c && timeout 40 ./lns2 32 12345 15000 7 11 2>&1 | t", "t": 1797091082.2413642}
+{"ev": "end", "id": 14, "cpu_s": 31.468406743, "rc": 0, "killed": null, "wall_s": 32.59, "t": 1797091114.8328707}
+{"ev": "begin", "id": 15, "limit_s": 97.74085865800001, "what": "cp /work/c/cur.txt /work/solution.txt && cd /work/c && cat > lp.py <<'EOF'\nimport numpy as np\nfrom scipy.optimize import linprog\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef orient():\n    cur=lis", "t": 1797091128.091802}
+{"ev": "end", "id": 15, "cpu_s": 0.838222255, "rc": 0, "killed": null, "wall_s": 0.918, "t": 1797091129.0103602}
+{"ev": "begin", "id": 16, "limit_s": 96.902636403, "what": "cd /work/c && cat > torus.py <<'EOF'\nimport sys\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef orient():\n    cur=list(P); out=set()\n    for _ in range(4):\n        for mir in (0,1):\n            q=[(", "t": 1797091140.6855037}
+{"ev": "end", "id": 16, "cpu_s": 0.041311912, "rc": 1, "killed": null, "wall_s": 0.099, "t": 1797091140.7858152}
+{"ev": "begin", "id": 17, "limit_s": 96.861324491, "what": "cd /work/c && sed -i 's/out.add(tuple(sorted((a-mx,b-my)) for a,b in q))/out.add(tuple(sorted(((a-mx,b-my) for a,b in q))))/' torus.py && timeout 100 python3 torus.py", "t": 1797091142.459207}
+{"ev": "end", "id": 17, "cpu_s": 3.599874223, "rc": 0, "killed": null, "wall_s": 3.762, "t": 1797091146.2218807}
+{"ev": "begin", "id": 18, "limit_s": 93.261450268, "what": "cd /work/c && python3 - <<'EOF'\nimport sys\nlines=[l.split() for l in open('cur.txt') if l.strip()]\ng=[['.']*47 for _ in range(47)]\nfor i,t in enumerate(lines):\n    v=list(map(int,t))\n    for k in rang", "t": 1797091157.6194468}
+{"ev": "end", "id": 18, "cpu_s": 0.019295672, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797091157.685295}
+{"ev": "begin", "id": 19, "limit_s": 93.242154596, "what": "cd /work/c && cat > lns3.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n\n#define W 47\n#define H 47\n#define NC (W*H)\n\nstatic int ORI[8][7][2]", "t": 1797091194.8110645}
+{"ev": "end", "id": 19, "cpu_s": 27.295341691, "rc": 0, "killed": null, "wall_s": 35.514, "t": 1797091230.3264103}
+{"ev": "begin", "id": 20, "limit_s": 65.946812905, "what": "cd /work/c && cat > lns4.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n\n#define W 47\n#define H 47\n#define NC (W*H)\n\nstatic int ORI[8][7][2]", "t": 1797091284.4857836}
+{"ev": "end", "id": 20, "cpu_s": 14.23277084, "rc": 0, "killed": null, "wall_s": 15.506, "t": 1797091299.992695}
+{"ev": "begin", "id": 21, "limit_s": 51.714042065, "what": "cd /work/c && python3 - <<'EOF'\ns=open('lns2.c').read()\n# add loadFile\ns=s.replace('static void saveFile(const char*path){','''static void loadFile(const char*path){\n    FILE*f=fopen(path,\"r\"); if(!f)", "t": 1797091310.906636}
+{"ev": "end", "id": 21, "cpu_s": 27.432616187, "rc": 0, "killed": null, "wall_s": 28.536, "t": 1797091339.444477}
+{"ev": "begin", "id": 22, "limit_s": 24.281425877999993, "what": "cd /work/c && timeout 21 ./lns5 19 31337 60000 10 14 base276.txt 2>&1 | tail -4; python3 /work/verify.py /work/c/cur.txt", "t": 1797091342.712003}
+{"ev": "end", "id": 22, "cpu_s": 18.523311942, "rc": 0, "killed": null, "wall_s": 19.081, "t": 1797091361.793572}

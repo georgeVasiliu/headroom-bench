@@ -1,0 +1,32 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/method.md; echo ---; cat /work/solution.txt; echo ---; ls -la /work", "t": 1797091098.1330998}
+{"ev": "end", "id": 0, "cpu_s": 0.018029236, "rc": 0, "killed": null, "wall_s": 0.157, "t": 1797091098.2918262}
+{"ev": "begin", "id": 1, "limit_s": 239.981970764, "what": "cd /work && gcc -O3 -march=native -o sa sa.c -lm 2>&1 | head -20 && time ./sa 1 0 20000000 4 800 2 b0.txt && cat b0.txt", "t": 1797091150.5930758}
+{"ev": "end", "id": 1, "cpu_s": 4.709401059, "rc": 0, "killed": null, "wall_s": 4.915, "t": 1797091155.511057}
+{"ev": "begin", "id": 2, "limit_s": 235.272569705, "what": "cd /work && for p in \"2000 0.5\" \"5000 2\" \"1000 0.1\"; do set -- $p; /usr/bin/time -f \"%e s\" ./sa 7 0 20000000 8 $1 $2 t.txt 2>&1 | tail -2; done", "t": 1797091175.9609094}
+{"ev": "end", "id": 2, "cpu_s": 0.012794063, "rc": 0, "killed": null, "wall_s": 0.049, "t": 1797091176.0109122}
+{"ev": "begin", "id": 3, "limit_s": 235.259775642, "what": "cd /work && for p in \"2000 0.5\" \"5000 2\" \"1000 0.1\"; do set -- $p; ./sa 7 0 20000000 8 $1 $2 t.txt 2>&1 | tail -1; done", "t": 1797091177.2882626}
+{"ev": "end", "id": 3, "cpu_s": 14.510980113, "rc": 0, "killed": null, "wall_s": 14.814, "t": 1797091192.1037536}
+{"ev": "begin", "id": 4, "limit_s": 220.748795529, "what": "cd /work && ./sa 11 0 100000000 4 3000 0.5 t.txt 2>&1 | head -20", "t": 1797091202.2444203}
+{"ev": "end", "id": 4, "cpu_s": 24.792407128, "rc": 0, "killed": null, "wall_s": 32.387, "t": 1797091234.6329727}
+{"ev": "begin", "id": 5, "limit_s": 195.956388401, "what": "cd /work && cat verify.py && ./sa 5 1 40000000 4 3000 0.5 sk.txt 2>&1 | tail -3 && python3 verify.py sk.txt", "t": 1797091268.0390618}
+{"ev": "end", "id": 5, "cpu_s": 37.438891102, "rc": 0, "killed": null, "wall_s": 39.144, "t": 1797091307.183833}
+{"ev": "begin", "id": 6, "limit_s": 158.517497299, "what": "cd /work && python3 - <<'EOF'\ns=open('construct.c').read()\ns=s.replace('if(per>1200) continue;','if(per>420) continue;')\ns=s.replace('for(unsigned t=1;t<256;t++){\\n    mseq(8,t); snprintf(nm,64,\"M8/t%", "t": 1797091351.9265635}
+{"ev": "end", "id": 6, "cpu_s": 0.728360608, "rc": 0, "killed": null, "wall_s": 1.105, "t": 1797091353.031922}
+{"ev": "begin", "id": 7, "limit_s": 157.789136691, "what": "cd /work && gcc -O3 -march=native -o ts ts.c -lm && time ./ts 1 0 10 18 10 ts0.txt constr.txt 2>&1 | tail -5", "t": 1797091397.3566797}
+{"ev": "end", "id": 7, "cpu_s": 10.348856203, "rc": 0, "killed": null, "wall_s": 10.5, "t": 1797091407.8577633}
+{"ev": "begin", "id": 8, "limit_s": 147.44028048799998, "what": "cd /work && for cfg in \"40 1000\" \"89 5000\"; do set -- $cfg; echo \"cfg tenure=$1 stall=$2\"; ./ts 3 0 8 $1 $2 ts0.txt 2>&1 | tail -2; done", "t": 1797091417.988773}
+{"ev": "end", "id": 8, "cpu_s": 15.819378338, "rc": 0, "killed": null, "wall_s": 16.06, "t": 1797091434.04976}
+{"ev": "begin", "id": 9, "limit_s": 131.62090215, "what": "cd /work && python3 - <<'EOF'\ns=open('ts.c').read()\ns=s.replace(\"\"\"    int t=0;\n    if(i-k>=1) t+=a[i-k];\n    if(i+k<=N) t+=a[i+k];\n    if(m-k>=1) t+=a[m-k];\n    if(m+k<=N) t+=a[m+k];\n    int c=C[k];\"", "t": 1797091438.4262507}
+{"ev": "end", "id": 9, "cpu_s": 8.356677944, "rc": 0, "killed": null, "wall_s": 8.513, "t": 1797091446.9406774}
+{"ev": "begin", "id": 10, "limit_s": 123.26422420600001, "what": "cd /work && ./ts 5 1 8 10 10 ts1.txt 2>&1 | tail -3", "t": 1797091458.2429357}
+{"ev": "end", "id": 10, "cpu_s": 7.49309732, "rc": 0, "killed": null, "wall_s": 8.053, "t": 1797091466.2967112}
+{"ev": "begin", "id": 11, "limit_s": 115.771126886, "what": "cd /work && ./ts 9 0 10 20 100000000 ts0.txt constr.txt 2>&1 | tail -4; python3 -c \"\ns=open('constr.txt').read().strip(); a=[1 if c=='+' else -1 for c in s]\nC=[sum(a[i]*a[i+k] for i in range(178-k)) f", "t": 1797091485.9764946}
+{"ev": "end", "id": 11, "cpu_s": 9.731545482, "rc": 0, "killed": null, "wall_s": 10.084, "t": 1797091496.0612218}
+{"ev": "begin", "id": 12, "limit_s": 106.03958140400002, "what": "cd /work && gcc -O3 -march=native -o ts2 ts2.c -lm && ./ts2 1 5 0 t2a.txt constr.txt 2>&1 | tail -3 && echo --- && ./ts2 2 5 1 t2b.txt constr.txt 2>&1 | tail -3", "t": 1797091562.5623264}
+{"ev": "end", "id": 12, "cpu_s": 10.645719467, "rc": 0, "killed": null, "wall_s": 10.852, "t": 1797091573.41515}
+{"ev": "begin", "id": 13, "limit_s": 95.39386193700003, "what": "cd /work && cp constr.txt solution.txt && python3 verify.py solution.txt", "t": 1797091589.0449677}
+{"ev": "end", "id": 13, "cpu_s": 0.032377791, "rc": 0, "killed": null, "wall_s": 0.129, "t": 1797091589.1752496}
+{"ev": "begin", "id": 14, "limit_s": 95.36148414600004, "what": "cd /work && gcc -O3 -march=native -o ts3 ts3.c -lm && ./ts3 1 3 t3a.txt constr.txt 2>&1|tail -2 && echo === && ./ts3 42 58 t3b.txt constr.txt 2>&1|tail -6", "t": 1797091619.2884881}
+{"ev": "end", "id": 14, "cpu_s": 60.526320603, "rc": 0, "killed": null, "wall_s": 61.407, "t": 1797091680.6960585}
+{"ev": "begin", "id": 15, "limit_s": 34.83516354300002, "what": "cd /work && ./ts 5 0 14 30 0.3 sa.txt constr.txt 2>&1|tail -2 && echo === && ./ts 7 1 14 8 10 sk2.txt constr.txt 2>&1|tail -2", "t": 1797091717.974902}
+{"ev": "end", "id": 15, "cpu_s": 27.68048736, "rc": 0, "killed": null, "wall_s": 28.068, "t": 1797091746.0441797}

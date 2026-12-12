@@ -1,0 +1,22 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ----; cat /work/solution.txt; echo ----; cat /work/verify.py", "t": 1797089343.132022}
+{"ev": "end", "id": 0, "cpu_s": 0.013705732, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1797089343.1879554}
+{"ev": "begin", "id": 1, "limit_s": 239.986294268, "what": "mkdir -p /work && cat > /work/count.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 20\nint L[N][N];\nint main(int argc,char**argv){\n  FILE*f=fopen(argv[1],\"r\");\n  for(in", "t": 1797089545.5795968}
+{"ev": "end", "id": 1, "cpu_s": 0.074427101, "rc": 0, "killed": null, "wall_s": 0.119, "t": 1797089545.699587}
+{"ev": "begin", "id": 2, "limit_s": 239.911867167, "what": "cat > /work/gen.py << 'EOF'\nimport itertools, sys\n\ndef closure(gens, n):\n    # permutations of range(n), group generated\n    els = set([tuple(range(n))])\n    frontier = [tuple(range(n))]\n    gens = [t", "t": 1797089554.5747952}
+{"ev": "end", "id": 2, "cpu_s": 0.044544032, "rc": 1, "killed": null, "wall_s": 0.096, "t": 1797089554.67221}
+{"ev": "begin", "id": 3, "limit_s": 239.867323135, "what": "cd /work && sed -i 's|write(table(D20,.\\(/work/D20.txt\\).), .*|write(table(D20,n),\"\\1\")|' gen.py && sed -i 's|^ref = cyc(\\[\\[i,19-i\\] for i in range(10)\\])|ref = tuple([(-i)%20 for i in range(20)])|' ", "t": 1797089557.2039626}
+{"ev": "end", "id": 3, "cpu_s": 0.050784526, "rc": 1, "killed": null, "wall_s": 0.1, "t": 1797089557.3051972}
+{"ev": "begin", "id": 4, "limit_s": 239.816538609, "what": "cd /work && cat > gen.py << 'EOF'\ndef table_from_els(els, mul):\n    idx={e:i for i,e in enumerate(els)}\n    n=len(els)\n    L=[[0]*n for _ in range(n)]\n    for ai,a in enumerate(els):\n        for bi,b ", "t": 1797089563.955891}
+{"ev": "end", "id": 4, "cpu_s": 0.033593384, "rc": 2, "killed": null, "wall_s": 0.075, "t": 1797089564.031654}
+{"ev": "begin", "id": 5, "limit_s": 239.782945225, "what": "cd /work && cat > gc.py << 'EOF'\nimport sys\ndef read(p):\n    L=[[int(x) for x in line.split()] for line in open(p) if line.strip()]\n    return L\ndef icount(L):\n    n=len(L)\n    pos=[[0]*n for _ in ran", "t": 1797089623.67121}
+{"ev": "end", "id": 5, "cpu_s": 0.024581736, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1797089623.7340796}
+{"ev": "begin", "id": 6, "limit_s": 239.758363489, "what": "cd /work && cat > sa.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#ifndef N\n#define N 20\n#endif\nstatic int L[N][N], pos[N][N], C[N][N];\nsta", "t": 1797089698.0853462}
+{"ev": "end", "id": 6, "cpu_s": 0.218605356, "rc": 1, "killed": null, "wall_s": 0.263, "t": 1797089698.3497813}
+{"ev": "begin", "id": 7, "limit_s": 239.539758133, "what": "cd /work && python3 - << 'EOF'\ns=open('sa.c').read()\nold=\"\"\"      int x=L[r1][c],y=L[r2][c];\n      int oldsum=0,newsum=0;\n      // affected pairs: (r1,rp) and (r2,rp) for all rp != r1,r2 ; plus pair (", "t": 1797089702.588945}
+{"ev": "end", "id": 7, "cpu_s": 10.419846695, "rc": 0, "killed": null, "wall_s": 10.568, "t": 1797089713.1582386}
+{"ev": "begin", "id": 8, "limit_s": 229.119911438, "what": "cd /work && cat > mk.py << 'EOF'\nimport sys,random\ndef table(els,mul):\n    idx={e:i for i,e in enumerate(els)}\n    return [[idx[mul(a,b)] for b in els] for a in els]\ndef write(L,p):\n    open(p,'w').wr", "t": 1797089726.8876605}
+{"ev": "end", "id": 8, "cpu_s": 5.958527974, "rc": 0, "killed": null, "wall_s": 6.075, "t": 1797089732.9639468}
+{"ev": "begin", "id": 9, "limit_s": 223.161383464, "what": "cd /work && cat > o5.py << 'EOF'\nimport itertools\nn=5\ndef count_int(L):\n    tot=0\n    pos=[[0]*n for _ in range(n)]\n    for r in range(n):\n        for c in range(n): pos[r][L[r][c]]=c\n    for a in ran", "t": 1797089816.362731}
+{"ev": "end", "id": 9, "cpu_s": 0.02741027, "rc": 0, "killed": null, "wall_s": 0.081, "t": 1797089816.44448}
+{"ev": "begin", "id": 10, "limit_s": 223.133973194, "what": "cd /work && ./count D5.txt; for T in 1.0 2.0; do for sd in 1 2; do timeout 12 ./sa10 D5.txt o10_$T_$sd.txt 10 $T 0.05 $sd 2>&1 | tail -1; done; done", "t": 1797089820.4508412}
+{"ev": "end", "id": 10, "cpu_s": 39.097751465, "rc": 0, "killed": null, "wall_s": 40.094, "t": 1797089860.546014}

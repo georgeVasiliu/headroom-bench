@@ -1,0 +1,1 @@
+mode=0 p1=30 p2=0 bestE=2985 descs=450654 flips=6025335 tabu_iters=0

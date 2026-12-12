@@ -1,0 +1,3 @@
+start E=2745
+iter 1 E=2657 t=0.0
+done bestE=2657 iters=4519424

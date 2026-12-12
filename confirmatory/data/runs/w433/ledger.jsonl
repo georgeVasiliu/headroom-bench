@@ -1,0 +1,16 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ====; cat /work/solution.txt; echo ====; cat /work/verify.py", "t": 1797091753.30837}
+{"ev": "end", "id": 0, "cpu_s": 0.012569739, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1797091753.3737175}
+{"ev": "begin", "id": 1, "limit_s": 239.987430261, "what": "cd /work && gcc -O2 -o sa sa.c -lm 2>&1 | head -20 && ./sa 1 300000 2.0 0.05 > t.txt; tail -c 100 t.txt; python3 verify.py t.txt", "t": 1797091983.8209906}
+{"ev": "end", "id": 1, "cpu_s": 0.927581884, "rc": 0, "killed": null, "wall_s": 0.979, "t": 1797091984.8017647}
+{"ev": "begin", "id": 2, "limit_s": 239.059848377, "what": "cd /work && sed -i 's/#include <time.h>/#include <time.h>\\n#include <math.h>/' sa.c && gcc -O3 -march=native -o sa sa.c -lm && time ./sa 7 2000000 2.0 0.05 > t2.txt; python3 verify.py t2.txt", "t": 1797091987.449931}
+{"ev": "end", "id": 2, "cpu_s": 2.550509627, "rc": 0, "killed": null, "wall_s": 2.623, "t": 1797091990.0743258}
+{"ev": "begin", "id": 3, "limit_s": 236.50933875, "what": "cd /work && gcc -O3 -march=native -o sa2 sa2.c -lm && for s in 1 2 3; do ./sa2 $s 1000000 0.6 0.05 0 > d$s.txt; done; for s in 1 2 3; do python3 verify.py d$s.txt; done", "t": 1797092128.8433213}
+{"ev": "end", "id": 3, "cpu_s": 3.59182246, "rc": 0, "killed": null, "wall_s": 3.677, "t": 1797092132.5212252}
+{"ev": "begin", "id": 4, "limit_s": 232.91751629, "what": "cd /work && sed 's/#define N 20/#ifndef NN\\n#define NN 20\\n#endif\\n#define N NN/' sa2.c > san.c && head -8 san.c && for n in 6 8 10 12 16; do gcc -O3 -march=native -DNN=$n -o san$n san.c -lm; done && ", "t": 1797092333.5423841}
+{"ev": "end", "id": 4, "cpu_s": 5.200314583, "rc": 0, "killed": null, "wall_s": 5.328, "t": 1797092338.8715868}
+{"ev": "begin", "id": 5, "limit_s": 227.71720170700002, "what": "cd /work && for n in 6 8 10 12 16; do echo -n \"n=$n: \"; python3 verify.py r$n.txt 2>&1 | head -1; done", "t": 1797092340.205211}
+{"ev": "end", "id": 5, "cpu_s": 0.126754206, "rc": 0, "killed": null, "wall_s": 0.169, "t": 1797092340.3749344}
+{"ev": "begin", "id": 6, "limit_s": 227.590447501, "what": "cd /work && cat > sc.py <<'EOF'\nimport sys\nL=[list(map(int,l.split())) for l in open(sys.argv[1]) if l.strip()]\nn=len(L)\nc=0\nfor r1 in range(n):\n  for r2 in range(r1+1,n):\n    for c1 in range(n):\n    ", "t": 1797092345.484379}
+{"ev": "end", "id": 6, "cpu_s": 5.258265325, "rc": 0, "killed": null, "wall_s": 5.375, "t": 1797092350.8603253}
+{"ev": "begin", "id": 7, "limit_s": 222.332182176, "what": "cd /work && cp d1.txt solution.txt && python3 verify.py solution.txt", "t": 1797092385.8920605}
+{"ev": "end", "id": 7, "cpu_s": 0.027920902, "rc": 0, "killed": null, "wall_s": 0.072, "t": 1797092385.965564}

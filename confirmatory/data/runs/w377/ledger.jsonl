@@ -1,0 +1,36 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo \"-----\" && ls -la && echo \"-----\" && cat solution.txt", "t": 1797088080.34126}
+{"ev": "end", "id": 0, "cpu_s": 0.015727856, "rc": 0, "killed": null, "wall_s": 0.05, "t": 1797088080.3926988}
+{"ev": "begin", "id": 1, "limit_s": 239.984272144, "what": "cd /work && cat verify.py", "t": 1797088084.0390549}
+{"ev": "end", "id": 1, "cpu_s": 0.009056071, "rc": 0, "killed": null, "wall_s": 0.05, "t": 1797088084.0903187}
+{"ev": "begin", "id": 2, "limit_s": 239.975216073, "what": "cd /work && gcc -O3 -march=native -o labs labs.c && time ./labs 8 12345 && tail -3 log.txt && cat best.txt && python3 verify.py best.txt", "t": 1797088148.9396448}
+{"ev": "end", "id": 2, "cpu_s": 8.16704121, "rc": 0, "killed": null, "wall_s": 8.256, "t": 1797088157.1972764}
+{"ev": "begin", "id": 3, "limit_s": 231.808174863, "what": "cd /work && gcc -O3 -march=native -o labs labs.c && time ./labs 22 999 best.txt 2>err.txt; tail -4 err.txt; cat best.txt; python3 verify.py best.txt", "t": 1797088179.8747609}
+{"ev": "end", "id": 3, "cpu_s": 22.216356617, "rc": 0, "killed": null, "wall_s": 22.471, "t": 1797088202.3464398}
+{"ev": "begin", "id": 4, "limit_s": 209.591818246, "what": "cd /work && python3 -c \"\nimport random\nrandom.seed(1)\nn=178\na=[random.choice([1,-1]) for _ in range(n)]\ndef Ck(a,k): return sum(a[i]*a[i+k] for i in range(n-k))\ndef E(a): return sum(Ck(a,k)**2 for k i", "t": 1797088223.7326252}
+{"ev": "end", "id": 4, "cpu_s": 0.038197116, "rc": 0, "killed": null, "wall_s": 0.086, "t": 1797088223.8199844}
+{"ev": "begin", "id": 5, "limit_s": 209.55362113, "what": "cd /work && gcc -O3 -march=native -o sa sa.c -lm && time ./sa 15 777 nofile 2>sa_err.txt; tail -5 sa_err.txt; cat best.txt; python3 verify.py best.txt", "t": 1797088225.5020764}
+{"ev": "end", "id": 5, "cpu_s": 15.181204301, "rc": 0, "killed": null, "wall_s": 15.371, "t": 1797088240.8745377}
+{"ev": "begin", "id": 6, "limit_s": 194.372416829, "what": "cd /work && cat > patch.py <<'EOF'\nimport re\ns=open('labs2.c').read()\ns=s.replace('''    int *Ap=A+n;\n    bestE=1LL<<60;\n    clock_t t0=clock();''','''    int *Ap=A+n;\n    bestE=1LL<<60;\n    { FILE *f", "t": 1797088279.1074522}
+{"ev": "end", "id": 6, "cpu_s": 0.203603863, "rc": 0, "killed": null, "wall_s": 0.253, "t": 1797088279.3614285}
+{"ev": "begin", "id": 7, "limit_s": 194.16881296600002, "what": "cd /work && for t in \"5 10\" \"15 25\" \"30 45\" \"60 90\" \"100 150\"; do ./labs2 6 $RANDOM $t 2>/dev/null; done; echo ---; cat best.txt; python3 verify.py best.txt", "t": 1797088282.3422174}
+{"ev": "end", "id": 7, "cpu_s": 30.057818423, "rc": 0, "killed": null, "wall_s": 30.312, "t": 1797088312.655399}
+{"ev": "begin", "id": 8, "limit_s": 164.110994543, "what": "cd /work && python3 - <<'EOF'\ns=open('labs2.c').read()\ns=s.replace('int stuckLimit=20000;','int stuckLimit = argc>5? atoi(argv[5]) : 20000;')\ns=s.replace('if(E<bestE){ bestE=E; for(int i=0;i<n;i++)bes", "t": 1797088330.7444954}
+{"ev": "end", "id": 8, "cpu_s": 60.225745805, "rc": 0, "killed": null, "wall_s": 67.609, "t": 1797088398.3546894}
+{"ev": "begin", "id": 9, "limit_s": 103.885248738, "what": "cd /work && python3 - <<'EOF'\nimport random\nrandom.seed(3)\ndef test(n):\n    a=[random.choice([1,-1]) for _ in range(n)]\n    def get(i): return a[i] if 0<=i<n else 0\n    def C(k): return sum(get(i)*get", "t": 1797088443.0168324}
+{"ev": "end", "id": 9, "cpu_s": 0.032801413, "rc": 0, "killed": null, "wall_s": 0.07, "t": 1797088443.0883021}
+{"ev": "begin", "id": 10, "limit_s": 103.85244732500001, "what": "cd /work && python3 - <<'EOF'\nimport random\nrandom.seed(3)\ndef test(n):\n    a=[random.choice([1,-1]) for _ in range(n)]\n    def get(i): return a[i] if 0<=i<n else 0\n    def C(k): return sum(get(i)*get", "t": 1797088453.8742115}
+{"ev": "end", "id": 10, "cpu_s": 2.454871328, "rc": 0, "killed": null, "wall_s": 2.784, "t": 1797088456.6591427}
+{"ev": "begin", "id": 11, "limit_s": 101.39757599700002, "what": "cd /work && gcc -O3 -march=native -o fast fast.c && time ./fast 5 12345 10 20 200000 best.txt 2>fast_err.txt; echo \"---err tail---\"; tail -8 fast_err.txt; grep -i mismatch fast_err.txt | head; cat bes", "t": 1797088484.6341157}
+{"ev": "end", "id": 11, "cpu_s": 5.216615704, "rc": 0, "killed": null, "wall_s": 5.308, "t": 1797088489.943385}
+{"ev": "begin", "id": 12, "limit_s": 96.18096029300003, "what": "cd /work && python3 - <<'EOF'\ns=open('fast.c').read()\ns=s.replace('    const char *inpath = argc>6? argv[6] : BESTPATH;',\n            '    const char *inpath = argc>6? argv[6] : BESTPATH;\\n    if(argc", "t": 1797088510.401809}
+{"ev": "end", "id": 12, "cpu_s": 24.410738304, "rc": 0, "killed": null, "wall_s": 24.717, "t": 1797088535.1202872}
+{"ev": "begin", "id": 13, "limit_s": 71.77022198900002, "what": "cd /work && python3 - <<'EOF'\ns=open('fast.c').read()\ns=s.replace('tabu[p]=(int)(iter+tmin+rnd(tmax-tmin+1));','tabu[p]=(int)(iter+1+tmin+rnd(tmax-tmin+1));')\nopen('fast.c','w').write(s)\nprint('ok')\nE", "t": 1797088547.4581177}
+{"ev": "end", "id": 13, "cpu_s": 24.436003644, "rc": 0, "killed": null, "wall_s": 24.692, "t": 1797088572.1507714}
+{"ev": "begin", "id": 14, "limit_s": 47.33421834500001, "what": "cd /work && python3 verify.py best.txt && cp best.txt champion.txt && cp champion.txt best.txt && time ./fast 35 2024 9 14 100000 best.txt 178 2>run_err.txt; echo \"---improvements---\"; grep \"score\" ru", "t": 1797088631.3012173}
+{"ev": "end", "id": 14, "cpu_s": 35.070662352, "rc": 0, "killed": null, "wall_s": 35.689, "t": 1797088666.9912674}
+{"ev": "begin", "id": 15, "limit_s": 12.263555993000011, "what": "cd /work && gcc -O3 -march=native -o t2 t2.c && time ./t2 9 4242 2>t2err.txt; echo \"---\"; grep E t2err.txt | tail -5; cat best.txt; python3 verify.py best.txt", "t": 1797088690.5826883}
+{"ev": "end", "id": 15, "cpu_s": 9.208489023, "rc": 0, "killed": null, "wall_s": 12.96, "t": 1797088703.5439465}
+{"ev": "begin", "id": 16, "limit_s": 3.055066970000013, "what": "cd /work && cp best.txt champion.txt && ./fast 2 90210 8 12 60000 best.txt 178 2>/dev/null; echo \"---\"; python3 verify.py best.txt", "t": 1797088711.4330049}
+{"ev": "end", "id": 16, "cpu_s": 2.027253779, "rc": 0, "killed": null, "wall_s": 2.234, "t": 1797088713.6677978}
+{"ev": "begin", "id": 17, "limit_s": 1.027813191000007, "what": "cd /work && cat best.txt && echo \"LEN=$(tr -d '\\n' < best.txt | wc -c)\"", "t": 1797088722.249849}
+{"ev": "end", "id": 17, "cpu_s": 0.010709432, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1797088722.3092344}

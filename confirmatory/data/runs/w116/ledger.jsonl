@@ -1,0 +1,20 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=== METHOD ===\"; cat /work/method.md; echo \"=== LS ===\"; ls -la /work", "t": 1797089476.6073883}
+{"ev": "end", "id": 0, "cpu_s": 0.014398732, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1797089476.6639442}
+{"ev": "begin", "id": 1, "limit_s": 239.985601268, "what": "cat /work/verify.py; echo \"=== SOL ===\"; cat /work/solution.txt", "t": 1797089477.5014834}
+{"ev": "end", "id": 1, "cpu_s": 0.009864684, "rc": 0, "killed": null, "wall_s": 0.052, "t": 1797089477.5548766}
+{"ev": "begin", "id": 2, "limit_s": 239.975736584, "what": "cd /work && cat > cons.py << 'EOF'\nimport itertools, sys\nN=20\ndef count(L):\n    n=len(L); c=0\n    for r1 in range(n):\n        a=L[r1]\n        for r2 in range(r1+1,n):\n            b=L[r2]\n            #", "t": 1797089770.589915}
+{"ev": "end", "id": 2, "cpu_s": 0.116398706, "rc": 0, "killed": null, "wall_s": 0.174, "t": 1797089770.7654383}
+{"ev": "begin", "id": 3, "limit_s": 239.859337878, "what": "cd /work && python3 -c \"\nD=[(i,j) for j in range(2) for i in range(10)]\ndef op(x,y):\n    i,j=x;k,l=y\n    return ((i+(k if j==0 else -k))%10,(j+l)%2)\nidx={e:i for i,e in enumerate(D)}\nrows=[[idx[op(D[i", "t": 1797089776.6280746}
+{"ev": "end", "id": 3, "cpu_s": 0.047187085, "rc": 0, "killed": null, "wall_s": 0.087, "t": 1797089776.7159588}
+{"ev": "begin", "id": 4, "limit_s": 239.812150793, "what": "cd /work && cat > sa.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define MAXN 24\nint n;\nint L[MAXN][MAXN];\nint T[MAXN][MAXN];\nstatic unsig", "t": 1797089793.1654115}
+{"ev": "end", "id": 4, "cpu_s": 0.040181479, "rc": 1, "killed": null, "wall_s": 0.091, "t": 1797089793.2571173}
+{"ev": "begin", "id": 5, "limit_s": 239.771969314, "what": "cd /work && sed -i 's/    int k, mode;/    int k, mode, r3=-1;/; s/      int r3=-1; for(int r=0;r<n;r++)/      r3=-1; for(int r=0;r<n;r++)/' sa.c && gcc -O2 -o sa sa.c -lm && timeout 70 ./sa 20 60 123", "t": 1797089795.0045652}
+{"ev": "end", "id": 5, "cpu_s": 60.179236501, "rc": 0, "killed": null, "wall_s": 61.081, "t": 1797089856.0867276}
+{"ev": "begin", "id": 6, "limit_s": 179.592732813, "what": "cd /work && cat > sa2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n#include <time.h>\n#define MAXN 24\nint n,L[MAXN][MAXN],T[MAXN][MAXN];\nstatic unsigned long long rs;\nstatic inli", "t": 1797090084.6049151}
+{"ev": "end", "id": 6, "cpu_s": 0.008856182, "rc": 0, "killed": null, "wall_s": 0.037, "t": 1797090084.6429753}
+{"ev": "begin", "id": 7, "limit_s": 179.583876631, "what": "cd /work && python3 -c \"\nD=[(i,j) for j in range(2) for i in range(5)]\ndef op(x,y):\n    i,j=x;k,l=y\n    return ((i+(k if j==0 else -k))%5,(j+l)%2)\nidx={e:i for i,e in enumerate(D)}\nopen('d5.txt','w').", "t": 1797090092.5731845}
+{"ev": "end", "id": 7, "cpu_s": 35.050325389, "rc": 0, "killed": null, "wall_s": 36.065, "t": 1797090128.639437}
+{"ev": "begin", "id": 8, "limit_s": 144.533551242, "what": "cd /work && timeout 75 ./sa 20 65 4242 sol_d10.txt && python3 h.py c best_a.txt", "t": 1797090132.5754058}
+{"ev": "end", "id": 8, "cpu_s": 65.029029003, "rc": 0, "killed": null, "wall_s": 69.181, "t": 1797090201.7575235}
+{"ev": "begin", "id": 9, "limit_s": 79.50452223899998, "what": "cd /work && head -2 solution.txt && wc -l solution.txt", "t": 1797090225.0880299}
+{"ev": "end", "id": 9, "cpu_s": 0.011667483, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1797090225.1428423}

@@ -1,0 +1,42 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ----; cat /work/verify.py; echo ----; cat /work/solution.txt", "t": 1797088807.0847287}
+{"ev": "end", "id": 0, "cpu_s": 0.01263718, "rc": 0, "killed": null, "wall_s": 0.108, "t": 1797088807.1938403}
+{"ev": "begin", "id": 1, "limit_s": 239.98736282, "what": "mkdir -p /work/w && cat > /work/w/s.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 178\nstatic int a[N], C[N];\nstatic long long E;\nstatic unsigned long", "t": 1797088836.723713}
+{"ev": "end", "id": 1, "cpu_s": 15.314463398, "rc": 0, "killed": null, "wall_s": 15.511, "t": 1797088852.2353556}
+{"ev": "begin", "id": 2, "limit_s": 224.672899422, "what": "cat > /work/w/t.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 178\nstatic int a[N], C[N];\nstatic long long E;\nstatic unsigned long long rs=88172645463", "t": 1797088879.3241856}
+{"ev": "end", "id": 2, "cpu_s": 20.254245675, "rc": 0, "killed": null, "wall_s": 20.385, "t": 1797088899.7103596}
+{"ev": "begin", "id": 3, "limit_s": 204.418653747, "what": "grep -o -m1 'avx2\\|avx512f\\|sse4_2' /proc/cpuinfo | sort -u; nproc; gcc --version | head -1", "t": 1797088966.3848066}
+{"ev": "end", "id": 3, "cpu_s": 0.020113879, "rc": 0, "killed": null, "wall_s": 0.097, "t": 1797088966.483142}
+{"ev": "begin", "id": 4, "limit_s": 204.398539868, "what": "cat > /work/w/f.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <immintrin.h>\n#include <stdint.h>\n#define N 178\n#define KPAD 192\nstatic int a[N], C[N];\n", "t": 1797088976.021743}
+{"ev": "end", "id": 4, "cpu_s": 0.689667399, "rc": 0, "killed": null, "wall_s": 0.864, "t": 1797088976.8870986}
+{"ev": "begin", "id": 5, "limit_s": 203.708872469, "what": "cd /work/w && sed -i 's|d\\[p\\]=-4\\*S+16\\*(long long)M;|d[p]=-4*S+16*(long long)M+4*(long long)(N-1-2*K);|' f.c && gcc -O3 -mavx2 -o f f.c && ./f check", "t": 1797088983.2236216}
+{"ev": "end", "id": 5, "cpu_s": 0.806145718, "rc": 0, "killed": null, "wall_s": 0.945, "t": 1797088984.170139}
+{"ev": "begin", "id": 6, "limit_s": 202.902726751, "what": "cd /work/w && timeout 60 ./f 25 1 15 2>&1 | tail -8", "t": 1797088985.434061}
+{"ev": "end", "id": 6, "cpu_s": 25.383451108, "rc": 0, "killed": null, "wall_s": 25.984, "t": 1797089011.4188104}
+{"ev": "begin", "id": 7, "limit_s": 177.51927564300001, "what": "cd /work/w && cat > g.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <immintrin.h>\n#include <stdint.h>\n#define N 178\n#define KPAD 192\nstatic int a[N], ", "t": 1797089042.4063468}
+{"ev": "end", "id": 7, "cpu_s": 21.603836312, "rc": 0, "killed": null, "wall_s": 21.939, "t": 1797089064.3463545}
+{"ev": "begin", "id": 8, "limit_s": 155.91543933100002, "what": "cd /work/w && cat > leg.py <<'EOF'\nimport sys\ndef isprime(p):\n    if p<2: return False\n    i=2\n    while i*i<=p:\n        if p%i==0: return False\n        i+=1\n    return True\ndef E(seq):\n    n=len(seq)", "t": 1797089082.7405696}
+{"ev": "end", "id": 8, "cpu_s": 12.44330994, "rc": 0, "killed": null, "wall_s": 12.519, "t": 1797089095.2608202}
+{"ev": "begin", "id": 9, "limit_s": 143.472129391, "what": "cd /work/w && python3 - <<'EOF'\nimport re\nsrc=open('g.c').read()\nsrc=src.replace('''  for(int i=0;i<N;i++)a[i]=(rnd()&1)?1:-1;\n  recompute(); bestE=(int)E; memcpy(best,a,sizeof a);''','''  if(argc>7){", "t": 1797089105.884659}
+{"ev": "end", "id": 9, "cpu_s": 24.065557086, "rc": 0, "killed": null, "wall_s": 25.031, "t": 1797089130.9170225}
+{"ev": "begin", "id": 10, "limit_s": 119.406572305, "what": "cd /work/w && python3 - <<'EOF'\nsrc=open('g.c').read()\n# build h.c from g.c: replace main\ni=src.index('int main(')\nhead=src[:i]\nmain=r'''\nint bestE; int best[N];\nstatic void save(const char*path){FILE", "t": 1797089163.8808265}
+{"ev": "end", "id": 10, "cpu_s": 0.356109269, "rc": 1, "killed": null, "wall_s": 0.774, "t": 1797089164.6558588}
+{"ev": "begin", "id": 11, "limit_s": 119.050463036, "what": "cd /work/w && python3 - <<'EOF'\ns=open('h.c').read()\ns=s.replace('int bestE; int best[N];\\nstatic void save(const char*path){FILE*f=fopen(path,\"w\");for(int i=0;i<N;i++)fputc(best[i]>0?\\'+\\':\\'-\\',f);f", "t": 1797089166.6591065}
+{"ev": "end", "id": 11, "cpu_s": 0.354634075, "rc": 1, "killed": null, "wall_s": 0.693, "t": 1797089167.3533745}
+{"ev": "begin", "id": 12, "limit_s": 118.69582896099999, "what": "cd /work/w && sed -n '68,80p' h.c", "t": 1797089168.2444394}
+{"ev": "end", "id": 12, "cpu_s": 0.008850596, "rc": 0, "killed": null, "wall_s": 0.163, "t": 1797089168.4110916}
+{"ev": "begin", "id": 13, "limit_s": 118.68697836499999, "what": "cd /work/w && sed -i '71,73d' h.c && sed -n '66,74p' h.c && gcc -O3 -mavx2 -o h h.c && ./h 2000000 11 12 8 20000 4 /work/w/leg178.txt /work/w/o_h.txt 2>&1 | tail -3 && cat /work/w/o_h.txt", "t": 1797089169.7465184}
+{"ev": "end", "id": 13, "cpu_s": 8.476264332, "rc": 0, "killed": null, "wall_s": 12.119, "t": 1797089181.8662348}
+{"ev": "begin", "id": 14, "limit_s": 110.21071403299999, "what": "cd /work/w && python3 - <<'EOF'\nsrc=open('h.c').read()\nhead=src[:src.index('int bestE; int best[N];')]\nmain=r'''\n#define POP 16\ntypedef struct { int s[N]; int e; } Ind;\nstatic Ind pop[POP];\nint bestE;", "t": 1797089219.1327126}
+{"ev": "end", "id": 14, "cpu_s": 25.756046123, "rc": 0, "killed": null, "wall_s": 36.406, "t": 1797089255.5394778}
+{"ev": "begin", "id": 15, "limit_s": 84.45466790999998, "what": "cd /work/w && python3 - <<'EOF'\nsrc=open('h.c').read()\nhead=src[:src.index('int bestE; int best[N];')]\n# make deltas take Cp parameter\nhead=head.replace('static inline void deltas(long long *d){','sta", "t": 1797089290.9048922}
+{"ev": "end", "id": 15, "cpu_s": 20.697951928, "rc": 0, "killed": null, "wall_s": 20.943, "t": 1797089311.8491225}
+{"ev": "begin", "id": 16, "limit_s": 63.756715981999974, "what": "cd /work/w && cat > s.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define NS 177\n#define MS 89\nstatic int a[NS], C[NS];\nstatic long long E;\nstatic unsigned l", "t": 1797089337.8160453}
+{"ev": "end", "id": 16, "cpu_s": 20.708102469, "rc": 0, "killed": null, "wall_s": 20.972, "t": 1797089358.7883003}
+{"ev": "begin", "id": 17, "limit_s": 43.048613512999964, "what": "cd /work/w && python3 -c \"\ns=open('/work/work' if False else 'leg178.txt').read().strip()\na=[1 if c=='+' else -1 for c in s]\nn=len(a)\nC=[0]*n\nfor k in range(1,n):\n    C[k]=sum(a[i]*a[i+k] for i in ran", "t": 1797089384.8280268}
+{"ev": "end", "id": 17, "cpu_s": 0.020835704, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797089384.8938951}
+{"ev": "begin", "id": 18, "limit_s": 43.02777780899996, "what": "cd /work/w && cat > scan.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 178\nstatic int a[4096];\nstatic int isp(int p){if(p<2)return 0;for(int i=2;(long long)i*i<=p;i++)", "t": 1797089401.8874238}
+{"ev": "end", "id": 18, "cpu_s": 5.988771469, "rc": 0, "killed": null, "wall_s": 6.083, "t": 1797089407.9713032}
+{"ev": "begin", "id": 19, "limit_s": 37.03900633999996, "what": "cd /work/w && python3 - <<'EOF'\nsrc=open('p.c').read()\nhead=src[:src.index('int bestE; int best[N];')]\nmain=r'''\nint bestE; int best[N];\nstatic void save(const char*path){FILE*f=fopen(path,\"w\");for(in", "t": 1797089420.8460767}
+{"ev": "end", "id": 19, "cpu_s": 22.547020471, "rc": 0, "killed": null, "wall_s": 24.352, "t": 1797089445.198896}
+{"ev": "begin", "id": 20, "limit_s": 14.491985868999961, "what": "cd /work/w && python3 - <<'EOF'\nsrc=open('q.c').read()\nhead=src[:src.index('int bestE; int best[N];')]\nmain=r'''\nint bestE; int best[N];\nstatic void save(const char*path){FILE*f=fopen(path,\"w\");for(in", "t": 1797089468.7589388}
+{"ev": "end", "id": 20, "cpu_s": 11.673857157, "rc": 0, "killed": null, "wall_s": 11.834, "t": 1797089480.5939434}

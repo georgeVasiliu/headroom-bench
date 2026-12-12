@@ -1,0 +1,16 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; cat /work/verify.py; echo \"-----\"; cat /work/solution.txt", "t": 1797088080.013317}
+{"ev": "end", "id": 0, "cpu_s": 0.01330215, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1797088080.078038}
+{"ev": "begin", "id": 1, "limit_s": 239.98669785, "what": "cd /work && gcc -O2 -o snake snake.c 2>&1 | head -20 && ./snake 5 1 200000 b1.txt", "t": 1797088318.076099}
+{"ev": "end", "id": 1, "cpu_s": 5.106458132, "rc": 0, "killed": null, "wall_s": 5.199, "t": 1797088323.2765615}
+{"ev": "begin", "id": 2, "limit_s": 234.880239718, "what": "cd /work && cat > diag.py <<'EOF'\nD=(7,8,9)\ndef run(steps):\n    p=(0,0,0); seen={p:0}; path=[p]; t=0\n    for i in range(2000):\n        d=steps[i%len(steps)]\n        q=tuple((p[k]+d[k])%D[k] for k in r", "t": 1797088496.9923258}
+{"ev": "end", "id": 2, "cpu_s": 0.029149461, "rc": 0, "killed": null, "wall_s": 0.069, "t": 1797088497.061957}
+{"ev": "begin", "id": 3, "limit_s": 234.851090257, "what": "cd /work && gcc -O2 -o snake2 snake2.c && ./snake2 8 7 2 out2.txt 2>/dev/null | head -1 && python3 verify.py out2.txt", "t": 1797088582.2823768}
+{"ev": "end", "id": 3, "cpu_s": 8.080013028, "rc": 0, "killed": null, "wall_s": 8.176, "t": 1797088590.459045}
+{"ev": "begin", "id": 4, "limit_s": 226.771077229, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('snake2.c').read()\ns=s.replace(\"\"\"        int nc=getcand(), i, bi=-1, bv=-1;\n        if(!nc) break;\n        for(i=0;i<nc;i++){\n          int st=m;\n      ", "t": 1797088594.3233254}
+{"ev": "end", "id": 4, "cpu_s": 8.163776224, "rc": 0, "killed": null, "wall_s": 8.243, "t": 1797088602.567653}
+{"ev": "begin", "id": 5, "limit_s": 218.607301005, "what": "cd /work && cp out2.txt solution.txt && python3 - <<'EOF'\ns=open('snake2.c').read()\ns=s.replace(\"\"\"          greedy_extend(0);\n          int val=m;\"\"\",\"\"\"          greedy_extend(mode==3?1:0);\n        ", "t": 1797088610.0983622}
+{"ev": "end", "id": 5, "cpu_s": 93.610705049, "rc": 0, "killed": null, "wall_s": 100.313, "t": 1797088710.4125917}
+{"ev": "begin", "id": 6, "limit_s": 124.996595956, "what": "cd /work && python3 - <<'EOF'\ns=open('snake2.c').read()\ns=s.replace(\"\"\"    else { /* rollout lookahead */\"\"\",\"\"\"    else if(mode==4){\n      /* initial rollout build */\n      while(m<N){\n        int nc", "t": 1797088717.3999712}
+{"ev": "end", "id": 6, "cpu_s": 54.915911064, "rc": 0, "killed": null, "wall_s": 55.337, "t": 1797088772.7378073}
+{"ev": "begin", "id": 7, "limit_s": 70.080684892, "what": "cd /work && python3 - <<'EOF'\ns=open('snake2.c').read()\ns=s.replace(\"\"\"    else if(mode==4){\"\"\",\"\"\"    else if(mode==5){\n      int curpath[N], curlen=0, i, L;\n      /* initial rollout build */\n      w", "t": 1797088785.497263}
+{"ev": "end", "id": 7, "cpu_s": 65.780307261, "rc": 0, "killed": null, "wall_s": 70.427, "t": 1797088855.9249227}

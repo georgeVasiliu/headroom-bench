@@ -1,0 +1,24 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1797090802.9492447}
+{"ev": "end", "id": 0, "cpu_s": 0.010372871, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1797090803.0101166}
+{"ev": "begin", "id": 1, "limit_s": 239.989627129, "what": "mkdir -p /work && cat > /work/sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n#include <string.h>\n#include <time.h>\n#include <unistd.h>\n#define N 178\nstatic int a[N], C[N], E;\nst", "t": 1797090825.2216027}
+{"ev": "end", "id": 1, "cpu_s": 0.120731885, "rc": 0, "killed": null, "wall_s": 0.171, "t": 1797090825.3935235}
+{"ev": "begin", "id": 2, "limit_s": 239.868895244, "what": "cd /work && time ./sa 2000000 6.0 0.3 1 > s1.txt 2>e1.txt; cat e1.txt; python3 verify.py s1.txt", "t": 1797090826.3611128}
+{"ev": "end", "id": 2, "cpu_s": 0.494549109, "rc": 0, "killed": null, "wall_s": 0.544, "t": 1797090826.9060183}
+{"ev": "begin", "id": 3, "limit_s": 239.374346135, "what": "cd /work && for T in 2 4 8 16; do ./sa 20000000 $T 0.3 7 2>/dev/null | tail -1 > /tmp/x; echo -n \"T0=$T \"; ./sa 20000000 $T 0.3 7 2>&1 >/dev/null; done", "t": 1797090828.8616316}
+{"ev": "end", "id": 3, "cpu_s": 34.676615154, "rc": 0, "killed": null, "wall_s": 35.043, "t": 1797090863.9055817}
+{"ev": "begin", "id": 4, "limit_s": 204.697730981, "what": "cat > /work/sa2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n#include <string.h>\n#include <time.h>\n#include <unistd.h>\n#define N 178\nstatic int a[N], C[N], E;\nstatic unsigned lon", "t": 1797090885.8967717}
+{"ev": "end", "id": 4, "cpu_s": 38.993959417, "rc": 0, "killed": null, "wall_s": 39.429, "t": 1797090925.326696}
+{"ev": "begin", "id": 5, "limit_s": 165.70377156400002, "what": "cd /work && ./sa2 60000000 10 0.05 3 8 2>/dev/null > best.txt; cat best.txt; python3 verify.py best.txt", "t": 1797090944.8479564}
+{"ev": "end", "id": 5, "cpu_s": 13.29449942, "rc": 0, "killed": null, "wall_s": 13.5, "t": 1797090958.3492227}
+{"ev": "begin", "id": 6, "limit_s": 152.409272144, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt", "t": 1797090959.7567337}
+{"ev": "end", "id": 6, "cpu_s": 0.02758056, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1797090959.82896}
+{"ev": "begin", "id": 7, "limit_s": 152.381691584, "what": "cat > /work/tabu.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n#include <string.h>\n#include <time.h>\n#include <unistd.h>\n#define N 178\nstatic int a[N], C[N], E;\nstatic unsigned lo", "t": 1797090966.982743}
+{"ev": "end", "id": 7, "cpu_s": 11.186450833, "rc": 0, "killed": null, "wall_s": 11.333, "t": 1797090978.31685}
+{"ev": "begin", "id": 8, "limit_s": 141.19524075100003, "what": "cat > /work/tabu.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n#include <string.h>\n#include <time.h>\n#include <unistd.h>\n#define N 178\nstatic int a[N], C[N], E;\nstatic unsigned lo", "t": 1797090985.6080828}
+{"ev": "end", "id": 8, "cpu_s": 116.242142001, "rc": 0, "killed": null, "wall_s": 120.252, "t": 1797091105.8615844}
+{"ev": "begin", "id": 9, "limit_s": 24.95309875000001, "what": "cd /work && cp cur.txt solution.txt && python3 verify.py solution.txt && (timeout 10 ./tabu 500000 42 6 18 solution.txt solution.txt 40000 2>&1 >/dev/null; timeout 10 ./tabu 500000 43 3 10 solution.tx", "t": 1797091115.1275895}
+{"ev": "end", "id": 9, "cpu_s": 19.790999606, "rc": 0, "killed": null, "wall_s": 20.107, "t": 1797091135.2355256}
+{"ev": "begin", "id": 10, "limit_s": 5.162099144000024, "what": "cd /work && timeout 4 ./tabu 200000 777 8 20 solution.txt solution.txt 30000 2>&1 >/dev/null; python3 verify.py solution.txt", "t": 1797091137.7068527}
+{"ev": "end", "id": 10, "cpu_s": 3.957496916, "rc": 0, "killed": null, "wall_s": 4.072, "t": 1797091141.7799368}
+{"ev": "begin", "id": 11, "limit_s": 1.2046022280000273, "what": "cd /work && ls -l solution.txt && python3 verify.py solution.txt", "t": 1797091142.7894735}
+{"ev": "end", "id": 11, "cpu_s": 0.03027462, "rc": 0, "killed": null, "wall_s": 0.07, "t": 1797091142.860998}

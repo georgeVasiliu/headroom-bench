@@ -1,0 +1,24 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1797088080.2154403}
+{"ev": "end", "id": 0, "cpu_s": 0.013291029, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1797088080.3017964}
+{"ev": "begin", "id": 1, "limit_s": 239.986708971, "what": "cd /work && ls -la && python3 -c \"\nprint(7*8*9)\n\"", "t": 1797088125.9581058}
+{"ev": "end", "id": 1, "cpu_s": 0.026630364, "rc": 0, "killed": null, "wall_s": 0.07, "t": 1797088126.0287685}
+{"ev": "begin", "id": 2, "limit_s": 239.960078607, "what": "cd /work && gcc -O2 -o snake snake.c && ./snake 1 8 0 5 b1.txt 2>&1 | tail -5 && python3 verify.py b1.txt", "t": 1797088134.8343186}
+{"ev": "end", "id": 2, "cpu_s": 5.143112647, "rc": 0, "killed": null, "wall_s": 5.23, "t": 1797088140.065262}
+{"ev": "begin", "id": 3, "limit_s": 234.81696596, "what": "cd /work && for k in 4 8 15; do for md in 0 1; do echo -n \"K=$k mode=$md: \"; ./snake 7 $k $md 6 t.txt 2>&1 | tail -1; done; done", "t": 1797088142.434883}
+{"ev": "end", "id": 3, "cpu_s": 36.029381079, "rc": 0, "killed": null, "wall_s": 36.39, "t": 1797088178.8256776}
+{"ev": "begin", "id": 4, "limit_s": 198.787584881, "what": "cd /work && gcc -O2 -o snake2 snake2.c && for k in 15 25 40; do for pr in 0 3; do echo -n \"K=$k pr=$pr: \"; ./snake2 3 $k $pr 8 t.txt 2>&1 | tail -1; done; done", "t": 1797088199.2804346}
+{"ev": "end", "id": 4, "cpu_s": 48.158630045, "rc": 0, "killed": null, "wall_s": 48.676, "t": 1797088247.9573507}
+{"ev": "begin", "id": 5, "limit_s": 150.628954836, "what": "cd /work && python3 - <<'EOF'\ns=open('snake3.c').read()\ns=s.replace(\"\"\"        locbest=m; dfsnodes=budget; dfs();\n        if(m>bestm){ }\n        save_best(out);\"\"\",\"\"\"        locbest=m; dfsnodes=budge", "t": 1797088274.674956}
+{"ev": "end", "id": 5, "cpu_s": 36.252638769, "rc": 0, "killed": null, "wall_s": 36.578, "t": 1797088311.2538319}
+{"ev": "begin", "id": 6, "limit_s": 114.37631606699999, "what": "cd /work && gcc -O2 -o snake4 snake4.c && for b in 0 3000 20000; do echo -n \"B=$b: \"; ./snake4 11 25 $b 10 t.txt 2>&1 | tail -1; done", "t": 1797088332.5064065}
+{"ev": "end", "id": 6, "cpu_s": 30.160976544, "rc": 0, "killed": null, "wall_s": 32.659, "t": 1797088365.1661437}
+{"ev": "begin", "id": 7, "limit_s": 84.21533952299998, "what": "cd /work && python3 - <<'EOF'\ns=open('snake4.c').read()\ns=s.replace(\"\"\"        int tmp[N],i; for(i=0;i<m;i++) tmp[i]=pat(i);\n        clearall(); for(i=0;i<m;i++) addv(tmp[m-1-i],1);\"\"\",\"\"\"        int ", "t": 1797088374.6560993}
+{"ev": "end", "id": 7, "cpu_s": 16.198900854, "rc": 0, "killed": null, "wall_s": 20.45, "t": 1797088395.1072674}
+{"ev": "begin", "id": 8, "limit_s": 68.01643866899997, "what": "cd /work && ./snake2 99 25 3 20 sol_a.txt 2>&1 | tail -2 && python3 verify.py sol_a.txt && cp sol_a.txt solution.txt", "t": 1797088407.0824893}
+{"ev": "end", "id": 8, "cpu_s": 20.034375154, "rc": 0, "killed": null, "wall_s": 20.206, "t": 1797088427.2895095}
+{"ev": "begin", "id": 9, "limit_s": 47.982063514999965, "what": "cd /work && python3 - <<'EOF'\ns=open('snake2.c').read()\n# add warnsdorff mode 2: pick candidate with fewest free neighbours\ns=s.replace(\"\"\"        int pick;\n        if(mode==0){ pick=cand[rndint(nc)];", "t": 1797088442.2029862}
+{"ev": "end", "id": 9, "cpu_s": 12.186158009, "rc": 0, "killed": null, "wall_s": 12.42, "t": 1797088454.6235847}
+{"ev": "begin", "id": 10, "limit_s": 35.79590550599997, "what": "cd /work && (./snake2 1234 25 3 10 f1.txt 2>&1|tail -1; ./snake2 777 20 5 10 f2.txt 2>&1|tail -1; ./snake2 424242 30 3 10 f3.txt 2>&1|tail -1) && for f in f1 f2 f3 sol_a; do echo -n \"$f: \"; python3 ve", "t": 1797088457.4411159}
+{"ev": "end", "id": 10, "cpu_s": 30.10752124, "rc": 0, "killed": null, "wall_s": 30.472, "t": 1797088487.913853}
+{"ev": "begin", "id": 11, "limit_s": 5.688384265999957, "what": "cd /work && ./snake2 20251212 25 3 5.2 f4.txt 2>&1|tail -1; python3 -c \"\nimport subprocess\na=len([l for l in open('f4.txt') if l.strip()])\nprint('f4 len',a)\nif a>185: print('improved')\n\"", "t": 1797088495.3372142}
+{"ev": "end", "id": 11, "cpu_s": 5.240372149, "rc": 0, "killed": null, "wall_s": 5.334, "t": 1797088500.6726925}

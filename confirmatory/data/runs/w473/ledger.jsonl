@@ -1,0 +1,34 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && ls -la && cat problem.md", "t": 1797088505.3627112}
+{"ev": "end", "id": 0, "cpu_s": 0.01065953, "rc": 0, "killed": null, "wall_s": 0.063, "t": 1797088505.4278388}
+{"ev": "begin", "id": 1, "limit_s": 239.98934047, "what": "cd /work && cat verify.py && echo ---- && cat solution.txt", "t": 1797088505.4283128}
+{"ev": "end", "id": 1, "cpu_s": 0.010118017, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1797088505.4914021}
+{"ev": "begin", "id": 2, "limit_s": 239.979222453, "what": "cd /work && gcc -O2 -march=native -o labs labs.c && time ./labs 1 5 12345 h1.txt 1000 && cat h1.txt", "t": 1797088687.7534258}
+{"ev": "end", "id": 2, "cpu_s": 5.132835624, "rc": 0, "killed": null, "wall_s": 6.151, "t": 1797088693.905765}
+{"ev": "begin", "id": 3, "limit_s": 234.846386829, "what": "cd /work && time ./labs 0 5 999 f1.txt 1000 && cat f1.txt", "t": 1797088696.5434165}
+{"ev": "end", "id": 3, "cpu_s": 5.107941444, "rc": 0, "killed": null, "wall_s": 7.596, "t": 1797088704.1406026}
+{"ev": "begin", "id": 4, "limit_s": 229.738445385, "what": "cd /work && python3 - <<'EOF'\ns=open('labs2.c').read()\ns=s.replace(\"\"\"static void store_C(void){\n    memset(Cz,0,sizeof(Cz));\n    for (int k=1;k<N;k++) Cz[k]=(short)C_get(k);\n}\n/* C is kept inside Cz;", "t": 1797088759.1180012}
+{"ev": "end", "id": 4, "cpu_s": 5.286626605, "rc": 0, "killed": null, "wall_s": 5.397, "t": 1797088764.515861}
+{"ev": "begin", "id": 5, "limit_s": 224.45181878, "what": "cd /work && cat > test.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <immintrin.h>\n#define N 178\n#define OFF 256\n#define ASZ 1024\n#define KMAX 192\nstatic short Az[ASZ];", "t": 1797088777.4368453}
+{"ev": "end", "id": 5, "cpu_s": 0.231173913, "rc": 1, "killed": null, "wall_s": 0.276, "t": 1797088777.7143593}
+{"ev": "begin", "id": 6, "limit_s": 224.220644867, "what": "cd /work && cat > test.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <immintrin.h>\n#define N 178\n#define OFF 256\n#define ASZ 1024\n#define KMAX 192\nstatic short Az[ASZ];", "t": 1797088794.216193}
+{"ev": "end", "id": 6, "cpu_s": 0.261648765, "rc": 0, "killed": null, "wall_s": 0.615, "t": 1797088794.8323221}
+{"ev": "begin", "id": 7, "limit_s": 223.95899610200001, "what": "cd /work && python3 - <<'EOF'\ns=open('labs2.c').read()\ns=s.replace(\"static short Az[ASZ];     /* Az[OFF+i] = a_i, zeros elsewhere */\",\n\"static short Az[ASZ];     /* Az[OFF+i] = a_i, zeros elsewhere */", "t": 1797088798.9527283}
+{"ev": "end", "id": 7, "cpu_s": 15.519564362, "rc": 0, "killed": null, "wall_s": 19.954, "t": 1797088818.908174}
+{"ev": "begin", "id": 8, "limit_s": 208.43943174, "what": "cd /work && for cfg in \"89 3000 0\" \"30 3000 0\" \"20 5000 0\" \"89 3000 4\" \"50 3000 8\" \"150 3000 0\"; do set -- $cfg; for sd in 111 222; do r=$(./labs2 3 $sd /tmp/x.txt $2 $1 $3 2>&1 | grep best_E); echo \"", "t": 1797088835.944037}
+{"ev": "end", "id": 8, "cpu_s": 36.110793253, "rc": 0, "killed": null, "wall_s": 36.467, "t": 1797088872.4123561}
+{"ev": "begin", "id": 9, "limit_s": 172.328638487, "what": "cd /work && cat > leg.py <<'EOF'\ndef energy(a):\n    n=len(a); e=0\n    for k in range(1,n):\n        c=0\n        for i in range(n-k): c+=a[i]*a[i+k]\n        e+=c*c\n    return e\np=179\n# Legendre symbols ", "t": 1797088892.4575913}
+{"ev": "end", "id": 9, "cpu_s": 0.187132572, "rc": 0, "killed": null, "wall_s": 0.235, "t": 1797088892.6935022}
+{"ev": "begin", "id": 10, "limit_s": 172.141505915, "what": "cd /work && python3 - <<'EOF'\ns=open('labs2.c').read()\ns=s.replace(\"\"\"    int perturb = argc>6?atoi(argv[6]):0; /* >0: ILS from best with this many random flips */\"\"\",\n\"\"\"    int perturb = argc>6?atoi", "t": 1797088904.4544997}
+{"ev": "end", "id": 10, "cpu_s": 20.548725743, "rc": 0, "killed": null, "wall_s": 20.781, "t": 1797088925.2361104}
+{"ev": "begin", "id": 11, "limit_s": 151.592780172, "what": "cd /work && for cfg in \"20 5000 0\" \"0 100000 0\" \"20 5000 20\" \"20 5000 40\" \"60 200000 0\" \"5 5000 0\"; do set -- $cfg; r=$(./labs2 4 777 /tmp/x.txt $2 $1 $3 seed.txt 2>&1|grep best_E); echo \"ten=$1 stag=", "t": 1797088962.9260056}
+{"ev": "end", "id": 11, "cpu_s": 24.288814473, "rc": 0, "killed": null, "wall_s": 25.156, "t": 1797088988.0832202}
+{"ev": "begin", "id": 12, "limit_s": 127.303965699, "what": "cd /work && cat > constr.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define M 178\nstatic int seq[1024];\nstatic long long energy(int*a,int n){long long e=0;f", "t": 1797089027.8687882}
+{"ev": "end", "id": 12, "cpu_s": 1.456644868, "rc": 0, "killed": null, "wall_s": 1.986, "t": 1797089029.8556933}
+{"ev": "begin", "id": 13, "limit_s": 125.847320831, "what": "cd /work && cat cseed.txt && cp cseed.txt solution.txt && python3 verify.py solution.txt", "t": 1797089033.664459}
+{"ev": "end", "id": 13, "cpu_s": 0.031784211, "rc": 0, "killed": null, "wall_s": 0.194, "t": 1797089033.8598063}
+{"ev": "begin", "id": 14, "limit_s": 125.81553662, "what": "cd /work && python3 -c \"\ns=open('cseed.txt').read().strip()\nprint(len(s), s.count('+'), s.count('-'))\na=[1 if c=='+' else -1 for c in s]\ne=sum(sum(a[i]*a[i+k] for i in range(178-k))**2 for k in range(", "t": 1797089038.550607}
+{"ev": "end", "id": 14, "cpu_s": 0.023266707, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1797089038.6140158}
+{"ev": "begin", "id": 15, "limit_s": 125.792269913, "what": "cd /work && cat > constr2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define M 178\nstatic long long energy(const int*a,int n){long long e=0;for(int k=1;k<n;k++){int c=0;for(i", "t": 1797089055.8102946}
+{"ev": "end", "id": 15, "cpu_s": 11.023421484, "rc": 0, "killed": null, "wall_s": 11.469, "t": 1797089067.2805526}
+{"ev": "begin", "id": 16, "limit_s": 114.768848429, "what": "cd /work && cp cseed.txt solution.txt && python3 verify.py solution.txt && for cfg in \"89 1000000000 0\" \"20 1000000000 0\" \"40 1000000000 0\"; do set -- $cfg; r=$(./labs2 6 4242 /tmp/x.txt $2 $1 $3 seed", "t": 1797089113.6315756}
+{"ev": "end", "id": 16, "cpu_s": 114.775934109, "rc": -9, "killed": "cpu", "wall_s": 131.047, "t": 1797089244.6798522}

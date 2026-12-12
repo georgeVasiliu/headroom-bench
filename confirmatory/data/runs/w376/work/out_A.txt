@@ -1,0 +1,1 @@
+bestE=2657 restarts=59 iters=11710592 rate=1170934/s
