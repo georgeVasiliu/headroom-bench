@@ -1,0 +1,12 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/method.md; echo ---; ls -la /work; echo ---; cat /work/solution.txt", "t": 1797092457.0320516}
+{"ev": "end", "id": 0, "cpu_s": 0.018585772, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1797092457.0998964}
+{"ev": "begin", "id": 1, "limit_s": 239.981414228, "what": "cd /work && sed -i 's|      cur=totalcount(); stale=0;|      buildW(); cur=totalcount(); stale=0;|' ls.c && gcc -O2 -o ls ls.c -lm && ./ls 5 1 && cat score.txt", "t": 1797092882.9338677}
+{"ev": "end", "id": 1, "cpu_s": 5.219650081, "rc": 0, "killed": null, "wall_s": 5.307, "t": 1797092888.2424498}
+{"ev": "begin", "id": 2, "limit_s": 234.761764147, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('ls.c').read()\ns=s.replace(\"else { k=(a1 + (b2? (10-b1)%10 : b1))%10; o=1-b2; }\",\"else { k=(a1 - b1 + 10)%10; o=1-b2; }\")\nopen('ls.c','w').write(s)\nEOF\ng", "t": 1797092893.135207}
+{"ev": "end", "id": 2, "cpu_s": 5.229291042, "rc": 0, "killed": null, "wall_s": 5.364, "t": 1797092898.5005274}
+{"ev": "begin", "id": 3, "limit_s": 229.532473105, "what": "cd /work && gcc -O2 -o t t.c -lm 2>&1 | head -20 && ./t | head -30", "t": 1797092906.6639245}
+{"ev": "end", "id": 3, "cpu_s": 0.247958322, "rc": 0, "killed": null, "wall_s": 0.287, "t": 1797092906.951972}
+{"ev": "begin", "id": 4, "limit_s": 229.284514783, "what": "cd /work && cat > t2.c <<'EOF'\n#define main oldmain\n#include \"ls.c\"\n#undef main\nint main(void){\n  init_dihedral(); buildW();\n  for(int r=0;r<N;r++){\n    setcolmask(r); for(int c=0;c<N;c++) posn[L[r][c", "t": 1797092912.2139475}
+{"ev": "end", "id": 4, "cpu_s": 0.236924037, "rc": 0, "killed": null, "wall_s": 0.285, "t": 1797092912.500044}
+{"ev": "begin", "id": 5, "limit_s": 229.047590746, "what": "cd /work && gcc -O2 -o ds ds.c -lm && ./ds 8 1 2>&1 | tail -8 && cat ds_score.txt && python3 verify.py ds_best.txt", "t": 1797093060.7008746}
+{"ev": "end", "id": 5, "cpu_s": 8.283146594, "rc": 1, "killed": null, "wall_s": 8.406, "t": 1797093069.1076248}

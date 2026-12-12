@@ -1,0 +1,28 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/verify.py; echo ===; cat /work/solution.txt", "t": 1797095228.0013838}
+{"ev": "end", "id": 0, "cpu_s": 0.011884547, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1797095228.0617912}
+{"ev": "begin", "id": 1, "limit_s": 239.988115453, "what": "cd /work && python3 -c \"\nimport sys\nprint(sys.version)\ntry:\n import numpy; print('numpy',numpy.__version__)\nexcept Exception as e: print('no numpy')\n\"; python3 -c \"import scipy\" 2>&1 | tail -1; nproc", "t": 1797095245.7071939}
+{"ev": "end", "id": 1, "cpu_s": 0.211396005, "rc": 0, "killed": null, "wall_s": 0.4, "t": 1797095246.1078522}
+{"ev": "begin", "id": 2, "limit_s": 239.776719448, "what": "cd /work && timeout 30 python3 h.py 1 20", "t": 1797095251.072704}
+{"ev": "end", "id": 2, "cpu_s": 19.359986059, "rc": 0, "killed": null, "wall_s": 20.117, "t": 1797095271.1902733}
+{"ev": "begin", "id": 3, "limit_s": 220.416733389, "what": "cd /work && timeout 30 python3 h.py 1 20", "t": 1797095277.4827588}
+{"ev": "end", "id": 3, "cpu_s": 16.512497374, "rc": 0, "killed": null, "wall_s": 20.072, "t": 1797095297.555795}
+{"ev": "begin", "id": 4, "limit_s": 203.904236015, "what": "cd /work && timeout 40 python3 ils.py 1 30 && python3 verify.py best.txt", "t": 1797095318.9969356}
+{"ev": "end", "id": 4, "cpu_s": 28.582100684, "rc": 0, "killed": null, "wall_s": 30.151, "t": 1797095349.152209}
+{"ev": "begin", "id": 5, "limit_s": 175.322135331, "what": "cd /work && timeout 40 python3 lns.py 1 25 sol1.txt && python3 verify.py sol1.txt", "t": 1797095448.5003555}
+{"ev": "end", "id": 5, "cpu_s": 0.267632994, "rc": 1, "killed": null, "wall_s": 0.325, "t": 1797095448.826307}
+{"ev": "begin", "id": 6, "limit_s": 175.054502337, "what": "cd /work && timeout 40 python3 lns.py 1 25 sol1.txt && python3 verify.py sol1.txt", "t": 1797095477.6657438}
+{"ev": "end", "id": 6, "cpu_s": 0.205201966, "rc": 1, "killed": null, "wall_s": 0.481, "t": 1797095478.1473103}
+{"ev": "begin", "id": 7, "limit_s": 174.849300371, "what": "cd /work && gcc -O2 -o s s.c && timeout 30 ./s 20 1 sol2.txt && python3 verify.py sol2.txt", "t": 1797095519.905749}
+{"ev": "end", "id": 7, "cpu_s": 19.800431533, "rc": 0, "killed": null, "wall_s": 20.457, "t": 1797095540.363302}
+{"ev": "begin", "id": 8, "limit_s": 155.048868838, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('s.c').read()\n# add global params\ns=s.replace(\"static unsigned long long rngstate=88172645463325252ULL;\",\n\"static unsigned long long rngstate=88172645463", "t": 1797095618.4646602}
+{"ev": "end", "id": 8, "cpu_s": 29.977271512, "rc": 0, "killed": null, "wall_s": 30.302, "t": 1797095648.767982}
+{"ev": "begin", "id": 9, "limit_s": 125.071597326, "what": "cd /work && sed -i 's/static int RUINMAX=34, HEUR=0;/static int RUINMAX=34, HEUR=0, SINCE=3000, CONNDESC=0;/' s2.c && sed -i 's/if(sincelast>3000){/if(sincelast>SINCE){/' s2.c && sed -i 's/if(argc>7) ", "t": 1797095680.2257526}
+{"ev": "end", "id": 9, "cpu_s": 16.270610136, "rc": 0, "killed": null, "wall_s": 16.42, "t": 1797095696.6464274}
+{"ev": "begin", "id": 10, "limit_s": 108.80098719, "what": "cd /work && python3 - <<'EOF'\ns=open('s2.c').read()\ns=s.replace(\"static int pb[3*N];\",\"static int pb[4*N];\")\ns=s.replace(\"static int pbs[3*N];\",\"static int pbs[4*N];\")\ns=s.replace(\"static void restore", "t": 1797095709.2079444}
+{"ev": "end", "id": 10, "cpu_s": 3.237390013, "rc": 0, "killed": null, "wall_s": 3.441, "t": 1797095712.650186}
+{"ev": "begin", "id": 11, "limit_s": 105.56359717699999, "what": "cd /work && for s in 31 32 33; do timeout 40 ./s3 26 $s r$s.txt 1.0 0.01 34 0 3000 0 | tail -1; done; wc -l r31.txt r32.txt r33.txt sol2.txt", "t": 1797095717.6930208}
+{"ev": "end", "id": 11, "cpu_s": 69.656783702, "rc": 0, "killed": null, "wall_s": 78.066, "t": 1797095795.7597778}
+{"ev": "begin", "id": 12, "limit_s": 35.90681347499998, "what": "cd /work && timeout 40 ./s3 30 41 r41.txt 1.0 0.01 34 0 3000 0 | tail -3; for f in r41.txt r32.txt r33.txt sol2.txt; do echo -n \"$f \"; wc -l < $f; done", "t": 1797095824.1657875}
+{"ev": "end", "id": 12, "cpu_s": 29.834652899, "rc": 0, "killed": null, "wall_s": 30.069, "t": 1797095854.2366343}
+{"ev": "begin", "id": 13, "limit_s": 6.0721605759999875, "what": "cd /work && cp r41.txt solution.txt && python3 verify.py solution.txt && wc -l solution.txt", "t": 1797095856.3283458}
+{"ev": "end", "id": 13, "cpu_s": 0.037561754, "rc": 0, "killed": null, "wall_s": 0.086, "t": 1797095856.4151597}

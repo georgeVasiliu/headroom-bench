@@ -1,0 +1,12 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=====METHOD=====\"; cat /work/method.md; echo \"=====SOLUTION=====\"; cat /work/solution.txt", "t": 1797092457.0736027}
+{"ev": "end", "id": 0, "cpu_s": 0.013499803, "rc": 0, "killed": null, "wall_s": 0.048, "t": 1797092457.1223993}
+{"ev": "begin", "id": 1, "limit_s": 239.986500197, "what": "cd /work && python3 -c \"import numpy; print(numpy.__version__)\" 2>&1 | head -2; python3 -c \"import sys; print(sys.version)\"", "t": 1797092663.6547294}
+{"ev": "end", "id": 1, "cpu_s": 0.105874794, "rc": 0, "killed": null, "wall_s": 0.149, "t": 1797092663.8048313}
+{"ev": "begin", "id": 2, "limit_s": 239.880625403, "what": "cd /work && python3 -c \"\nfrom lib import *\nL=dicyclic_dihedral(20)\nprint('D20',count(L))\nprint('Z20',count(zn(20)))\n\"", "t": 1797092670.078773}
+{"ev": "end", "id": 2, "cpu_s": 0.096705519, "rc": 0, "killed": null, "wall_s": 0.146, "t": 1797092670.2261994}
+{"ev": "begin", "id": 3, "limit_s": 239.783919884, "what": "cd /work && timeout 120 python3 enum.py 5 6 2>&1 | tail -20", "t": 1797092674.3307407}
+{"ev": "end", "id": 3, "cpu_s": 0.034386777, "rc": 0, "killed": null, "wall_s": 0.076, "t": 1797092674.4073315}
+{"ev": "begin", "id": 4, "limit_s": 239.749533107, "what": "cd /work && mv enum.py enumls.py && timeout 150 python3 enumls.py 5 6 2>&1 | tail -20", "t": 1797092675.5426383}
+{"ev": "end", "id": 4, "cpu_s": 96.465990673, "rc": 0, "killed": null, "wall_s": 97.331, "t": 1797092772.87479}
+{"ev": "begin", "id": 5, "limit_s": 143.28354243400003, "what": "cd /work && python3 -c \"\nfrom lib import *\nL=dicyclic_dihedral(20)\nopen('solution.txt','w').write('\\n'.join(' '.join(map(str,r)) for r in L)+'\\n')\nprint(count(L))\n\" && python3 verify.py solution.txt", "t": 1797093151.3721168}
+{"ev": "end", "id": 5, "cpu_s": 0.122523868, "rc": 0, "killed": null, "wall_s": 0.363, "t": 1797093151.7379332}

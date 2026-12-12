@@ -1,0 +1,20 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1797093084.8156898}
+{"ev": "end", "id": 0, "cpu_s": 0.009984053, "rc": 0, "killed": null, "wall_s": 0.05, "t": 1797093084.867143}
+{"ev": "begin", "id": 1, "limit_s": 239.990015947, "what": "cd /work && gcc -O2 -o snake snake.c && ./snake 15 1 2>&1 | tail -5", "t": 1797093141.7204015}
+{"ev": "end", "id": 1, "cpu_s": 15.109994135, "rc": 0, "killed": null, "wall_s": 20.618, "t": 1797093162.3403895}
+{"ev": "begin", "id": 2, "limit_s": 224.880021812, "what": "cd /work && gcc -O2 -o snake2 snake2.c && ./snake2 20 7 0 12 2>&1 | tail -3", "t": 1797093192.5707743}
+{"ev": "end", "id": 2, "cpu_s": 20.132948079, "rc": 0, "killed": null, "wall_s": 21.19, "t": 1797093213.7617927}
+{"ev": "begin", "id": 3, "limit_s": 204.747073733, "what": "cd /work && gcc -O2 -o snake3 snake3.c && ./snake3 20 3 2000 2>&1 | tail -3", "t": 1797093310.7650194}
+{"ev": "end", "id": 3, "cpu_s": 20.117621655, "rc": 0, "killed": null, "wall_s": 21.94, "t": 1797093332.7054396}
+{"ev": "begin", "id": 4, "limit_s": 184.62945207799999, "what": "cd /work && for L in 200 1000 20000 200000; do echo \"limit=$L\"; ./snake3 6 11 $L 2>&1 | tail -2; done", "t": 1797093335.6670556}
+{"ev": "end", "id": 4, "cpu_s": 24.053825338, "rc": 0, "killed": null, "wall_s": 24.403, "t": 1797093360.071664}
+{"ev": "begin", "id": 5, "limit_s": 160.57562674000002, "what": "cd /work && ./snake3 3 11 1000 >/dev/null 2>&1; python3 - <<'EOF'\npts=[tuple(map(int,l.split())) for l in open('/work/best.txt')]\nprint(\"len\",len(pts))\npos={p:i for i,p in enumerate(pts)}\nfor z in ran", "t": 1797093409.1336687}
+{"ev": "end", "id": 5, "cpu_s": 3.021967055, "rc": 0, "killed": null, "wall_s": 3.119, "t": 1797093412.2531426}
+{"ev": "begin", "id": 6, "limit_s": 157.553659685, "what": "cd /work && gcc -O2 -o snake4 snake4.c && for cfg in \"2000 30 70\" \"8000 50 70\" \"2000 60 85\"; do set -- $cfg; echo \"lim=$1 K=$2 p=$3\"; ./snake4 12 5 $1 $2 $3 2>&1|tail -2; done", "t": 1797093551.6446927}
+{"ev": "end", "id": 6, "cpu_s": 36.123536213, "rc": 0, "killed": null, "wall_s": 36.529, "t": 1797093588.1744163}
+{"ev": "begin", "id": 7, "limit_s": 121.43012347199999, "what": "cd /work && python3 verify.py best.txt && cp best.txt seed206.txt && wc -l seed206.txt", "t": 1797093807.8455324}
+{"ev": "end", "id": 7, "cpu_s": 0.027513637, "rc": 0, "killed": null, "wall_s": 0.075, "t": 1797093807.921363}
+{"ev": "begin", "id": 8, "limit_s": 121.40260983499999, "what": "cd /work && gcc -O2 -o snake5 snake5.c && timeout 115 ./snake5 100 7 3000 45 85 2>&1 | tail -4", "t": 1797093817.5331604}
+{"ev": "end", "id": 8, "cpu_s": 100.143552552, "rc": 0, "killed": null, "wall_s": 101.23, "t": 1797093918.7648494}
+{"ev": "begin", "id": 9, "limit_s": 21.259057283000004, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && cp best.txt seed206.txt && ./snake5 18 99 5000 120 80 2>&1 | tail -2", "t": 1797093951.9586177}
+{"ev": "end", "id": 9, "cpu_s": 18.051904073, "rc": 0, "killed": null, "wall_s": 18.305, "t": 1797093970.2645137}

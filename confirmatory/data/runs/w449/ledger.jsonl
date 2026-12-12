@@ -1,0 +1,38 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; cat /work/method.md; echo \"-----\"; ls -la /work", "t": 1797095123.2600303}
+{"ev": "end", "id": 0, "cpu_s": 0.009521189, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1797095123.3141377}
+{"ev": "begin", "id": 1, "limit_s": 239.990478811, "what": "cat /work/verify.py; echo \"-----\"; cat /work/solution.txt; python3 /work/verify.py /work/solution.txt", "t": 1797095124.375646}
+{"ev": "end", "id": 1, "cpu_s": 0.032529216, "rc": 0, "killed": null, "wall_s": 0.083, "t": 1797095124.4593368}
+{"ev": "begin", "id": 2, "limit_s": 239.957949595, "what": "cd /work && cat > snake.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define N 504\n#define NX 7\n#define NY 8\n#define NZ 9\n\nstatic int adj[N][6];\nstatic int ", "t": 1797095275.6325417}
+{"ev": "end", "id": 2, "cpu_s": 0.112120226, "rc": 0, "killed": null, "wall_s": 0.153, "t": 1797095275.7863772}
+{"ev": "begin", "id": 3, "limit_s": 239.845829369, "what": "cd /work && timeout 60 ./snake 20 1 2>&1 | tail -20; python3 verify.py solution.txt", "t": 1797095277.800418}
+{"ev": "end", "id": 3, "cpu_s": 20.033682166, "rc": 0, "killed": null, "wall_s": 24.051, "t": 1797095301.8525784}
+{"ev": "begin", "id": 4, "limit_s": 219.812147203, "what": "cd /work && cat > snake2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define N 504\n#define NX 7\n#define NY 8\n#define NZ 9\n\nstatic int adj[N][6];\nstatic int", "t": 1797095398.6743088}
+{"ev": "end", "id": 4, "cpu_s": 0.010290497, "rc": 0, "killed": null, "wall_s": 0.081, "t": 1797095398.7558095}
+{"ev": "begin", "id": 5, "limit_s": 219.801856706, "what": "cd /work && cat > snake2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define N 504\n#define NX 7\n#define NY 8\n#define NZ 9\n\nstatic int adj[N][6];\nstatic int", "t": 1797095409.5418177}
+{"ev": "end", "id": 5, "cpu_s": 0.198206637, "rc": 0, "killed": null, "wall_s": 0.262, "t": 1797095409.805004}
+{"ev": "begin", "id": 6, "limit_s": 219.603650069, "what": "cd /work && sed -i 's/^static int P\\[N\\];/static int P[N+8];/; s/^static int bestP\\[N\\];/static int bestP[N+8];/; s/^static int BT\\[N\\];/static int BT[N+8];/; s/^    int saved\\[N\\];/    int saved[N+8]", "t": 1797095413.3805568}
+{"ev": "end", "id": 6, "cpu_s": 0.233011013, "rc": 0, "killed": null, "wall_s": 0.296, "t": 1797095413.6770058}
+{"ev": "begin", "id": 7, "limit_s": 219.37063905600002, "what": "cd /work && grep -n \"dfs(int d)\" -A2 snake2.c | head; gcc -O1 -g -fsanitize=address -o snake2a snake2.c && timeout 30 ./snake2a 2 1 2>&1 | head -30", "t": 1797095416.4367855}
+{"ev": "end", "id": 7, "cpu_s": 0.422670436, "rc": 0, "killed": null, "wall_s": 0.496, "t": 1797095416.9340038}
+{"ev": "begin", "id": 8, "limit_s": 218.94796862, "what": "cd /work && sed -n '120,150p' snake2.c", "t": 1797095426.4016154}
+{"ev": "end", "id": 8, "cpu_s": 0.012183714, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1797095426.4576302}
+{"ev": "begin", "id": 9, "limit_s": 218.935784906, "what": "cd /work && cat > snake3.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define N 504\n#define NX 7\n#define NY 8\n#define NZ 9\n\nstatic int adj[N][6];\nstatic int", "t": 1797095452.2771604}
+{"ev": "end", "id": 9, "cpu_s": 0.188496268, "rc": 0, "killed": null, "wall_s": 0.353, "t": 1797095452.630494}
+{"ev": "begin", "id": 10, "limit_s": 218.74728863800001, "what": "cd /work && ./snake3 5 1; echo \"exit=$?\"", "t": 1797095454.7993903}
+{"ev": "end", "id": 10, "cpu_s": 0.008918214, "rc": 0, "killed": null, "wall_s": 0.097, "t": 1797095454.897704}
+{"ev": "begin", "id": 11, "limit_s": 218.738370424, "what": "cd /work && gcc -O1 -g -fsanitize=address -o snake3a snake3.c && ./snake3a 2 1 2>&1 | head -25", "t": 1797095457.8542933}
+{"ev": "end", "id": 11, "cpu_s": 0.352043351, "rc": 0, "killed": null, "wall_s": 0.692, "t": 1797095458.5472379}
+{"ev": "begin", "id": 12, "limit_s": 218.38632707300002, "what": "cd /work && python3 - << 'EOF'\nimport re\ns=open('snake3.c').read()\ns=s.replace(\"\"\"        iCut = rndint(m - w + 1);\"\"\",\"\"\"        if(m - w < 1) continue;\n        iCut = 1 + rndint(m - w);\"\"\")\ns=s.repl", "t": 1797095461.2966533}
+{"ev": "end", "id": 12, "cpu_s": 30.204672654, "rc": 0, "killed": null, "wall_s": 33.148, "t": 1797095494.445742}
+{"ev": "begin", "id": 13, "limit_s": 188.181654419, "what": "cd /work && head -12 solution.txt; echo ---; wc -l solution.txt", "t": 1797095513.4267755}
+{"ev": "end", "id": 13, "cpu_s": 0.009207879, "rc": 0, "killed": null, "wall_s": 0.076, "t": 1797095513.503895}
+{"ev": "begin", "id": 14, "limit_s": 188.17244654, "what": "cd /work && python3 - << 'EOF'\ns=open('snake3.c').read()\ns=s.replace(\"\"\"int main(int argc,char**argv){\"\"\",\"\"\"int validate(int *Q,int len){\n    static char seen[N];\n    memset(seen,0,sizeof seen);\n    ", "t": 1797095524.435202}
+{"ev": "end", "id": 14, "cpu_s": 0.197468878, "rc": 0, "killed": null, "wall_s": 0.48, "t": 1797095524.9158053}
+{"ev": "begin", "id": 15, "limit_s": 187.97497766200001, "what": "cd /work && cat > snake4.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define N 504\n#define NX 7\n#define NY 8\n#define NZ 9\n\nstatic int adj[N][6];\nstatic int", "t": 1797095743.968186}
+{"ev": "end", "id": 15, "cpu_s": 60.216294764, "rc": 0, "killed": null, "wall_s": 69.732, "t": 1797095813.7013733}
+{"ev": "begin", "id": 16, "limit_s": 127.758682898, "what": "cd /work && sed -i 's/^static void save(void){/static int floorv=0;\\nstatic void save(void){\\n    if(globbest<=floorv) return;/' snake4.c && sed -i 's/    if(argc>2) rngstate/    if(argc>3) floorv=ato", "t": 1797095819.5927835}
+{"ev": "end", "id": 16, "cpu_s": 120.218709858, "rc": 0, "killed": null, "wall_s": 121.074, "t": 1797095940.6673431}
+{"ev": "begin", "id": 17, "limit_s": 7.539973040000007, "what": "cd /work && timeout 8 ./snake5 5 12345 0 2>&1 | tail -2; python3 verify.py solution.txt", "t": 1797095950.8074505}
+{"ev": "end", "id": 17, "cpu_s": 5.032905552, "rc": 0, "killed": null, "wall_s": 5.102, "t": 1797095955.910866}
+{"ev": "begin", "id": 18, "limit_s": 2.5070674880000183, "what": "cd /work && python3 verify.py solution.txt && wc -l solution.txt", "t": 1797095959.826233}
+{"ev": "end", "id": 18, "cpu_s": 0.036811028, "rc": 0, "killed": null, "wall_s": 0.083, "t": 1797095959.9103787}

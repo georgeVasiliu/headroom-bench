@@ -1,0 +1,28 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=== METHOD ===\"; cat /work/method.md; echo \"=== LS ===\"; ls -la /work", "t": 1797094563.6109483}
+{"ev": "end", "id": 0, "cpu_s": 0.012165463, "rc": 0, "killed": null, "wall_s": 0.049, "t": 1797094563.6612003}
+{"ev": "begin", "id": 1, "limit_s": 239.987834537, "what": "cat /work/verify.py; echo ---; cat /work/solution.txt; echo; python3 /work/verify.py /work/solution.txt", "t": 1797094597.2306485}
+{"ev": "end", "id": 1, "cpu_s": 0.027655336, "rc": 0, "killed": null, "wall_s": 0.07, "t": 1797094597.301313}
+{"ev": "begin", "id": 2, "limit_s": 239.960179201, "what": "cd /work && gcc -O3 -march=native -o sa sa.c -lm && time ./sa 8 1 /work/b1.txt", "t": 1797094606.577344}
+{"ev": "end", "id": 2, "cpu_s": 8.19388864, "rc": 0, "killed": null, "wall_s": 8.315, "t": 1797094614.893886}
+{"ev": "begin", "id": 3, "limit_s": 231.766290561, "what": "cd /work && gcc -O3 -march=native -o tabu tabu.c -lm && time ./tabu 10 1 /work/t1.txt", "t": 1797094637.3121624}
+{"ev": "end", "id": 3, "cpu_s": 10.17351219, "rc": 0, "killed": null, "wall_s": 11.768, "t": 1797094649.080554}
+{"ev": "begin", "id": 4, "limit_s": 221.592778371, "what": "cd /work && cat > con.py <<'EOF'\nN=178\ndef E(seq):\n    n=len(seq); s=0\n    for k in range(1,n):\n        c=sum(seq[i]*seq[i+k] for i in range(n-k)); s+=c*c\n    return s\ndef leg(p):\n    # legendre symbo", "t": 1797094691.4823902}
+{"ev": "end", "id": 4, "cpu_s": 28.681898011, "rc": 0, "killed": null, "wall_s": 29.028, "t": 1797094720.5118482}
+{"ev": "begin", "id": 5, "limit_s": 192.91088036, "what": "cd /work && cat > gen.py <<'EOF'\nN=178\ndef E(seq):\n    n=len(seq); s=0\n    for k in range(1,n):\n        c=sum(seq[i]*seq[i+k] for i in range(n-k)); s+=c*c\n    return s\np=179\nsq={(i*i)%p for i in range", "t": 1797094773.2362998}
+{"ev": "end", "id": 5, "cpu_s": 21.295385312, "rc": 0, "killed": null, "wall_s": 23.961, "t": 1797094797.198227}
+{"ev": "begin", "id": 6, "limit_s": 171.615495048, "what": "cd /work && ./search ils /work/leg.txt 3 10 6 ; ./sa 10 3 /work/s2.txt /work/leg.txt ; ./tabu 10 3 /work/t2.txt /work/leg.txt", "t": 1797094822.9667127}
+{"ev": "end", "id": 6, "cpu_s": 30.027665291, "rc": 0, "killed": null, "wall_s": 35.639, "t": 1797094858.606725}
+{"ev": "begin", "id": 7, "limit_s": 141.587829757, "what": "cd /work && cp leg.txt solution.txt && gcc -O3 -march=native -o lns lns.c -lm && ./lns 20 16 5 /work/lns1.txt /work/leg.txt && python3 verify.py solution.txt", "t": 1797094916.647924}
+{"ev": "end", "id": 7, "cpu_s": 20.474535518, "rc": 0, "killed": null, "wall_s": 20.868, "t": 1797094937.5165565}
+{"ev": "begin", "id": 8, "limit_s": 121.113294239, "what": "cd /work && ./lns 8 16 9 /work/lns2.txt", "t": 1797094950.4985511}
+{"ev": "end", "id": 8, "cpu_s": 8.052542741, "rc": 0, "killed": null, "wall_s": 8.169, "t": 1797094958.6685073}
+{"ev": "begin", "id": 9, "limit_s": 113.060751498, "what": "cd /work && gcc -O3 -march=native -o hyb hyb.c -lm && ./hyb 18 0 11 /work/h1.txt -", "t": 1797095011.4336581}
+{"ev": "end", "id": 9, "cpu_s": 18.448662906, "rc": 0, "killed": null, "wall_s": 20.313, "t": 1797095031.747235}
+{"ev": "begin", "id": 10, "limit_s": 94.61208859199999, "what": "cd /work && gcc -O3 -march=native -o alg alg.c && ./alg; ls -la alg_best.txt 2>/dev/null", "t": 1797095084.0276833}
+{"ev": "end", "id": 10, "cpu_s": 0.426494374, "rc": 2, "killed": null, "wall_s": 0.476, "t": 1797095084.505251}
+{"ev": "begin", "id": 11, "limit_s": 94.185594218, "what": "cd /work && gcc -O3 -march=native -o lns2 lns2.c && ./lns2 72 20 3 /work/l3.txt /work/leg.txt", "t": 1797095116.4724903}
+{"ev": "end", "id": 11, "cpu_s": 72.298274918, "rc": 0, "killed": null, "wall_s": 75.591, "t": 1797095192.0647712}
+{"ev": "begin", "id": 12, "limit_s": 21.8873193, "what": "cd /work && ./lns2 17 22 7 /work/l4.txt /work/leg.txt; cp l4.txt solution.txt; python3 verify.py solution.txt", "t": 1797095203.0450017}
+{"ev": "end", "id": 12, "cpu_s": 17.091244421, "rc": 0, "killed": null, "wall_s": 17.273, "t": 1797095220.31934}
+{"ev": "begin", "id": 13, "limit_s": 4.7960748790000025, "what": "cd /work && python3 verify.py solution.txt && head -c 200 solution.txt", "t": 1797095223.8714678}
+{"ev": "end", "id": 13, "cpu_s": 0.028139588, "rc": 0, "killed": null, "wall_s": 0.081, "t": 1797095223.953221}

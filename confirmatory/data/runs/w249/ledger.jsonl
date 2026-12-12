@@ -1,0 +1,32 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"---\"; cat /work/verify.py; echo \"---\"; cat /work/solution.txt", "t": 1797092457.0305705}
+{"ev": "end", "id": 0, "cpu_s": 0.013635874, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1797092457.1023378}
+{"ev": "begin", "id": 1, "limit_s": 239.986364126, "what": "cd /work && gcc -O2 -o gen gen.c -lm && ./gen 20 d10 d10.txt && ./gen 20 z2z5 z.txt && ./gen 10 dbl d10.txt d20.txt && python3 verify.py d10.txt && python3 verify.py d20.txt", "t": 1797092902.49007}
+{"ev": "end", "id": 1, "cpu_s": 0.125273088, "rc": 134, "killed": null, "wall_s": 0.183, "t": 1797092902.673944}
+{"ev": "begin", "id": 2, "limit_s": 239.861091038, "what": "cd /work && cat > t.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nint N; int L[26][26];\nint main(int argc,char**argv){\n N=atoi(argv[1]);\n FILE*f=fopen(argv[3],\"r\");int i,j;for(i", "t": 1797092910.5030334}
+{"ev": "end", "id": 2, "cpu_s": 0.092392526, "rc": 0, "killed": null, "wall_s": 0.145, "t": 1797092910.649462}
+{"ev": "begin", "id": 3, "limit_s": 239.768698512, "what": "cd /work && python3 -c \"\nn=10\ndef mul(a,b):\n    # elements: (b,i) b=0 rotation r^i, b=1 reflection s r^i\n    ba,ia=a; bb,ib=b\n    if ba==0 and bb==0: return (0,(ia+ib)%5)\n    if ba==0 and bb==1: retur", "t": 1797092927.999276}
+{"ev": "end", "id": 3, "cpu_s": 0.069303893, "rc": 0, "killed": null, "wall_s": 0.124, "t": 1797092928.1243548}
+{"ev": "begin", "id": 4, "limit_s": 239.699394619, "what": "cd /work && gcc -O2 -o sa sa.c -lm && ./sa 10 d5.txt 5 1.5 0.05 1 o10t.txt && ./sa 20 d10.txt 5 1.5 0.05 2 o20t.txt", "t": 1797092931.4213164}
+{"ev": "end", "id": 4, "cpu_s": 10.177589441, "rc": 0, "killed": null, "wall_s": 10.306, "t": 1797092941.7283595}
+{"ev": "begin", "id": 5, "limit_s": 229.521805178, "what": "cd /work && ./sa 10 d5.txt 10 8 0.1 3 o10t.txt; ./sa 10 d5.txt 10 20 0.2 4 o10t2.txt", "t": 1797092944.8623984}
+{"ev": "end", "id": 5, "cpu_s": 20.011140917, "rc": 0, "killed": null, "wall_s": 20.244, "t": 1797092965.1071544}
+{"ev": "begin", "id": 6, "limit_s": 209.510664261, "what": "cd /work && python3 -c \"\nprint('\\n'.join(' '.join(str((i+j)%20) for j in range(20)) for i in range(20)))\" > cyc.txt && ./sa 20 cyc.txt 15 6 0.1 5 o20c.txt", "t": 1797092969.5364335}
+{"ev": "end", "id": 6, "cpu_s": 15.024053083, "rc": 0, "killed": null, "wall_s": 15.217, "t": 1797092984.7543259}
+{"ev": "begin", "id": 7, "limit_s": 194.486611178, "what": "cd /work && cat > e6.c <<'EOF'\n#include <stdio.h>\nint n,L[8][8],best=0;long leaves=0;\nint sc(void){int c=0,r1,r2,c1,c2;for(r1=0;r1<n;r1++)for(r2=r1+1;r2<n;r2++)for(c1=0;c1<n;c1++)for(c2=c1+1;c2<n;c2++", "t": 1797093012.2418828}
+{"ev": "end", "id": 7, "cpu_s": 0.085056262, "rc": 0, "killed": null, "wall_s": 0.135, "t": 1797093012.3777204}
+{"ev": "begin", "id": 8, "limit_s": 194.401554916, "what": "cd /work && sed -i 's|if(!(rb\\[r\\]>>s&1)&&!(cb\\[c\\]>>s&1))|if(!(rb[r]>>s\\&1)\\&\\&!(cb[c]>>s\\&1)\\&\\&(c>0\\|\\|s>L[r-1][0]))|' e6.c && gcc -O2 -o e6 e6.c 2>/dev/null && ./e6 5 | tail -1 && ./e6 6 | tail -1", "t": 1797093015.6176193}
+{"ev": "end", "id": 8, "cpu_s": 0.072071228, "rc": 0, "killed": null, "wall_s": 0.113, "t": 1797093015.7316456}
+{"ev": "begin", "id": 9, "limit_s": 194.329483688, "what": "cd /work && sed -i 's|go(r+1,1,rb,cb)|go(r+1,0,rb,cb)|' e6.c && gcc -O2 -o e6 e6.c 2>/dev/null && ./e6 5 | tail -1 && ./e6 6 | tail -1", "t": 1797093019.8726032}
+{"ev": "end", "id": 9, "cpu_s": 0.074434272, "rc": 0, "killed": null, "wall_s": 0.116, "t": 1797093019.9896512}
+{"ev": "begin", "id": 10, "limit_s": 194.25504941600002, "what": "cd /work && sed -n '1,12p' e6.c", "t": 1797093022.822133}
+{"ev": "end", "id": 10, "cpu_s": 0.008788282, "rc": 0, "killed": null, "wall_s": 0.05, "t": 1797093022.8737147}
+{"ev": "begin", "id": 11, "limit_s": 194.246261134, "what": "cd /work && gcc -O2 -o e6 e6.c && ./e6 5 | tail -1 && ./e6 6 | tail -1", "t": 1797093031.3429127}
+{"ev": "end", "id": 11, "cpu_s": 0.068620798, "rc": 0, "killed": null, "wall_s": 0.115, "t": 1797093031.45931}
+{"ev": "begin", "id": 12, "limit_s": 194.17764033600002, "what": "cd /work && sed -i 's|int s;for(s=0;s<n;s++)|int s;if(r==1\\&\\&c==0)printf(\"at 1,0 n=%d L00=%d\\\\n\",n,L[0][0]);for(s=0;s<n;s++)|' e6.c && gcc -O2 -o e6 e6.c 2>/dev/null; ./e6 3", "t": 1797093035.3652904}
+{"ev": "end", "id": 12, "cpu_s": 0.07737008, "rc": 0, "killed": null, "wall_s": 0.129, "t": 1797093035.4950595}
+{"ev": "begin", "id": 13, "limit_s": 194.10027025600002, "what": "cd /work && gcc -O2 -o e e.c && ./e 5|tail -1 && ./e 6|tail -1", "t": 1797093047.0635014}
+{"ev": "end", "id": 13, "cpu_s": 0.098248452, "rc": 0, "killed": null, "wall_s": 0.149, "t": 1797093047.2142248}
+{"ev": "begin", "id": 14, "limit_s": 194.002021804, "what": "cd /work && ./sa 20 cyc.txt 40 6 0.1 7 c1.txt; ./sa 20 d10.txt 40 4 0.05 8 c2.txt; ./sa 20 d10.txt 40 1.5 0.02 9 c3.txt; for f in c1.txt c2.txt c3.txt; do ./gen 20 count $f; done", "t": 1797093071.3147418}
+{"ev": "end", "id": 14, "cpu_s": 120.017657318, "rc": 0, "killed": null, "wall_s": 132.609, "t": 1797093203.9248986}
+{"ev": "begin", "id": 15, "limit_s": 73.984364486, "what": "cd /work && ./sa 10 d5.txt 35 3 0.05 11 a1.txt; ./sa 10 d5.txt 35 12 0.3 12 a2.txt; ./gen 10 count a1.txt; ./gen 10 count a2.txt; ./gen 10 dbl a1.txt b1.txt; ./gen 10 dbl a2.txt b2.txt; python3 verify", "t": 1797093207.9589915}
+{"ev": "end", "id": 15, "cpu_s": 70.040213514, "rc": 0, "killed": null, "wall_s": 75.588, "t": 1797093283.548435}

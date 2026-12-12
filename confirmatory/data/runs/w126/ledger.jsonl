@@ -1,0 +1,20 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1797095122.5129912}
+{"ev": "end", "id": 0, "cpu_s": 0.011077619, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1797095122.5699453}
+{"ev": "begin", "id": 1, "limit_s": 239.988922381, "what": "mkdir -p /work && cat > /work/labs.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define N 178\n#define OFF N\nstatic int buf[3*N+2];\nstatic int C[N];\nstatic in", "t": 1797095159.8696835}
+{"ev": "end", "id": 1, "cpu_s": 5.140405198, "rc": 0, "killed": null, "wall_s": 5.244, "t": 1797095165.1145947}
+{"ev": "begin", "id": 2, "limit_s": 234.848517183, "what": "cat > /work/labs2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define N 178\n#define OFF N\nstatic int buf[3*N+2];\nstatic int C[N];\nstatic int tabu[N];\nstatic", "t": 1797095193.664279}
+{"ev": "end", "id": 2, "cpu_s": 10.191025283, "rc": 0, "killed": null, "wall_s": 10.354, "t": 1797095204.0190198}
+{"ev": "begin", "id": 3, "limit_s": 224.6574919, "what": "cat > /work/t.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#define N 178\n#define OFF N\nstatic int buf[3*N+2];\nstatic int C[N];\nstatic long long delta[N];\nstatic long long energy(void){ long long e", "t": 1797095215.7216842}
+{"ev": "end", "id": 3, "cpu_s": 0.085945325, "rc": 0, "killed": null, "wall_s": 0.133, "t": 1797095215.8554955}
+{"ev": "begin", "id": 4, "limit_s": 224.571546575, "what": "cd /work && cp best.txt best0.txt\n(/work/labs2 12 8 16 100000000 0 2>&1 | tail -2 > a.log) &\n(/work/labs2 12 20 40 100000000 0 2>&1 | tail -2 > b.log) &\n(/work/labs2 12 40 80 100000000 0 2>&1 | tail -", "t": 1797095228.3152926}
+{"ev": "end", "id": 4, "cpu_s": 48.034433451, "rc": 0, "killed": null, "wall_s": 33.891, "t": 1797095262.2076416}
+{"ev": "begin", "id": 5, "limit_s": 176.537113124, "what": "cat > /work/labs3.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define N 178\n#define OFF N\nstatic int buf[3*N+2];\nstatic int C[N];\nstatic long long delta[N];", "t": 1797095294.7765806}
+{"ev": "end", "id": 5, "cpu_s": 60.302376727, "rc": 0, "killed": null, "wall_s": 43.589, "t": 1797095338.365927}
+{"ev": "begin", "id": 6, "limit_s": 116.234736397, "what": "cd /work && cat > leg.py <<'EOF'\nimport sys\ndef isprime(n):\n    if n<2: return False\n    i=2\n    while i*i<=n:\n        if n%i==0: return False\n        i+=1\n    return True\ndef legendre(p):\n    chi=[0]", "t": 1797095363.167227}
+{"ev": "end", "id": 6, "cpu_s": 2.830706903, "rc": 0, "killed": null, "wall_s": 2.891, "t": 1797095366.0592165}
+{"ev": "begin", "id": 7, "limit_s": 113.404029494, "what": "cd /work && python3 -c \"\ns=open('leg.txt').read().strip(); print(len(s)); open('solution.txt','w').write(s+'\\n')\" && python3 verify.py solution.txt\ncat > /work/labs4.c <<'EOF'\n#include <stdio.h>\n#incl", "t": 1797095378.8786004}
+{"ev": "end", "id": 7, "cpu_s": 36.270707352, "rc": 0, "killed": null, "wall_s": 28.266, "t": 1797095407.1453824}
+{"ev": "begin", "id": 8, "limit_s": 77.133322142, "what": "cd /work && cat > labs5.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 178\n#define OFF N\nstatic int buf[3*N+2];\nstatic int C[N];\nsta", "t": 1797095450.5568788}
+{"ev": "end", "id": 8, "cpu_s": 60.392762447, "rc": 0, "killed": null, "wall_s": 47.796, "t": 1797095498.3536205}
+{"ev": "begin", "id": 9, "limit_s": 16.740559695, "what": "cd /work && (./labs5 5 1 8 16 3000 60 100 /work/e1.txt /work/leg.txt 2>&1|tail -1 > q1.log) &\n(./labs5 5 0 8 16 3000 12 400 /work/e2.txt /work/leg.txt 2>&1|tail -1 > q2.log) &\npython3 - <<'EOF'\ndef ch", "t": 1797095513.1275065}
+{"ev": "end", "id": 9, "cpu_s": 10.390630004, "rc": 0, "killed": null, "wall_s": 7.087, "t": 1797095520.2158413}

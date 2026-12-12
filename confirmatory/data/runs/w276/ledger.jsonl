@@ -1,0 +1,56 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=== METHOD ===\"; cat /work/method.md; echo \"=== SOL ===\"; head -c 2000 /work/solution.txt", "t": 1797096158.3653665}
+{"ev": "end", "id": 0, "cpu_s": 0.012141676, "rc": 0, "killed": null, "wall_s": 0.088, "t": 1797096158.455282}
+{"ev": "begin", "id": 1, "limit_s": 239.987858324, "what": "cat /work/verify.py; ls -la /work", "t": 1797096199.1506827}
+{"ev": "end", "id": 1, "cpu_s": 0.010064356, "rc": 0, "killed": null, "wall_s": 0.094, "t": 1797096199.2456565}
+{"ev": "begin", "id": 2, "limit_s": 239.977793968, "what": "cd /work && gcc -O2 -o ap ap.c -lm && time ./ap 1 200 2000 1", "t": 1797096213.6520789}
+{"ev": "end", "id": 2, "cpu_s": 0.041986847, "rc": 1, "killed": null, "wall_s": 0.094, "t": 1797096213.7475893}
+{"ev": "begin", "id": 3, "limit_s": 239.935807121, "what": "cd /work && sed -i 's/for(int r=0;r<startsweeps;r++){/int nrest = argc>5?atoi(argv[5]):1;\\n    for(int r=0;r<nrest;r++){/' ap.c && gcc -O2 -o ap ap.c -lm && time ./ap 1 200 2000 1 1", "t": 1797096214.9878361}
+{"ev": "end", "id": 3, "cpu_s": 0.132723942, "rc": 139, "killed": null, "wall_s": 0.218, "t": 1797096215.2077808}
+{"ev": "begin", "id": 4, "limit_s": 239.803083179, "what": "cd /work && sed -i 's/^void buildA(void){/void buildA(void){\\n    A = malloc(sizeof(int)*N*N);/' ap.c && gcc -O2 -o ap ap.c -lm && time ./ap 1 200 2000 1 1", "t": 1797096216.654336}
+{"ev": "end", "id": 4, "cpu_s": 0.11983657, "rc": 0, "killed": null, "wall_s": 0.17, "t": 1797096216.8252935}
+{"ev": "begin", "id": 5, "limit_s": 239.683246609, "what": "cd /work && for T in 300 1000 3000 10000 30000; do echo -n \"T0=$T: \"; ./ap 1 2000 $T 1 5 | tail -1; done", "t": 1797096221.0046668}
+{"ev": "end", "id": 5, "cpu_s": 2.249212014, "rc": 0, "killed": null, "wall_s": 2.447, "t": 1797096223.4545684}
+{"ev": "begin", "id": 6, "limit_s": 237.434034595, "what": "cd /work && gcc -O2 -o ap ap.c -lm && time ./ap 1 8000 1000 0.5 10 /work/best.txt", "t": 1797096235.101953}
+{"ev": "end", "id": 6, "cpu_s": 1.380407053, "rc": 0, "killed": null, "wall_s": 1.438, "t": 1797096236.541856}
+{"ev": "begin", "id": 7, "limit_s": 236.053627542, "what": "cd /work && python3 -c \"\ns=open('best.txt').read().strip()\nx=[0]+[1 if c=='+' else -1 for c in s]\nprint(len(s))\nN=650\nper=[]\nfor d in range(1,N+1):\n    t=0;e=0\n    for i in range(d,N+1,d):\n        t+=", "t": 1797096242.5886705}
+{"ev": "end", "id": 7, "cpu_s": 0.026370767, "rc": 0, "killed": null, "wall_s": 0.099, "t": 1797096242.6890552}
+{"ev": "begin", "id": 8, "limit_s": 236.027256775, "what": "cd /work && python3 -c \"\ns=open('best.txt').read().strip()\nx=[1 if c=='+' else -1 for c in s]\nimport statistics\nbest=[]\nfor p in range(2,120):\n    m=sum(1 for i in range(650-p) if x[i]==x[i+p])/(650-p", "t": 1797096273.3759708}
+{"ev": "end", "id": 8, "cpu_s": 0.058505137, "rc": 0, "killed": null, "wall_s": 0.13, "t": 1797096273.507503}
+{"ev": "begin", "id": 9, "limit_s": 235.96875163800001, "what": "cd /work && cp best.txt best1.txt && gcc -O2 -o ap2 ap2.c -lm && time ./ap2 20 7 /work/best1.txt", "t": 1797096288.2169342}
+{"ev": "end", "id": 9, "cpu_s": 20.18953696, "rc": 0, "killed": null, "wall_s": 20.425, "t": 1797096308.642858}
+{"ev": "begin", "id": 10, "limit_s": 215.779214678, "what": "cd /work && python3 -c \"\ns=open('best1.txt').read().strip()\nx=[0]+[1 if c=='+' else -1 for c in s]\nN=650\ntot=0; rows=[]\nfor d in range(1,N+1):\n    t=0;e=0;mx=0\n    for i in range(d,N+1,d):\n        t+=", "t": 1797096319.9089541}
+{"ev": "end", "id": 10, "cpu_s": 0.032756766, "rc": 0, "killed": null, "wall_s": 0.085, "t": 1797096319.9953282}
+{"ev": "begin", "id": 11, "limit_s": 215.746457912, "what": "cd /work && gcc -O2 -o ap3 ap3.c -lm && cp best1.txt b_a.txt && cp best1.txt b_b.txt && time ./ap3 15 1 /work/b_a.txt 1 30 && time ./ap3 15 2 /work/b_b.txt 0 30", "t": 1797096361.444154}
+{"ev": "end", "id": 11, "cpu_s": 30.14706777, "rc": 0, "killed": null, "wall_s": 30.487, "t": 1797096391.931832}
+{"ev": "begin", "id": 12, "limit_s": 185.599390142, "what": "cd /work && gcc -O2 -o ap4 ap4.c -lm && cp b_a.txt b_t1.txt && time ./ap4 20 5 /work/b_t1.txt 10 40 0", "t": 1797096429.0304618}
+{"ev": "end", "id": 12, "cpu_s": 20.165831282, "rc": 0, "killed": null, "wall_s": 20.542, "t": 1797096449.5738506}
+{"ev": "begin", "id": 13, "limit_s": 165.43355886, "what": "cd /work && python3 -c \"\nN=650\ndef E(x):\n    tot=0;mx=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d,N+1,d):\n            t+=x[i-1]; tot+=t*t; mx=max(mx,abs(t))\n    return tot,mx\ncan", "t": 1797096473.8114312}
+{"ev": "end", "id": 13, "cpu_s": 0.038295555, "rc": 0, "killed": null, "wall_s": 0.079, "t": 1797096473.8918405}
+{"ev": "begin", "id": 14, "limit_s": 165.39526330500001, "what": "cd /work && python3 -c \"\ns=open('b_t1.txt').read().strip()\nx=[1 if c=='+' else -1 for c in s]\nN=650\nx=[0]+x\n# fraction of non-alternation per d\nfor d in [1,2,3,4,5,6,8,12,16,32,64,128,256]:\n    ks=[k ", "t": 1797096492.4529123}
+{"ev": "end", "id": 14, "cpu_s": 0.023854841, "rc": 0, "killed": null, "wall_s": 0.063, "t": 1797096492.5174563}
+{"ev": "begin", "id": 15, "limit_s": 165.371408464, "what": "cd /work && gcc -O2 -o dp dp.c && ./dp 1 40 && ./dp 2 60 && time ./dp 3 25", "t": 1797096517.8969767}
+{"ev": "end", "id": 15, "cpu_s": 0.482123619, "rc": 0, "killed": null, "wall_s": 0.555, "t": 1797096518.4528677}
+{"ev": "begin", "id": 16, "limit_s": 164.889284845, "what": "cd /work && for R in 6 8 10 12; do ./dp 4 $R; done && for R in 5 6 7; do time ./dp 5 $R; done", "t": 1797096555.4497175}
+{"ev": "end", "id": 16, "cpu_s": 2.931405831, "rc": 0, "killed": null, "wall_s": 3.035, "t": 1797096558.4853432}
+{"ev": "begin", "id": 17, "limit_s": 161.95787901399999, "what": "cd /work && gcc -O2 -o ap5 ap5.c -lm && cp b_t1.txt b_c.txt && time ./ap5 15 11 /work/b_c.txt", "t": 1797096591.5521393}
+{"ev": "end", "id": 17, "cpu_s": 15.173862127, "rc": 0, "killed": null, "wall_s": 15.404, "t": 1797096606.9574919}
+{"ev": "begin", "id": 18, "limit_s": 146.78401688699998, "what": "cd /work && sed -i 's/if(d1k>=bd-p+lim) break;   \\/\\* not valid ordering... \\*\\//if(d1k>=bd-p+lim) continue;/' ap6.c && gcc -O2 -o ap6 ap6.c -lm && cp b_c.txt b_d.txt && time ./ap6 b_d.txt b_d.txt 25", "t": 1797096652.3758907}
+{"ev": "end", "id": 18, "cpu_s": 0.241295633, "rc": 0, "killed": null, "wall_s": 0.294, "t": 1797096652.6708107}
+{"ev": "begin", "id": 19, "limit_s": 146.54272125399999, "what": "cd /work && python3 -c \"\nimport random, itertools\nN=650\ndef E(x):\n    tot=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d-1,N,d):\n            t+=x[i]; tot+=t*t\n    return tot\ndef dig", "t": 1797096681.5353608}
+{"ev": "end", "id": 19, "cpu_s": 0.03636444, "rc": 0, "killed": null, "wall_s": 0.08, "t": 1797096681.6164079}
+{"ev": "begin", "id": 20, "limit_s": 146.506356814, "what": "cd /work && sed -e 's/^int main(int argc,char\\*\\*argv){/int main(int argc,char**argv){\\n    double chainlen=60.0;/' ap5.c > /dev/null; cat > ap7.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#incl", "t": 1797096716.318293}
+{"ev": "end", "id": 20, "cpu_s": 55.178031693, "rc": 0, "killed": null, "wall_s": 55.817, "t": 1797096772.135851}
+{"ev": "begin", "id": 21, "limit_s": 91.32832512099998, "what": "cd /work && sed -e 's/        memcpy(x,bestx,sizeof(int)\\*(N+1)); \\/\\* continue from global best \\*\\//        memcpy(x,chbest,sizeof(int)*(N+1));/' -e 's/            if(E<bestE){ bestE=E; memcpy(bestx", "t": 1797096811.8634105}
+{"ev": "end", "id": 21, "cpu_s": 0.213543104, "rc": 0, "killed": null, "wall_s": 0.27, "t": 1797096812.134174}
+{"ev": "begin", "id": 22, "limit_s": 91.11478201699998, "what": "cd /work && cp b_e.txt b_f.txt && time ./ap9 60 17 /work/b_f.txt 12 1", "t": 1797096814.7278934}
+{"ev": "end", "id": 22, "cpu_s": 60.016603763, "rc": 0, "killed": null, "wall_s": 60.413, "t": 1797096875.1423066}
+{"ev": "begin", "id": 23, "limit_s": 31.098178253999976, "what": "cd /work && python3 - << 'PYEOF'\nimport re\nsrc=open('/work/ap6.c').read()\nnew_main = r'''\nint main(int argc,char**argv){\n    clock_t t0=clock();\n    buildA();\n    loadSeq(argv[1]);\n    const char*out=", "t": 1797096892.2442772}
+{"ev": "end", "id": 23, "cpu_s": 1.646661383, "rc": 0, "killed": null, "wall_s": 1.711, "t": 1797096893.9569345}
+{"ev": "begin", "id": 24, "limit_s": 29.451516870999967, "what": "cd /work && python3 - << 'PYEOF'\nsrc=open('/work/ap10.c').read()\ni=src.index('int main(int argc,char**argv){')\nnew=r'''\nstatic int pi_[4000],pj_[4000],pv_[4000];\nlong long fourflip(long long E,int M,i", "t": 1797096907.06555}
+{"ev": "end", "id": 24, "cpu_s": 0.047407294, "rc": 1, "killed": null, "wall_s": 0.087, "t": 1797096907.153488}
+{"ev": "begin", "id": 25, "limit_s": 29.404109576999957, "what": "cd /work && python3 - << 'PYEOF'\ns=open('/work/ap11.c').read()\nins='''static unsigned long long rngs=88172645463325252ULL;\nstatic inline unsigned long long rnd64(void){ rngs^=rngs<<13; rngs^=rngs>>7; ", "t": 1797096910.9324267}
+{"ev": "end", "id": 25, "cpu_s": 18.458989382, "rc": 0, "killed": null, "wall_s": 18.657, "t": 1797096929.591008}
+{"ev": "begin", "id": 26, "limit_s": 10.945120194999959, "what": "cd /work && cp b_h.txt solution.txt && python3 verify.py solution.txt && head -c 80 solution.txt", "t": 1797096932.5966687}
+{"ev": "end", "id": 26, "cpu_s": 0.029757796, "rc": 0, "killed": null, "wall_s": 0.079, "t": 1797096932.677182}
+{"ev": "begin", "id": 27, "limit_s": 10.915362398999946, "what": "cd /work && cp solution.txt b_i.txt && ./ap4 8 23 /work/b_i.txt 5 20 0 2>&1 | tail -3", "t": 1797096936.9279783}
+{"ev": "end", "id": 27, "cpu_s": 8.015383549, "rc": 0, "killed": null, "wall_s": 8.173, "t": 1797096945.1025426}

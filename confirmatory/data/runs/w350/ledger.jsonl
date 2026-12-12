@@ -1,0 +1,38 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ====; cat /work/method.md; echo ====; cat /work/solution.txt; echo ====; ls -la /work", "t": 1797095526.33646}
+{"ev": "end", "id": 0, "cpu_s": 0.011552332, "rc": 0, "killed": null, "wall_s": 0.11, "t": 1797095526.447803}
+{"ev": "begin", "id": 1, "limit_s": 239.988447668, "what": "cat /work/verify.py", "t": 1797095655.4951491}
+{"ev": "end", "id": 1, "cpu_s": 0.011243108, "rc": 0, "killed": null, "wall_s": 0.073, "t": 1797095655.568914}
+{"ev": "begin", "id": 2, "limit_s": 239.97720456, "what": "cd /work && gcc -O2 -o solve solve.c && ./solve 1 3 best.txt 60 && python3 verify.py best.txt", "t": 1797095680.0571475}
+{"ev": "end", "id": 2, "cpu_s": 3.092310102, "rc": 0, "killed": null, "wall_s": 3.186, "t": 1797095683.2442834}
+{"ev": "begin", "id": 3, "limit_s": 236.884894458, "what": "cd /work && sed -i 's/static void addv(int u){ deg\\[u\\]++; inS\\[u\\]=1; for(int k=0;k<nnb\\[u\\];k++) deg\\[nbr\\[u\\]\\[k\\]\\]++; slen++; }/static void addv(int u){ inS[u]=1; for(int k=0;k<nnb[u];k++) deg[nb", "t": 1797095769.118162}
+{"ev": "end", "id": 3, "cpu_s": 3.414573859, "rc": 0, "killed": null, "wall_s": 5.788, "t": 1797095774.9078465}
+{"ev": "begin", "id": 4, "limit_s": 233.470320599, "what": "cd /work && cat > dbg.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define NMAX 600\nstatic int DIM[3], nv;\nstatic int nbr[NMAX][6], nnb[NMAX", "t": 1797095798.9543056}
+{"ev": "end", "id": 4, "cpu_s": 0.127449518, "rc": 0, "killed": null, "wall_s": 0.183, "t": 1797095799.1379745}
+{"ev": "begin", "id": 5, "limit_s": 233.342871081, "what": "cd /work && sed -n '95,130p' solve2.c", "t": 1797095804.1083477}
+{"ev": "end", "id": 5, "cpu_s": 0.008370051, "rc": 0, "killed": null, "wall_s": 0.048, "t": 1797095804.1572826}
+{"ev": "begin", "id": 6, "limit_s": 233.33450103, "what": "cd /work && sed -i 's/  int sinceBest=0;/  int sinceBest=0, maxs=0, maxc=0;/; s/      iters++;/      iters++; if(slen>maxs){maxs=slen;maxc=c;}/; s/  fprintf(stderr,\"seed=%u best=%d iters=%ld\\\\n\",seed,", "t": 1797095810.0047154}
+{"ev": "end", "id": 6, "cpu_s": 2.14356922, "rc": 0, "killed": null, "wall_s": 2.197, "t": 1797095812.2029529}
+{"ev": "begin", "id": 7, "limit_s": 231.19093181, "what": "cd /work && python3 - <<'EOF'\ns=open('solve3.c').read()\nold=\"\"\"  while(growstep(256));\n  if(ncomp==1) save_best(); else { save_best_len:; }\n  if(ncomp!=1){ /* fallback: take largest comp */\n    int bi", "t": 1797095883.4878988}
+{"ev": "end", "id": 7, "cpu_s": 0.940809501, "rc": 139, "killed": null, "wall_s": 1.016, "t": 1797095884.5044684}
+{"ev": "begin", "id": 8, "limit_s": 230.250122309, "what": "cd /work && gcc -O1 -g -fsanitize=address -o solve3a solve3.c -lm 2>&1 | head -5 && ./solve3a 1 1 b3.txt 40 2>&1 | head -30", "t": 1797095890.4608214}
+{"ev": "end", "id": 8, "cpu_s": 1.260115449, "rc": 0, "killed": null, "wall_s": 1.342, "t": 1797095891.8039536}
+{"ev": "begin", "id": 9, "limit_s": 228.99000686, "what": "cd /work && gcc -O2 -o solve3 solve3.c -lm && for i in 1 2 3; do ./solve3 $i 2 b3.txt 40; done; python3 verify.py b3.txt", "t": 1797095894.4282203}
+{"ev": "end", "id": 9, "cpu_s": 2.361455112, "rc": 0, "killed": null, "wall_s": 2.461, "t": 1797095896.8898878}
+{"ev": "begin", "id": 10, "limit_s": 226.628551748, "what": "cd /work && python3 - <<'EOF'\ns=open('solve3.c').read()\nold=\"\"\"    int n=comp[bi].n;\n    int L = 1 + (int)(rnd()%(unsigned)LMAX);\n    if(L>n) L=n;\n    int p = (int)(rnd()%(unsigned)(n-L+1));\"\"\"\nnew=\"\"", "t": 1797095904.6379857}
+{"ev": "end", "id": 10, "cpu_s": 9.091937769, "rc": 0, "killed": null, "wall_s": 9.276, "t": 1797095913.9151952}
+{"ev": "begin", "id": 11, "limit_s": 217.536613979, "what": "cd /work && cat > bf2d.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nint X,Y,nv;\nint nbr[64][4],nnb[64];\nint inS[64],deg[64],best;\nint path[64],plen;\nvoid rec(){\n  if(plen>best)", "t": 1797095932.35877}
+{"ev": "end", "id": 11, "cpu_s": 4.071006849, "rc": 0, "killed": null, "wall_s": 4.152, "t": 1797095936.511903}
+{"ev": "begin", "id": 12, "limit_s": 213.46560713, "what": "cd /work && sed -i 's|if(total>bestLen){ save_best(); write_sol(outf,bestArr,bestLen); badCount=0; }|if(total>bestLen){ save_best(); write_sol(outf,bestArr,bestLen); badCount=0; if(getenv(\"V\")) fprint", "t": 1797095989.7007322}
+{"ev": "end", "id": 12, "cpu_s": 8.106957619, "rc": 0, "killed": null, "wall_s": 10.417, "t": 1797096000.1211398}
+{"ev": "begin", "id": 13, "limit_s": 205.358649511, "what": "cd /work && python3 - <<'EOF'\ns=open('solve4.c').read()\ns=s.replace(\"      for(int i=0;i<nv_dummy();i++);\\n\",\"\")\ns=s.replace(\"      int q[128],qh=0,qt=0; int seen[N]; memset(seen,0,sizeof seen);\\n    ", "t": 1797096051.5028555}
+{"ev": "end", "id": 13, "cpu_s": 4.677349204, "rc": 0, "killed": null, "wall_s": 8.543, "t": 1797096060.0470092}
+{"ev": "begin", "id": 14, "limit_s": 200.68130030700001, "what": "cd /work && gcc -O2 -o solve5 solve5.c -lm && V=1 ./solve5 1 10 b5.txt 2.0 1.2 2>&1 | tail -12 && python3 verify.py b5.txt", "t": 1797096120.2332664}
+{"ev": "end", "id": 14, "cpu_s": 10.02462042, "rc": 0, "killed": null, "wall_s": 10.29, "t": 1797096130.5239084}
+{"ev": "begin", "id": 15, "limit_s": 190.656679887, "what": "cd /work && python3 - <<'EOF'\nP=[tuple(map(int,l.split())) for l in open('b4.txt') if l.strip()]\nprint(len(P))\nfrom collections import Counter\ncz=Counter(p[2] for p in P); cy=Counter(p[1] for p in P);", "t": 1797096146.2132332}
+{"ev": "end", "id": 15, "cpu_s": 0.028048415, "rc": 0, "killed": null, "wall_s": 0.102, "t": 1797096146.316969}
+{"ev": "begin", "id": 16, "limit_s": 190.628631472, "what": "cd /work && cp b4.txt solution.txt && python3 verify.py solution.txt && for cfg in \"40 0.15\" \"80 0.30\" \"120 0.25\" \"60 0.45\"; do set -- $cfg; ./solve4 11 20 s_$1_$2.txt $1 $2 2>&1 | tail -1; done", "t": 1797096162.8670595}
+{"ev": "end", "id": 16, "cpu_s": 77.614526613, "rc": 0, "killed": null, "wall_s": 80.111, "t": 1797096242.9800858}
+{"ev": "begin", "id": 17, "limit_s": 113.01410485900001, "what": "cd /work && cp s_40_0.15.txt solution.txt && for sd in 21 22 23; do ./solve4 $sd 24 t$sd.txt 40 0.15 2>&1|tail -1; done && python3 -c \"\nimport subprocess,shutil\nbest=('',0)\nfor f in ['t21.txt','t22.tx", "t": 1797096248.2422256}
+{"ev": "end", "id": 17, "cpu_s": 70.670050115, "rc": 0, "killed": null, "wall_s": 72.225, "t": 1797096320.4685166}
+{"ev": "begin", "id": 18, "limit_s": 42.344054744000005, "what": "cd /work && for sd in 31 32; do ./solve4 $sd 17 u$sd.txt 40 0.15 2>&1|tail -1; done; python3 -c \"\nimport subprocess,shutil\nbest=('solution.txt',206)\nfor f in ['u31.txt','u32.txt']:\n    o=subprocess.ru", "t": 1797096323.263158}
+{"ev": "end", "id": 18, "cpu_s": 33.267655636, "rc": 1, "killed": null, "wall_s": 34.14, "t": 1797096357.404605}

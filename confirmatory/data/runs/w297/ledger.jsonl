@@ -1,0 +1,24 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && ls -la && cat problem.md && echo ---- && cat solution.txt && echo ---- && cat verify.py", "t": 1797095340.5324771}
+{"ev": "end", "id": 0, "cpu_s": 0.012045717, "rc": 0, "killed": null, "wall_s": 0.072, "t": 1797095340.6055684}
+{"ev": "begin", "id": 1, "limit_s": 239.987954283, "what": "cd /work && python3 -c \"import sys; print(sys.version)\" && python3 -c \"import numpy; print(numpy.__version__)\" 2>&1 | tail -1 && nproc", "t": 1797095380.941443}
+{"ev": "end", "id": 1, "cpu_s": 0.112296724, "rc": 0, "killed": null, "wall_s": 0.312, "t": 1797095381.2542539}
+{"ev": "begin", "id": 2, "limit_s": 239.875657559, "what": "cd /work && timeout 30 python3 greedy.py 8", "t": 1797095395.3725224}
+{"ev": "end", "id": 2, "cpu_s": 6.120083895, "rc": 0, "killed": null, "wall_s": 8.165, "t": 1797095403.5427907}
+{"ev": "begin", "id": 3, "limit_s": 233.755573664, "what": "cd /work && cat > greedy.py <<'EOF'\nimport random, time, sys\nDIMS = (7, 8, 9)\ndef build(dims):\n    dx, dy, dz = dims\n    n = dx*dy*dz\n    def idx(x,y,z): return (x*dy + y)*dz + z\n    masks = [0]*n\n   ", "t": 1797095410.2840035}
+{"ev": "end", "id": 3, "cpu_s": 9.957541974, "rc": 0, "killed": null, "wall_s": 10.079, "t": 1797095420.364652}
+{"ev": "begin", "id": 4, "limit_s": 223.79803169000002, "what": "cd /work && cat > lib.py <<'EOF'\nimport random, time, sys\n\ndef build(dims):\n    dx, dy, dz = dims\n    n = dx*dy*dz\n    def idx(x,y,z): return (x*dy + y)*dz + z\n    masks = [0]*n\n    coords = [None]*n\n", "t": 1797095516.366601}
+{"ev": "end", "id": 4, "cpu_s": 11.474824305, "rc": 0, "killed": null, "wall_s": 12.131, "t": 1797095528.4988515}
+{"ev": "begin", "id": 5, "limit_s": 212.323207385, "what": "cd /work && cat best2d.txt | tr '\\n' '|' && echo && python3 -c \"\nrows={}\nfor i,l in enumerate(open('best2d.txt')):\n    x,y,z=map(int,l.split())\n    rows.setdefault(y,{})[x]=i\nfor y in sorted(rows):\n  ", "t": 1797095552.4521294}
+{"ev": "end", "id": 5, "cpu_s": 0.020977657, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1797095552.516798}
+{"ev": "begin", "id": 6, "limit_s": 212.30222972800001, "what": "cd /work && cat > dfs3d.py <<'EOF'\nimport random, time, sys\nfrom lib import build, to_text\nDIMS=(7,8,9)\nTL=float(sys.argv[1]); rng=random.Random(int(sys.argv[2]) if len(sys.argv)>2 else 0)\nn,M,C = bui", "t": 1797095647.222903}
+{"ev": "end", "id": 6, "cpu_s": 24.697902686, "rc": 0, "killed": null, "wall_s": 25.084, "t": 1797095672.3077955}
+{"ev": "begin", "id": 7, "limit_s": 187.60432704200002, "what": "cd /work && python3 -c \"\np=[tuple(map(int,l.split()))[:2] for l in open('best2d.txt')]\nseq=[]\nfor i in range(1,len(p)):\n    dx=(p[i][0]-p[i-1][0])%7; dy=(p[i][1]-p[i-1][1])%8\n    if dx==1: seq.append(", "t": 1797095876.5180097}
+{"ev": "end", "id": 7, "cpu_s": 0.025544404, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1797095876.5899203}
+{"ev": "begin", "id": 8, "limit_s": 187.578782638, "what": "cd /work && cat > explore.py <<'EOF'\nimport itertools, sys\nfrom lib import build\nn,M,C = build((7,8,9))\npc=int.bit_count\n# column torus graph (x,y)\ncols = [(x,y) for x in range(7) for y in range(8)]\nc", "t": 1797095970.8639638}
+{"ev": "end", "id": 8, "cpu_s": 0.208823645, "rc": 0, "killed": null, "wall_s": 0.249, "t": 1797095971.1143203}
+{"ev": "begin", "id": 9, "limit_s": 187.369958993, "what": "cd /work && cat > run.py <<'EOF'\nimport random, time, sys\nfrom lib import build, to_text\nn,M,C = build((7,8,9))\npc=int.bit_count\nrng=random.Random(12345)\nt0=time.time(); TL=float(sys.argv[1])\nbest=[]\n", "t": 1797095979.3651824}
+{"ev": "end", "id": 9, "cpu_s": 96.508249563, "rc": 0, "killed": null, "wall_s": 115.112, "t": 1797096094.4781575}
+{"ev": "begin", "id": 10, "limit_s": 90.86170942999999, "what": "cd /work && cat > run2.py <<'EOF'\nimport random, time, sys\nfrom lib import build, to_text\nn,M,C = build((7,8,9))\npc=int.bit_count\nrng=random.Random(999)\nt0=time.time(); TL=float(sys.argv[1])\nidx={C[i]", "t": 1797096099.0050976}
+{"ev": "end", "id": 10, "cpu_s": 86.083737492, "rc": 0, "killed": null, "wall_s": 88.103, "t": 1797096187.1115754}
+{"ev": "begin", "id": 11, "limit_s": 4.777971938000007, "what": "cd /work && python3 verify.py solution.txt && head -2 solution.txt && wc -l solution.txt", "t": 1797096188.9217515}
+{"ev": "end", "id": 11, "cpu_s": 0.033925069, "rc": 0, "killed": null, "wall_s": 0.087, "t": 1797096189.0093117}

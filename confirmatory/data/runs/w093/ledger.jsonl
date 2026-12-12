@@ -1,0 +1,30 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/method.md; echo ===; ls -la /work", "t": 1797095964.261311}
+{"ev": "end", "id": 0, "cpu_s": 0.01286709, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1797095964.318852}
+{"ev": "begin", "id": 1, "limit_s": 239.98713291, "what": "cat /work/verify.py; echo ===; cat /work/solution.txt; python3 /work/verify.py /work/solution.txt", "t": 1797095965.0803168}
+{"ev": "end", "id": 1, "cpu_s": 0.040970183, "rc": 0, "killed": null, "wall_s": 0.088, "t": 1797095965.1700094}
+{"ev": "begin", "id": 2, "limit_s": 239.946162727, "what": "cd /work && python3 -c \"import numpy; print(numpy.__version__)\"; nproc; gcc --version | head -1", "t": 1797096002.0590792}
+{"ev": "end", "id": 2, "cpu_s": 0.097630766, "rc": 0, "killed": null, "wall_s": 0.334, "t": 1797096002.3940809}
+{"ev": "begin", "id": 3, "limit_s": 239.848531961, "what": "cd /work && cat > explore.py <<'EOF'\nimport numpy as np\nN=650\ndef energy(x):\n    x=np.asarray(x,dtype=np.int64)\n    E=0\n    for d in range(1,N+1):\n        s=np.cumsum(x[d-1::d])\n        E+=int((s*s).s", "t": 1797096004.712913}
+{"ev": "end", "id": 3, "cpu_s": 0.170772848, "rc": 0, "killed": null, "wall_s": 0.417, "t": 1797096005.1324651}
+{"ev": "begin", "id": 4, "limit_s": 239.677759113, "what": "cd /work && python3 -c \"\nimport numpy as np\nN=650\nrng=np.random.default_rng(1)\nx=rng.integers(0,2,N)*2-1\ns=np.cumsum(x); print('d1 part',int((s*s).sum()), 'sum m',N*(N+1)//2)\nprint(x[:10])\nE=0\nfor d i", "t": 1797096010.143158}
+{"ev": "end", "id": 4, "cpu_s": 0.107618143, "rc": 0, "killed": null, "wall_s": 0.155, "t": 1797096010.299276}
+{"ev": "begin", "id": 5, "limit_s": 239.57014097, "what": "mkdir -p /work/c && cd /work/c && cat > sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define N 650\n#define MAXSEG 24\n\nstatic int x[N+1];", "t": 1797096035.9207568}
+{"ev": "end", "id": 5, "cpu_s": 52.903522414, "rc": 0, "killed": null, "wall_s": 252.28, "t": 1797096288.2012906}
+{"ev": "begin", "id": 6, "limit_s": 186.666618556, "what": "cd /work/c && sed -i 's/static int S\\[4400\\];/static int S[5100];/' sa.c && sed -i 's|if(E<bestE){ bestE=E; save(out);\\n          fprintf(stderr,\"iter %lld E=%lld\\\\n\", it, E);|XX|' sa.c && python3 - <", "t": 1797096294.8170922}
+{"ev": "end", "id": 6, "cpu_s": 0.256305493, "rc": 0, "killed": null, "wall_s": 0.351, "t": 1797096295.1721241}
+{"ev": "begin", "id": 7, "limit_s": 186.410313063, "what": "cd /work && python3 verify.py best1.txt && cat best1.txt | head -c 200; echo; python3 -c \"\nx=[1 if c=='+' else -1 for c in open('/work/best1.txt').read().strip()]\nN=650\nE=0\nfor d in range(1,N+1):\n    ", "t": 1797096297.41132}
+{"ev": "end", "id": 7, "cpu_s": 0.050029368, "rc": 0, "killed": null, "wall_s": 0.102, "t": 1797096297.5141685}
+{"ev": "begin", "id": 8, "limit_s": 186.360283695, "what": "cd /work && cat > explore2.py <<'EOF'\nimport numpy as np\nN=650\ndef energy(x):\n    x=np.asarray(x,dtype=np.int64); E=0\n    for d in range(1,N+1):\n        s=np.cumsum(x[d-1::d]); E+=int((s*s).sum())\n   ", "t": 1797096337.6307476}
+{"ev": "end", "id": 8, "cpu_s": 0.299682172, "rc": 0, "killed": null, "wall_s": 0.498, "t": 1797096338.1300986}
+{"ev": "begin", "id": 9, "limit_s": 186.060601523, "what": "cd /work && cat > explore3.py <<'EOF'\nimport numpy as np\nN=650\ndef energy_parts(x):\n    x=np.asarray(x,dtype=np.int64); E=0; parts=[]\n    for d in range(1,N+1):\n        s=np.cumsum(x[d-1::d]); e=int((", "t": 1797096365.5303583}
+{"ev": "end", "id": 9, "cpu_s": 3.537839513, "rc": 0, "killed": null, "wall_s": 3.665, "t": 1797096369.1964078}
+{"ev": "begin", "id": 10, "limit_s": 182.52276201, "what": "cd /work/c && cat > mul.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n#include <string.h>\n#define N 650\nstatic int primes[200],np,spf[N+1];\nstatic int sv[N+1],x[N+1],bestx[N+1],cu", "t": 1797096404.2944007}
+{"ev": "end", "id": 10, "cpu_s": 27.910050335, "rc": 0, "killed": null, "wall_s": 28.106, "t": 1797096432.4019833}
+{"ev": "begin", "id": 11, "limit_s": 154.612711675, "what": "cd /work && cp mul1.txt solution.txt && python3 verify.py solution.txt && python3 -c \"\nx=[1 if c=='+' else -1 for c in open('/work/solution.txt').read().strip()]\nN=650\nP=[];t=0\nfor v in x: t+=v;P.appe", "t": 1797096466.7111807}
+{"ev": "end", "id": 11, "cpu_s": 0.049988866, "rc": 0, "killed": null, "wall_s": 0.092, "t": 1797096466.8041365}
+{"ev": "begin", "id": 12, "limit_s": 154.56272280899998, "what": "cd /work/c && cat > setsearch.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define N 650\nstatic int x[N+1],C[N+1][N+1];\nstatic long long u[N+1],a[N+1];\nstatic", "t": 1797096495.1357236}
+{"ev": "end", "id": 12, "cpu_s": 0.155790477, "rc": 0, "killed": null, "wall_s": 0.205, "t": 1797096495.3418622}
+{"ev": "begin", "id": 13, "limit_s": 154.406932332, "what": "cd /work/c && time ./setsearch /work/ss1.txt /work/ss2.txt 3000 80 650 2 | tail -5", "t": 1797096497.829352}
+{"ev": "end", "id": 13, "cpu_s": 0.053406296, "rc": 0, "killed": null, "wall_s": 0.114, "t": 1797096497.94428}
+{"ev": "begin", "id": 14, "limit_s": 154.353526036, "what": "cd /work && cp ss2.txt solution.txt && python3 verify.py solution.txt && cd /work/c && cat > ils.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define N 650\nst", "t": 1797096511.4063559}
+{"ev": "end", "id": 14, "cpu_s": 154.364460798, "rc": -9, "killed": "cpu", "wall_s": 155.709, "t": 1797096667.1159232}

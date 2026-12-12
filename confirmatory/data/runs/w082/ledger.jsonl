@@ -1,0 +1,32 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/method.md; echo ---; cat /work/solution.txt; echo ---; ls -la /work", "t": 1797093117.3327193}
+{"ev": "end", "id": 0, "cpu_s": 0.016970205, "rc": 0, "killed": null, "wall_s": 0.121, "t": 1797093117.4547276}
+{"ev": "begin", "id": 1, "limit_s": 239.983029795, "what": "cat /work/verify.py", "t": 1797093118.1777709}
+{"ev": "end", "id": 1, "cpu_s": 0.010399064, "rc": 0, "killed": null, "wall_s": 0.082, "t": 1797093118.26069}
+{"ev": "begin", "id": 2, "limit_s": 239.972630731, "what": "cd /work && python3 -c \"\nimport itertools\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(p[0] for p in c); my=min(p[1] for p in c)\n    return tuple(sorted((p[0]-mx,p[1]-my) for ", "t": 1797093128.5168786}
+{"ev": "end", "id": 2, "cpu_s": 0.16643229, "rc": 0, "killed": null, "wall_s": 0.273, "t": 1797093128.7902768}
+{"ev": "begin", "id": 3, "limit_s": 239.806198441, "what": "cd /work && cat > ilp.py <<'EOF'\nimport numpy as np, scipy.sparse as sp\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nimport time\nN=47\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef nor", "t": 1797093133.7613227}
+{"ev": "end", "id": 3, "cpu_s": 34.332632745, "rc": 0, "killed": null, "wall_s": 41.182, "t": 1797093174.9438164}
+{"ev": "begin", "id": 4, "limit_s": 205.473565696, "what": "mkdir -p /work/c && cat > /work/c/pack.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define N 47\n#define NC (N*N)\n#define PS 7\n\nstatic int nplace;\nstatic int", "t": 1797093214.4006538}
+{"ev": "end", "id": 4, "cpu_s": 0.024079158, "rc": 1, "killed": null, "wall_s": 0.111, "t": 1797093214.51582}
+{"ev": "begin", "id": 5, "limit_s": 205.449486538, "what": "cd /work/c && sed -i 's/initstate/initst/g' pack.c && gcc -O2 -o pack pack.c && time timeout 60 ./pack 4 25 2>&1 | tail -20", "t": 1797093215.6731353}
+{"ev": "end", "id": 5, "cpu_s": 54.89667758, "rc": 0, "killed": null, "wall_s": 60.251, "t": 1797093275.9246264}
+{"ev": "begin", "id": 6, "limit_s": 150.552808958, "what": "cd /work/c && sed -i 's/^#define N 47/#ifndef N\\n#define N 47\\n#endif/' pack.c && python3 - <<'EOF'\ns=open('/work/c/pack.c').read()\n# fix undo ordering bug\nold=\"\"\"void undo(int p,int nt,int*touched){\n", "t": 1797093299.548273}
+{"ev": "end", "id": 6, "cpu_s": 0.1932299, "rc": 0, "killed": null, "wall_s": 0.25, "t": 1797093299.7996688}
+{"ev": "begin", "id": 7, "limit_s": 150.359579058, "what": "cd /work/c && for nm in \"7 7\" \"7 14\" \"14 21\" \"21 21\" \"28 28\" \"35 35\" \"42 42\"; do set -- $nm; gcc -O2 -DN=$1 -o p$1 pack.c 2>/dev/null; done; echo compiled\n# but rectangles: our program fills N x N. Ne", "t": 1797093302.2914064}
+{"ev": "end", "id": 7, "cpu_s": 1.071273836, "rc": 0, "killed": null, "wall_s": 1.142, "t": 1797093303.4345658}
+{"ev": "begin", "id": 8, "limit_s": 149.288305222, "what": "cd /work/c && cat > dbg.c <<'EOF'\n#include <stdio.h>\n#define N 7\n#define PS 7\nint ori[8][PS][2]; int nori=0;\nint main(){\n int P0[PS][2]={{0,0},{0,1},{0,2},{0,3},{1,1},{2,0},{2,1}};\n int cand[8][PS][2]", "t": 1797093314.8940651}
+{"ev": "end", "id": 8, "cpu_s": 0.06489022, "rc": 0, "killed": null, "wall_s": 0.265, "t": 1797093315.1597977}
+{"ev": "begin", "id": 9, "limit_s": 149.223415002, "what": "cd /work/c && python3 - <<'EOF'\ns=open('pack.c').read()\ns=s.replace('    initst();\\n    t0=clock();','    initst();\\n    fprintf(stderr,\"cnt[0]=%d cnt[1]=%d dead=%d nplace=%d\\\\n\",cnt[0],cnt[1],deadcou", "t": 1797093319.7923777}
+{"ev": "end", "id": 9, "cpu_s": 0.151102074, "rc": 0, "killed": null, "wall_s": 0.415, "t": 1797093320.2077994}
+{"ev": "begin", "id": 10, "limit_s": 149.072312928, "what": "cd /work/c && python3 - <<'EOF'\ns=open('pack_dbg.c').read()\ns=s.replace(\"\"\"        int touched[4096]; int nt=put(q);\"\"\",\"\"\"        int touched[4096]; int nt=put(q);\n        fprintf(stderr,\"place %d ->", "t": 1797093325.016461}
+{"ev": "end", "id": 10, "cpu_s": 0.164377619, "rc": 0, "killed": null, "wall_s": 0.41, "t": 1797093325.4273849}
+{"ev": "begin", "id": 11, "limit_s": 148.90793530899998, "what": "cd /work/c && python3 - <<'EOF'\ns=open('pack_dbg.c').read()\ns=s.replace(\"if(cnt[cell]==0 && board[cell]==-1){ deadcount++; if(nt<4096) touched[nt++]=cell; }\",\n            \"if(cnt[cell]==0 && board[cel", "t": 1797093332.8377643}
+{"ev": "end", "id": 11, "cpu_s": 0.192966183, "rc": 0, "killed": null, "wall_s": 0.238, "t": 1797093333.0762804}
+{"ev": "begin", "id": 12, "limit_s": 148.714969126, "what": "cd /work/c && cat > pk.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#ifndef N\n#define N 47\n#endif\n#define NC (N*N)\n#define PS 7\nstatic int nplace;\nstatic int ", "t": 1797093355.6202989}
+{"ev": "end", "id": 12, "cpu_s": 0.194168829, "rc": 0, "killed": null, "wall_s": 0.246, "t": 1797093355.8669796}
+{"ev": "begin", "id": 13, "limit_s": 148.520800297, "what": "cd /work/c && for h in 11 18 25; do echo \"=== H=$h\"; timeout 40 ./pk47 $h 12 2>&1 | tail -4; done", "t": 1797093368.9257936}
+{"ev": "end", "id": 13, "cpu_s": 32.743039501, "rc": 0, "killed": null, "wall_s": 41.657, "t": 1797093410.5834537}
+{"ev": "begin", "id": 14, "limit_s": 115.777760796, "what": "cd /work/c && cat > pk.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#ifndef N\n#define N 47\n#endif\n#define NC (N*N)\n#define PS 7\nstatic int nplace;\nstatic int ", "t": 1797093436.2317984}
+{"ev": "end", "id": 14, "cpu_s": 1.477092333, "rc": 0, "killed": null, "wall_s": 1.532, "t": 1797093437.7645495}
+{"ev": "begin", "id": 15, "limit_s": 114.300668463, "what": "cd /work/c && cat > /work/cmp.py <<'EOF'\nimport numpy as np, scipy.sparse as sp, sys, subprocess\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]", "t": 1797093447.7564127}
+{"ev": "end", "id": 15, "cpu_s": 114.318818117, "rc": -9, "killed": "cpu", "wall_s": 116.903, "t": 1797093564.660281}

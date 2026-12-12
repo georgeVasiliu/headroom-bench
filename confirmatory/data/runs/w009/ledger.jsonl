@@ -1,0 +1,44 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ----; cat /work/method.md; echo ----; ls -la /work; echo ----; cat /work/solution.txt | head -50", "t": 1797092457.0001402}
+{"ev": "end", "id": 0, "cpu_s": 0.015342386, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1797092457.0617688}
+{"ev": "begin", "id": 1, "limit_s": 239.984657614, "what": "cat /work/verify.py; wc -l /work/solution.txt", "t": 1797092502.1258883}
+{"ev": "end", "id": 1, "cpu_s": 0.00980258, "rc": 0, "killed": null, "wall_s": 0.052, "t": 1797092502.1787553}
+{"ev": "begin", "id": 2, "limit_s": 239.974855034, "what": "mkdir -p /work/c && cat > /work/c/pat.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\n#include <stdlib.h>\n#define DX 7\n#define DY 8\n#define DZ 9\n#define N (DX*DY*DZ)\nstatic int dim[3]={DX,DY,DZ};\nsta", "t": 1797092508.597444}
+{"ev": "end", "id": 2, "cpu_s": 0.12553711, "rc": 0, "killed": null, "wall_s": 0.172, "t": 1797092508.770551}
+{"ev": "begin", "id": 3, "limit_s": 239.849317924, "what": "cat > /work/c/greedy.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\n#include <stdlib.h>\n#define DX 7\n#define DY 8\n#define DZ 9\n#define N (DX*DY*DZ)\nstatic int dim[3]={DX,DY,DZ};\nstatic inline int vi", "t": 1797092518.096387}
+{"ev": "end", "id": 3, "cpu_s": 2.967799977, "rc": 0, "killed": null, "wall_s": 3.034, "t": 1797092521.1312091}
+{"ev": "begin", "id": 4, "limit_s": 236.881517947, "what": "cat > /work/c/ils.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\n#include <stdlib.h>\n#include <time.h>\n#define DX 7\n#define DY 8\n#define DZ 9\n#define N (DX*DY*DZ)\nstatic int dim[3]={DX,DY,DZ};\nstati", "t": 1797092538.9490538}
+{"ev": "end", "id": 4, "cpu_s": 30.149285247, "rc": 0, "killed": null, "wall_s": 30.498, "t": 1797092569.4484272}
+{"ev": "begin", "id": 5, "limit_s": 206.7322327, "what": "cat > /work/c/exp.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\n#include <stdlib.h>\n#include <time.h>\n#define DX 7\n#define DY 8\n#define DZ 9\n#define N (DX*DY*DZ)\nstatic int dim[3]={DX,DY,DZ};\nstati", "t": 1797092591.0218859}
+{"ev": "end", "id": 5, "cpu_s": 30.113020933, "rc": 0, "killed": null, "wall_s": 30.451, "t": 1797092621.4739158}
+{"ev": "begin", "id": 6, "limit_s": 176.619211767, "what": "cat > /work/c/win.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\n#include <stdlib.h>\n#include <time.h>\nstatic int DX=7,DY=8,DZ=9,N;\nstatic int dim[3];\nstatic inline int vid(int x,int y,int z){return", "t": 1797092689.5029743}
+{"ev": "end", "id": 6, "cpu_s": 30.177455719, "rc": 0, "killed": null, "wall_s": 30.529, "t": 1797092720.0332885}
+{"ev": "begin", "id": 7, "limit_s": 146.441756048, "what": "cd /work/c && python3 - <<'EOF'\nimport re\ns=open('win.c').read()\nold=\"\"\"   for(int t=i;t<=j;t++)inpath[path[t]]=0;\n   wi=i;wj=j;wto=path[j+1];bestgain=-1000;bestd=0;nodes=0;\n   wdfs(0);\n   /* restore ", "t": 1797092727.9285655}
+{"ev": "end", "id": 7, "cpu_s": 4.681915001, "rc": 0, "killed": null, "wall_s": 4.774, "t": 1797092732.703818}
+{"ev": "begin", "id": 8, "limit_s": 141.759841047, "what": "cd /work/c && grep -n \"while((double)\" win.c && sed -i 's|fprintf(stderr,\"iters=%ld acc=%ld best=%d\\\\n\",it,acc,bestlen);|fprintf(stderr,\"iters=%ld acc=%ld best=%d t=%f\\\\n\",it,acc,bestlen,(double)(cloc", "t": 1797092740.695488}
+{"ev": "end", "id": 8, "cpu_s": 2.001881982, "rc": 0, "killed": null, "wall_s": 2.073, "t": 1797092742.769293}
+{"ev": "begin", "id": 9, "limit_s": 139.75795906500002, "what": "cd /work/c && python3 - <<'EOF'\ns=open('win.c').read()\nstart=s.index('static void tryImproveBest')\nend=s.index('int main(')\nhead=s[:start]\ntail=r'''\nstatic void tryImproveBest(){\n if(m>bestlen){bestle", "t": 1797092753.4477046}
+{"ev": "end", "id": 9, "cpu_s": 20.204115207, "rc": 0, "killed": null, "wall_s": 20.404, "t": 1797092773.8523238}
+{"ev": "begin", "id": 10, "limit_s": 119.55384385800001, "what": "cd /work/c && wc -l best.txt && python3 /work/verify.py best.txt", "t": 1797092776.5866551}
+{"ev": "end", "id": 10, "cpu_s": 0.031677521, "rc": 0, "killed": null, "wall_s": 0.081, "t": 1797092776.6687145}
+{"ev": "begin", "id": 11, "limit_s": 119.522166337, "what": "cd /work/c && python3 - <<'EOF'\ns=open('win2.c').read()\ns=s.replace(\"\"\"static void tryImproveBest(){\"\"\",\"\"\"static void rebuild(){memset(inpath,0,sizeof(char)*N);for(int t=0;t<m;t++)inpath[path[t]]=1;}", "t": 1797092784.8813412}
+{"ev": "end", "id": 11, "cpu_s": 20.211151023, "rc": 0, "killed": null, "wall_s": 20.498, "t": 1797092805.3804867}
+{"ev": "begin", "id": 12, "limit_s": 99.311015314, "what": "cd /work/c && python3 - <<'EOF'\ns=open('win2.c').read()\ns=s.replace(\"\"\"static void tryImproveBest(){\n if(m>bestlen){\"\"\",\"\"\"static int checkpath(){\n memset(inpath,0,sizeof(char)*N);\n for(int t=0;t<m;t+", "t": 1797092822.839342}
+{"ev": "end", "id": 12, "cpu_s": 1.448399286, "rc": 1, "killed": null, "wall_s": 1.506, "t": 1797092824.3459845}
+{"ev": "begin", "id": 13, "limit_s": 97.86261602799999, "what": "cd /work/c && python3 - <<'EOF'\ns=open('win2.c').read()\nold=\"\"\"   if(bestgain>0||(bestgain==0&&(rnd()%2)==0)){\n    memcpy(path+i,savedSeg,sizeof(int)*bestd);\n    memcpy(path+i+bestd,sufSave,sizeof(int", "t": 1797092830.7263277}
+{"ev": "end", "id": 13, "cpu_s": 20.256831047, "rc": 0, "killed": null, "wall_s": 20.494, "t": 1797092851.2213407}
+{"ev": "begin", "id": 14, "limit_s": 77.605784981, "what": "cd /work/c && python3 - <<'EOF'\npts=[tuple(map(int,l.split())) for l in open('best.txt')]\nprint(len(pts))\nD=(7,8,9)\nax=[];sg=[]\nfor i in range(len(pts)-1):\n    for k in range(3):\n        d=(pts[i+1][k", "t": 1797092866.5652328}
+{"ev": "end", "id": 14, "cpu_s": 0.021116972, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1797092866.6222095}
+{"ev": "begin", "id": 15, "limit_s": 77.58466800900001, "what": "cd /work/c && cp best.txt /work/solution.txt && python3 /work/verify.py /work/solution.txt && python3 - <<'EOF'\ns=open('win2.c').read()\n# add loader after build() call in main\nold=\"\"\" build();\n clock_", "t": 1797093079.8276987}
+{"ev": "end", "id": 15, "cpu_s": 20.280475997, "rc": 0, "killed": null, "wall_s": 22.875, "t": 1797093102.7039866}
+{"ev": "begin", "id": 16, "limit_s": 57.304192012000016, "what": "cd /work/c && cat > beam.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\n#include <stdlib.h>\n#include <time.h>\nstatic int DX=7,DY=8,DZ=9,N;\nstatic int dim[3];\nstatic inline int vid(int x,int y,int z)", "t": 1797093133.222971}
+{"ev": "end", "id": 16, "cpu_s": 0.132872416, "rc": 139, "killed": null, "wall_s": 0.337, "t": 1797093133.5609086}
+{"ev": "begin", "id": 17, "limit_s": 57.17131959600002, "what": "cd /work/c && gcc -g -fsanitize=address -o beam_dbg beam.c 2>&1 | head -5; timeout 10 ./beam_dbg 7 8 9 1 20 7 0 2>&1 | head -20", "t": 1797093145.132543}
+{"ev": "end", "id": 17, "cpu_s": 0.168747793, "rc": 0, "killed": null, "wall_s": 0.546, "t": 1797093145.6798685}
+{"ev": "begin", "id": 18, "limit_s": 57.00257180300002, "what": "cd /work/c && sed -i 's|P2=malloc(sizeof(short)\\*B\\*MAXN); IP2=malloc(B\\*MAXN);|P2=malloc(sizeof(short)*6*B*MAXN); IP2=malloc(6*B*MAXN);|' beam.c && gcc -O2 -o beam beam.c && timeout 10 ./beam 7 8 9 6", "t": 1797093148.5816896}
+{"ev": "end", "id": 18, "cpu_s": 0.135523468, "rc": 139, "killed": null, "wall_s": 0.39, "t": 1797093148.972504}
+{"ev": "begin", "id": 19, "limit_s": 56.86704833500002, "what": "cd /work/c && sed -i 's|P=malloc(sizeof(short)\\*B\\*MAXN); IP=malloc(B\\*MAXN);|P=malloc(sizeof(short)*6*B*MAXN); IP=malloc(6*B*MAXN);|' beam.c && gcc -O2 -o beam beam.c && timeout 10 ./beam 7 8 9 6 400", "t": 1797093151.2708466}
+{"ev": "end", "id": 19, "cpu_s": 6.202387534, "rc": 0, "killed": null, "wall_s": 9.167, "t": 1797093160.4382048}
+{"ev": "begin", "id": 20, "limit_s": 50.664660801000025, "what": "cd /work/c && cp /work/solution.txt /tmp/keep203.txt && sed -i 's|int w=1+rnd()%25;|int w=1+rnd()%60;|; s|int lo=m-60;|int lo=m-100;|' win2.c && gcc -O2 -o win2 win2.c && timeout 40 ./win2 7 8 9 32 12", "t": 1797093168.3814979}
+{"ev": "end", "id": 20, "cpu_s": 32.27442917, "rc": 0, "killed": null, "wall_s": 35.049, "t": 1797093203.4318197}
+{"ev": "begin", "id": 21, "limit_s": 18.390231631000034, "what": "cd /work/c && timeout 20 ./win2 7 8 9 15 200000 987654321 && python3 /work/verify.py best.txt && cp best.txt /work/solution.txt && python3 /work/verify.py /work/solution.txt", "t": 1797093206.38236}
+{"ev": "end", "id": 21, "cpu_s": 15.058265655, "rc": 0, "killed": null, "wall_s": 15.444, "t": 1797093221.8278067}

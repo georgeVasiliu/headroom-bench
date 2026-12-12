@@ -1,0 +1,28 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1797092456.9300294}
+{"ev": "end", "id": 0, "cpu_s": 0.014002125, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1797092456.9922502}
+{"ev": "begin", "id": 1, "limit_s": 239.985997875, "what": "cd /work && nproc && gcc --version | head -1 && python3 -c \"print('ok')\"", "t": 1797092479.9127874}
+{"ev": "end", "id": 1, "cpu_s": 0.028142332, "rc": 0, "killed": null, "wall_s": 0.074, "t": 1797092479.987786}
+{"ev": "begin", "id": 2, "limit_s": 239.957855543, "what": "cd /work && gcc -O2 -o snake snake.c && ./snake 20 2000 20000 12345 && python3 verify.py best.txt", "t": 1797092488.0950708}
+{"ev": "end", "id": 2, "cpu_s": 20.005476976, "rc": 0, "killed": null, "wall_s": 20.219, "t": 1797092508.3147712}
+{"ev": "begin", "id": 3, "limit_s": 219.952378567, "what": "cd /work && gcc -O2 -o snake3 snake3.c && ./snake3 15 500 999 0 && python3 verify.py best.txt", "t": 1797092607.8942857}
+{"ev": "end", "id": 3, "cpu_s": 52.272969778, "rc": 0, "killed": null, "wall_s": 52.701, "t": 1797092660.597014}
+{"ev": "begin", "id": 4, "limit_s": 167.679408789, "what": "cd /work && sed -i 's/budget=2000000000LL;/budget=30000;/g' snake3.c && grep -n \"30000\" snake3.c && gcc -O2 -o snake3 snake3.c && timeout 10 ./snake3 6 500 999 0 && python3 verify.py best.txt", "t": 1797092666.7849848}
+{"ev": "end", "id": 4, "cpu_s": 6.131842555, "rc": 0, "killed": null, "wall_s": 6.224, "t": 1797092673.0099852}
+{"ev": "begin", "id": 5, "limit_s": 161.547566234, "what": "cd /work && for cfg in \"100 0\" \"2000 0\" \"500 1\" \"500 2\"; do set -- $cfg; timeout 8 ./snake3 5 $1 777 $2; cp best.txt best_$1_$2.txt; done", "t": 1797092675.5696974}
+{"ev": "end", "id": 5, "cpu_s": 19.867495931, "rc": 0, "killed": null, "wall_s": 20.057, "t": 1797092695.6409252}
+{"ev": "begin", "id": 6, "limit_s": 141.680070303, "what": "cd /work && python3 -c \"\nP=[tuple(map(int,l.split())) for l in open('best_2000_0.txt')]\nprint(len(P))\nfrom collections import Counter\nprint('z:',sorted(Counter(p[2] for p in P).items()))\nprint('y:',so", "t": 1797092754.1990774}
+{"ev": "end", "id": 6, "cpu_s": 0.021174688, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1797092754.2673616}
+{"ev": "begin", "id": 7, "limit_s": 141.658895615, "what": "cd /work && gcc -O2 -o snake5 snake5.c && timeout 40 ./snake5 25 1000 200000 4242 && python3 verify.py best.txt", "t": 1797092917.6732473}
+{"ev": "end", "id": 7, "cpu_s": 24.920466139, "rc": 0, "killed": null, "wall_s": 25.191, "t": 1797092942.8648248}
+{"ev": "begin", "id": 8, "limit_s": 116.73842947600001, "what": "cd /work && python3 verify.py best_2000_0.txt && cp best_2000_0.txt solution.txt && python3 verify.py solution.txt", "t": 1797092979.867135}
+{"ev": "end", "id": 8, "cpu_s": 0.05165628, "rc": 0, "killed": null, "wall_s": 0.094, "t": 1797092979.9623888}
+{"ev": "begin", "id": 9, "limit_s": 116.686773196, "what": "cd /work && sed -i 's/levels=%lld cands=%lld/levels=%lld cands=%lld/; s/printf(\"L=%d best=%d levels=%lld cands=%lld K=%d rp=%d md=%d nr=%d\\\\n\",L,bestLen,levels,cands,K,rpolicy,maxdepth,nroll);/printf(", "t": 1797093019.4074452}
+{"ev": "end", "id": 9, "cpu_s": 0.369088679, "rc": 0, "killed": null, "wall_s": 0.437, "t": 1797093019.8452034}
+{"ev": "begin", "id": 10, "limit_s": 116.317684517, "what": "cd /work && gcc -O2 -o snake6 snake6.c 2>&1|head -5 && for cfg in \"2000 0\" \"2000 3\" \"2000 4\"; do set -- $cfg; timeout 12 ./snake6 5 $1 12345 $2 /work/t_$1_$2.txt; done", "t": 1797093047.2942603}
+{"ev": "end", "id": 10, "cpu_s": 15.020034366, "rc": 0, "killed": null, "wall_s": 15.242, "t": 1797093062.537611}
+{"ev": "begin", "id": 11, "limit_s": 101.297650151, "what": "cd /work && timeout 95 ./snake6 85 2000 12345 0 /work/best_final.txt && python3 verify.py best_final.txt", "t": 1797093071.7187018}
+{"ev": "end", "id": 11, "cpu_s": 77.505639327, "rc": 0, "killed": null, "wall_s": 85.124, "t": 1797093156.8438988}
+{"ev": "begin", "id": 12, "limit_s": 23.792010823999988, "what": "cd /work && cp best_final.txt solution.txt && python3 verify.py solution.txt && timeout 25 ./snake6 18 20000 987654321 0 /work/t_deep.txt; python3 verify.py t_deep.txt", "t": 1797093160.587516}
+{"ev": "end", "id": 12, "cpu_s": 16.082675567, "rc": 0, "killed": null, "wall_s": 18.191, "t": 1797093178.7799165}
+{"ev": "begin", "id": 13, "limit_s": 7.709335256999992, "what": "cd /work && timeout 8 ./snake6 5 2000 555777 0 /work/t_r2.txt; python3 -c \"\na=len([1 for l in open('/work/solution.txt') if l.strip()])\nb=len([1 for l in open('/work/t_r2.txt') if l.strip()])\nprint(a,", "t": 1797093183.7022252}
+{"ev": "end", "id": 13, "cpu_s": 4.847206609, "rc": 0, "killed": null, "wall_s": 5.136, "t": 1797093188.839167}

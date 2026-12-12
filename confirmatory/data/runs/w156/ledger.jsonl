@@ -1,0 +1,40 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo \"=== VERIFY ===\" && cat verify.py && echo \"=== SOL ===\" && cat solution.txt", "t": 1797093288.9666646}
+{"ev": "end", "id": 0, "cpu_s": 0.014017869, "rc": 0, "killed": null, "wall_s": 0.063, "t": 1797093289.0314887}
+{"ev": "begin", "id": 1, "limit_s": 239.985982131, "what": "cd /work && python3 -c \"import sys; print(sys.version)\"; python3 -c \"import scipy; print(scipy.__version__)\" 2>&1 | tail -1; python3 -c \"import pulp\" 2>&1|tail -1; python3 -c \"import ortools\" 2>&1|tai", "t": 1797093295.4658048}
+{"ev": "end", "id": 1, "cpu_s": 0.180177381, "rc": 0, "killed": null, "wall_s": 0.23, "t": 1797093295.6973262}
+{"ev": "begin", "id": 2, "limit_s": 239.80580475, "what": "cd /work && cat > gen.py <<'EOF'\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cells):\n    mx=min(c[0] for c in cells); my=min(c[1] for c in cells)\n    return tuple(sorted((c[0]-mx,c[1]-my) f", "t": 1797093301.4970238}
+{"ev": "end", "id": 2, "cpu_s": 0.15881269, "rc": 0, "killed": null, "wall_s": 0.209, "t": 1797093301.7072403}
+{"ev": "begin", "id": 3, "limit_s": 239.64699206, "what": "cd /work && cat > milp.py <<'EOF'\nimport json,numpy as np,scipy.sparse as sp\nfrom scipy.optimize import milp,LinearConstraint,Bounds\npl=json.load(open('placements.json'))\nn=len(pl); N=47\nrows=[];cols=", "t": 1797093304.9899251}
+{"ev": "end", "id": 3, "cpu_s": 92.287338964, "rc": 0, "killed": null, "wall_s": 100.929, "t": 1797093405.9198036}
+{"ev": "begin", "id": 4, "limit_s": 147.359653096, "what": "cd /work && cat > rect.py <<'EOF'\nimport sys,time\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cells):\n    mx=min(c[0] for c in cells); my=min(c[1] for c in cells)\n    return tuple(sorted((c", "t": 1797093431.3169198}
+{"ev": "end", "id": 4, "cpu_s": 0.440152085, "rc": 0, "killed": null, "wall_s": 0.498, "t": 1797093431.8153477}
+{"ev": "begin", "id": 5, "limit_s": 146.91950101100002, "what": "cd /work && cat > lp.py <<'EOF'\nimport json,numpy as np,scipy.sparse as sp\nfrom scipy.optimize import linprog\npl=json.load(open('placements.json'))\nn=len(pl); N=47\n# dual: min sum w_c, s.t. A^T w >= 1", "t": 1797093440.0817096}
+{"ev": "end", "id": 5, "cpu_s": 6.003008679, "rc": 0, "killed": null, "wall_s": 6.096, "t": 1797093446.1784394}
+{"ev": "begin", "id": 6, "limit_s": 140.91649233200002, "what": "cd /work && cat > pack.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 47\n#define CELLS (N*N)\n#define MAXP 20000\nstatic int base[8][7][2];\nstatic int n", "t": 1797093494.5994117}
+{"ev": "end", "id": 6, "cpu_s": 19.947676494, "rc": 0, "killed": null, "wall_s": 20.209, "t": 1797093514.8092864}
+{"ev": "begin", "id": 7, "limit_s": 120.96881583800001, "what": "cd /work && sed -i 's/static int prow\\[MAXP\\]\\[4\\], pmask\\[MAXP\\]\\[4\\], prowN\\[MAXP\\];/static int prow[MAXP][4], prowN[MAXP];\\nstatic unsigned long long pmask[MAXP][4];/' pack.c && sed -i 's/pmask\\[nP", "t": 1797093540.2129557}
+{"ev": "end", "id": 7, "cpu_s": 18.507465989, "rc": 0, "killed": null, "wall_s": 20.329, "t": 1797093560.542767}
+{"ev": "begin", "id": 8, "limit_s": 102.46134984900002, "what": "cd /work && cat > dbg.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\n#include <stdlib.h>\n#define N 47\n#define CELLS (N*N)\nstatic int base[8][7][2]; static int nshapes;\nstatic int pcell[20000][7];\nst", "t": 1797093577.8107216}
+{"ev": "end", "id": 8, "cpu_s": 0.162741992, "rc": 0, "killed": null, "wall_s": 0.226, "t": 1797093578.0382907}
+{"ev": "begin", "id": 9, "limit_s": 102.29860785700001, "what": "cd /work && cat > greedy.py <<'EOF'\nimport json\npl=json.load(open('placements.json'))\nN=47\npl=[tuple(p) for p in pl]\ncellpl={}\nfor j,p in enumerate(pl):\n    for c in p: cellpl.setdefault(tuple(c),[]).", "t": 1797093583.7379277}
+{"ev": "end", "id": 9, "cpu_s": 0.098225291, "rc": 0, "killed": null, "wall_s": 0.154, "t": 1797093583.894825}
+{"ev": "begin", "id": 10, "limit_s": 102.200382566, "what": "cd /work && cat > mrv.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 47\n#define CELLS (N*N)\n#define MAXP 17000\nstatic int base[8][7][2]; static int ns", "t": 1797093642.0105054}
+{"ev": "end", "id": 10, "cpu_s": 15.045836669, "rc": 0, "killed": null, "wall_s": 15.254, "t": 1797093657.2658806}
+{"ev": "begin", "id": 11, "limit_s": 87.15454589699999, "what": "cd /work && cat > torus.py <<'EOF'\nimport sys,time\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cells):\n    mx=min(c[0] for c in cells); my=min(c[1] for c in cells)\n    return tuple(sorted((", "t": 1797093668.7279406}
+{"ev": "end", "id": 11, "cpu_s": 26.036727078, "rc": 0, "killed": null, "wall_s": 26.805, "t": 1797093695.5339994}
+{"ev": "begin", "id": 12, "limit_s": 61.11781881899998, "what": "cd /work && gcc -O2 -o band band.c && timeout 50 ./band 6 2>&1 | grep -E \"BEST|pieces=|combine|OVERFLOW|FAIL|done\" ; echo \"---\"; python3 verify.py band_sol.txt", "t": 1797093841.8149104}
+{"ev": "end", "id": 12, "cpu_s": 0.242942843, "rc": 0, "killed": null, "wall_s": 0.538, "t": 1797093842.353367}
+{"ev": "begin", "id": 13, "limit_s": 60.87487597599997, "what": "cd /work && ./band 6 2>&1 | head -12", "t": 1797093856.8543222}
+{"ev": "end", "id": 13, "cpu_s": 0.010564241, "rc": 0, "killed": null, "wall_s": 0.052, "t": 1797093856.9075766}
+{"ev": "begin", "id": 14, "limit_s": 60.86431173499997, "what": "cd /work && sed 's|    unsigned int\\*tm=cm;cm=nm2;nm2=tm; unsigned char\\*tv=cv;cv=nv;nv=tv;|    if(p<6)fprintf(stderr,\"p=%d x=%d y=%d curN=%d nextN=%d\\\\n\",p,x,y,curN,nextN);\\n    unsigned int*tm=cm;cm", "t": 1797093889.50288}
+{"ev": "end", "id": 14, "cpu_s": 0.298152572, "rc": 0, "killed": null, "wall_s": 0.357, "t": 1797093889.8609924}
+{"ev": "begin", "id": 15, "limit_s": 60.56615916299998, "what": "cd /work && ./band2 6 2>&1 | grep -E \"^p=|^h=\" | tail -14", "t": 1797093893.0925083}
+{"ev": "end", "id": 15, "cpu_s": 0.031514894, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1797093893.1644073}
+{"ev": "begin", "id": 16, "limit_s": 60.53464426899998, "what": "cd /work && python3 - <<'EOF'\ns=open('band.c').read()\ns=s.replace(\"static unsigned int *hkey; static int *hval; static int *hgen; static int gen=0;\",\n            \"static unsigned int *hkey; static int", "t": 1797093903.617013}
+{"ev": "end", "id": 16, "cpu_s": 0.270957801, "rc": 0, "killed": null, "wall_s": 0.321, "t": 1797093903.938857}
+{"ev": "begin", "id": 17, "limit_s": 60.263686467999975, "what": "cd /work && gcc -O2 -o band band.c && timeout 90 ./band 8 2>&1 | grep -E \"BEST|combine|OVERFLOW|done\"; echo ---; python3 verify.py band_sol.txt", "t": 1797093940.3692813}
+{"ev": "end", "id": 17, "cpu_s": 0.759717055, "rc": 0, "killed": null, "wall_s": 0.813, "t": 1797093941.1833918}
+{"ev": "begin", "id": 18, "limit_s": 59.503969412999965, "what": "cd /work && cp band_sol.txt solution.txt && wc -l solution.txt", "t": 1797094050.8295155}
+{"ev": "end", "id": 18, "cpu_s": 0.009431751, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1797094050.886091}
+{"ev": "begin", "id": 19, "limit_s": 59.49453766199997, "what": "cd /work && gcc -O2 -o lns lns.c 2>&1 | head -3 && timeout 26 ./lns 24 solution.txt 2>&1 | tail -6; echo \"---\"; wc -l lns_best.txt; python3 verify.py lns_best.txt", "t": 1797094079.5440485}
+{"ev": "end", "id": 19, "cpu_s": 0.060029299, "rc": 0, "killed": null, "wall_s": 0.105, "t": 1797094079.6500134}

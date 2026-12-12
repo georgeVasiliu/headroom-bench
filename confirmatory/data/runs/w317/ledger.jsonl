@@ -1,0 +1,50 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo ---- && cat solution.txt && echo ---- && cat verify.py", "t": 1797094058.4150364}
+{"ev": "end", "id": 0, "cpu_s": 0.009907142, "rc": 0, "killed": null, "wall_s": 0.1, "t": 1797094058.5168386}
+{"ev": "begin", "id": 1, "limit_s": 239.990092858, "what": "cd /work && ls -la && nproc && python3 -c \"print(15842000000//178**2)\" && gcc --version | head -1", "t": 1797094091.252955}
+{"ev": "end", "id": 1, "cpu_s": 0.03459934, "rc": 0, "killed": null, "wall_s": 0.069, "t": 1797094091.322741}
+{"ev": "begin", "id": 2, "limit_s": 239.955493518, "what": "cd /work && gcc -O2 -o labs labs.c -lm && time ./labs 8 0 1 2>&1 | tail -5", "t": 1797094116.102009}
+{"ev": "end", "id": 2, "cpu_s": 8.155479958, "rc": 0, "killed": null, "wall_s": 8.582, "t": 1797094124.6847534}
+{"ev": "begin", "id": 3, "limit_s": 231.80001356, "what": "cd /work && gcc -O2 -o labs2 labs2.c -lm && ./labs2 5 0 7 10 10 20 2000 && ./labs2 5 0 7 30 30 20 2000 && ./labs2 5 0 7 60 60 20 2000", "t": 1797094163.139198}
+{"ev": "end", "id": 3, "cpu_s": 15.169870922, "rc": 0, "killed": null, "wall_s": 16.412, "t": 1797094179.5518055}
+{"ev": "begin", "id": 4, "limit_s": 216.630142638, "what": "cd /work && gcc -O2 -march=native -o labs3 labs3.c -lm 2>&1 | head -20 && cat > /tmp/t.c <<'EOF'\nEOF\n./labs3 3 0 1 20 20 20 2000", "t": 1797094263.4859464}
+{"ev": "end", "id": 4, "cpu_s": 3.196855027, "rc": 0, "killed": null, "wall_s": 3.269, "t": 1797094266.755784}
+{"ev": "begin", "id": 5, "limit_s": 213.433287611, "what": "cd /work && for cfg in \"5 5 2000\" \"20 20 20000\" \"50 50 20000\" \"89 89 20000\" \"20 20 100000\"; do set -- $cfg; echo -n \"t=$1/$2 stall=$3: \"; ./labs3 3 0 3 $1 $2 20 $3; done", "t": 1797094274.9359777}
+{"ev": "end", "id": 5, "cpu_s": 15.017523771, "rc": 0, "killed": null, "wall_s": 15.231, "t": 1797094290.1712086}
+{"ev": "begin", "id": 6, "limit_s": 198.41576384, "what": "cd /work && cat > tcheck.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <emmintrin.h>\n#define N 178\n#define N1 (N-1)\n#define PADN 400\nstatic int n=N;\nstatic int a[N]; st", "t": 1797094302.7004194}
+{"ev": "end", "id": 6, "cpu_s": 0.137817214, "rc": 0, "killed": null, "wall_s": 0.193, "t": 1797094302.894103}
+{"ev": "begin", "id": 7, "limit_s": 198.27794662600002, "what": "cd /work && python3 -c \"\ndef E(seq):\n    n=len(seq); e=0\n    for k in range(1,n):\n        c=sum(seq[i]*seq[i+k] for i in range(n-k)); e+=c*c\n    return e\ndef legendre(p):\n    L=[1]*p\n    qr=set((i*i)%", "t": 1797094320.6703227}
+{"ev": "end", "id": 7, "cpu_s": 0.655126674, "rc": 0, "killed": null, "wall_s": 0.722, "t": 1797094321.3936708}
+{"ev": "begin", "id": 8, "limit_s": 197.622819952, "what": "cd /work && python3 -c \"\ndef legendre(p):\n    qr=set((i*i)%p for i in range(1,p))\n    return [1 if (i%p) in qr else -1 for i in range(p)]\nL=legendre(179)\nseq=[L[(i+43)%179] for i in range(178)]\nopen('", "t": 1797094334.9012833}
+{"ev": "end", "id": 8, "cpu_s": 0.022675842, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1797094334.9634428}
+{"ev": "begin", "id": 9, "limit_s": 197.60014411, "what": "cd /work && python3 - <<'EOF'\ns=open('labs3.c').read()\nold=\"\"\"    for(int i=0;i<n;i++) a[i]=(rand()&1)?1:-1;\n    recompute();\n    bestE=E; memcpy(bestA,a,sizeof(int)*n);\"\"\"\nnew=\"\"\"    for(int i=0;i<n;", "t": 1797094338.777381}
+{"ev": "end", "id": 9, "cpu_s": 10.216288122, "rc": 0, "killed": null, "wall_s": 10.378, "t": 1797094349.1561244}
+{"ev": "begin", "id": 10, "limit_s": 187.383855988, "what": "cd /work && ./labs3 10 0 1 20 20 20 1000000000 /work/b0.txt /work/seed_leg.txt && ./labs3 10 0 2 60 60 20 1000000000 /work/b1.txt", "t": 1797094359.7487543}
+{"ev": "end", "id": 10, "cpu_s": 20.01322633, "rc": 0, "killed": null, "wall_s": 21.948, "t": 1797094381.6981664}
+{"ev": "begin", "id": 11, "limit_s": 167.37062965799998, "what": "cd /work && python3 - <<'EOF'\ns=open('labs3.c').read()\nold=\"\"\"        int bj=-1; long long bd=0;\n        for(int j=0;j<n;j++){\n            if(!((tabu[j]<=it)||(E+delta[j]<bestE))) continue;\n          ", "t": 1797094399.3816366}
+{"ev": "end", "id": 11, "cpu_s": 5.174511023, "rc": 0, "killed": null, "wall_s": 5.292, "t": 1797094404.6742482}
+{"ev": "begin", "id": 12, "limit_s": 162.196118635, "what": "cd /work && cat > sd.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 178\nstatic int n=N,a[N],c[N]; static long long E;\nstatic inline double rnd01(void)", "t": 1797094417.6797957}
+{"ev": "end", "id": 12, "cpu_s": 0.302759043, "rc": 0, "killed": null, "wall_s": 0.374, "t": 1797094418.054483}
+{"ev": "begin", "id": 13, "limit_s": 161.89335959200002, "what": "cd /work && cp seed_leg.txt solution.txt && python3 verify.py solution.txt", "t": 1797094477.5534413}
+{"ev": "end", "id": 13, "cpu_s": 0.033096552, "rc": 0, "killed": null, "wall_s": 0.089, "t": 1797094477.6440923}
+{"ev": "begin", "id": 14, "limit_s": 161.86026304, "what": "cd /work && for cfg in \"2 3 1000\" \"5 5 1000\" \"5 5 8000\" \"10 10 2000\" \"3 4 3000\"; do set -- $cfg; echo -n \"t=$1/$2 stall=$3: \"; ./labs3 4 0 11 $1 $2 20 $3 /work/b_$1_$3.txt; done", "t": 1797094481.793272}
+{"ev": "end", "id": 14, "cpu_s": 20.01734622, "rc": 0, "killed": null, "wall_s": 20.367, "t": 1797094502.161113}
+{"ev": "begin", "id": 15, "limit_s": 141.84291682, "what": "cd /work && echo -n \"memetic: \" && ./labs3 8 1 5 10 10 20 2000 /work/bm.txt && echo -n \"memetic-seed: \" && ./labs3 8 1 5 10 10 20 2000 /work/bm2.txt /work/seed_leg.txt", "t": 1797094522.6936874}
+{"ev": "end", "id": 15, "cpu_s": 16.010069034, "rc": 0, "killed": null, "wall_s": 17.558, "t": 1797094540.2523808}
+{"ev": "begin", "id": 16, "limit_s": 125.832847786, "what": "cd /work && gcc -O2 -o alg alg.c -lm && time ./alg 5000 2>&1 | tail -12", "t": 1797094568.9059443}
+{"ev": "end", "id": 16, "cpu_s": 4.79832762, "rc": 0, "killed": null, "wall_s": 4.891, "t": 1797094573.7975743}
+{"ev": "begin", "id": 17, "limit_s": 121.03452016600001, "what": "cd /work && gcc -O2 -march=native -o ils ils.c -lm && ./ils 6 1 4 12 /work/bi.txt /work/seed_leg.txt 2>&1 | tail -8", "t": 1797094598.0936754}
+{"ev": "end", "id": 17, "cpu_s": 6.146199646, "rc": 0, "killed": null, "wall_s": 6.226, "t": 1797094604.320162}
+{"ev": "begin", "id": 18, "limit_s": 114.88832052000001, "what": "cd /work && gcc -O2 -march=native -o lns lns.c -lm 2>&1 | head -10 && ./lns 6 1 14 6 /work/bl.txt /work/seed_leg.txt 2>&1 | tail -6", "t": 1797094642.4491053}
+{"ev": "end", "id": 18, "cpu_s": 6.179989466, "rc": 0, "killed": null, "wall_s": 7.804, "t": 1797094650.2558477}
+{"ev": "begin", "id": 19, "limit_s": 108.70833105400001, "what": "cd /work && ./lns 8 2 14 6 /work/bl2.txt 2>&1 | tail -5 && ./lns 8 3 18 6 /work/bl3.txt 2>&1 | tail -5", "t": 1797094655.520367}
+{"ev": "end", "id": 19, "cpu_s": 16.031618545, "rc": 0, "killed": null, "wall_s": 18.653, "t": 1797094674.1738734}
+{"ev": "begin", "id": 20, "limit_s": 92.67671250900003, "what": "cd /work && python3 - <<'EOF'\ns=open('lns.c').read()\ns=s.replace(\"\"\"static long long descent(long long maxSteps){\n    static long long d[N];\n    long long st=0;\"\"\",\"\"\"static long long descent(long lon", "t": 1797094679.8527546}
+{"ev": "end", "id": 20, "cpu_s": 5.165988935, "rc": 0, "killed": null, "wall_s": 5.293, "t": 1797094685.1463718}
+{"ev": "begin", "id": 21, "limit_s": 87.51072357400002, "what": "cd /work && timeout 80 ./labs3 75 0 2024 10 10 20 2000 /work/best_final.txt 2>&1 | tail -3", "t": 1797094697.7682295}
+{"ev": "end", "id": 21, "cpu_s": 71.323783199, "rc": 0, "killed": null, "wall_s": 80.091, "t": 1797094777.8598118}
+{"ev": "begin", "id": 22, "limit_s": 16.186940375000006, "what": "cd /work && ls -la best_final.txt && cat best_final.txt && python3 verify.py best_final.txt", "t": 1797094781.173661}
+{"ev": "end", "id": 22, "cpu_s": 0.007717463, "rc": 2, "killed": null, "wall_s": 0.09, "t": 1797094781.2644222}
+{"ev": "begin", "id": 23, "limit_s": 16.179222912, "what": "cd /work && cat best.txt && python3 verify.py best.txt", "t": 1797094784.5379076}
+{"ev": "end", "id": 23, "cpu_s": 0.030225557, "rc": 0, "killed": null, "wall_s": 0.081, "t": 1797094784.619547}
+{"ev": "begin", "id": 24, "limit_s": 16.148997355000006, "what": "cd /work && python3 - <<'EOF'\ns=open('alg.c').read()\nextra = '''\n        /* extra algebraic families */\n        if(p%6==1){\n            char *in=malloc(p); memset(in,0,p);\n            for(long long x=", "t": 1797094804.8652747}
+{"ev": "end", "id": 24, "cpu_s": 7.024265245, "rc": 0, "killed": null, "wall_s": 7.212, "t": 1797094812.0783854}
