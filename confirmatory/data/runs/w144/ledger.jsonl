@@ -1,0 +1,40 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo ---- && cat solution.txt && echo ---- && cat verify.py", "t": 1797071697.865771}
+{"ev": "end", "id": 0, "cpu_s": 0.011208356, "rc": 0, "killed": null, "wall_s": 0.098, "t": 1797071697.9657428}
+{"ev": "begin", "id": 1, "limit_s": 239.988791644, "what": "cd /work && nproc && gcc --version | head -1 && python3 -c \"\nn=178\nE=sum((n-k)**2 for k in range(1,n))\nprint(E, 15842000000//E)\"", "t": 1797071720.4047725}
+{"ev": "end", "id": 1, "cpu_s": 0.028372762, "rc": 0, "killed": null, "wall_s": 0.07, "t": 1797071720.4762175}
+{"ev": "begin", "id": 2, "limit_s": 239.960418882, "what": "cd /work && gcc -O2 -march=native -o ts ts.c 2>&1 | head && time ./ts 12345 5 10 5 2>log1.txt | tail -1 && tail -2 log1.txt", "t": 1797071734.2069097}
+{"ev": "end", "id": 2, "cpu_s": 5.022847618, "rc": 0, "killed": null, "wall_s": 5.158, "t": 1797071739.366491}
+{"ev": "begin", "id": 3, "limit_s": 234.937571264, "what": "cd /work && gcc -O2 -march=native -o search search.c -lm 2>&1|head -5 && for args in \"1 111 5 4.0 0.98 1780 0.1\" \"2 222 5 89\" \"3 333 5 4\" \"0 444 5 10 5 100000\"; do echo \"== $args\"; ./search $args 2>&1", "t": 1797071772.3338518}
+{"ev": "end", "id": 3, "cpu_s": 17.765915161, "rc": 0, "killed": null, "wall_s": 20.247, "t": 1797071792.5812068}
+{"ev": "begin", "id": 4, "limit_s": 217.171656103, "what": "cd /work && ./search 0 777 25 20 20 500000 2>&1 | tail -25", "t": 1797071797.2407224}
+{"ev": "end", "id": 4, "cpu_s": 20.237569694, "rc": 0, "killed": null, "wall_s": 25.096, "t": 1797071822.3375797}
+{"ev": "begin", "id": 5, "limit_s": 196.934086409, "what": "cd /work && cat best.txt && python3 verify.py best.txt && cat > chk.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 178\n#define OFF N\nstatic int a[N];static int aa[3*N+2", "t": 1797071826.6244009}
+{"ev": "end", "id": 5, "cpu_s": 0.096394868, "rc": 0, "killed": null, "wall_s": 0.359, "t": 1797071826.984857}
+{"ev": "begin", "id": 6, "limit_s": 196.837691541, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('search2.c').read()\nmain_start=s.index('int main(')\nnew_main=r'''int main(int argc,char**argv){\n    rngstate = argc>1 ? strtoull(argv[1],0,10) : 88172645", "t": 1797071862.7375133}
+{"ev": "end", "id": 6, "cpu_s": 2.911427605, "rc": 0, "killed": null, "wall_s": 3.365, "t": 1797071866.1037905}
+{"ev": "begin", "id": 7, "limit_s": 193.926263936, "what": "cd /work && cat > struct.py <<'EOF'\nimport itertools\nN=178\ndef E(seq):\n    n=len(seq)\n    e=0\n    for k in range(1,n):\n        c=sum(seq[i]*seq[i+k] for i in range(n-k))\n        e+=c*c\n    return e\nde", "t": 1797071874.8662183}
+{"ev": "end", "id": 7, "cpu_s": 51.955151916, "rc": 124, "killed": null, "wall_s": 60.089, "t": 1797071934.9559407}
+{"ev": "begin", "id": 8, "limit_s": 141.97111202000002, "what": "cd /work && cat > gen.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\n#include <stdlib.h>\n#define N 178\nstatic int a[N];\nstatic long long evE(int n,int*a){long long e=0;for(int k=1;k<n;k++){int c=0;f", "t": 1797071953.3439746}
+{"ev": "end", "id": 8, "cpu_s": 0.667398206, "rc": 0, "killed": null, "wall_s": 0.729, "t": 1797071954.0743103}
+{"ev": "begin", "id": 9, "limit_s": 141.303713814, "what": "cd /work && cp struct.txt best.txt && python3 verify.py best.txt && ./search2 11 10 15 15 20000 6 1 2>&1|tail -4 && ./search2 22 10 50 30 20000 6 1 2>&1|tail -4 && ./search2 33 10 100 50 20000 8 1 2>&", "t": 1797071960.6938548}
+{"ev": "end", "id": 9, "cpu_s": 27.996060322, "rc": 0, "killed": null, "wall_s": 30.146, "t": 1797071990.8411186}
+{"ev": "begin", "id": 10, "limit_s": 113.307653492, "what": "cd /work && python3 - <<'EOF'\ns=open('best.txt').read().split()[0]\na=[1 if c=='+' else -1 for c in s]\nN=178\ndef E(a):\n    e=0\n    for k in range(1,N):\n        c=sum(a[i]*a[i+k] for i in range(N-k))\n  ", "t": 1797071999.4841282}
+{"ev": "end", "id": 10, "cpu_s": 0.1418249, "rc": 0, "killed": null, "wall_s": 0.2, "t": 1797071999.6847534}
+{"ev": "begin", "id": 11, "limit_s": 113.165828592, "what": "cd /work && gcc -O2 -march=native -o skew skew.c && ./skew 1 10 15 10 30000 4 2>&1|tail -8", "t": 1797072057.8602262}
+{"ev": "end", "id": 11, "cpu_s": 9.187716439, "rc": 0, "killed": null, "wall_s": 10.366, "t": 1797072068.2278497}
+{"ev": "begin", "id": 12, "limit_s": 103.97811215299998, "what": "cd /work && python3 - <<'EOF'\ns=open('skew.c').read()\nold_start=s.index('static inline int moveDelta(int j){')\nold_end=s.index('static inline void applyMove')\nnew='''static inline int moveDelta(int j)", "t": 1797072090.9957912}
+{"ev": "end", "id": 12, "cpu_s": 0.180824191, "rc": 0, "killed": null, "wall_s": 0.44, "t": 1797072091.4368343}
+{"ev": "begin", "id": 13, "limit_s": 103.79728796199998, "what": "cd /work && python3 - <<'EOF'\nimport random\nN=178\nrandom.seed(1)\na=[random.choice([1,-1]) for _ in range(N)]\ndef C(a):\n    return [None]+[sum(a[i]*a[i+k] for i in range(N-k)) for k in range(1,N)]\ndef ", "t": 1797072113.5483384}
+{"ev": "end", "id": 13, "cpu_s": 0.036029992, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1797072113.6265712}
+{"ev": "begin", "id": 14, "limit_s": 103.76125796999997, "what": "cd /work && python3 - <<'EOF'\nimport random\nN=178\nrandom.seed(1)\na=[random.choice([1,-1]) for _ in range(N)]\ndef C(a): return [None]+[sum(a[i]*a[i+k] for i in range(N-k)) for k in range(1,N)]\ndef E(a)", "t": 1797072122.8304563}
+{"ev": "end", "id": 14, "cpu_s": 0.610675719, "rc": 0, "killed": null, "wall_s": 0.899, "t": 1797072123.7318196}
+{"ev": "begin", "id": 15, "limit_s": 103.15058225099997, "what": "cd /work && python3 - <<'EOF'\ns=open('skew.c').read()\ns=s.replace(\"    de+=8*C[k0]*ai*aj-16;\",\n\"\"\"    int g(int t){ return (t>=0&&t<N)?b[t]:0; }\n    int s0=ai*(g(i1-k0)+g(i1+k0))+aj*(g(i2-k0)+g(i2+k0)", "t": 1797072126.6007605}
+{"ev": "end", "id": 15, "cpu_s": 0.141300105, "rc": 0, "killed": null, "wall_s": 0.355, "t": 1797072126.9568756}
+{"ev": "begin", "id": 16, "limit_s": 103.00928214599998, "what": "cd /work && sed -i 's/    if(j==0) return deltaE(0);/    if(j==0||j==89) return deltaE(j);/' skew.c && sed -i 's/    doflip(j);\\n    if(j>0) doflip(178-j);/X/' skew.c && python3 - <<'EOF'\ns=open('skew", "t": 1797072129.9167175}
+{"ev": "end", "id": 16, "cpu_s": 24.073823427, "rc": 0, "killed": null, "wall_s": 30.418, "t": 1797072160.3357992}
+{"ev": "begin", "id": 17, "limit_s": 78.93545871899997, "what": "cd /work && ./search2 101 20 60 30 1000000 8 1 2>&1|tail -3 && ./skew 202 20 30 20 1000000 6 2>&1|tail -3 && ./search2 303 22 15 15 2000000 12 1 2>&1|tail -3", "t": 1797072183.6034195}
+{"ev": "end", "id": 17, "cpu_s": 61.494740322, "rc": 0, "killed": null, "wall_s": 62.106, "t": 1797072245.7109077}
+{"ev": "begin", "id": 18, "limit_s": 17.440718396999955, "what": "cd /work && gcc -O2 -march=native -o opt2 opt2.c && timeout 14 ./opt2 7 11 4 2>&1|tail -6", "t": 1797072265.0927796}
+{"ev": "end", "id": 18, "cpu_s": 10.997527975, "rc": 0, "killed": null, "wall_s": 11.364, "t": 1797072276.4573364}
+{"ev": "begin", "id": 19, "limit_s": 6.443190421999958, "what": "cd /work && cp best.txt solution.txt && cat solution.txt && python3 verify.py solution.txt", "t": 1797072284.3341153}
+{"ev": "end", "id": 19, "cpu_s": 0.033470252, "rc": 0, "killed": null, "wall_s": 0.079, "t": 1797072284.4138038}

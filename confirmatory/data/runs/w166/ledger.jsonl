@@ -1,0 +1,22 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/method.md; echo ===; cat /work/solution.txt; echo ===; cat /work/verify.py", "t": 1797073555.0078087}
+{"ev": "end", "id": 0, "cpu_s": 0.01202498, "rc": 0, "killed": null, "wall_s": 0.052, "t": 1797073555.060874}
+{"ev": "begin", "id": 1, "limit_s": 239.98797502, "what": "cd /work && cat > gen.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define N 47\n#define CELLS (N*N)\n\nstatic int base[7][2] = {{0,0},{0,1},{0,2},{0,3},{1,1},", "t": 1797073612.2778127}
+{"ev": "end", "id": 1, "cpu_s": 0.011271018, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1797073612.3365104}
+{"ev": "begin", "id": 2, "limit_s": 239.976704002, "what": "cd /work && cat > dlx.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define N 47\n#define CELLS (N*N)\n#define NP 7\n\nstatic int base[7][2] = {{0,0},{0,1},{0,2}", "t": 1797073623.9281387}
+{"ev": "end", "id": 2, "cpu_s": 5.165875879, "rc": 1, "killed": null, "wall_s": 5.297, "t": 1797073629.2266703}
+{"ev": "begin", "id": 3, "limit_s": 234.810828123, "what": "cd /work && cat > dlx2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\nstatic int W=47,H=47;\n#define NP 7\nstatic int base[7][2] = {{0,0},{0,1},{0,2},{0,3},{1,1", "t": 1797073641.8787198}
+{"ev": "end", "id": 3, "cpu_s": 12.185171361, "rc": 1, "killed": null, "wall_s": 12.41, "t": 1797073654.2900207}
+{"ev": "begin", "id": 4, "limit_s": 222.625656762, "what": "cd /work && cat > ls.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define N 47\n#define CELLS (N*N)\n#define NP 7\nstatic int base[7][2] = {{0,0},{0,1},{0,2},{", "t": 1797073694.0171192}
+{"ev": "end", "id": 4, "cpu_s": 20.345571921, "rc": 0, "killed": null, "wall_s": 23.062, "t": 1797073717.0805593}
+{"ev": "begin", "id": 5, "limit_s": 202.280084841, "what": "cd /work && cat > cyl.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define NP 7\nstatic int W=7,H=7;\nstatic int base[7][2] = {{0,0},{0,1},{0,2},{0,3},{1,1},{2", "t": 1797073756.653299}
+{"ev": "end", "id": 5, "cpu_s": 0.156029195, "rc": 0, "killed": null, "wall_s": 0.323, "t": 1797073756.977872}
+{"ev": "begin", "id": 6, "limit_s": 202.124055646, "what": "cd /work && for w in 8 9 10 11 12 13 14; do ./cyl $w 7 3000000; done; for w in 8 9 10 11 12 13 14; do ./cyl $w 14 3000000; done", "t": 1797073767.0778766}
+{"ev": "end", "id": 6, "cpu_s": 0.027178715, "rc": 0, "killed": null, "wall_s": 0.153, "t": 1797073767.2321205}
+{"ev": "begin", "id": 7, "limit_s": 202.096876931, "what": "cd /work && cat > dbg.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define NP 7\nstatic int W=7,H=7;\nstatic int base[7][2] = {{0,0},{0,1},{0,2},{0,3},{1,1},{2,0},{2,1}};\nstatic", "t": 1797073781.9933333}
+{"ev": "end", "id": 7, "cpu_s": 0.089846492, "rc": 134, "killed": null, "wall_s": 0.129, "t": 1797073782.1234834}
+{"ev": "begin", "id": 8, "limit_s": 202.007030439, "what": "cd /work && for d in \"21 7\" \"7 21\" \"28 7\" \"14 21\" \"21 14\"; do ./cyl $d 3000000; done", "t": 1797073800.9591525}
+{"ev": "end", "id": 8, "cpu_s": 0.016481614, "rc": 0, "killed": null, "wall_s": 0.088, "t": 1797073801.047657}
+{"ev": "begin", "id": 9, "limit_s": 201.990548825, "what": "cd /work && cat > lns.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define N 47\n#define CELLS (N*N)\n#define NP 7\n\nstatic int base[7][2] = {{0,0},{0,1},{0,2}", "t": 1797073892.6611404}
+{"ev": "end", "id": 9, "cpu_s": 0.009575384, "rc": 0, "killed": null, "wall_s": 0.111, "t": 1797073892.7758315}
+{"ev": "begin", "id": 10, "limit_s": 201.980973441, "what": "cd /work && python3 - << 'PYEOF'\nimport re\nsrc = open('/work/lns.c').read()\ni = src.index('    int *cand=malloc')\nhead = src[:i]\ntail = r'''    int *cand=malloc(sizeof(int)*npl);\n    int *gcells=mallo", "t": 1797073901.7763226}
+{"ev": "end", "id": 10, "cpu_s": 201.991583411, "rc": -9, "killed": "cpu", "wall_s": 230.124, "t": 1797074131.9008794}

@@ -1,0 +1,23 @@
+{
+ "status": "finished",
+ "valid": true,
+ "score": "5944465",
+ "verifier": "SCORE 5944465",
+ "best_score": "5944465",
+ "turns": 17,
+ "tokens_used": 42813,
+ "token_budget": 100000,
+ "completion_tokens": 37661,
+ "fresh_prompt_tokens": 5152,
+ "billed_prompt_tokens": 376619,
+ "billed_tokens": 414280,
+ "billed_cap": null,
+ "cpu_used_s": 238.18862831600006,
+ "cpu_budget_s": 240.0,
+ "served_models": [
+  "deepseek/deepseek-v4.1-flash-1017"
+ ],
+ "served_providers": [
+  "DeepInfra"
+ ]
+}

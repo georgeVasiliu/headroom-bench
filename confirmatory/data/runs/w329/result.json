@@ -1,0 +1,23 @@
+{
+ "status": "tokens",
+ "valid": false,
+ "score": null,
+ "verifier": "INVALID chord: entries 5 and 8 are adjacent in the graph\n",
+ "best_score": "162",
+ "turns": 16,
+ "tokens_used": 100013,
+ "token_budget": 100000,
+ "completion_tokens": 94135,
+ "fresh_prompt_tokens": 5878,
+ "billed_prompt_tokens": 725636,
+ "billed_tokens": 819771,
+ "billed_cap": null,
+ "cpu_used_s": 193.290480683,
+ "cpu_budget_s": 240.0,
+ "served_models": [
+  "deepseek/deepseek-v4.1-flash-1017"
+ ],
+ "served_providers": [
+  "DeepInfra"
+ ]
+}

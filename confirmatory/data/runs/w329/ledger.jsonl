@@ -1,0 +1,20 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/method.md; echo ---; ls -la /work; echo ---; cat /work/solution.txt", "t": 1797070334.2793136}
+{"ev": "end", "id": 0, "cpu_s": 0.014633931, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1797070334.3409648}
+{"ev": "begin", "id": 1, "limit_s": 239.985366069, "what": "cat /work/verify.py", "t": 1797070398.3379827}
+{"ev": "end", "id": 1, "cpu_s": 0.007722969, "rc": 0, "killed": null, "wall_s": 0.043, "t": 1797070398.3818402}
+{"ev": "begin", "id": 2, "limit_s": 239.9776431, "what": "cd /work && python3 - <<'EOF'\ns=open('sa1.c').read()\ns=s.replace(\"\"\"    double T=0.55, Tend=0.06;\n    long long steps=2000000;\n    for(long long s=0;s<steps;s++){\n      if((s&0xFFFF)==0){\n        doub", "t": 1797070407.0068038}
+{"ev": "end", "id": 2, "cpu_s": 0.048232021, "rc": 1, "killed": null, "wall_s": 0.103, "t": 1797070407.1104867}
+{"ev": "begin", "id": 3, "limit_s": 239.929411079, "what": "cd /work && sed -i 's/#include <math.h>/#include <math.h>\\n#include <time.h>/' sa1.c && gcc -O2 -o sa1 sa1.c -lm && ./sa1 15 1", "t": 1797070408.1696558}
+{"ev": "end", "id": 3, "cpu_s": 15.124001223, "rc": 0, "killed": null, "wall_s": 15.327, "t": 1797070423.4980302}
+{"ev": "begin", "id": 4, "limit_s": 224.805409856, "what": "cd /work && python3 - <<'EOF'\ns=open('sa1.c').read()\ns=s.replace(\"\"\"static inline void doAdd(int v,int dv){\n  int k; in[v]=1; size_++; viol+=dv;\n  for(k=0;k<6;k++){ int u=nb[v][k]; if(in[u]) deg[u]++;", "t": 1797070429.1346564}
+{"ev": "end", "id": 4, "cpu_s": 12.1775667, "rc": 0, "killed": null, "wall_s": 12.317, "t": 1797070441.4533725}
+{"ev": "begin", "id": 5, "limit_s": 212.62784315599998, "what": "cd /work && gcc -O2 -o ils ils.c -lm && ./ils 10 1 1 | tail -8 && ./ils 10 2 0 | tail -8", "t": 1797070533.2114952}
+{"ev": "end", "id": 5, "cpu_s": 20.202881713, "rc": 0, "killed": null, "wall_s": 20.534, "t": 1797070553.746554}
+{"ev": "begin", "id": 6, "limit_s": 192.424961443, "what": "cd /work && gcc -O2 -o path1 path1.c -lm 2>&1|head -3; ./path1 15 1 30 2>&1 | tail -3", "t": 1797070820.9056172}
+{"ev": "end", "id": 6, "cpu_s": 15.135963241, "rc": 0, "killed": null, "wall_s": 15.407, "t": 1797070836.3135593}
+{"ev": "begin", "id": 7, "limit_s": 177.28899820200002, "what": "cd /work && head -3 path.txt && cp path.txt solution.txt && python3 verify.py solution.txt", "t": 1797070978.3851418}
+{"ev": "end", "id": 7, "cpu_s": 0.035110635, "rc": 0, "killed": null, "wall_s": 0.176, "t": 1797070978.561714}
+{"ev": "begin", "id": 8, "limit_s": 177.253887567, "what": "cd /work && python3 - <<'EOF'\ns=open('ils2.c').read()\na=s.index(' int cnt[N];')\nb=s.index(' fclose(f);')\ns=s[:a]+\"\"\" static int d2[N];memset(d2,0,sizeof(d2));for(int i=0;i<bestL;i++){int v=comp[i];for", "t": 1797070994.6136115}
+{"ev": "end", "id": 8, "cpu_s": 70.244246823, "rc": 0, "killed": null, "wall_s": 72.112, "t": 1797071066.7263262}
+{"ev": "begin", "id": 9, "limit_s": 107.009640744, "what": "cd /work && python3 - <<'EOF'\ns=open('ils2.c').read()\ns=s.replace(' /* output largest component as an ordered path */',''' {FILE*g=fopen(\"set2.txt\",\"w\");for(int v=0;v<N;v++)if(bestS[v])fprintf(g,\"%d %", "t": 1797071079.1359973}
+{"ev": "end", "id": 9, "cpu_s": 60.300121427, "rc": 0, "killed": null, "wall_s": 63.968, "t": 1797071143.1048634}

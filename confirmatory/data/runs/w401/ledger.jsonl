@@ -1,0 +1,42 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=====METHOD=====\"; cat /work/method.md; echo \"=====LS=====\"; ls -la /work", "t": 1797073997.6470847}
+{"ev": "end", "id": 0, "cpu_s": 0.012540999, "rc": 0, "killed": null, "wall_s": 0.104, "t": 1797073997.7518554}
+{"ev": "begin", "id": 1, "limit_s": 239.987459001, "what": "cat /work/verify.py; echo \"===SOL===\"; cat /work/solution.txt", "t": 1797073998.5563483}
+{"ev": "end", "id": 1, "cpu_s": 0.009569039, "rc": 0, "killed": null, "wall_s": 0.103, "t": 1797073998.6598184}
+{"ev": "begin", "id": 2, "limit_s": 239.977889962, "what": "mkdir -p /work/c && cd /work/c && cat > gen.py << 'EOF'\nimport sys\nNX,NY,NZ=7,8,9\nN=NX*NY*NZ\ndef idx(x,y,z): return x+NX*(y+NY*z)\nadj=[[] for _ in range(N)]\nfor z in range(NZ):\n  for y in range(NY):\n ", "t": 1797074014.1367483}
+{"ev": "end", "id": 2, "cpu_s": 0.026217067, "rc": 0, "killed": null, "wall_s": 0.076, "t": 1797074014.2131715}
+{"ev": "begin", "id": 3, "limit_s": 239.951672895, "what": "cd /work/c && cat > search.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#define N 504\n#define W 8\n#include \"adj.h\"\n\nuint64_t vis[W], blk[", "t": 1797074019.8754947}
+{"ev": "end", "id": 3, "cpu_s": 0.030704054, "rc": 127, "killed": null, "wall_s": 0.067, "t": 1797074019.94352}
+{"ev": "begin", "id": 4, "limit_s": 239.920968841, "what": "cd /work/c && python3 - << 'EOF'\nsrc=open('adj.h').read()\ni=src.index('int XC[')\nopen('adj.h','w').write(src[:i])\nEOF\nsed -i 's/fprintf(f,\"%d %d %d\\\\n\",XC\\[bestpath\\[i\\]\\],YC\\[bestpath\\[i\\]\\],ZC\\[best", "t": 1797074021.4830182}
+{"ev": "end", "id": 4, "cpu_s": 0.121597522, "rc": 0, "killed": null, "wall_s": 0.164, "t": 1797074021.6483638}
+{"ev": "begin", "id": 5, "limit_s": 239.799371319, "what": "cd /work/c && head -3 adj.h && tail -3 adj.h && cat > dbg.c << 'EOF'\n#include <stdio.h>\n#define N 504\n#include \"adj.h\"\nint main(){for(int k=0;k<6;k++)printf(\"%d \",ADJ[0][k]);printf(\"\\n\");return 0;}\nEO", "t": 1797074025.330097}
+{"ev": "end", "id": 5, "cpu_s": 0.051494865, "rc": 0, "killed": null, "wall_s": 0.091, "t": 1797074025.4223988}
+{"ev": "begin", "id": 6, "limit_s": 239.747876454, "what": "cd /work/c && sed -i 's/fprintf(stderr,\"final best %d\\\\n\",best);/fprintf(stderr,\"final best %d steps %lld\\\\n\",best,steps);/' search.c && gcc -O2 -o search search.c && ./search 1 20000000", "t": 1797074027.6386118}
+{"ev": "end", "id": 6, "cpu_s": 0.088180238, "rc": 0, "killed": null, "wall_s": 0.123, "t": 1797074027.7623148}
+{"ev": "begin", "id": 7, "limit_s": 239.659696216, "what": "cd /work/c && python3 - << 'PY'\ns=open('search.c').read()\ns=s.replace(\"\"\"    uint64_t nv[W],nb[W];\n    memcpy(nv,vis,sizeof vis); memcpy(nb,blk,sizeof blk);\n    vis[w>>6]|=1ULL<<(w&63);\n    for(int k=", "t": 1797074035.2225163}
+{"ev": "end", "id": 7, "cpu_s": 1.717119793, "rc": 0, "killed": null, "wall_s": 1.826, "t": 1797074037.0499768}
+{"ev": "begin", "id": 8, "limit_s": 237.942576423, "what": "cd /work && cat > mk.py << 'EOF'\nNX,NY,NZ=7,8,9\npath=[]\nfor z in range(NZ):\n    if z%2==0:\n        # start (0,0) end (0,7): rows 0..7, even rows L->R, odd rows R->L\n        ys=range(NY)\n        for y ", "t": 1797074104.777348}
+{"ev": "end", "id": 8, "cpu_s": 0.046344279, "rc": 0, "killed": null, "wall_s": 0.179, "t": 1797074104.9597929}
+{"ev": "begin", "id": 9, "limit_s": 237.896232144, "what": "cd /work && cat > mk2.py << 'EOF'\nNX,NY,NZ=7,8,9\npath=[]\nfor z in range(NZ):\n    rows=range(NY-1) if True else None   # y=0..6\n    if z%2==0:\n        for y in rows:\n            xs=range(NX-1) if y%2==", "t": 1797074129.0870485}
+{"ev": "end", "id": 9, "cpu_s": 0.038862885, "rc": 0, "killed": null, "wall_s": 0.087, "t": 1797074129.1749883}
+{"ev": "begin", "id": 10, "limit_s": 237.857369259, "what": "cd /work/c && cat > ls.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#define N 504\n#include \"adj.h\"\nint cnt[N]; char in[N];\nint path[1100]", "t": 1797074339.5088177}
+{"ev": "end", "id": 10, "cpu_s": 15.188745766, "rc": 0, "killed": null, "wall_s": 15.341, "t": 1797074354.8503988}
+{"ev": "begin", "id": 11, "limit_s": 222.66862349299998, "what": "cd /work/c && cat > ls2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#define N 504\n#include \"adj.h\"\nint cnt[N]; char in[N];\nint path[1100", "t": 1797074434.1525586}
+{"ev": "end", "id": 11, "cpu_s": 24.16631479, "rc": 0, "killed": null, "wall_s": 24.405, "t": 1797074458.5581284}
+{"ev": "begin", "id": 12, "limit_s": 198.50230870299998, "what": "cd /work/c && for f in best_0 best_1 best_2; do echo -n \"$f: \"; python3 ../verify.py $f.txt; done", "t": 1797074557.3295515}
+{"ev": "end", "id": 12, "cpu_s": 0.074952983, "rc": 0, "killed": null, "wall_s": 0.118, "t": 1797074557.4488583}
+{"ev": "begin", "id": 13, "limit_s": 198.42735571999998, "what": "cd /work && cp c/best_0.txt solution.txt && python3 verify.py solution.txt", "t": 1797074559.9934068}
+{"ev": "end", "id": 13, "cpu_s": 0.028797479, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1797074560.062082}
+{"ev": "begin", "id": 14, "limit_s": 198.398558241, "what": "cd /work/c && cat > sa.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 504\n#include \"adj.h\"\nchar x[N]; int d[N];\nint bestE=1000000; ", "t": 1797074583.5775495}
+{"ev": "end", "id": 14, "cpu_s": 0.039432104, "rc": 127, "killed": null, "wall_s": 0.084, "t": 1797074583.662699}
+{"ev": "begin", "id": 15, "limit_s": 198.359126137, "what": "cd /work/c && sed -i '4i #include <stdint.h>' sa.c && gcc -O2 -o sa sa.c 2>&1|grep -i error|head -3; ./sa 45 1 && python3 ../verify.py best.txt", "t": 1797074585.382386}
+{"ev": "end", "id": 15, "cpu_s": 0.14615206, "rc": 127, "killed": null, "wall_s": 0.192, "t": 1797074585.5756218}
+{"ev": "begin", "id": 16, "limit_s": 198.212974077, "what": "cd /work/c && gcc -O2 -o sa sa.c 2>&1|head -8", "t": 1797074586.7402933}
+{"ev": "end", "id": 16, "cpu_s": 0.136141827, "rc": 0, "killed": null, "wall_s": 0.18, "t": 1797074586.920812}
+{"ev": "begin", "id": 17, "limit_s": 198.07683225, "what": "cd /work/c && gcc -O2 -o sa sa.c -lm 2>&1|grep -c \"ld returned\"; ./sa 50 1; python3 ../verify.py best.txt", "t": 1797074588.390135}
+{"ev": "end", "id": 17, "cpu_s": 50.148671659, "rc": 0, "killed": null, "wall_s": 50.554, "t": 1797074638.945327}
+{"ev": "begin", "id": 18, "limit_s": 147.928160591, "what": "cd /work/c && sed -i 's|static inline int sc(int v){ int dv=d\\[v\\]; if(x\\[v\\]) return dv==2?-1:(dv==1?0:2+dv-2); return 3\\*dv; }|static inline int sc(int v){ int dv=d[v]; if(x[v]) return dv==2?-1:(dv=", "t": 1797074649.2074997}
+{"ev": "end", "id": 18, "cpu_s": 55.200483873, "rc": 0, "killed": null, "wall_s": 55.663, "t": 1797074704.8721883}
+{"ev": "begin", "id": 19, "limit_s": 92.727676718, "what": "cd /work/c && cp ../solution.txt best.txt && ./ls 85 0 7; python3 ../verify.py best.txt; wc -l best.txt", "t": 1797074709.842215}
+{"ev": "end", "id": 19, "cpu_s": 85.051937462, "rc": 0, "killed": null, "wall_s": 85.782, "t": 1797074795.626033}
+{"ev": "begin", "id": 20, "limit_s": 7.675739255999986, "what": "cd /work && cp c/best.txt solution.txt && python3 verify.py solution.txt", "t": 1797074797.9235773}
+{"ev": "end", "id": 20, "cpu_s": 0.04030844, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1797074798.0020945}

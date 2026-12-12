@@ -1,0 +1,30 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo \"=====METHOD=====\" && cat method.md && echo \"=====LS=====\" && ls -la", "t": 1797070334.1690235}
+{"ev": "end", "id": 0, "cpu_s": 0.012850659, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1797070334.2301772}
+{"ev": "begin", "id": 1, "limit_s": 239.987149341, "what": "cd /work && cat verify.py && echo \"=====\" && cat solution.txt && echo \"=====\" && python3 verify.py solution.txt", "t": 1797070335.2269945}
+{"ev": "end", "id": 1, "cpu_s": 0.03531608, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1797070335.305024}
+{"ev": "begin", "id": 2, "limit_s": 239.951833261, "what": "cd /work && cat > labs.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define N 178\nstatic int a[N];\nstatic long long C[N];\nstatic long long E;\nstatic int best", "t": 1797070356.7160823}
+{"ev": "end", "id": 2, "cpu_s": 8.344247031, "rc": 0, "killed": null, "wall_s": 8.452, "t": 1797070365.169084}
+{"ev": "begin", "id": 3, "limit_s": 231.60758623, "what": "cd /work && nproc && cat > labs2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 178\nstatic int a[N];\nstatic int bb[N+2*N]; /* bb[i+N] = a[i], zero out", "t": 1797070393.560672}
+{"ev": "end", "id": 3, "cpu_s": 0.145270417, "rc": 0, "killed": null, "wall_s": 0.187, "t": 1797070393.7488375}
+{"ev": "begin", "id": 4, "limit_s": 231.462315813, "what": "cd /work && cat > labs3.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 178\nstatic int a[N];\nstatic int bb[4*N+4];\n#define B (bb+2*N)\nstatic int C[N];\n", "t": 1797070400.082612}
+{"ev": "end", "id": 4, "cpu_s": 10.368418813, "rc": 0, "killed": null, "wall_s": 10.575, "t": 1797070410.6584723}
+{"ev": "begin", "id": 5, "limit_s": 221.093897, "what": "cd /work && cat > sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <math.h>\n#define N 178\nstatic int a[N];\nstatic int bb[4*N+4];\n#define B (bb+2*N)\nst", "t": 1797070431.5706728}
+{"ev": "end", "id": 5, "cpu_s": 16.59144862, "rc": 0, "killed": null, "wall_s": 17.015, "t": 1797070448.5895033}
+{"ev": "begin", "id": 6, "limit_s": 204.50244838, "what": "cd /work && cat > s.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <math.h>\n#define N 178\nstatic int a[N];\nstatic int bb[4*N+4];\n#define B (bb+2*N)\nsta", "t": 1797070476.996648}
+{"ev": "end", "id": 6, "cpu_s": 18.185496841, "rc": 0, "killed": null, "wall_s": 19.745, "t": 1797070496.7426808}
+{"ev": "begin", "id": 7, "limit_s": 186.316951539, "what": "cd /work && python3 verify.py best.txt && for t in \"5 15\" \"15 35\" \"30 60\"; do timeout 30 ./labs3 3 6 $t 1000000 20 2>&1 | tail -1; done", "t": 1797070508.3340788}
+{"ev": "end", "id": 7, "cpu_s": 29.268532012, "rc": 0, "killed": null, "wall_s": 29.647, "t": 1797070537.982069}
+{"ev": "begin", "id": 8, "limit_s": 157.048419527, "what": "cd /work && cat > sk.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 178\n#define M 89\nstatic int a[N];\nstatic int bb[4*N+4];\n#define B (bb+2*N)\nstatic ", "t": 1797070560.9748437}
+{"ev": "end", "id": 8, "cpu_s": 8.166320631, "rc": 0, "killed": null, "wall_s": 8.248, "t": 1797070569.2243116}
+{"ev": "begin", "id": 9, "limit_s": 148.882098896, "what": "cd /work && sed -i 's|        int d1=deltaE(i); apply(i,d1); int d2=deltaE(j); apply(j,d2); int d=d1+d2;\\n        apply(j,d2); apply(i,d1); /\\* undo in reverse order \\*/|XX|' sk.c && python3 - <<'EOF'", "t": 1797070573.560326}
+{"ev": "end", "id": 9, "cpu_s": 16.191003283, "rc": 0, "killed": null, "wall_s": 16.389, "t": 1797070589.9505155}
+{"ev": "begin", "id": 10, "limit_s": 132.691095613, "what": "cd /work && cat > final.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 178\n#define M 89\nstatic int a[N];\nstatic int bb[4*N+4];\n#define B (bb+2*N)\nstat", "t": 1797070618.2481766}
+{"ev": "end", "id": 10, "cpu_s": 30.401594441, "rc": 0, "killed": null, "wall_s": 30.794, "t": 1797070649.0432932}
+{"ev": "begin", "id": 11, "limit_s": 102.28950117199997, "what": "cd /work && python3 -c \"\ns=open('best.txt').read().strip(); a=[1 if c=='+' else -1 for c in s]\nC=[sum(a[i]*a[i+k] for i in range(178-k)) for k in range(1,178)]\nprint('E',sum(c*c for c in C)); print(so", "t": 1797070686.1587923}
+{"ev": "end", "id": 11, "cpu_s": 10.219805037, "rc": 0, "killed": null, "wall_s": 10.363, "t": 1797070696.5228257}
+{"ev": "begin", "id": 12, "limit_s": 92.06969613499996, "what": "cd /work && cat > f3.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 178\nstatic int a[N]; static int bb[4*N+4];\n#define B (bb+2*N)\nstatic int C[N]; sta", "t": 1797070717.3137925}
+{"ev": "end", "id": 12, "cpu_s": 0.034782467, "rc": 0, "killed": null, "wall_s": 0.09, "t": 1797070717.4046676}
+{"ev": "begin", "id": 13, "limit_s": 92.03491366799994, "what": "cd /work && python3 - <<'EOF'\ns=open('f3.c').read()\ns=s.replace(\"static int LAM=0;\\n\",\"\")\ns=s.replace(\"static int C[N]; static int E;\",\"static int C[N]; static int E;\\nstatic int LAM=0;\")\nopen('f3.c',", "t": 1797070719.251431}
+{"ev": "end", "id": 13, "cpu_s": 82.192279888, "rc": 0, "killed": null, "wall_s": 82.868, "t": 1797070802.1206195}
+{"ev": "begin", "id": 14, "limit_s": 9.842633779999943, "what": "cd /work && cp best.txt solution.txt && timeout 12 ./f3 8 424242 >/dev/null 2>&1; python3 - <<'EOF'\ndef E(fn):\n    try:\n        s=''.join(open(fn).read().split())\n        if len(s)!=178 or set(s)-set(", "t": 1797070813.841177}
+{"ev": "end", "id": 14, "cpu_s": 8.031262096, "rc": 0, "killed": null, "wall_s": 8.136, "t": 1797070821.9785569}

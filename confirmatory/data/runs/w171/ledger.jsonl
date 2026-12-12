@@ -1,0 +1,14 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/method.md; echo ===; cat /work/solution.txt; echo ===; ls -la /work", "t": 1797071058.956599}
+{"ev": "end", "id": 0, "cpu_s": 0.014691936, "rc": 0, "killed": null, "wall_s": 0.073, "t": 1797071059.0307536}
+{"ev": "begin", "id": 1, "limit_s": 239.985308064, "what": "cat /work/verify.py", "t": 1797071059.7786992}
+{"ev": "end", "id": 1, "cpu_s": 0.00845308, "rc": 0, "killed": null, "wall_s": 0.05, "t": 1797071059.8294725}
+{"ev": "begin", "id": 2, "limit_s": 239.976854984, "what": "cd /work && python3 -c \"\nN=650\ntr=sum((N//d)*(N//d+1)//2 for d in range(1,N+1))\nprint('tr(Q)=',tr)\nprint('score for random-ish:',10**9//tr)\nprint('num pairs',sum(N//d for d in range(1,N+1)))\n# alterna", "t": 1797071092.9439418}
+{"ev": "end", "id": 2, "cpu_s": 0.030457236, "rc": 0, "killed": null, "wall_s": 0.17, "t": 1797071093.114851}
+{"ev": "begin", "id": 3, "limit_s": 239.946397748, "what": "mkdir -p /work/c && cat > /work/c/ann.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define N 650\nstatic int k_[N+2], off[N+3], Qjj[N+2];\nst", "t": 1797071119.5318727}
+{"ev": "end", "id": 3, "cpu_s": 0.009355744, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1797071119.589635}
+{"ev": "begin", "id": 4, "limit_s": 239.937042004, "what": "cat > /work/c/ann.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define N 650\nstatic int k_[N+2], off[N+3], Qjj[N+2];\nstatic int ndiv[N+2]; ", "t": 1797071123.5195463}
+{"ev": "end", "id": 4, "cpu_s": 0.011877843, "rc": 0, "killed": null, "wall_s": 0.07, "t": 1797071123.5906153}
+{"ev": "begin", "id": 5, "limit_s": 239.925164161, "what": "cd /work/c && gcc -O2 -o ann ann.c -lm 2>&1 | head -20 && ./ann 3 12345 best.txt 300 0.7 2>&1 | tail -5 && cp best.txt /work/sol_test.txt && python3 /work/verify.py /work/sol_test.txt", "t": 1797071133.2556973}
+{"ev": "end", "id": 5, "cpu_s": 3.16448645, "rc": 0, "killed": null, "wall_s": 3.394, "t": 1797071136.6506267}
+{"ev": "begin", "id": 6, "limit_s": 236.760677711, "what": "cd /work/c && gcc -O2 -o ann ann.c -lm && ./ann 3 12345 best.txt 300 0.7 2>&1 | tail -3 && python3 /work/verify.py best.txt", "t": 1797071153.974714}
+{"ev": "end", "id": 6, "cpu_s": 236.780834852, "rc": -9, "killed": "cpu", "wall_s": 260.963, "t": 1797071414.9390008}

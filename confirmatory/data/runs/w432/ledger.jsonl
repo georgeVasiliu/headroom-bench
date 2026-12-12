@@ -1,0 +1,34 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; ls /work", "t": 1797071607.7532039}
+{"ev": "end", "id": 0, "cpu_s": 0.009526634, "rc": 0, "killed": null, "wall_s": 0.091, "t": 1797071607.8478684}
+{"ev": "begin", "id": 1, "limit_s": 239.990473366, "what": "cat /work/verify.py; echo ---; head -c 300 /work/solution.txt; echo; python3 /work/verify.py /work/solution.txt", "t": 1797071608.6987386}
+{"ev": "end", "id": 1, "cpu_s": 0.026228601, "rc": 0, "killed": null, "wall_s": 0.151, "t": 1797071608.850536}
+{"ev": "begin", "id": 2, "limit_s": 239.964244765, "what": "cd /work && python3 -c \"\na=[1]*178\nE=sum(sum(a[i]*a[i+k] for i in range(178-k))**2 for k in range(1,178))\nprint(E, 15842000000//E)\nimport random\nbest=10**9\nfor t in range(2000):\n    b=[random.choice([", "t": 1797071702.4210858}
+{"ev": "end", "id": 2, "cpu_s": 1.480891368, "rc": 0, "killed": null, "wall_s": 2.273, "t": 1797071704.6949418}
+{"ev": "begin", "id": 3, "limit_s": 238.483353397, "what": "cd /work && cat > t.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\n#define N 178\n#define M 89\nstatic int a[N+2];\nstatic int C[N+2];\nstatic long long E;\nstatic uint64_t rs=12345;\n", "t": 1797071721.6882217}
+{"ev": "end", "id": 3, "cpu_s": 0.097307746, "rc": 1, "killed": null, "wall_s": 0.142, "t": 1797071721.8313372}
+{"ev": "begin", "id": 4, "limit_s": 238.386045651, "what": "cd /work && gcc -O3 -march=native -o labs labs.c && time ./labs 1 3000 /tmp/o1 8 10 300000 && cat /tmp/o1 && python3 -c \"\ns=open('/tmp/o1').read().strip()\na=[1 if c=='+' else -1 for c in s]\nprint(len(", "t": 1797071781.747156}
+{"ev": "end", "id": 4, "cpu_s": 0.137891384, "rc": 0, "killed": null, "wall_s": 0.192, "t": 1797071781.9419477}
+{"ev": "begin", "id": 5, "limit_s": 238.248154267, "what": "cd /work && for p in \"4 6\" \"8 10\" \"12 12\" \"16 16\" \"20 20\"; do set -- $p; timeout 12 ./labs 7 100000000 /tmp/oo_$1_$2 $1 $2 200000 2>&1 | tail -1; done", "t": 1797071785.9397254}
+{"ev": "end", "id": 5, "cpu_s": 52.418232235, "rc": 0, "killed": null, "wall_s": 60.139, "t": 1797071846.079856}
+{"ev": "begin", "id": 6, "limit_s": 185.829922032, "what": "cd /work && for f in /tmp/oo_*; do echo -n \"$f \"; python3 -c \"\nimport sys\ns=open('$f').read().strip()\na=[1 if c=='+' else -1 for c in s]\nprint(sum(sum(a[i]*a[i+k] for i in range(178-k))**2 for k in ra", "t": 1797071847.9051902}
+{"ev": "end", "id": 6, "cpu_s": 0.032367158, "rc": 1, "killed": null, "wall_s": 0.116, "t": 1797071848.0228002}
+{"ev": "begin", "id": 7, "limit_s": 185.797554874, "what": "ls -la /tmp/ | head -20; echo ---; cd /work && ./labs 7 500 /tmp/xx 8 10 200000; ls -la /tmp/xx", "t": 1797071852.2481928}
+{"ev": "end", "id": 7, "cpu_s": 0.014742474, "rc": 0, "killed": null, "wall_s": 0.09, "t": 1797071852.3389018}
+{"ev": "begin", "id": 8, "limit_s": 185.7828124, "what": "cd /work && python3 - <<'EOF'\nsrc=open('labs.c').read()\n# add progress print + perturbed restarts\nsrc=src.replace('''            if(E<bestE){bestE=E;memcpy(best_a,A+OFF,sizeof(int)*(N+2));last=it;save", "t": 1797071860.7648184}
+{"ev": "end", "id": 8, "cpu_s": 41.16156108, "rc": 0, "killed": null, "wall_s": 44.946, "t": 1797071905.7118285}
+{"ev": "begin", "id": 9, "limit_s": 144.62125132, "what": "cd /work && sed -i 's/for(int i=0;i<=N+1;i++)tabu\\[i\\]=-1;/for(int i=0;i<=N+1;i++)tabu[i]=-1; if(it>last)last=it; last=it;/' labs2.c && gcc -O3 -march=native -o labs2 labs2.c && ./labs2 3 3000000 /wor", "t": 1797071912.1378074}
+{"ev": "end", "id": 9, "cpu_s": 25.455923399, "rc": 0, "killed": null, "wall_s": 30.445, "t": 1797071942.5846896}
+{"ev": "begin", "id": 10, "limit_s": 119.165327921, "what": "cd /work && python3 - <<'EOF'\ndef E(a):\n    n=len(a)\n    return sum(sum(a[i]*a[i+k] for i in range(n-k))**2 for k in range(1,n))\np=89\nchi=[1 if pow(i,(p-1)//2,p)==1 else -1 for i in range(1,p+1)]\ndef ", "t": 1797071968.3240302}
+{"ev": "end", "id": 10, "cpu_s": 2.06355171, "rc": 0, "killed": null, "wall_s": 2.12, "t": 1797071970.444893}
+{"ev": "begin", "id": 11, "limit_s": 117.101776211, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\ns=s.replace('static void note(void){','static const char*outpath;\\nstatic void note(void){')\ns=s.replace('static const char*outpath;\\n\\n/* steepest'", "t": 1797072002.929561}
+{"ev": "end", "id": 11, "cpu_s": 14.071575846, "rc": 0, "killed": null, "wall_s": 14.267, "t": 1797072017.1973453}
+{"ev": "begin", "id": 12, "limit_s": 103.03020036500001, "what": "cd /work && for cfg in \"8 10 50000\" \"3 4 200000\" \"15 15 100000\"; do set -- $cfg; echo \"cfg $1 $2 $3:\"; timeout 8 ./labs2 11 100000000 /work/t_$1_$3 $1 $2 $3 2>&1 | tail -1; done", "t": 1797072038.5382264}
+{"ev": "end", "id": 12, "cpu_s": 22.597338627, "rc": 0, "killed": null, "wall_s": 24.08, "t": 1797072062.6208231}
+{"ev": "begin", "id": 13, "limit_s": 80.43286173800001, "what": "cd /work && cp /work/t_3_200000 /work/solution.txt && python3 verify.py solution.txt && timeout 8 ./labs2 21 100000000 /work/t2_3 2 3 200000 2>&1 | tail -1", "t": 1797072068.0843666}
+{"ev": "end", "id": 13, "cpu_s": 6.56974253, "rc": 0, "killed": null, "wall_s": 8.164, "t": 1797072076.2487848}
+{"ev": "begin", "id": 14, "limit_s": 73.863119208, "what": "cd /work && python3 - <<'EOF'\ns=open('labs2.c').read()\ns=s.replace('''    bestE=1LL<<60;''','''    bestE=1LL<<60;\n    int seedinit=0;\n    if(argc>7){\n        FILE*f=fopen(argv[7],\"r\"); if(!f){fprintf(", "t": 1797072085.4840677}
+{"ev": "end", "id": 14, "cpu_s": 57.819734824, "rc": 0, "killed": null, "wall_s": 60.385, "t": 1797072145.873921}
+{"ev": "begin", "id": 15, "limit_s": 16.043384384000007, "what": "cd /work && cp final1 solution.txt && python3 verify.py solution.txt && timeout 11 ./labs3 202 100000000 /work/solution.txt 3 4 150000 /work/solution.txt 2>&1 | tail -2; python3 verify.py solution.txt", "t": 1797072150.7664533}
+{"ev": "end", "id": 15, "cpu_s": 7.1522917, "rc": 0, "killed": null, "wall_s": 11.184, "t": 1797072161.9513004}
+{"ev": "begin", "id": 16, "limit_s": 8.891092684, "what": "cd /work && timeout 6 ./labs3 303 100000000 /work/f2 4 6 120000 /work/solution.txt 2>&1 | tail -2; python3 - <<'EOF'\ndef E(f):\n    a=[1 if c=='+' else -1 for c in open(f).read().replace('\\n','').repla", "t": 1797072166.5338326}
+{"ev": "end", "id": 16, "cpu_s": 5.948558911, "rc": 0, "killed": null, "wall_s": 6.138, "t": 1797072172.6724393}

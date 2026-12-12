@@ -1,0 +1,62 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/method.md; echo ===; cat /work/solution.txt; echo ===; ls -la /work", "t": 1797070334.3734992}
+{"ev": "end", "id": 0, "cpu_s": 0.016760809, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1797070334.4454243}
+{"ev": "begin", "id": 1, "limit_s": 239.983239191, "what": "cat /work/verify.py; nproc; python3 -c \"print(1)\"", "t": 1797070336.3573625}
+{"ev": "end", "id": 1, "cpu_s": 0.025411248, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1797070336.4265664}
+{"ev": "begin", "id": 2, "limit_s": 239.957827943, "what": "cd /work && gcc -O2 -o s1 s1.c && ./s1 5 && python3 verify.py best.txt", "t": 1797070371.4885876}
+{"ev": "end", "id": 2, "cpu_s": 5.12918355, "rc": 0, "killed": null, "wall_s": 5.201, "t": 1797070376.6907072}
+{"ev": "begin", "id": 3, "limit_s": 234.828644393, "what": "cd /work && gcc -O2 -o s2 s2.c && ./s2 8 && python3 verify.py best.txt", "t": 1797070395.6606658}
+{"ev": "end", "id": 3, "cpu_s": 8.188078711, "rc": 0, "killed": null, "wall_s": 8.363, "t": 1797070404.0247662}
+{"ev": "begin", "id": 4, "limit_s": 226.640565682, "what": "cd /work && sed -i 's/malloc(sizeof(Child)\\*MAXK\\*6)/malloc(sizeof(Child)*MAXK*12)/; s/static int idx\\[MAXK\\*6\\];//; s/for(int i=0;i<nch;i++) idx\\[i\\]=i;//' beam.c && gcc -O2 -o beam beam.c && ./beam ", "t": 1797070495.9406457}
+{"ev": "end", "id": 4, "cpu_s": 0.629887532, "rc": 0, "killed": null, "wall_s": 1.016, "t": 1797070496.9576685}
+{"ev": "begin", "id": 5, "limit_s": 226.01067815, "what": "cd /work && python3 - <<'EOF'\ns=open('beam.c').read()\ns=s.replace(\"\"\"            if(c->atlow){\n                d->lo=e->lo-1; d->hi=e->hi;\n                memcpy(&d->p[d->lo],&e->p[e->lo],(e->hi-e->lo", "t": 1797070500.9105814}
+{"ev": "end", "id": 5, "cpu_s": 0.664025961, "rc": 0, "killed": null, "wall_s": 0.776, "t": 1797070501.687403}
+{"ev": "begin", "id": 6, "limit_s": 225.346652189, "what": "cd /work && for m in 1 2 3; do ./beam 3000 4 $m; done", "t": 1797070505.2219994}
+{"ev": "end", "id": 6, "cpu_s": 1.464164852, "rc": 0, "killed": null, "wall_s": 1.658, "t": 1797070506.8809707}
+{"ev": "begin", "id": 7, "limit_s": 223.882487337, "what": "cd /work && ./beam 20000 10 1", "t": 1797070509.0101626}
+{"ev": "end", "id": 7, "cpu_s": 4.982911366, "rc": 0, "killed": null, "wall_s": 5.148, "t": 1797070514.1596224}
+{"ev": "begin", "id": 8, "limit_s": 218.899575971, "what": "cd /work && python3 - <<'EOF'\nP=[tuple(map(int,l.split())) for l in open('best.txt')]\nprint(len(P))\nfrom collections import Counter\nfor i,name in enumerate(\"xyz\"):\n    c=Counter(p[i] for p in P)\n    p", "t": 1797070559.7810583}
+{"ev": "end", "id": 8, "cpu_s": 0.024717419, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1797070559.8500013}
+{"ev": "begin", "id": 9, "limit_s": 218.874858552, "what": "cd /work && gcc -O2 -o pat pat.c && ./pat 6 2>&1 | tail -20", "t": 1797070650.6868978}
+{"ev": "end", "id": 9, "cpu_s": 0.090669127, "rc": 0, "killed": null, "wall_s": 0.134, "t": 1797070650.8223608}
+{"ev": "begin", "id": 10, "limit_s": 218.784189425, "what": "cd /work && python3 - <<'EOF'\ns=open('s3.c').read()\ni=s.index('    long long iters=0;')\nj=s.index('    printf(\"bestlen=%d iters=%lld\\\\n\"')\nnew='''    long long iters=0;\n    int cur[N]; int curlen=blen", "t": 1797070695.0330107}
+{"ev": "end", "id": 10, "cpu_s": 8.17503385, "rc": 0, "killed": null, "wall_s": 8.332, "t": 1797070703.366304}
+{"ev": "begin", "id": 11, "limit_s": 210.609155575, "what": "cd /work && python3 - <<'EOF'\ns=open('s3.c').read()\ns=s.replace(\"if(blen>=curlen || rndint(5)==0){ curlen=blen; memcpy(cur,bl,blen*sizeof(int)); }\",\n            \"if(blen>=curlen){ curlen=blen; memcpy(", "t": 1797070744.0161662}
+{"ev": "end", "id": 11, "cpu_s": 18.207568483, "rc": 0, "killed": null, "wall_s": 18.431, "t": 1797070762.4482362}
+{"ev": "begin", "id": 12, "limit_s": 192.401587092, "what": "cd /work && python3 - <<'EOF'\ns=open('s3.c').read()\ns=s.replace(\"\"\"        int kmax = baselen>40?30:baselen/2;\n        int keep = baselen - (1 + rndint(kmax?kmax:1));\n        if(keep<1) keep=1;\"\"\",\n\"\"", "t": 1797070804.54417}
+{"ev": "end", "id": 12, "cpu_s": 30.197801726, "rc": 0, "killed": null, "wall_s": 30.57, "t": 1797070835.1158447}
+{"ev": "begin", "id": 13, "limit_s": 162.203785366, "what": "cd /work && python3 verify.py best.txt; python3 - <<'EOF'\ns=open('s3.c').read()\ns=s.replace(\"ca[nc]=w; sc[nc]=(side<<8)+c*16+rndint(16); nc++;\",\"ca[nc]=w; sc[nc]=((side==0)?256:0)+c*16+rndint(16); nc+", "t": 1797070847.7821033}
+{"ev": "end", "id": 13, "cpu_s": 6.239505323, "rc": 0, "killed": null, "wall_s": 6.336, "t": 1797070854.1190333}
+{"ev": "begin", "id": 14, "limit_s": 155.964280043, "what": "cd /work && sed 's/        iters++;/        iters++; if(iters<6) printf(\"keep=%d nodes=%d blen=%d\\\\n\",keep,nodes,blen);/' s3.c > s3d.c && gcc -O2 -o s3d s3d.c && ./s3d 2 200000 1 40", "t": 1797070856.766711}
+{"ev": "end", "id": 14, "cpu_s": 2.190935092, "rc": 0, "killed": null, "wall_s": 2.264, "t": 1797070859.0322628}
+{"ev": "begin", "id": 15, "limit_s": 153.773344951, "what": "cd /work && python3 - <<'EOF'\ns=open('s3.c').read()\ns=s.replace(\"    if(nc==0) return;\",\"    if(nc==0){ if(nodes<3) printf(\\\"DBG root nc=0 lo=%d hi=%d p[lo]=%d p[hi]=%d L=%d\\\\n\\\",lo,hi,p[lo],p[hi],L);", "t": 1797070866.9539576}
+{"ev": "end", "id": 15, "cpu_s": 1.16801194, "rc": 0, "killed": null, "wall_s": 1.229, "t": 1797070868.1841989}
+{"ev": "begin", "id": 16, "limit_s": 152.605333011, "what": "cd /work && python3 - <<'EOF'\ns=open('s3.c').read()\ns=s.replace(\"        int lb = (hi-lo+1) + reachbound();\\n        if(lb>blen) dfs();\",\n            \"        int rb=reachbound(); int lb = (hi-lo+1) +", "t": 1797070874.5018666}
+{"ev": "end", "id": 16, "cpu_s": 1.1794951, "rc": 0, "killed": null, "wall_s": 1.247, "t": 1797070875.7496722}
+{"ev": "begin", "id": 17, "limit_s": 151.425837911, "what": "cd /work && grep -n \"nc==0\\|reachbound()\\|lb>blen\\|islow\" s3.c | head; echo ---; sed -n '/static void dfs/,/^}/p' s3.c", "t": 1797070878.393065}
+{"ev": "end", "id": 17, "cpu_s": 0.011288013, "rc": 0, "killed": null, "wall_s": 0.049, "t": 1797070878.4428022}
+{"ev": "begin", "id": 18, "limit_s": 151.41454989800002, "what": "cd /work && grep -n \"DBG\" s3d.c | head; sed -n '90,100p' s3d.c | cat -A | head -12", "t": 1797070882.4293523}
+{"ev": "end", "id": 18, "cpu_s": 0.016001597, "rc": 0, "killed": null, "wall_s": 0.051, "t": 1797070882.4810877}
+{"ev": "begin", "id": 19, "limit_s": 151.398548301, "what": "cd /work && sed -n '/long long iters=0/,/^    }/p' s3.c | head -30", "t": 1797070888.1956599}
+{"ev": "end", "id": 19, "cpu_s": 0.011838445, "rc": 0, "killed": null, "wall_s": 0.063, "t": 1797070888.259879}
+{"ev": "begin", "id": 20, "limit_s": 151.386709856, "what": "cd /work && python3 - <<'EOF'\ns=open('s3.c').read()\ns=s.replace(\"    if(nc==0) return;\",\"    if(nodes<4) printf(\\\"DBG nodes=%d L=%d lo=%d hi=%d plo=%d phi=%d nc=%d blen=%d\\\\n\\\",nodes,L,lo,hi,p[lo],p[h", "t": 1797070892.6915686}
+{"ev": "end", "id": 20, "cpu_s": 0.376921989, "rc": 0, "killed": null, "wall_s": 0.43, "t": 1797070893.1229358}
+{"ev": "begin", "id": 21, "limit_s": 151.009787867, "what": "cd /work && grep -c DBG s3d.c; strings s3d | grep -c DBG; ./s3d 0.2 200000 1 40 | cat; echo \"---\"; sed -n '/^static void dfs/,/insertion/p' s3d.c", "t": 1797070898.8713126}
+{"ev": "end", "id": 21, "cpu_s": 0.217501267, "rc": 0, "killed": null, "wall_s": 0.261, "t": 1797070899.1337576}
+{"ev": "begin", "id": 22, "limit_s": 150.7922866, "what": "cd /work && grep -n \"nodes\\|nodebudget\" s3.c", "t": 1797070903.6170323}
+{"ev": "end", "id": 22, "cpu_s": 0.009514003, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1797070903.674422}
+{"ev": "begin", "id": 23, "limit_s": 150.78277259700002, "what": "cd /work && python3 - <<'EOF'\ns=open('s3.c').read()\ns=s.replace(\"static void dfs(){\\n    if(++nodes>nodebudget){ tlimit_hit=1; return; }\",\"static void dfs(){\\n    if(nodes<4) printf(\\\"ENTER nodes=%d l", "t": 1797070907.353579}
+{"ev": "end", "id": 23, "cpu_s": 0.189875973, "rc": 0, "killed": null, "wall_s": 0.23, "t": 1797070907.585302}
+{"ev": "begin", "id": 24, "limit_s": 150.592896624, "what": "cd /work && python3 - <<'EOF'\ns=open('s3.c').read()\ns=s.replace(\"    int frac=(argc>4)?atoi(argv[4]):50;\",\"    int frac=(argc>4)?atoi(argv[4]):50;\\n    nodebudget=budget;\")\nopen('s3.c','w').write(s)\nE", "t": 1797070909.649872}
+{"ev": "end", "id": 24, "cpu_s": 5.203038073, "rc": 0, "killed": null, "wall_s": 5.316, "t": 1797070914.967358}
+{"ev": "begin", "id": 25, "limit_s": 145.389858551, "what": "cd /work && for cfg in \"3000 40\" \"30000 20\" \"300000 40\" \"3000 80\"; do set -- $cfg; ./s3 4 $1 7 $2; cp best.txt b_$1_$2.txt; done", "t": 1797070921.0112474}
+{"ev": "end", "id": 25, "cpu_s": 16.068386049, "rc": 0, "killed": null, "wall_s": 16.279, "t": 1797070937.2913926}
+{"ev": "begin", "id": 26, "limit_s": 129.321472502, "what": "cd /work && ./beam 50000 8 1 && cp best.txt bb50.txt; ./beam 20000 8 3 && cp best.txt bb3.txt; ./s3 10 3000 11 80 && cp best.txt lns80.txt", "t": 1797070973.2310517}
+{"ev": "end", "id": 26, "cpu_s": 21.078795024, "rc": 0, "killed": null, "wall_s": 24.011, "t": 1797070997.2427173}
+{"ev": "begin", "id": 27, "limit_s": 108.24267747800002, "what": "cd /work && gcc -O2 -o pat2 pat2.c 2>&1 | head -3; ./pat2 15 1 2>&1 | tail -12", "t": 1797071058.3182983}
+{"ev": "end", "id": 27, "cpu_s": 15.113555393, "rc": 0, "killed": null, "wall_s": 15.325, "t": 1797071073.644656}
+{"ev": "begin", "id": 28, "limit_s": 93.129122085, "what": "cd /work && python3 verify.py bb50.txt && cp bb50.txt solution.txt && python3 - <<'EOF'\ns=open('s3.c').read()\n# add loader\ns=s.replace(\"int main(int argc,char**argv){\",\"\"\"static int loadfile(const cha", "t": 1797071084.8648796}
+{"ev": "end", "id": 28, "cpu_s": 60.299776113, "rc": 0, "killed": null, "wall_s": 63.48, "t": 1797071148.3462956}
+{"ev": "begin", "id": 29, "limit_s": 32.829345972, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && cp solution.txt s201.txt && ./s3 25 4000 9 80 s201.txt >/dev/null 2>&1; python3 verify.py best.txt && cp best.txt solution.txt", "t": 1797071150.6409662}
+{"ev": "end", "id": 29, "cpu_s": 25.098152232, "rc": 0, "killed": null, "wall_s": 25.744, "t": 1797071176.385778}
+{"ev": "begin", "id": 30, "limit_s": 7.731193740000009, "what": "cd /work && python3 verify.py solution.txt; ls -la solution.txt", "t": 1797071177.8002179}
+{"ev": "end", "id": 30, "cpu_s": 0.035808056, "rc": 0, "killed": null, "wall_s": 0.088, "t": 1797071177.8897758}

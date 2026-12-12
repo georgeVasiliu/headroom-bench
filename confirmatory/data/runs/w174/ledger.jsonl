@@ -1,0 +1,54 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; ls -la /work; echo ---; head -c 2000 /work/solution.txt", "t": 1797073323.6144881}
+{"ev": "end", "id": 0, "cpu_s": 0.012725953, "rc": 0, "killed": null, "wall_s": 0.046, "t": 1797073323.6619902}
+{"ev": "begin", "id": 1, "limit_s": 239.987274047, "what": "cd /work && python3 -c \"import sys; print(sys.version)\"; python3 -c \"import pysat\" 2>&1 | tail -1; gcc --version | head -1; nproc", "t": 1797073344.0022604}
+{"ev": "end", "id": 1, "cpu_s": 0.049522652, "rc": 0, "killed": null, "wall_s": 0.089, "t": 1797073344.092397}
+{"ev": "begin", "id": 2, "limit_s": 239.937751395, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('tile.c').read()\ns=s.replace(\"int chosen[MAXW*MAXH], isHole[MAXW*MAXH];\",\"int chosen[MAXW*MAXH], isHole[MAXW*MAXH];\\nint saved[MAXW*MAXH], savedHole[MAXW", "t": 1797073381.2686195}
+{"ev": "end", "id": 2, "cpu_s": 0.168783651, "rc": 0, "killed": null, "wall_s": 0.203, "t": 1797073381.4722772}
+{"ev": "begin", "id": 3, "limit_s": 239.768967744, "what": "cd /work && ./tile 3 4 5 100000 2>&1 | head -20; echo ===; ./tile 7 7 0 2000000 2>&1|head -3; echo ===; ./tile 6 7 0 2000000 2>&1|head -3", "t": 1797073384.0390556}
+{"ev": "end", "id": 3, "cpu_s": 0.016768257, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1797073384.098327}
+{"ev": "begin", "id": 4, "limit_s": 239.752199487, "what": "cd /work && for w in 3 4 5 6 7 8 9 10 11 12 13 14; do for h in 7 14 21; do if [ $((w*h%7)) -eq 0 ]; then echo -n \"${w}x${h}: \"; timeout 20 ./tile $w $h 0 5000000 2>&1 | tail -1; fi; done; done", "t": 1797073391.128794}
+{"ev": "end", "id": 4, "cpu_s": 0.410111933, "rc": 0, "killed": null, "wall_s": 0.402, "t": 1797073391.5316389}
+{"ev": "begin", "id": 5, "limit_s": 239.342087554, "what": "cd /work && ./tile 14 21 0 50000000 2>&1 | tail -3; ./tile 4 7 0 50000000 2>&1|tail -3; ./tile 3 7 0 50000000 2>&1|tail -3", "t": 1797073397.5547178}
+{"ev": "end", "id": 5, "cpu_s": 0.045916389, "rc": 0, "killed": null, "wall_s": 0.088, "t": 1797073397.6436377}
+{"ev": "begin", "id": 6, "limit_s": 239.296171165, "what": "cd /work && cat > ec.py <<'EOF'\nimport sys\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef orients():\n    s=set()\n    cur=list(P)\n    for _ in range(4):\n        cur=[(y,-x) for x,y in cur]\n        f", "t": 1797073415.6865044}
+{"ev": "end", "id": 6, "cpu_s": 0.02730019, "rc": 0, "killed": null, "wall_s": 0.075, "t": 1797073415.7626562}
+{"ev": "begin", "id": 7, "limit_s": 239.268870975, "what": "cd /work && gcc -O2 -o torus torus.c && for p in \"7 7\" \"7 14\" \"14 14\" \"7 21\" \"10 14\" \"5 7\" \"6 7\" \"9 7\" \"12 7\" \"4 7\" \"8 7\" \"11 7\" \"13 7\" \"21 21\"; do timeout 10 ./torus $p 3000000 2>/dev/null; done", "t": 1797073440.052075}
+{"ev": "end", "id": 7, "cpu_s": 5.833124947, "rc": 0, "killed": null, "wall_s": 5.922, "t": 1797073445.9752922}
+{"ev": "begin", "id": 8, "limit_s": 233.435746028, "what": "cd /work && python3 - <<'EOF'\ns=open('pack.c').read()\ns=s.replace(\"static int occ[NC];\",\"static int occ[NC];\\nstatic int ishole[NC];\")\ns=s.replace(\"static inline int fits(int p){for(int i=0;i<7;i++)if", "t": 1797073495.7144785}
+{"ev": "end", "id": 8, "cpu_s": 3.690920805, "rc": 0, "killed": null, "wall_s": 3.783, "t": 1797073499.499121}
+{"ev": "begin", "id": 9, "limit_s": 229.744825223, "what": "cd /work && python3 - <<'EOF'\ns=open('pack.c').read()\ns=s.replace(\"        for(int c=0;c<NC;c++){\\n            if(occ[c]>=0)continue;\\n            int k=0;\",\n            \"        for(int c=0;c<NC;c++)", "t": 1797073506.4058704}
+{"ev": "end", "id": 9, "cpu_s": 3.768383294, "rc": 0, "killed": null, "wall_s": 3.917, "t": 1797073510.323616}
+{"ev": "begin", "id": 10, "limit_s": 225.976441929, "what": "cd /work && python3 - <<'EOF'\ns=open('pack.c').read()\ns=s.replace(\"for(int i=0;i<nF;i++){int cc=Flist[i];if(occ[cc]==-1){c=cc;break;}}\",\n            \"for(int i=0;i<nF;i++){int cc=Flist[i];if(occ[cc]==", "t": 1797073520.472091}
+{"ev": "end", "id": 10, "cpu_s": 39.508689592, "rc": 0, "killed": null, "wall_s": 39.858, "t": 1797073560.3307643}
+{"ev": "begin", "id": 11, "limit_s": 186.46775233699998, "what": "cd /work && python3 - <<'EOF'\ns=open('pack.c').read()\ns=s.replace(\"\"\"static void recordBest(){\n    if(holes<bestHoles){\"\"\",\"\"\"static void recordBest(){\n    holes=0;for(int c=0;c<NC;c++)if(occ[c]==-1)h", "t": 1797073567.8249836}
+{"ev": "end", "id": 11, "cpu_s": 26.393576125, "rc": 0, "killed": null, "wall_s": 26.654, "t": 1797073594.4799323}
+{"ev": "begin", "id": 12, "limit_s": 160.074176212, "what": "cd /work && python3 - <<'EOF'\ns=open('torus.c').read()\ns=s.replace('        if(!found){found=1;nSol=depth;\\n            fprintf(stderr,\"TORUS FOUND holes=%d nodes=%lld\\\\n\",holesUsed,nodes);}',\n '     ", "t": 1797073606.904013}
+{"ev": "end", "id": 12, "cpu_s": 0.140346177, "rc": 0, "killed": null, "wall_s": 0.181, "t": 1797073607.086418}
+{"ev": "begin", "id": 13, "limit_s": 159.933830035, "what": "cd /work && cat > init.py <<'EOF'\nimport sys\nW=H=47\npls=[]\nfor line in open('pat7x14.txt'):\n    v=list(map(int,line.split()))\n    pls.append([(v[2*i],v[2*i+1]) for i in range(7)])\nbest=None\nfor sx in ", "t": 1797073613.253017}
+{"ev": "end", "id": 13, "cpu_s": 0.046638656, "rc": 0, "killed": null, "wall_s": 0.093, "t": 1797073613.3463933}
+{"ev": "begin", "id": 14, "limit_s": 159.887191379, "what": "cd /work && sed -i '1d' pat7x14.txt && head -1 pat7x14.txt && python3 init.py | tail -4", "t": 1797073614.463006}
+{"ev": "end", "id": 14, "cpu_s": 0.050694897, "rc": 0, "killed": null, "wall_s": 0.109, "t": 1797073614.5726035}
+{"ev": "begin", "id": 15, "limit_s": 159.836496482, "what": "cd /work && grep -v 'x' pat7x14.txt > p.txt && mv p.txt pat7x14.txt && wc -l pat7x14.txt && python3 init.py | tail -3", "t": 1797073616.1461976}
+{"ev": "end", "id": 15, "cpu_s": 0.092093567, "rc": 0, "killed": null, "wall_s": 0.13, "t": 1797073616.2776506}
+{"ev": "begin", "id": 16, "limit_s": 159.744402915, "what": "cd /work && ./torus2 7 14 5000000 2>/dev/null | grep -v 'torus' > pat7x14.txt; wc -l pat7x14.txt; python3 init.py | tail -2", "t": 1797073619.3647537}
+{"ev": "end", "id": 16, "cpu_s": 0.135400037, "rc": 0, "killed": null, "wall_s": 0.186, "t": 1797073619.5513866}
+{"ev": "begin", "id": 17, "limit_s": 159.609002878, "what": "cd /work && gcc -O2 -o pack pack.c && timeout 100 ./pack 3000 7 20000 initial.txt 2>&1 | tail -6", "t": 1797073642.0778782}
+{"ev": "end", "id": 17, "cpu_s": 15.286035769, "rc": 0, "killed": null, "wall_s": 15.504, "t": 1797073657.582699}
+{"ev": "begin", "id": 18, "limit_s": 144.322967109, "what": "cd /work && python3 verify.py initial.txt; timeout 100 ./pack 200 7 20000 initial.txt 2>&1 | head -8", "t": 1797073664.0137062}
+{"ev": "end", "id": 18, "cpu_s": 2.748812049, "rc": 0, "killed": null, "wall_s": 2.852, "t": 1797073666.8670347}
+{"ev": "begin", "id": 19, "limit_s": 141.57415506, "what": "cd /work && python3 - <<'EOF'\ns=open('pack.c').read()\n# add greedy construct + time limit\ns=s.replace(\"\"\"    memset(occ,-1,sizeof(occ));memset(ishole,0,sizeof(ishole));\n    FILE*f=fopen(argv[4],\"r\");\"", "t": 1797073699.8746057}
+{"ev": "end", "id": 19, "cpu_s": 3.383410673, "rc": 0, "killed": null, "wall_s": 5.551, "t": 1797073705.4267154}
+{"ev": "begin", "id": 20, "limit_s": 138.190744387, "what": "cd /work && python3 - <<'EOF'\ns=open('pack.c').read()\ns=s.replace(\"\"\"    holes=countHoles();\n    tryRecord();\n}\"\"\",\"\"\"    holes=countHoles();\n    {int cnt[NC];memset(cnt,0,sizeof(cnt));for(int c=0;c<N", "t": 1797073720.108282}
+{"ev": "end", "id": 20, "cpu_s": 3.183274553, "rc": 0, "killed": null, "wall_s": 3.302, "t": 1797073723.4114635}
+{"ev": "begin", "id": 21, "limit_s": 135.007469834, "what": "cd /work && python3 - <<'EOF'\ns=open('pack.c').read()\ns=s.replace(\"\"\"    {int cnt[NC];memset(cnt,0,sizeof(cnt));for(int c=0;c<NC;c++)if(occ[c]>=0){int p=occ[c];for(int i=0;i<7;i++)cnt[pls[p].c[i]]++;}", "t": 1797073731.7160504}
+{"ev": "end", "id": 21, "cpu_s": 3.656460871, "rc": 0, "killed": null, "wall_s": 3.736, "t": 1797073735.452986}
+{"ev": "begin", "id": 22, "limit_s": 131.351008963, "what": "cd /work && python3 - <<'EOF'\ns=open('pack.c').read()\ns=s.replace(\"static int curList[400];\",\"static int curList[400];static int pieceList[400];static int npieces;\")\ns=s.replace(\"\"\"        if(used<sub", "t": 1797073748.527791}
+{"ev": "end", "id": 22, "cpu_s": 22.21900038, "rc": 0, "killed": null, "wall_s": 23.005, "t": 1797073771.534211}
+{"ev": "begin", "id": 23, "limit_s": 109.13200858299999, "what": "cd /work && for a in \"7 7 49\" \"14 14 98\" \"21 21 147\"; do echo -n \"$a -> \"; timeout 20 ./tile $a 3000000 2>&1 | grep -E \"FOUND|nodes=\" | tail -2 | tr '\\n' ' '; echo; done", "t": 1797073800.0403442}
+{"ev": "end", "id": 23, "cpu_s": 1.15699746, "rc": 0, "killed": null, "wall_s": 1.747, "t": 1797073801.7878757}
+{"ev": "begin", "id": 24, "limit_s": 107.97501112299997, "what": "cd /work && gcc -O2 -o pack2 pack2.c && python3 verify.py best.txt && cp best.txt seed1.txt && timeout 40 ./pack2 1000000 11 2000 seed1.txt 25 2>&1|tail -4", "t": 1797073833.3925736}
+{"ev": "end", "id": 24, "cpu_s": 23.448611286, "rc": 0, "killed": null, "wall_s": 29.639, "t": 1797073863.0324926}
+{"ev": "begin", "id": 25, "limit_s": 84.52639983699999, "what": "cd /work && cat > strip.py <<'EOF'\nimport sys\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef orients():\n    s=set();cur=list(P)\n    for _ in range(4):\n        cur=[(y,-x) for x,y in cur]\n        fo", "t": 1797073888.5999217}
+{"ev": "end", "id": 25, "cpu_s": 0.022984584, "rc": 0, "killed": null, "wall_s": 0.069, "t": 1797073888.6700068}
+{"ev": "begin", "id": 26, "limit_s": 84.50341525299999, "what": "cd /work && python3 - <<'EOF'\nexec(open('strip.py').read().split(\"for w in range(3,13)\")[0])\nfor w in range(13,48):\n    f,n=strip(w)\n    print(\"w=%d\"%w, \"TILABLE period=%s\"%f if f else \"no\", \"states=%", "t": 1797073890.8509457}
+{"ev": "end", "id": 26, "cpu_s": 84.523838937, "rc": -9, "killed": "cpu", "wall_s": 110.87, "t": 1797074001.7219305}

@@ -1,0 +1,34 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/method.md; echo ---; ls -la /work", "t": 1797072387.6409874}
+{"ev": "end", "id": 0, "cpu_s": 0.010826121, "rc": 0, "killed": null, "wall_s": 0.104, "t": 1797072387.745835}
+{"ev": "begin", "id": 1, "limit_s": 239.989173879, "what": "cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1797072388.5608594}
+{"ev": "end", "id": 1, "cpu_s": 0.009451288, "rc": 0, "killed": null, "wall_s": 0.11, "t": 1797072388.6718092}
+{"ev": "begin", "id": 2, "limit_s": 239.979722591, "what": "cd /work && gcc -O2 -o snake snake.c -lm 2>&1 | head -20 && time ./snake 20 1 /work/best.txt && head -3 best.txt && wc -l best.txt && python3 verify.py best.txt", "t": 1797072486.877798}
+{"ev": "end", "id": 2, "cpu_s": 20.224158149, "rc": 0, "killed": null, "wall_s": 23.061, "t": 1797072509.9398153}
+{"ev": "begin", "id": 3, "limit_s": 219.755564442, "what": "cd /work && python3 -c \"\nimport collections\nP=[tuple(map(int,l.split())) for l in open('best.txt') if l.strip()]\nprint(len(P))\nfor k in range(3):\n    c=collections.Counter(p[k] for p in P)\n    print(k", "t": 1797072512.0172174}
+{"ev": "end", "id": 3, "cpu_s": 0.024831726, "rc": 0, "killed": null, "wall_s": 0.13, "t": 1797072512.1481686}
+{"ev": "begin", "id": 4, "limit_s": 219.730732716, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('snake2.c').read()\n# fix revert op handling\ns=s.replace(\"\"\"        for(int i=nops-1;i>=0;i--){\n          int typ=opT[i], u=opV[i];\n          if(typ==0){ ", "t": 1797072594.9553566}
+{"ev": "end", "id": 4, "cpu_s": 20.323989956, "rc": 0, "killed": null, "wall_s": 20.509, "t": 1797072615.4655123}
+{"ev": "begin", "id": 5, "limit_s": 199.40674276, "what": "cd /work && python3 -c \"\nP=[tuple(map(int,l.split())) for l in open('best.txt') if l.strip()]\nD=(7,8,9)\ndirs=[]\nfor a,b in zip(P,P[1:]):\n    for k in range(3):\n        if (a[k]-b[k])%D[k]==1: dirs.app", "t": 1797072632.8869095}
+{"ev": "end", "id": 5, "cpu_s": 0.022842529, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797072632.9526505}
+{"ev": "begin", "id": 6, "limit_s": 199.38390023099998, "what": "cd /work && python3 - <<'EOF'\ns=open('snake3.c').read()\ns=s.replace(\"static int bestU[2*N], bestdepth, bestspl;\",\"static int bestU[2*N], bestH[2*N], bestdepth, bestspl;\")\ns=s.replace(\"bestdepth=gdepth", "t": 1797072698.9772713}
+{"ev": "end", "id": 6, "cpu_s": 36.336564192, "rc": 0, "killed": null, "wall_s": 42.537, "t": 1797072741.5158057}
+{"ev": "begin", "id": 7, "limit_s": 163.04733603900002, "what": "cd /work && python3 - <<'EOF'\nfrom math import gcd\nn=504\n# CRT generators\ndef gen(mod, other):\n    # t = 1 mod mod, 0 mod others\n    for t in range(n):\n        if t%mod==1 and all(t%o==0 for o in (7,8", "t": 1797072810.6266978}
+{"ev": "end", "id": 7, "cpu_s": 0.028661204, "rc": 0, "killed": null, "wall_s": 0.08, "t": 1797072810.708142}
+{"ev": "begin", "id": 8, "limit_s": 163.018674835, "what": "cd /work && sed -i 's|if(newL>bestL){ bestL=newL; memcpy(bestPath,buf+h,sizeof(int)*newL); savebest(); improves++; stall=0; }|if(newL>bestL){ bestL=newL; memcpy(bestPath,buf+h,sizeof(int)*newL); saveb", "t": 1797072865.525832}
+{"ev": "end", "id": 8, "cpu_s": 25.140760007, "rc": 0, "killed": null, "wall_s": 28.821, "t": 1797072894.3474884}
+{"ev": "begin", "id": 9, "limit_s": 137.877914828, "what": "cd /work && python3 - <<'EOF'\ns=open('snake4.c').read()\ns=s.replace(\"\"\"        memcpy(buf+N-m,tmp,sizeof(int)*m);\n        h=N-m; t=N-1;\n        /* clear B */\"\"\",\"\"\"        memcpy(buf+N-m,tmp,sizeof(in", "t": 1797073005.0242655}
+{"ev": "end", "id": 9, "cpu_s": 0.677801442, "rc": 0, "killed": null, "wall_s": 0.733, "t": 1797073005.757881}
+{"ev": "begin", "id": 10, "limit_s": 137.200113386, "what": "cd /work && python3 - <<'EOF'\ns=open('snake4.c').read()\n# fix: do not remove B from P in join case\ns=s.replace(\"\"\"        /* clear B */\n        for(int i=h2;i<=t2;i++){ remv(bbuf[i]); opT[nops]=4; opV", "t": 1797073023.286154}
+{"ev": "end", "id": 10, "cpu_s": 12.356917242, "rc": 0, "killed": null, "wall_s": 12.518, "t": 1797073035.8056114}
+{"ev": "begin", "id": 11, "limit_s": 124.843196144, "what": "cd /work && python3 - <<'EOF'\ns=open('snake4.c').read()\nval='''\nstatic int markv[N];\nstatic void validate(const char*tag){\n  int L=t-h+1;\n  memset(markv,0,sizeof markv);\n  for(int i=h;i<=t;i++){ int v", "t": 1797073064.36663}
+{"ev": "end", "id": 11, "cpu_s": 0.309116214, "rc": 0, "killed": null, "wall_s": 0.365, "t": 1797073064.7322521}
+{"ev": "begin", "id": 12, "limit_s": 124.53407993, "what": "cd /work && python3 - <<'EOF'\nfor fn in ['snake4.c','snake4d.c']:\n    s=open(fn).read()\n    s=s.replace(\"\"\"        int maxq=L-bn-2; if(maxq<1) maxq=1;\n        int limq=(maxq<12)?maxq:12;\n        q=1+r", "t": 1797073074.126282}
+{"ev": "end", "id": 12, "cpu_s": 12.595397432, "rc": 0, "killed": null, "wall_s": 12.759, "t": 1797073086.886445}
+{"ev": "begin", "id": 13, "limit_s": 111.93868249799999, "what": "cd /work && python3 - <<'EOF'\ns=open('snake4d.c').read()\ns=s.replace('static int opT[MAXOP], opV[MAXOP], nops;','static int opT[MAXOP], opV[MAXOP], nops;\\nstatic int g_j,g_q,g_bn,g_join,g_saveL;')\ns=s", "t": 1797073091.3573709}
+{"ev": "end", "id": 13, "cpu_s": 0.298833785, "rc": 0, "killed": null, "wall_s": 0.343, "t": 1797073091.7012324}
+{"ev": "begin", "id": 14, "limit_s": 111.63984871299999, "what": "cd /work && python3 - <<'EOF'\ns=open('snake4d.c').read()\ns=s.replace('static int g_j,g_q,g_bn,g_join,g_saveL;','static int g_j,g_q,g_bn,g_join,g_saveL,g_aL,g_bL,g_ba,g_bb,g_uv;')\ns=s.replace('      g_", "t": 1797073111.2758694}
+{"ev": "end", "id": 14, "cpu_s": 0.299052575, "rc": 0, "killed": null, "wall_s": 0.358, "t": 1797073111.6352284}
+{"ev": "begin", "id": 15, "limit_s": 111.340796138, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && python3 - <<'EOF'\ns=open('snake4.c').read()\nok='''\nstatic int mk[N];\nstatic int pathok(void){\n  int L=t-h+1;\n  for(int i=0;i<N", "t": 1797073119.8009274}
+{"ev": "end", "id": 15, "cpu_s": 40.343465615, "rc": 0, "killed": null, "wall_s": 40.719, "t": 1797073160.5211933}
+{"ev": "begin", "id": 16, "limit_s": 70.99733052300002, "what": "cd /work && cp s5.txt solution.txt && ./snake5 30 99 /work/s6.txt 400 3000 2>/dev/null; a=$(python3 verify.py s6.txt); echo \"$a\"; if [ \"$a\" = \"SCORE 201\" ] || [ \"$a\" \\> \"SCORE 201\" ]; then python3 -c ", "t": 1797073163.9677222}
+{"ev": "end", "id": 16, "cpu_s": 30.047169643, "rc": 0, "killed": null, "wall_s": 30.497, "t": 1797073194.4651403}

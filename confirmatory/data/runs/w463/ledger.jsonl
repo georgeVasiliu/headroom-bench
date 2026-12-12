@@ -1,0 +1,28 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && ls -la && cat problem.md", "t": 1797072288.872298}
+{"ev": "end", "id": 0, "cpu_s": 0.00863939, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1797072288.941372}
+{"ev": "begin", "id": 1, "limit_s": 239.99136061, "what": "cd /work && cat solution.txt && echo ---- && cat verify.py", "t": 1797072288.9416785}
+{"ev": "end", "id": 1, "cpu_s": 0.008513069, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1797072288.9998126}
+{"ev": "begin", "id": 2, "limit_s": 239.982847541, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('snake.c').read()\ns=s.replace(\"\"\"void dfs(int m){\n  if((++nodes & 0x3FFF)==0){\n    if(nowt() > deadline) return;\n  }\"\"\",\"\"\"long long nodecap = 0;\nvoid df", "t": 1797072490.9236996}
+{"ev": "end", "id": 2, "cpu_s": 0.196691911, "rc": 0, "killed": null, "wall_s": 0.346, "t": 1797072491.2704298}
+{"ev": "begin", "id": 3, "limit_s": 239.78615563, "what": "cd /work && ./snake 8 1 0 1 200000 && python3 verify.py best.txt && wc -l best.txt", "t": 1797072492.8099623}
+{"ev": "end", "id": 3, "cpu_s": 5.646452188, "rc": 0, "killed": null, "wall_s": 8.149, "t": 1797072500.9599218}
+{"ev": "begin", "id": 4, "limit_s": 234.139703442, "what": "cd /work && cp best.txt b192.txt && ./snake 10 2 1 1 200000 && python3 verify.py best.txt", "t": 1797072503.0025022}
+{"ev": "end", "id": 4, "cpu_s": 8.926758205, "rc": 0, "killed": null, "wall_s": 10.122, "t": 1797072513.1254723}
+{"ev": "begin", "id": 5, "limit_s": 225.21294523699999, "what": "cd /work && cp b192.txt best.txt && ./snake 30 7 0 1 5000000 && python3 verify.py best.txt", "t": 1797072520.731668}
+{"ev": "end", "id": 5, "cpu_s": 28.950842951, "rc": 0, "killed": null, "wall_s": 30.111, "t": 1797072550.8437066}
+{"ev": "begin", "id": 6, "limit_s": 196.26210228600002, "what": "cd /work && python3 - <<'EOF'\nP=[tuple(map(int,l.split())) for l in open('b192.txt')]\nprint(len(P))\n# show layers\nfor z in range(9):\n    print(\"z=\",z)\n    for y in range(8):\n        row=''.join(('#' i", "t": 1797072553.4236634}
+{"ev": "end", "id": 6, "cpu_s": 0.027791919, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1797072553.5016294}
+{"ev": "begin", "id": 7, "limit_s": 196.234310367, "what": "cd /work && gcc -O2 -o gen gen.c && ./gen 7 8 1 8 1 0 4 200000 && python3 verify.py best.txt", "t": 1797072604.6227636}
+{"ev": "end", "id": 7, "cpu_s": 8.134355692, "rc": 0, "killed": null, "wall_s": 8.258, "t": 1797072612.8820646}
+{"ev": "begin", "id": 8, "limit_s": 188.099954675, "what": "cd /work && gcc -O2 -o bb bb.c && timeout 20 ./bb 7 8 1 15 0 30 2>&1 | tail -20", "t": 1797072661.5192647}
+{"ev": "end", "id": 8, "cpu_s": 0.28948528, "rc": 0, "killed": null, "wall_s": 0.335, "t": 1797072661.8549428}
+{"ev": "begin", "id": 9, "limit_s": 187.81046939499998, "what": "cd /work && cp b192.txt best.txt && timeout 30 ./bb 7 8 9 22 0 192 2>&1 | tail -12", "t": 1797072668.4852176}
+{"ev": "end", "id": 9, "cpu_s": 19.197715721, "rc": 0, "killed": null, "wall_s": 22.07, "t": 1797072690.5563042}
+{"ev": "begin", "id": 10, "limit_s": 168.612753674, "what": "cd /work && python3 - <<'EOF'\nP=[tuple(map(int,l.split())) for l in open('b192.txt')]\nS=set(P)\nfor z in range(9):\n    Sz=[p for p in S if p[2]==z]\n    print(\"z\",z,\"count\",len(Sz))\n# components per lay", "t": 1797072706.9482205}
+{"ev": "end", "id": 10, "cpu_s": 0.025640572, "rc": 0, "killed": null, "wall_s": 0.146, "t": 1797072707.0950487}
+{"ev": "begin", "id": 11, "limit_s": 168.587113102, "what": "cd /work && cp best.txt b192.txt && timeout 20 ./bb 7 8 1 10 0 0 2>&1 | tail -3 && python3 - <<'EOF'\nP=[tuple(map(int,l.split())) for l in open('best.txt')]\nprint(len(P))\nS=set(P)\nfor y in range(8):\n ", "t": 1797072765.784735}
+{"ev": "end", "id": 11, "cpu_s": 0.130192006, "rc": 0, "killed": null, "wall_s": 0.189, "t": 1797072765.9751763}
+{"ev": "begin", "id": 12, "limit_s": 168.456921096, "what": "cd /work && gcc -O2 -o search2 search2.c && ./search2 7 8 1 6 1 4 200000 1 3 2>&1 | tail -2 && echo \"--- 3D:\" && cp b192.txt best.txt && ./search2 7 8 9 12 1 4 200000 1 3 2>&1|tail -2", "t": 1797072822.8493469}
+{"ev": "end", "id": 12, "cpu_s": 17.760695068, "rc": 0, "killed": null, "wall_s": 18.222, "t": 1797072841.072221}
+{"ev": "begin", "id": 13, "limit_s": 150.696226028, "what": "cd /work && python3 - <<'EOF'\ns=open('search2.c').read()\ns=s.replace(\"\"\"  init_nb();\n  deadline=nowt()+tmax;\"\"\",\"\"\"  init_nb();\n  /* load incumbent if present */\n  { FILE*f=fopen(outfile,\"r\"); if(f){ ", "t": 1797072873.736859}
+{"ev": "end", "id": 13, "cpu_s": 27.321171369, "rc": 0, "killed": null, "wall_s": 30.572, "t": 1797072904.309587}

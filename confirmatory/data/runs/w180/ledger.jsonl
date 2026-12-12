@@ -1,0 +1,34 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=== METHOD ===\"; cat /work/method.md; echo \"=== LS ===\"; ls -la /work", "t": 1797072837.1206138}
+{"ev": "end", "id": 0, "cpu_s": 0.01029228, "rc": 0, "killed": null, "wall_s": 0.073, "t": 1797072837.194778}
+{"ev": "begin", "id": 1, "limit_s": 239.98970772, "what": "cat /work/verify.py; echo ===; cat /work/solution.txt", "t": 1797072837.8951285}
+{"ev": "end", "id": 1, "cpu_s": 0.009363247, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1797072837.9599633}
+{"ev": "begin", "id": 2, "limit_s": 239.980344473, "what": "which gcc python3; python3 -c \"import sys; print(sys.version)\"; nproc; free -m | head -2", "t": 1797072890.1402752}
+{"ev": "end", "id": 2, "cpu_s": 0.028190699, "rc": 0, "killed": null, "wall_s": 0.171, "t": 1797072890.3118138}
+{"ev": "begin", "id": 3, "limit_s": 239.952153774, "what": "cd /work && gcc -O2 -o snake snake.c && ./snake 5 1 && python3 verify.py best.txt", "t": 1797072901.6827164}
+{"ev": "end", "id": 3, "cpu_s": 5.160784416, "rc": 0, "killed": null, "wall_s": 5.445, "t": 1797072907.1289701}
+{"ev": "begin", "id": 4, "limit_s": 234.791369358, "what": "cd /work && python3 -c \"\n# edge count bound: internal vertices have 4 non-path nbrs, endpoints 5\nfor m in range(250,320):\n    if 4*(m-2)+10 > 6*(504-m): print('first violating m =',m); break\nprint('UB", "t": 1797072981.496918}
+{"ev": "end", "id": 4, "cpu_s": 0.017733459, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1797072981.5614839}
+{"ev": "begin", "id": 5, "limit_s": 234.773635899, "what": "cd /work && gcc -O2 -o snake2 snake2.c && ./snake2 8 7 && python3 verify.py best.txt", "t": 1797072991.5565941}
+{"ev": "end", "id": 5, "cpu_s": 8.164744171, "rc": 0, "killed": null, "wall_s": 8.328, "t": 1797072999.8847265}
+{"ev": "begin", "id": 6, "limit_s": 226.608891728, "what": "cd /work && gcc -O2 -o snake3 snake3.c && for cfg in \"200 4000 120 10 10 8\" \"2000 20000 200 10 10 8\" \"200 4000 120 30 10 8\" \"500 2000 60 10 10 8\"; do echo \"== $cfg\"; ./snake3 5 11 $cfg 2>&1 | tail -1;", "t": 1797073027.6861885}
+{"ev": "end", "id": 6, "cpu_s": 20.267757658, "rc": 0, "killed": null, "wall_s": 20.763, "t": 1797073048.4503968}
+{"ev": "begin", "id": 7, "limit_s": 206.34113407, "what": "cd /work && gcc -O2 -o beam beam.c && timeout 60 ./beam 500 0 1 1 2>&1 | tail -3 && python3 verify.py best.txt", "t": 1797073131.3272753}
+{"ev": "end", "id": 7, "cpu_s": 0.469375279, "rc": 0, "killed": null, "wall_s": 0.557, "t": 1797073131.8854494}
+{"ev": "begin", "id": 8, "limit_s": 205.871758791, "what": "cd /work && for B in 2000 5000; do for s in 0 1 2 3 4; do printf \"B=%s s=%s -> \" $B $s; ./beam $B $s 1 1 2>/dev/null; done; done", "t": 1797073133.3522537}
+{"ev": "end", "id": 8, "cpu_s": 13.463171486, "rc": 0, "killed": null, "wall_s": 14.214, "t": 1797073147.5672314}
+{"ev": "begin", "id": 9, "limit_s": 192.408587305, "what": "cd /work && ./beam 5000 2 1 1 2>/dev/null && python3 -c \"\nrows=[tuple(map(int,l.split())) for l in open('best.txt')]\nprint('len',len(rows))\ns=''\nfor a,b in zip(rows,rows[1:]):\n    d=[(b[i]-a[i]) for i", "t": 1797073158.3135061}
+{"ev": "end", "id": 9, "cpu_s": 2.300486362, "rc": 0, "killed": null, "wall_s": 2.402, "t": 1797073160.7163823}
+{"ev": "begin", "id": 10, "limit_s": 190.108100943, "what": "cd /work && python3 -c \"\nD=(7,8,9)\ndef nbrs(v):\n    for k in range(3):\n        for d in (1,-1):\n            w=list(v); w[k]=(w[k]+d)%D[k]; yield tuple(w)\nrows=[tuple(map(int,l.split())) for l in open(", "t": 1797073220.7569823}
+{"ev": "end", "id": 10, "cpu_s": 0.0185826, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1797073220.8193986}
+{"ev": "begin", "id": 11, "limit_s": 190.089518343, "what": "cd /work && gcc -O2 -o exact exact.c && for d in \"7 8 1\" \"7 9 1\" \"8 9 1\" \"5 5 1\" \"6 6 1\"; do echo -n \"$d : \"; ./exact $d 6 2000000000 2>&1 | tail -1; done", "t": 1797073251.4019737}
+{"ev": "end", "id": 11, "cpu_s": 24.276912732, "rc": 0, "killed": null, "wall_s": 27.529, "t": 1797073278.9318848}
+{"ev": "begin", "id": 12, "limit_s": 165.81260561099998, "what": "cd /work && ./exact 7 8 1 6 2000000000 2>&1|tail -1 && python3 -c \"\nrows=[tuple(map(int,l.split())) for l in open('d2.txt')]\ng=[['.']*7 for _ in range(8)]\nfor i,(x,y,z) in enumerate(rows): g[y][x]='%d", "t": 1797073292.2673697}
+{"ev": "end", "id": 12, "cpu_s": 6.062829718, "rc": 0, "killed": null, "wall_s": 6.137, "t": 1797073298.4051142}
+{"ev": "begin", "id": 13, "limit_s": 159.749775893, "what": "cd /work && python3 -c \"\nD=(7,8,9)\nimport itertools\nbest=[]\nfor a in range(7):\n for b in range(8):\n  for c in range(9):\n   if a==b==c==0: continue\n   md=10**9\n   for d in range(1,400):\n    v=((a*d)%7,", "t": 1797073330.2473345}
+{"ev": "end", "id": 13, "cpu_s": 0.056480056, "rc": 0, "killed": null, "wall_s": 0.101, "t": 1797073330.3497722}
+{"ev": "begin", "id": 14, "limit_s": 159.693295837, "what": "cd /work && for d in \"3 3 3\" \"3 3 4\" \"3 3 5\" \"4 4 4\"; do echo -n \"$d : \"; ./exact $d 1 8 4000000000 2>&1 | tail -1; done", "t": 1797073366.2062645}
+{"ev": "end", "id": 14, "cpu_s": 0.016700792, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1797073366.265867}
+{"ev": "begin", "id": 15, "limit_s": 159.676595045, "what": "cd /work && for d in \"3 3 3\" \"3 3 4\" \"3 3 5\" \"4 4 4\" \"3 4 4\"; do echo -n \"$d : \"; ./exact $d 4 3000000000 7 2>&1 | tail -1; done", "t": 1797073370.1542652}
+{"ev": "end", "id": 15, "cpu_s": 15.676635976, "rc": 0, "killed": null, "wall_s": 15.842, "t": 1797073385.9969518}
+{"ev": "begin", "id": 16, "limit_s": 143.999959069, "what": "cd /work && gcc -O2 -o layer layer.c && ./layer 6 1 20000 2>&1 | tail -6 && python3 verify.py best.txt", "t": 1797073480.0692246}
+{"ev": "end", "id": 16, "cpu_s": 6.210058419, "rc": 0, "killed": null, "wall_s": 6.312, "t": 1797073486.3821433}

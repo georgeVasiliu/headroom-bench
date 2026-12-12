@@ -1,0 +1,46 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo \"=====\" && cat verify.py && echo \"=====\" && cat solution.txt", "t": 1797073303.590663}
+{"ev": "end", "id": 0, "cpu_s": 0.012646461, "rc": 0, "killed": null, "wall_s": 0.052, "t": 1797073303.6447268}
+{"ev": "begin", "id": 1, "limit_s": 239.987353539, "what": "mkdir -p /work/c && cd /work/c && cat > tile.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\nstatic int W,H;\nstatic unsigned long long grid[64];\nstatic unsigned", "t": 1797073332.1998954}
+{"ev": "end", "id": 1, "cpu_s": 0.13132794, "rc": 0, "killed": null, "wall_s": 0.175, "t": 1797073332.3760464}
+{"ev": "begin", "id": 2, "limit_s": 239.856025599, "what": "cd /work/c && for a in 7 14 21; do for b in 2 3 4 5 6 7 8 9 10; do if [ $((a*b%7)) -eq 0 ]; then ./tile $a $b 2>&1 | tail -1; fi; done; done", "t": 1797073335.4101639}
+{"ev": "end", "id": 2, "cpu_s": 0.082418452, "rc": 0, "killed": null, "wall_s": 0.094, "t": 1797073335.5053437}
+{"ev": "begin", "id": 3, "limit_s": 239.773607147, "what": "cd /work/c && cat > scan.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nstatic int W,H;\nstatic unsigned long long grid[64];\nstatic unsigned long long FULL;\ntypedef struct { int d", "t": 1797073356.6470554}
+{"ev": "end", "id": 3, "cpu_s": 0.097745431, "rc": 0, "killed": null, "wall_s": 0.144, "t": 1797073356.7919948}
+{"ev": "begin", "id": 4, "limit_s": 239.675861716, "what": "cd /work/c && cat > dbg.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nstatic int base[7][2]={{0,0},{0,1},{0,2},{0,3},{1,1},{2,0},{2,1}};\nstatic int cmp2(const void*a,const void*", "t": 1797073370.3255074}
+{"ev": "end", "id": 4, "cpu_s": 0.074966294, "rc": 0, "killed": null, "wall_s": 0.125, "t": 1797073370.451235}
+{"ev": "begin", "id": 5, "limit_s": 239.600895422, "what": "cd /work/c && cat > lns.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define N 47\n#define MAXP 340\ntypedef unsigned long long u64;\n\ntypedef struct { int dx[7", "t": 1797073435.0078142}
+{"ev": "end", "id": 5, "cpu_s": 0.034877403, "rc": 1, "killed": null, "wall_s": 0.072, "t": 1797073435.0813007}
+{"ev": "begin", "id": 6, "limit_s": 239.566018019, "what": "cd /work/c && sed -i 's/int cur\\[MAXP\\]\\[7\\]\\[2\\];/int cur[MAXP][14];/; s/int best\\[MAXP\\]\\[7\\]\\[2\\];/int best[MAXP][14];/; s/int addp\\[80\\]\\[7\\]\\[2\\];/int addp[80][14];/; s/int bestAdd\\[80\\]\\[7\\]\\[2\\", "t": 1797073437.4250937}
+{"ev": "end", "id": 6, "cpu_s": 20.196398048, "rc": 0, "killed": null, "wall_s": 20.414, "t": 1797073457.8425026}
+{"ev": "begin", "id": 7, "limit_s": 219.369619971, "what": "cd /work/c && python3 - <<'EOF'\ns=open('lns.c').read()\ns=s.replace(\"\"\"static inline void unplace(int *src){\"\"\",\"\"\"static inline void placeCells(int *c){ for(int i=0;i<7;i++) occ[c[2*i+1]]|=1ULL<<c[2*i", "t": 1797073466.175178}
+{"ev": "end", "id": 7, "cpu_s": 15.263291729, "rc": 0, "killed": null, "wall_s": 15.475, "t": 1797073481.651268}
+{"ev": "begin", "id": 8, "limit_s": 204.10632824200002, "what": "cd /work/c && python3 - <<'EOF'\ns=open('lns.c').read()\ns=s.replace('    int newN=nkeep+nbestAdd;','    int newN=nkeep+nbestAdd;\\n    if(iters<40) fprintf(stderr,\"it %lld: ncur=%d removed=%d kept=%d be", "t": 1797073523.09236}
+{"ev": "end", "id": 8, "cpu_s": 3.250172696, "rc": 0, "killed": null, "wall_s": 3.334, "t": 1797073526.42726}
+{"ev": "begin", "id": 9, "limit_s": 200.856155546, "what": "cd /work/c && cat > inv.py <<'EOF'\nfrom fractions import Fraction\nimport itertools, sys\n\nbase=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cells):\n    mx=min(c[0] for c in cells); my=min(c[1] ", "t": 1797073548.0292659}
+{"ev": "end", "id": 9, "cpu_s": 1.705474895, "rc": 0, "killed": null, "wall_s": 1.764, "t": 1797073549.794928}
+{"ev": "begin", "id": 10, "limit_s": 199.15068065100002, "what": "cd /work/c && cat > test2.c <<'EOF'\n// test DFS on a region known to be tileable: union of k non-overlapping pieces\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nstatic int W,H;\nstatic un", "t": 1797073558.565539}
+{"ev": "end", "id": 10, "cpu_s": 0.104934922, "rc": 0, "killed": null, "wall_s": 0.155, "t": 1797073558.7221458}
+{"ev": "begin", "id": 11, "limit_s": 199.045745729, "what": "cd /work/c && cat > pack.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\nstatic int W,H;\nstatic unsigned long long grid[64];   // filled\nstatic unsigned long lon", "t": 1797073578.165689}
+{"ev": "end", "id": 11, "cpu_s": 0.011485864, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1797073578.2208724}
+{"ev": "begin", "id": 12, "limit_s": 199.034259865, "what": "cd /work/c && cat > pack.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\nstatic int W,H,K;\nstatic unsigned long long grid[64], blocked[64], FULL;\ntypedef struct ", "t": 1797073589.7106102}
+{"ev": "end", "id": 12, "cpu_s": 0.150045464, "rc": 0, "killed": null, "wall_s": 0.193, "t": 1797073589.904778}
+{"ev": "begin", "id": 13, "limit_s": 198.884214401, "what": "cd /work/c && ./pack 7 7 7 20000000 1 && ./pack 7 7 14 20000000 2 && ./pack 10 10 2 20000000 3 && ./pack 10 10 9 20000000 4 && ./pack 11 11 2 20000000 5 && ./pack 14 14 0 20000000 6 && ./pack 14 14 7 ", "t": 1797073594.807593}
+{"ev": "end", "id": 13, "cpu_s": 0.358426834, "rc": 0, "killed": null, "wall_s": 0.409, "t": 1797073595.217682}
+{"ev": "begin", "id": 14, "limit_s": 198.525787567, "what": "cd /work/c && python3 -c \"import scipy; print(scipy.__version__)\" 2>&1 | head -2; python3 -c \"import numpy; print(numpy.__version__)\" 2>&1|head -2; ./pack 14 14 14 30000000 11 ; ./pack 14 14 21 300000", "t": 1797073622.0703857}
+{"ev": "end", "id": 14, "cpu_s": 7.377947204, "rc": 0, "killed": null, "wall_s": 7.48, "t": 1797073629.5518653}
+{"ev": "begin", "id": 15, "limit_s": 191.147840363, "what": "cd /work/c && cat > lp.py <<'EOF'\nimport numpy as np\nfrom scipy.optimize import linprog\nbase=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cells):\n    mx=min(c[0] for c in cells); my=min(c[1] f", "t": 1797073633.894199}
+{"ev": "end", "id": 15, "cpu_s": 1.135371525, "rc": 0, "killed": null, "wall_s": 1.201, "t": 1797073635.0959582}
+{"ev": "begin", "id": 16, "limit_s": 190.01246883800002, "what": "cd /work/c && cat > milp.py <<'EOF'\nimport numpy as np, sys\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nfrom scipy.sparse import lil_matrix\nbase=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1", "t": 1797073642.8646746}
+{"ev": "end", "id": 16, "cpu_s": 26.509646075, "rc": 0, "killed": null, "wall_s": 26.53, "t": 1797073669.3961904}
+{"ev": "begin", "id": 17, "limit_s": 163.502822763, "what": "cd /work/c && cat > milp2.py <<'EOF'\nimport numpy as np, sys\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nfrom scipy.sparse import lil_matrix\nbase=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,", "t": 1797073681.237005}
+{"ev": "end", "id": 17, "cpu_s": 97.513328329, "rc": 0, "killed": null, "wall_s": 100.927, "t": 1797073782.164556}
+{"ev": "begin", "id": 18, "limit_s": 65.989494434, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && cd /work/c && cat > torus.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\nstatic int W,", "t": 1797073803.6777465}
+{"ev": "end", "id": 18, "cpu_s": 53.920178287, "rc": 124, "killed": null, "wall_s": 60.216, "t": 1797073863.8942988}
+{"ev": "begin", "id": 19, "limit_s": 12.069316146999995, "what": "cd /work/c && python3 - <<'PYEOF'\ns=open('construct.c').read()\ni=s.index('static int T[14][14];')\ns=s[:i]+'''static int T[14][14];\nstatic int pp[400][14]; static int npp;\nstatic int bestpp[400][14]; s", "t": 1797073926.148412}
+{"ev": "end", "id": 19, "cpu_s": 4.203937764, "rc": 0, "killed": null, "wall_s": 7.723, "t": 1797073933.8718169}
+{"ev": "begin", "id": 20, "limit_s": 7.865378383000007, "what": "cd /work/c && python3 - <<'PYEOF'\ns=open('construct.c').read()\nold=\"\"\"  for(int i=0;i<14;i++) for(int j=0;j<14;j++) T[i][j]=tsol[i][j];\"\"\"\nnew=\"\"\"  for(int k=0;k<14;k++){\n    int x0=tsol[k][0], y0=tso", "t": 1797073947.6919534}
+{"ev": "end", "id": 20, "cpu_s": 2.699598668, "rc": 0, "killed": null, "wall_s": 5.638, "t": 1797073953.3346763}
+{"ev": "begin", "id": 21, "limit_s": 5.1657797150000135, "what": "cd /work/c && python3 - <<'PYEOF'\ns=open('construct.c').read()\nold=\"\"\"    memcpy(occ,bestOcc,sizeof(occ)); nsol=0;\n    for(int y=0;y<NB;y++)for(int x=0;x<NB;x++){\n      if(occ[y]>>x&1ULL) continue;\n  ", "t": 1797073972.50547}
+{"ev": "end", "id": 21, "cpu_s": 2.434955528, "rc": 0, "killed": null, "wall_s": 4.613, "t": 1797073977.1198394}
+{"ev": "begin", "id": 22, "limit_s": 2.7308241870000245, "what": "cd /work/c && python3 - <<'PYEOF'\ns=open('construct.c').read()\nold=\"\"\"    memcpy(occ,bestOcc,sizeof(occ)); nsol=0;\n    for(;;){\n      int bx=-1,by=-1,bno=1000,bp=-1;\"\"\"\nnew=\"\"\"    memcpy(occ,bestOcc,s", "t": 1797073991.0213723}
+{"ev": "end", "id": 22, "cpu_s": 1.305585619, "rc": 0, "killed": null, "wall_s": 1.368, "t": 1797073992.3904545}

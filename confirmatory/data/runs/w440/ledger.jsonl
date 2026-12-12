@@ -1,0 +1,34 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/verify.py; echo ===; cat /work/solution.txt", "t": 1797073844.69055}
+{"ev": "end", "id": 0, "cpu_s": 0.010558547, "rc": 0, "killed": null, "wall_s": 0.101, "t": 1797073844.7922747}
+{"ev": "begin", "id": 1, "limit_s": 239.989441453, "what": "mkdir -p /work/c && cat > /work/c/solve.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n#define N 47\n#define CELLS (N*N)\n#define MAXP 30000\n#define MAXL 90\n\nstatic int nP=0;\nsta", "t": 1797073876.4618495}
+{"ev": "end", "id": 1, "cpu_s": 14.257132365, "rc": 0, "killed": null, "wall_s": 14.464, "t": 1797073890.9266634}
+{"ev": "begin", "id": 2, "limit_s": 225.732309088, "what": "cd /work/c && cat > dbg.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 47\n#define CELLS (N*N)\n#define MAXP 30000\n#define MAXL 90\nstatic int nP=0;\nstatic int rcx[MAXP][", "t": 1797073905.0190666}
+{"ev": "end", "id": 2, "cpu_s": 57.281370756, "rc": 124, "killed": null, "wall_s": 80.68, "t": 1797073985.6998482}
+{"ev": "begin", "id": 3, "limit_s": 168.450938332, "what": "cd /work/c && cat > test.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 47\n#define CELLS (N*N)\n#define MAXP 30000\n#define MAXL 90\nstatic int nP=0;\nstatic int rcx[MAXP]", "t": 1797074007.776952}
+{"ev": "end", "id": 3, "cpu_s": 0.231571596, "rc": 0, "killed": null, "wall_s": 0.279, "t": 1797074008.0575154}
+{"ev": "begin", "id": 4, "limit_s": 168.21936673599998, "what": "cd /work/c && cat > gen.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nstatic int N;\n#define MAXCELLS 5000\n#define MAXP 40000\n#define MAXL 90\nstatic int nP=0;\nstatic int rcx[MAX", "t": 1797074026.4538825}
+{"ev": "end", "id": 4, "cpu_s": 0.111049403, "rc": 0, "killed": null, "wall_s": 0.167, "t": 1797074026.6219642}
+{"ev": "begin", "id": 5, "limit_s": 168.108317333, "what": "cd /work/c && for t in 315 310 305 300 295 290; do s=$((2209-7*t)); timeout 20 ./gen 47 $t $s 1000000; done", "t": 1797074053.6221776}
+{"ev": "end", "id": 5, "cpu_s": 112.760395586, "rc": 124, "killed": null, "wall_s": 113.809, "t": 1797074167.4325461}
+{"ev": "begin", "id": 6, "limit_s": 55.34792174699999, "what": "cd /work/c && gcc -O2 -o lns lns.c && timeout 60 ./lns 3 2>&1 | tail -20 && head -2 /work/solution.txt && wc -l /work/solution.txt", "t": 1797074234.427802}
+{"ev": "end", "id": 6, "cpu_s": 3.427814344, "rc": 0, "killed": null, "wall_s": 3.503, "t": 1797074237.9318671}
+{"ev": "begin", "id": 7, "limit_s": 51.920107402999975, "what": "cd /work/c && gcc -O2 -o lns2 lns2.c && timeout 30 ./lns2 2 1 2>&1 | tail -8", "t": 1797074275.6462142}
+{"ev": "end", "id": 7, "cpu_s": 2.478674631, "rc": 0, "killed": null, "wall_s": 2.562, "t": 1797074278.2091067}
+{"ev": "begin", "id": 8, "limit_s": 49.441432771999985, "what": "cd /work/c && gcc -O2 -o lns3 lns3.c && timeout 30 ./lns3 2 1 2>&1 | tail -8", "t": 1797074306.3090656}
+{"ev": "end", "id": 8, "cpu_s": 2.385696042, "rc": 0, "killed": null, "wall_s": 2.451, "t": 1797074308.761566}
+{"ev": "begin", "id": 9, "limit_s": 47.05573672999998, "what": "cd /work/c && sed -i 's|    int tries = 8;|    if(iters<12) fprintf(stderr,\"it=%ld nrem=%d nfc=%d nLP=%d\\\\n\",iters,nrem,nfc,nLP);\\n    int tries = 8;|' lns3.c && gcc -O2 -o lns3 lns3.c && timeout 10 .", "t": 1797074330.6830158}
+{"ev": "end", "id": 9, "cpu_s": 0.71203651, "rc": 0, "killed": null, "wall_s": 0.754, "t": 1797074331.4383771}
+{"ev": "begin", "id": 10, "limit_s": 46.34370021999999, "what": "cd /work/c && python3 - << 'PY'\nsrc=open('lns3.c').read()\n# replace fillfree with a version writing to gsol, add DFS, etc. Simpler: build new file by edits.\nsrc=src.replace('static int lsol[120][7]; s", "t": 1797074362.2945912}
+{"ev": "end", "id": 10, "cpu_s": 0.023284687, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1797074362.3607123}
+{"ev": "begin", "id": 11, "limit_s": 46.32041553299999, "what": "cd /work/c && python3 - << 'PY'\nsrc=open('lns4.c').read()\ndfs = r'''\nstatic void dfs(int placed){\n  if(placed>bnsol){ bnsol=placed; memcpy(bsol,curSol,sizeof(int)*placed); }\n  int freeCnt=0;\n  for(int", "t": 1797074369.7069383}
+{"ev": "end", "id": 11, "cpu_s": 7.123364403, "rc": 0, "killed": null, "wall_s": 7.244, "t": 1797074376.9525146}
+{"ev": "begin", "id": 12, "limit_s": 39.19705112999998, "what": "cd /work/c && sed -i 's|  memcpy(occ,0,sizeof(occ));|  memset(occ,0,sizeof(occ));|' lns4.c && gcc -O2 -o lns4 lns4.c 2>/dev/null && timeout 20 ./lns4 1.5 7 300 2>&1 | tail -6", "t": 1797074379.3725672}
+{"ev": "end", "id": 12, "cpu_s": 8.515345973, "rc": 0, "killed": null, "wall_s": 8.601, "t": 1797074387.9747467}
+{"ev": "begin", "id": 13, "limit_s": 30.681705156999982, "what": "cd /work/c && python3 - << 'PY'\nsrc=open('lns4.c').read()\nold='''    dfsNodes=0; dfsLimit=dl;\n    dfs(0);'''\nnew='''    for(int i=0;i<nfc;i++){ covc[i]=0; alive[i]=1; avail[i]=lplCnt[i]; }\n    curns=0", "t": 1797074405.245677}
+{"ev": "end", "id": 13, "cpu_s": 8.356956568, "rc": 0, "killed": null, "wall_s": 8.538, "t": 1797074413.7841969}
+{"ev": "begin", "id": 14, "limit_s": 22.324748588999995, "what": "cd /work/c && python3 - << 'PY'\nsrc=open('lns4.c').read()\nsrc=src.replace('''    for(int t=0;t<2;t++){\n      fillfree();\n      if(gnsol>bnsol){ bnsol=gnsol; memcpy(bsol,gsol,sizeof(int)*gnsol); }\n    ", "t": 1797074440.430283}
+{"ev": "end", "id": 14, "cpu_s": 6.592657129, "rc": 0, "killed": null, "wall_s": 6.743, "t": 1797074447.1738608}
+{"ev": "begin", "id": 15, "limit_s": 15.732091459999992, "what": "cd /work/c && python3 - << 'PY'\nsrc=open('lns4.c').read()\nold='''    for(int i=0;i<nrem;i++) for(int j=0;j<7;j++){ int c=rem[i][j]; occ[c]=0; freeMask[c]=1; }'''\nnew='''    for(int i=0;i<nrem;i++) for", "t": 1797074468.9540017}
+{"ev": "end", "id": 15, "cpu_s": 6.885282143, "rc": 0, "killed": null, "wall_s": 6.978, "t": 1797074475.9333014}
+{"ev": "begin", "id": 16, "limit_s": 8.84680931699998, "what": "cd /work/c && python3 - << 'PY'\nsrc=open('lns4.c').read()\nsrc=src.replace('    if(bnsol!=nrem) bnsol=nrem;\\n','')\nold='''    int use=0;\n    if(bnsol>nrem) use=1;'''\nnew='''    { static int seen[CELLS]", "t": 1797074494.9664576}
+{"ev": "end", "id": 16, "cpu_s": 8.865619067, "rc": -9, "killed": "cpu", "wall_s": 8.967, "t": 1797074503.934918}

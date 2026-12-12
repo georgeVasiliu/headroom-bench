@@ -1,0 +1,38 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ----; cat /work/verify.py; echo ----; cat /work/solution.txt", "t": 1797070334.2748785}
+{"ev": "end", "id": 0, "cpu_s": 0.013268268, "rc": 0, "killed": null, "wall_s": 0.04, "t": 1797070334.3213265}
+{"ev": "begin", "id": 1, "limit_s": 239.986731732, "what": "mkdir -p /work && cat > /work/greedy.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define X 7\n#define Y 8\n#define Z 9\n#define N (X*Y*Z)\nint adj[N][6];\nstati", "t": 1797070360.4848304}
+{"ev": "end", "id": 1, "cpu_s": 0.291627784, "rc": 0, "killed": null, "wall_s": 0.335, "t": 1797070360.8204315}
+{"ev": "begin", "id": 2, "limit_s": 239.695103948, "what": "cat > /work/dfs.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define X 7\n#define Y 8\n#define Z 9\n#define N (X*Y*Z)\nint adj[N][6];\nstatic inline int idx(int ", "t": 1797070383.703069}
+{"ev": "end", "id": 2, "cpu_s": 20.652805755, "rc": 0, "killed": null, "wall_s": 20.901, "t": 1797070404.6053839}
+{"ev": "begin", "id": 3, "limit_s": 219.042298193, "what": "cp /work/best.txt /work/solution.txt; wc -l /work/solution.txt; python3 /work/verify.py /work/solution.txt", "t": 1797070471.3444273}
+{"ev": "end", "id": 3, "cpu_s": 0.03791901, "rc": 0, "killed": null, "wall_s": 0.096, "t": 1797070471.441577}
+{"ev": "begin", "id": 4, "limit_s": 219.004379183, "what": "cd /work && sed 's/nodes=0;nodelimit=2000000;aborted=0;/nodes=0;nodelimit=(argc>3?atol(argv[3]):2000000);aborted=0;/' dfs.c > dfs2.c && gcc -O3 -o dfs2 dfs2.c && timeout 40 ./dfs2 30 123 1000000000", "t": 1797070473.8679717}
+{"ev": "end", "id": 4, "cpu_s": 29.521009771, "rc": 0, "killed": null, "wall_s": 30.818, "t": 1797070504.6868815}
+{"ev": "begin", "id": 5, "limit_s": 189.483369412, "what": "cat > /work/beam.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define X 7\n#define Y 8\n#define Z 9\n#define N (X*Y*Z)\nint adj[N][6];\nstatic inline int idx(int ", "t": 1797070570.2907279}
+{"ev": "end", "id": 5, "cpu_s": 1.030127674, "rc": 0, "killed": null, "wall_s": 1.141, "t": 1797070571.4335268}
+{"ev": "begin", "id": 6, "limit_s": 188.453241738, "what": "cd /work && timeout 45 ./beam 30 3000 2", "t": 1797070575.5989118}
+{"ev": "end", "id": 6, "cpu_s": 14.986157065, "rc": 0, "killed": null, "wall_s": 15.327, "t": 1797070590.926616}
+{"ev": "begin", "id": 7, "limit_s": 173.467084673, "what": "cat > /work/dfs2d.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define X 7\n#define Y 8\n#define N (X*Y)\nint adj[N][4];\nstatic inline int idx(int x,int y){retu", "t": 1797070621.5570908}
+{"ev": "end", "id": 7, "cpu_s": 8.444384107, "rc": 0, "killed": null, "wall_s": 8.669, "t": 1797070630.2276363}
+{"ev": "begin", "id": 8, "limit_s": 165.022700566, "what": "cat > /work/ils.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define X 7\n#define Y 8\n#define Z 9\n#define N (X*Y*Z)\nint adj[N][6];\nstatic inline int idx(int x", "t": 1797070704.8194056}
+{"ev": "end", "id": 8, "cpu_s": 25.281939936, "rc": 0, "killed": null, "wall_s": 25.616, "t": 1797070730.4360268}
+{"ev": "begin", "id": 9, "limit_s": 139.74076063, "what": "cat > /work/layer.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define X 7\n#define Y 8\n#define M (X*Y)\n#define Z 9\nint adj2[M][4];\nstatic inline int id2(int ", "t": 1797070976.6750295}
+{"ev": "end", "id": 9, "cpu_s": 18.400556667, "rc": 0, "killed": null, "wall_s": 21.196, "t": 1797070997.8727098}
+{"ev": "begin", "id": 10, "limit_s": 121.340203963, "what": "cd /work && python3 -c \"\nimport itertools\nX,Y=7,8\ndef id(x,y): return x*Y+y\ndef nb(x,y):\n    return [((x+1)%X,y),((x-1)%X,y),(x,(y+1)%Y),(x,(y-1)%Y)]\nP=[tuple(map(int,l.split())) for l in open('best2d", "t": 1797071007.1728404}
+{"ev": "end", "id": 10, "cpu_s": 0.02201512, "rc": 0, "killed": null, "wall_s": 0.095, "t": 1797071007.2687507}
+{"ev": "begin", "id": 11, "limit_s": 121.31818884299999, "what": "cat > /work/part.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <math.h>\n#define X 7\n#define Y 8\n#define M (X*Y)\nint adj[M][4];\nstatic inline int id(i", "t": 1797071025.8605847}
+{"ev": "end", "id": 11, "cpu_s": 1.355245306, "rc": 0, "killed": null, "wall_s": 1.493, "t": 1797071027.3545027}
+{"ev": "begin", "id": 12, "limit_s": 119.96294353699999, "what": "cd /work && python3 -c \"\nX,Y=7,8\ndef nb(x,y): return [((x+1)%X,y),((x-1)%X,y),(x,(y+1)%Y),(x,(y-1)%Y)]\nsets=[]\ncur=None\nfor l in open('partition.txt'):\n    l=l.strip()\n    if not l: continue\n    if l.", "t": 1797071029.8886244}
+{"ev": "end", "id": 12, "cpu_s": 0.034769667, "rc": 0, "killed": null, "wall_s": 0.15, "t": 1797071030.039823}
+{"ev": "begin", "id": 13, "limit_s": 119.92817386999998, "what": "cd /work && python3 -c \"\nX,Y=7,8\ndef nb(x,y): return [((x+1)%X,y),((x-1)%X,y),(x,(y+1)%Y),(x,(y-1)%Y)]\nsets=[];cur=None\nfor l in open('partition.txt'):\n    l=l.strip()\n    if not l: continue\n    if l.", "t": 1797071058.9404895}
+{"ev": "end", "id": 13, "cpu_s": 0.024300596, "rc": 0, "killed": null, "wall_s": 0.08, "t": 1797071059.0213463}
+{"ev": "begin", "id": 14, "limit_s": 119.90387327399998, "what": "cat > /work/layer2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define X 7\n#define Y 8\n#define M (X*Y)\n#define Z 9\nint adj2[M][4];\nstatic inline int id2(int", "t": 1797071068.9633622}
+{"ev": "end", "id": 14, "cpu_s": 37.735978213, "rc": 0, "killed": null, "wall_s": 41.105, "t": 1797071110.0692132}
+{"ev": "begin", "id": 15, "limit_s": 82.16789506099997, "what": "cd /work && wc -l bestlay.txt && python3 verify.py bestlay.txt && cp bestlay.txt solution.txt && python3 verify.py solution.txt && wc -l solution.txt", "t": 1797071115.7360506}
+{"ev": "end", "id": 15, "cpu_s": 0.067569847, "rc": 0, "killed": null, "wall_s": 0.132, "t": 1797071115.8702643}
+{"ev": "begin", "id": 16, "limit_s": 82.10032521399998, "what": "cd /work && sed 's|if(nlayers==9 \\&\\& i==8){for(int j=0;j<gllen\\[0\\];j++)blocked\\[glbest\\[0\\]\\[j\\]\\]=1;}|if(nlayers==9 \\&\\& i==8){for(int j=0;j<gllen[0];j++)blocked[glbest[0][j]]=1; if(blocked[c]){ok=", "t": 1797071125.5846462}
+{"ev": "end", "id": 16, "cpu_s": 24.914726351, "rc": 0, "killed": null, "wall_s": 25.561, "t": 1797071151.1465163}
+{"ev": "begin", "id": 17, "limit_s": 57.185598862999996, "what": "cd /work && python3 verify.py best.txt && cp best.txt solution.txt && python3 verify.py solution.txt && wc -l solution.txt", "t": 1797071154.0634985}
+{"ev": "end", "id": 17, "cpu_s": 0.059611038, "rc": 0, "killed": null, "wall_s": 0.21, "t": 1797071154.2744563}
+{"ev": "begin", "id": 18, "limit_s": 57.12598782499998, "what": "cd /work && timeout 45 ./ils 40 99 500000 >/dev/null 2>&1; n=$(wc -l < best.txt); echo new=$n; if [ \"$n\" -gt 205 ]; then cp best.txt solution.txt; fi; python3 verify.py solution.txt", "t": 1797071157.9123034}
+{"ev": "end", "id": 18, "cpu_s": 38.181385842, "rc": 0, "killed": null, "wall_s": 40.115, "t": 1797071198.027877}
