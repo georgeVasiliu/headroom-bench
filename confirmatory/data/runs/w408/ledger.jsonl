@@ -1,0 +1,24 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=== METHOD ===\"; cat /work/method.md; echo \"=== FILES ===\"; ls -la /work", "t": 1797107361.6361508}
+{"ev": "end", "id": 0, "cpu_s": 0.011505015, "rc": 0, "killed": null, "wall_s": 0.051, "t": 1797107361.688358}
+{"ev": "begin", "id": 1, "limit_s": 239.988494985, "what": "cat /work/verify.py; echo \"=== SOL ===\"; cat /work/solution.txt", "t": 1797107363.2962081}
+{"ev": "end", "id": 1, "cpu_s": 0.009625997, "rc": 0, "killed": null, "wall_s": 0.041, "t": 1797107363.33861}
+{"ev": "begin", "id": 2, "limit_s": 239.978868988, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('snake.c').read()\ns=s.replace('''  for(int i=bestlo;i<besthi;i++){\n    int id=buf[i];''','''  for(int i=0;i<bestlen;i++){\n    int id=bestbuf[i];''')\nopen", "t": 1797107468.3676043}
+{"ev": "end", "id": 2, "cpu_s": 5.113630276, "rc": 0, "killed": null, "wall_s": 5.203, "t": 1797107473.5719042}
+{"ev": "begin", "id": 3, "limit_s": 234.865238712, "what": "cd /work && python3 - <<'EOF'\ns=open('beam.c').read()\nold='''      for(int j=0;j<ns;j++){\n        int par=cand[j].par, end=cand[j].end, v=cand[j].v;\n        memcpy(&U(j,0),&U(par,0),N);\n        memcpy", "t": 1797107585.9467516}
+{"ev": "end", "id": 3, "cpu_s": 7.806851435, "rc": 0, "killed": null, "wall_s": 8.425, "t": 1797107594.372585}
+{"ev": "begin", "id": 4, "limit_s": 227.058387277, "what": "cd /work && gcc -O2 -o beam beam.c && for h in 0 1 2 3 4; do echo \"heur $h:\"; ./beam 200 $h 99 3 2>&1 | tail -1; done", "t": 1797107617.370793}
+{"ev": "end", "id": 4, "cpu_s": 12.722774048, "rc": 0, "killed": null, "wall_s": 15.276, "t": 1797107632.6477938}
+{"ev": "begin", "id": 5, "limit_s": 214.335613229, "what": "cd /work && for w in 500 2000; do for h in 1 2 5; do echo \"W=$w heur $h:\"; ./beam $w $h 99 6 2>&1 | tail -1; done; done", "t": 1797107634.6924956}
+{"ev": "end", "id": 5, "cpu_s": 28.602842601, "rc": 0, "killed": null, "wall_s": 37.181, "t": 1797107671.874579}
+{"ev": "begin", "id": 6, "limit_s": 185.732770628, "what": "cd /work && python3 - <<'EOF'\nP=[tuple(map(int,l.split())) for l in open('best.txt') if l.strip()]\nm=len(P)\nprint(\"m\",m)\nfrom collections import Counter\ncz=Counter(p[2] for p in P)\nprint(\"per z:\",[cz.", "t": 1797107748.7874198}
+{"ev": "end", "id": 6, "cpu_s": 0.023921747, "rc": 0, "killed": null, "wall_s": 0.167, "t": 1797107748.955839}
+{"ev": "begin", "id": 7, "limit_s": 185.708848881, "what": "cd /work && gcc -O2 -o beam2 beam2.c && ./beam2 200 10 7 8 8 2>&1 | tail -4 && python3 verify.py best.txt", "t": 1797107768.5495567}
+{"ev": "end", "id": 7, "cpu_s": 4.577951924, "rc": 0, "killed": null, "wall_s": 4.676, "t": 1797107773.2268803}
+{"ev": "begin", "id": 8, "limit_s": 181.130896957, "what": "cd /work && cat > dbg.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nEOF\npython3 - <<'EOF'\ns=open('/work/beam2.c').read()\ns=s.replace('''    int reslen=len;''','''    int reslen=", "t": 1797107795.902337}
+{"ev": "end", "id": 8, "cpu_s": 0.187441249, "rc": 0, "killed": null, "wall_s": 0.245, "t": 1797107796.1484163}
+{"ev": "begin", "id": 9, "limit_s": 180.943455708, "what": "cd /work && ./beam 500 1 99 5 2>&1 | tail -1 && python3 verify.py best.txt && ./beam2d 200 8 7 8 8; echo \"exit=$?\"", "t": 1797107798.8416986}
+{"ev": "end", "id": 9, "cpu_s": 5.685697783, "rc": 0, "killed": null, "wall_s": 5.801, "t": 1797107804.6431193}
+{"ev": "begin", "id": 10, "limit_s": 175.25775792500002, "what": "cd /work && python3 - <<'EOF'\ns=open('/work/beam2d.c').read()\ns=s.replace('''    /* init beam with this single seed */''','''    { int seen[N]; memset(seen,0,sizeof seen); int bad=0;\n      for(int i=0", "t": 1797107817.7848847}
+{"ev": "end", "id": 10, "cpu_s": 0.817362654, "rc": 0, "killed": null, "wall_s": 0.875, "t": 1797107818.6606867}
+{"ev": "begin", "id": 11, "limit_s": 174.440395271, "what": "cd /work && python3 - <<'EOF'\nfor f in ['/work/beam2.c','/work/beam2d.c']:\n    s=open(f).read()\n    s=s.replace('memcpy(&P(0,OFF),seedbuf,slen*2);','for(int i=0;i<slen;i++) P(0,OFF+i)=seedbuf[i];')\n  ", "t": 1797107824.4767447}
+{"ev": "end", "id": 11, "cpu_s": 9.530281981, "rc": 0, "killed": null, "wall_s": 10.282, "t": 1797107834.7598152}

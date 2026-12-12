@@ -1,0 +1,14 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1797108770.7772968}
+{"ev": "end", "id": 0, "cpu_s": 0.008547013, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1797108770.83077}
+{"ev": "begin", "id": 1, "limit_s": 239.991452987, "what": "cd /work && gcc -O2 -o ap ap.c && ./ap 1 2 15 > out1.txt 2> log1.txt; head -c 300 out1.txt; echo; cat log1.txt | tail -5", "t": 1797108834.4191115}
+{"ev": "end", "id": 1, "cpu_s": 2.133371066, "rc": 0, "killed": null, "wall_s": 2.241, "t": 1797108836.6610541}
+{"ev": "begin", "id": 2, "limit_s": 237.858081921, "what": "cd /work && tail -1 out1.txt > /tmp/s.txt && cat /tmp/s.txt | tr -d '\\n' > sol1.txt && python3 -c \"\ns=open('sol1.txt').read()\nprint(len(s))\nx=[0]+[1 if c=='+' else -1 for c in s]\nE=0\nfor d in range(1,", "t": 1797108840.4970806}
+{"ev": "end", "id": 2, "cpu_s": 0.023183009, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1797108840.564165}
+{"ev": "begin", "id": 3, "limit_s": 237.834898912, "what": "cd /work && cat > ap.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define N 650\n#define MAXTOT 6000\n#define MAXDIV 30\n\nstatic int M[N+1], off[N+1];\nstatic in", "t": 1797108849.0676732}
+{"ev": "end", "id": 3, "cpu_s": 2.125208754, "rc": 0, "killed": null, "wall_s": 2.176, "t": 1797108851.24464}
+{"ev": "begin", "id": 4, "limit_s": 235.709690158, "what": "cd /work && tail -1 out1.txt | tr -d '\\n' > sol1.txt && python3 -c \"\ns=open('sol1.txt').read()\nx=[0]+[1 if c=='+' else -1 for c in s]\nE=0\nfor d in range(1,651):\n    t=0\n    for i in range(d,651,d):\n  ", "t": 1797108853.0079348}
+{"ev": "end", "id": 4, "cpu_s": 0.023671096, "rc": 0, "killed": null, "wall_s": 0.07, "t": 1797108853.078701}
+{"ev": "begin", "id": 5, "limit_s": 235.686019062, "what": "cd /work && cp sol1.txt solution.txt && python3 verify.py solution.txt && python3 -c \"\nN=650\nlb=sum((N//d+1)//2 for d in range(1,N+1))\nprint('trivial LB sum ceil(Md/2) =',lb)\nprint('count pairs',sum(N", "t": 1797108869.8176954}
+{"ev": "end", "id": 5, "cpu_s": 0.038447904, "rc": 0, "killed": null, "wall_s": 0.085, "t": 1797108869.9032738}
+{"ev": "begin", "id": 6, "limit_s": 235.647571158, "what": "cd /work && cat > ap2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define N 650\n#define MAXTOT 6000\n#define MAXDIV 30\n\nstatic int M[N+1], ", "t": 1797108879.5722911}
+{"ev": "end", "id": 6, "cpu_s": 235.666107671, "rc": -9, "killed": "cpu", "wall_s": 257.071, "t": 1797109136.644508}

@@ -1,0 +1,10 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/method.md; echo ===; cat /work/solution.txt; echo ===; ls -la /work", "t": 1797110940.3138082}
+{"ev": "end", "id": 0, "cpu_s": 0.012954768, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1797110940.3702571}
+{"ev": "begin", "id": 1, "limit_s": 239.987045232, "what": "cat /work/verify.py; python3 -c \"print('ok')\"", "t": 1797111149.5153463}
+{"ev": "end", "id": 1, "cpu_s": 0.024072513, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1797111149.5821898}
+{"ev": "begin", "id": 2, "limit_s": 239.962972719, "what": "cd /work && gcc -O2 -o ann ann.c -lm && ./ann 6 0 2.0 1 t6.txt && ./ann 10 0 3.0 1 t10.txt && ./ann 12 0 3.0 1 t12.txt && ./ann 8 0 2.0 1 t8.txt && ./ann 20 0 2.0 1 t20.txt && for f in t6 t8 t10 t12 t", "t": 1797111200.0946014}
+{"ev": "end", "id": 2, "cpu_s": 0.152872372, "rc": 139, "killed": null, "wall_s": 0.194, "t": 1797111200.2895842}
+{"ev": "begin", "id": 3, "limit_s": 239.810100347, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('ann.c').read()\nold=s[s.index('static void symmove'):s.index('static double now')]\nnew='''static void symmove(int s1,int s2){\n  int r0=rndint(n), c0=0;\n ", "t": 1797111224.9972136}
+{"ev": "end", "id": 3, "cpu_s": 12.182503927, "rc": 0, "killed": null, "wall_s": 12.296, "t": 1797111237.294216}
+{"ev": "begin", "id": 4, "limit_s": 227.62759642, "what": "cd /work && sed -i '/unused if missing/d; /double T0=atof/d; /(void)T0;/d' ann2.c && gcc -O2 -o ann2 ann2.c -lm && cat > chk.py <<'EOF'\nimport sys\nL=[[int(x) for x in l.split()] for l in open(sys.argv", "t": 1797111398.7586434}
+{"ev": "end", "id": 4, "cpu_s": 40.001636667, "rc": 0, "killed": null, "wall_s": 40.329, "t": 1797111439.0886056}

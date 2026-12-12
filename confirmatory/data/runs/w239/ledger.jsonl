@@ -1,0 +1,44 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && ls -la && cat problem.md", "t": 1797107980.8656354}
+{"ev": "end", "id": 0, "cpu_s": 0.009925247, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1797107980.9232233}
+{"ev": "begin", "id": 1, "limit_s": 239.990074753, "what": "cd /work && cat verify.py", "t": 1797107980.9236846}
+{"ev": "end", "id": 1, "cpu_s": 0.007808072, "rc": 0, "killed": null, "wall_s": 0.044, "t": 1797107980.9685907}
+{"ev": "begin", "id": 2, "limit_s": 239.982266681, "what": "cd /work && cat solution.txt && python3 verify.py solution.txt", "t": 1797107992.4480143}
+{"ev": "end", "id": 2, "cpu_s": 0.027885013, "rc": 0, "killed": null, "wall_s": 0.076, "t": 1797107992.5247433}
+{"ev": "begin", "id": 3, "limit_s": 239.954381668, "what": "cd /work && cat > rect.py <<'EOF'\nimport sys\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-my) for x,y i", "t": 1797107992.525207}
+{"ev": "end", "id": 3, "cpu_s": 0.034925768, "rc": 0, "killed": null, "wall_s": 0.075, "t": 1797107992.6007469}
+{"ev": "begin", "id": 4, "limit_s": 239.9194559, "what": "cd /work && cat > lp.py <<'EOF'\nimport itertools\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-my) for x", "t": 1797108002.611414}
+{"ev": "end", "id": 4, "cpu_s": 0.590245165, "rc": 0, "killed": null, "wall_s": 0.726, "t": 1797108003.3378637}
+{"ev": "begin", "id": 5, "limit_s": 239.329210735, "what": "cd /work && cat > torus.py <<'EOF'\nimport sys\nsys.setrecursionlimit(100000)\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tup", "t": 1797108039.7074983}
+{"ev": "end", "id": 5, "cpu_s": 0.839240587, "rc": 0, "killed": null, "wall_s": 1.177, "t": 1797108040.8857472}
+{"ev": "begin", "id": 6, "limit_s": 238.489970148, "what": "cd /work && cat > pack.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <limits.h>\n\nstatic int W=47,H=47;\n#define MAXC 3000\n#define MAXN 400000\nstatic in", "t": 1797108082.2770288}
+{"ev": "end", "id": 6, "cpu_s": 0.119770382, "rc": 0, "killed": null, "wall_s": 0.401, "t": 1797108082.6787443}
+{"ev": "begin", "id": 7, "limit_s": 238.370199766, "what": "cd /work && cat > pack.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <limits.h>\n#include <sys/time.h>\n\nstatic int W=47,H=47;\n#define MAXC 3000\n#define", "t": 1797108093.6532273}
+{"ev": "end", "id": 7, "cpu_s": 0.292674184, "rc": 1, "killed": null, "wall_s": 0.347, "t": 1797108094.0008478}
+{"ev": "begin", "id": 8, "limit_s": 238.077525582, "what": "cd /work && ./pack -W 28 -H 7 -b 0 -t 20 -o t2.txt; echo \"--- 21x7 b0\"; ./pack -W 21 -H 7 -b 0 -t 20 -o t3.txt; echo \"--- 7x4 b0\"; ./pack -W 7 -H 4 -b 0 -t 5 -o t4.txt", "t": 1797108103.040998}
+{"ev": "end", "id": 8, "cpu_s": 0.009111157, "rc": 0, "killed": null, "wall_s": 0.101, "t": 1797108103.142944}
+{"ev": "begin", "id": 9, "limit_s": 238.068414425, "what": "cd /work && cat > dbg.c <<'EOF'\n#include <stdio.h>\nint P[7][2]={{0,0},{0,1},{0,2},{0,3},{1,1},{2,0},{2,1}};\nint shapes[8][7][2]; int nshapes;\nvoid normshape(int cells[7][2],int out[7][2]){\n    int mx=", "t": 1797108112.3565507}
+{"ev": "end", "id": 9, "cpu_s": 0.075091898, "rc": 0, "killed": null, "wall_s": 0.133, "t": 1797108112.490198}
+{"ev": "begin", "id": 10, "limit_s": 237.993322527, "what": "cd /work && sed -i 's|if(R\\[root\\]==root) return 1;|if(R[root]==root) return 1; if(getenv(\"DBG\") \\&\\& nodecount<12){fprintf(stderr,\"node %lld nsol=%d budget=%d minc=\",nodecount,nsol,budget);}|' pack.c", "t": 1797108118.8698504}
+{"ev": "end", "id": 10, "cpu_s": 0.193797524, "rc": 0, "killed": null, "wall_s": 0.244, "t": 1797108119.1149962}
+{"ev": "begin", "id": 11, "limit_s": 237.799525003, "what": "cd /work && sed -i 's|if(bs==0){\\n|&|' pack.c && cat > /tmp/patch.py <<'EOF'\nimport re\ns=open('/work/pack.c').read()\ns=s.replace(\"\"\"    if(bs==0){\n        if(budget==0) return 0;\"\"\",\"\"\"    if(bs==0){\n", "t": 1797108126.7275379}
+{"ev": "end", "id": 11, "cpu_s": 0.153432367, "rc": 0, "killed": null, "wall_s": 0.197, "t": 1797108126.9254398}
+{"ev": "begin", "id": 12, "limit_s": 237.646092636, "what": "cd /work && for b in 11 18 25 32; do echo \"== budget $b\"; timeout 40 ./pack -b $b -t 30 -n 100000000 -o s$b.txt 2>&1 | tail -2; done", "t": 1797108140.1680772}
+{"ev": "end", "id": 12, "cpu_s": 144.330359025, "rc": 0, "killed": null, "wall_s": 160.059, "t": 1797108300.2274842}
+{"ev": "begin", "id": 13, "limit_s": 93.31573361099998, "what": "cd /work && cat > inv.py <<'EOF'\nimport itertools, numpy as np\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-", "t": 1797108318.5165634}
+{"ev": "end", "id": 13, "cpu_s": 0.30153334, "rc": 0, "killed": null, "wall_s": 0.689, "t": 1797108319.2060368}
+{"ev": "begin", "id": 14, "limit_s": 93.01420027099999, "what": "cd /work && cat > inv2.py <<'EOF'\nimport itertools, numpy as np\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x", "t": 1797108342.9129944}
+{"ev": "end", "id": 14, "cpu_s": 0.111964342, "rc": 0, "killed": null, "wall_s": 0.155, "t": 1797108343.069068}
+{"ev": "begin", "id": 15, "limit_s": 92.902235929, "what": "cd /work && cat > heur.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <sys/time.h>\nstatic int W=47,H=47,NC;\n#define MAXP 20000\n#define MAXNODE 200000\nstatic int pl[MAXP]", "t": 1797108386.515467}
+{"ev": "end", "id": 15, "cpu_s": 19.661621107, "rc": 0, "killed": null, "wall_s": 20.193, "t": 1797108406.7092752}
+{"ev": "begin", "id": 16, "limit_s": 73.240614822, "what": "cd /work && cat > seed.py <<'EOF'\nimport sys\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-my) for x,y i", "t": 1797108435.6594195}
+{"ev": "end", "id": 16, "cpu_s": 0.043238858, "rc": 1, "killed": null, "wall_s": 0.077, "t": 1797108435.73804}
+{"ev": "begin", "id": 17, "limit_s": 73.197375964, "what": "cd /work && cat > seed.py <<'EOF'\nimport sys\nsys.setrecursionlimit(100000)\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tupl", "t": 1797108442.6353784}
+{"ev": "end", "id": 17, "cpu_s": 0.171562661, "rc": 0, "killed": null, "wall_s": 0.208, "t": 1797108442.8448527}
+{"ev": "begin", "id": 18, "limit_s": 73.025813303, "what": "cd /work && python3 -c \"\ngrid=[[0]*47 for _ in range(47)]\nfor ln in open('seed.txt'):\n    v=list(map(int,ln.split()))\n    for i in range(7): grid[v[2*i+1]][v[2*i]]=1\nfor y in range(47):\n    print(''.j", "t": 1797108454.434019}
+{"ev": "end", "id": 18, "cpu_s": 0.020216424, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1797108454.4969275}
+{"ev": "begin", "id": 19, "limit_s": 73.005596879, "what": "cd /work && cat > lns.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <sys/time.h>\nstatic int W=47,H=47,NC;\n#define MAXP 20000\nstatic int pl[MAXP][7]; static int np;\nstat", "t": 1797108482.22557}
+{"ev": "end", "id": 19, "cpu_s": 6.421641692, "rc": 0, "killed": null, "wall_s": 8.22, "t": 1797108490.4469628}
+{"ev": "begin", "id": 20, "limit_s": 66.58395518699999, "what": "cd /work && cat > lns2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <sys/time.h>\n#include <limits.h>\nstatic int W=47,H=47,NC;\n#define MAXP 20000\n#define MAXN 400000\nst", "t": 1797108519.4390323}
+{"ev": "end", "id": 20, "cpu_s": 5.837588765, "rc": 0, "killed": null, "wall_s": 8.62, "t": 1797108528.0611024}
+{"ev": "begin", "id": 21, "limit_s": 60.746366421999994, "what": "cd /work && cat > multi.py <<'EOF'\nimport sys, random\nsys.setrecursionlimit(100000)\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    re", "t": 1797108560.1327305}
+{"ev": "end", "id": 21, "cpu_s": 60.769137419, "rc": -9, "killed": "cpu", "wall_s": 62.651, "t": 1797108622.7848194}

@@ -1,0 +1,8 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; ls -la /work; echo ===; cat /work/solution.txt", "t": 1797110014.4830215}
+{"ev": "end", "id": 0, "cpu_s": 0.011435445, "rc": 0, "killed": null, "wall_s": 0.073, "t": 1797110014.5566525}
+{"ev": "begin", "id": 1, "limit_s": 239.988564555, "what": "cat /work/verify.py", "t": 1797110014.556948}
+{"ev": "end", "id": 1, "cpu_s": 0.00794449, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1797110014.6139898}
+{"ev": "begin", "id": 2, "limit_s": 239.980620065, "what": "cd /work && cat > m5.py <<'EOF'\nimport itertools, sys\n\ndef intercalates(L):\n    n=len(L); cnt=0\n    for r1 in range(n):\n        a=L[r1]\n        for r2 in range(r1+1,n):\n            b=L[r2]\n           ", "t": 1797110321.4159796}
+{"ev": "end", "id": 2, "cpu_s": 0.023274646, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1797110321.472043}
+{"ev": "begin", "id": 3, "limit_s": 239.957345419, "what": "cd /work && cat > block4.py <<'EOF'\nimport itertools\n# Z_2^2 elements 0..3 with xor\ndef perms(n=4): return list(itertools.permutations(range(n)))\ndef W(delta):\n    # delta: tuple of length4 (permutati", "t": 1797110564.4525547}
+{"ev": "end", "id": 3, "cpu_s": 2.552937491, "rc": 0, "killed": null, "wall_s": 2.619, "t": 1797110567.0722728}

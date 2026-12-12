@@ -1,0 +1,36 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ----; cat /work/method.md; echo ----; ls -la /work", "t": 1797107290.8720875}
+{"ev": "end", "id": 0, "cpu_s": 0.010092901, "rc": 0, "killed": null, "wall_s": 0.096, "t": 1797107290.9688256}
+{"ev": "begin", "id": 1, "limit_s": 239.989907099, "what": "cat /work/verify.py; echo ----; cat /work/solution.txt; echo ----; python3 /work/verify.py /work/solution.txt", "t": 1797107291.813103}
+{"ev": "end", "id": 1, "cpu_s": 0.031975277, "rc": 0, "killed": null, "wall_s": 0.136, "t": 1797107291.950342}
+{"ev": "begin", "id": 2, "limit_s": 239.957931822, "what": "cd /work && python3 - <<'EOF'\ns=open('tabu.c').read()\ns=s.replace(\"\"\"    int d = 0;\n    if(j-k>=0) d += a[j-k];\n    if(j+k<n) d += a[j+k];\n    if(p-k>=0) d += a[p-k];\n    if(p+k<n) d += a[p+k];\n    d ", "t": 1797107423.7270958}
+{"ev": "end", "id": 2, "cpu_s": 0.266898881, "rc": 0, "killed": null, "wall_s": 0.32, "t": 1797107424.048668}
+{"ev": "begin", "id": 3, "limit_s": 239.691032941, "what": "cd /work && time ./tabu 1 20000 0 2>&1 | tail -3 && python3 verify.py res_1.txt", "t": 1797107425.5165572}
+{"ev": "end", "id": 3, "cpu_s": 0.147191455, "rc": 0, "killed": null, "wall_s": 0.201, "t": 1797107425.7181842}
+{"ev": "begin", "id": 4, "limit_s": 239.543841486, "what": "cd /work && (time ./tabu 2 2000000 0 2>log0.txt) 2>&1 | tail -3; tail -2 log0.txt; python3 verify.py res_2.txt; (time ./tabu 3 2000000 1 2>log1.txt) 2>&1 | tail -3; tail -2 log1.txt; python3 verify.py", "t": 1797107427.408686}
+{"ev": "end", "id": 4, "cpu_s": 62.634322998, "rc": 0, "killed": null, "wall_s": 63.467, "t": 1797107490.8765104}
+{"ev": "begin", "id": 5, "limit_s": 176.909518488, "what": "cd /work && gcc -O3 -march=native -o tabu2 tabu2.c -lm && for cfg in \"11 6 18 3000 8\" \"12 15 40 1000000000 8\" \"13 6 18 1000000000 8\" \"14 25 60 1000000000 8\"; do set -- $cfg; /usr/bin/time -f \"%e s\" ./", "t": 1797107525.8012526}
+{"ev": "end", "id": 5, "cpu_s": 0.256464248, "rc": 0, "killed": null, "wall_s": 0.535, "t": 1797107526.3368876}
+{"ev": "begin", "id": 6, "limit_s": 176.65305424, "what": "cd /work && for cfg in \"11 6 18 3000 8\" \"12 15 40 1000000000 8\" \"13 6 18 1000000000 8\" \"14 25 60 1000000000 8\"; do set -- $cfg; ./tabu2 $1 1500000 0 $2 $3 $4 $5 2>&1 | tail -1; done", "t": 1797107527.506596}
+{"ev": "end", "id": 6, "cpu_s": 33.374724326, "rc": 0, "killed": null, "wall_s": 37.52, "t": 1797107565.027804}
+{"ev": "begin", "id": 7, "limit_s": 143.27832991399998, "what": "cd /work && for cfg in \"21 20000000 100 2\" \"22 20000000 40 1\"; do set -- $cfg; ./tabu2 $1 $2 1 6 18 100000 $3 $4 2>&1 | tail -1; done", "t": 1797107572.2753067}
+{"ev": "end", "id": 7, "cpu_s": 9.17955266, "rc": 0, "killed": null, "wall_s": 10.814, "t": 1797107583.0905852}
+{"ev": "begin", "id": 8, "limit_s": 134.098777254, "what": "cd /work && gcc -O3 -march=native -o tabu3 tabu3.c && ./tabu3 31 1000000 1000 100000 8 2>&1 | tail -1 && ./tabu3 32 1000000 5000 100000 8 2>&1 | tail -1", "t": 1797107611.772901}
+{"ev": "end", "id": 8, "cpu_s": 10.870641815, "rc": 0, "killed": null, "wall_s": 11.039, "t": 1797107622.812716}
+{"ev": "begin", "id": 9, "limit_s": 123.228135439, "what": "cd /work && python3 - <<'EOF'\ndef E(seq):\n    n=len(seq); s=0\n    for k in range(1,n):\n        c=sum(seq[i]*seq[i+k] for i in range(n-k))\n        s+=c*c\n    return s\n\ndef legendre(p):\n    # quadratic ", "t": 1797107648.723107}
+{"ev": "end", "id": 9, "cpu_s": 39.353163335, "rc": 0, "killed": null, "wall_s": 46.399, "t": 1797107695.122779}
+{"ev": "begin", "id": 10, "limit_s": 83.874972104, "what": "cd /work && nproc && ls res_*.txt | head -20 && for f in res_*.txt; do echo -n \"$f \"; python3 verify.py $f; done", "t": 1797107716.1844952}
+{"ev": "end", "id": 10, "cpu_s": 0.212398369, "rc": 0, "killed": null, "wall_s": 0.267, "t": 1797107716.452229}
+{"ev": "begin", "id": 11, "limit_s": 83.662573735, "what": "cd /work && cp res_11.txt solution.txt && python3 verify.py solution.txt && cat solution.txt", "t": 1797107723.4577985}
+{"ev": "end", "id": 11, "cpu_s": 0.028580431, "rc": 0, "killed": null, "wall_s": 0.075, "t": 1797107723.5357955}
+{"ev": "begin", "id": 12, "limit_s": 83.633993304, "what": "cd /work && gcc -O3 -march=native -o tabu5 tabu5.c && ./tabu5 201 55 2000 8 20 4000 10 solution.txt 2>&1 | tail -8", "t": 1797107741.7404516}
+{"ev": "end", "id": 12, "cpu_s": 55.218819648, "rc": 0, "killed": null, "wall_s": 57.387, "t": 1797107799.1298723}
+{"ev": "begin", "id": 13, "limit_s": 28.415173656000007, "what": "cd /work && gcc -O3 -march=native -o tabu6 tabu6.c && ./tabu6 301 15 solution.txt 2>&1 | tail -6", "t": 1797107823.3370876}
+{"ev": "end", "id": 13, "cpu_s": 15.195911374, "rc": 0, "killed": null, "wall_s": 16.254, "t": 1797107839.591596}
+{"ev": "begin", "id": 14, "limit_s": 13.219262282000017, "what": "cd /work && cp solution.txt res_2737.txt && gcc -O3 -march=native -o tabu7 tabu7.c && timeout 2 ./tabu7 401 1.5 3 solution.txt 2>&1 | tail -5; python3 verify.py solution.txt", "t": 1797107881.6046698}
+{"ev": "end", "id": 14, "cpu_s": 1.800858329, "rc": 0, "killed": null, "wall_s": 1.853, "t": 1797107883.4586701}
+{"ev": "begin", "id": 15, "limit_s": 11.418403953000023, "what": "cd /work && md5sum solution.txt res_2737.txt res_301.txt 2>&1; python3 verify.py res_301.txt; python3 verify.py res_2737.txt; head -c 200 solution.txt", "t": 1797107894.561256}
+{"ev": "end", "id": 15, "cpu_s": 0.046102296, "rc": 0, "killed": null, "wall_s": 0.102, "t": 1797107894.6636736}
+{"ev": "begin", "id": 16, "limit_s": 11.372301657000037, "what": "cd /work && python3 - <<'EOF'\ns=open('tabu7.c').read()\ns=s.replace('''    const char *fn = pass? outfile : \"solution.txt\";''','''    const char *fn = outfile;''')\ns=s.replace('''      applyFlip(bj);\n ", "t": 1797107925.337155}
+{"ev": "end", "id": 16, "cpu_s": 0.309300753, "rc": 0, "killed": null, "wall_s": 0.355, "t": 1797107925.6933165}
+{"ev": "begin", "id": 17, "limit_s": 11.063000904000035, "what": "cd /work && timeout 9 ./tabu7 401 7 3 solution.txt 2>&1 | tail -6; python3 verify.py res_401.txt", "t": 1797107927.2012575}
+{"ev": "end", "id": 17, "cpu_s": 7.033180977, "rc": 0, "killed": null, "wall_s": 7.165, "t": 1797107934.3670623}

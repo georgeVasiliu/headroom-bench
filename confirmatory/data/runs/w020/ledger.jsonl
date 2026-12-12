@@ -1,0 +1,28 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt | head -50; echo ---; ls /work", "t": 1797107337.396595}
+{"ev": "end", "id": 0, "cpu_s": 0.011885118, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1797107337.4549844}
+{"ev": "begin", "id": 1, "limit_s": 239.988114882, "what": "cd /work; cat verify.py; python3 -c \"import numpy; print(numpy.__version__)\" 2>&1 | tail -1; gcc --version | head -1; python3 verify.py solution.txt", "t": 1797107346.830705}
+{"ev": "end", "id": 1, "cpu_s": 0.119592516, "rc": 0, "killed": null, "wall_s": 0.205, "t": 1797107347.036671}
+{"ev": "begin", "id": 2, "limit_s": 239.868522366, "what": "cd /work && cat > greedy.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define N 504\nint X[3]={7,8,9};\nint nb[N][6];\nstatic inline int idx(int x,int y,int z)", "t": 1797107368.1410563}
+{"ev": "end", "id": 2, "cpu_s": 5.101823885, "rc": 0, "killed": null, "wall_s": 5.173, "t": 1797107373.3148742}
+{"ev": "begin", "id": 3, "limit_s": 234.766698481, "what": "cd /work && cat > ils.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 504\nint nb[N][6];\nstatic inline int idx(int x,int y,int z){return x+7*y+56*z;}\nu", "t": 1797107384.9161074}
+{"ev": "end", "id": 3, "cpu_s": 40.142396318, "rc": 0, "killed": null, "wall_s": 40.474, "t": 1797107425.39075}
+{"ev": "begin", "id": 4, "limit_s": 194.62430216299998, "what": "cd /work && cat > beam.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 504\n#define W 8\nint nb[N][6];\nstatic inline int idx(int x,int y,int z){return x", "t": 1797107462.8742042}
+{"ev": "end", "id": 4, "cpu_s": 0.91078061, "rc": 0, "killed": null, "wall_s": 1.195, "t": 1797107464.0704277}
+{"ev": "begin", "id": 5, "limit_s": 193.713521553, "what": "cd /work && cat > ils2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 504\nint nb[N][6];\nstatic inline int idx(int x,int y,int z){return x+7*y+56*z;}\n", "t": 1797107491.950912}
+{"ev": "end", "id": 5, "cpu_s": 40.145697056, "rc": 0, "killed": null, "wall_s": 42.856, "t": 1797107534.80779}
+{"ev": "begin", "id": 6, "limit_s": 153.567824497, "what": "cd /work && cat > dfs.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 504\nint nb[N][6];\nstatic inline int idx(int x,int y,int z){return x+7*y+56*z;}\nv", "t": 1797107557.271205}
+{"ev": "end", "id": 6, "cpu_s": 24.14877068, "rc": 0, "killed": null, "wall_s": 29.975, "t": 1797107587.2468853}
+{"ev": "begin", "id": 7, "limit_s": 129.419053817, "what": "cd /work && cat > d2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\nint A,B,N;\nint nb[80][4];\nunsigned char inpath[80]; int path[80],plen;\nint best; int bestpa", "t": 1797107623.083332}
+{"ev": "end", "id": 7, "cpu_s": 12.089043883, "rc": 0, "killed": null, "wall_s": 15.103, "t": 1797107638.18779}
+{"ev": "begin", "id": 8, "limit_s": 117.33000993399999, "what": "cd /work && cp best_dfs.txt solution.txt && python3 verify.py solution.txt && cat > lns.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 504\nint nb[N][", "t": 1797107829.981175}
+{"ev": "end", "id": 8, "cpu_s": 30.14495515, "rc": 0, "killed": null, "wall_s": 31.903, "t": 1797107861.8854756}
+{"ev": "begin", "id": 9, "limit_s": 87.18505478399999, "what": "cd /work && cp best_lns.txt solution.txt && python3 verify.py solution.txt && python3 - << 'EOF'\nimport re\nsrc=open('lns.c').read()\n# add callbest tracking and acceptance\nsrc=src.replace(\"int best=0,b", "t": 1797107867.756409}
+{"ev": "end", "id": 9, "cpu_s": 60.172218007, "rc": 0, "killed": null, "wall_s": 60.574, "t": 1797107928.3319154}
+{"ev": "begin", "id": 10, "limit_s": 27.01283677699999, "what": "cd /work && cp best_lns2.txt solution.txt && python3 verify.py solution.txt && python3 - << 'EOF'\nsrc=open('lns2.c').read()\nsrc=src.replace(\"  build(); clock_t t0=clock();\",\n\"\"\"  build(); clock_t t0=c", "t": 1797107932.1647012}
+{"ev": "end", "id": 10, "cpu_s": 0.033334351, "rc": 0, "killed": null, "wall_s": 0.091, "t": 1797107932.2567945}
+{"ev": "begin", "id": 11, "limit_s": 26.979502425999982, "what": "cd /work && grep -n \"fopen\" lns.c | head -3; cp best_lns.txt solution.txt; python3 verify.py solution.txt; wc -l best_lns.txt", "t": 1797107938.8009477}
+{"ev": "end", "id": 11, "cpu_s": 0.035400073, "rc": 0, "killed": null, "wall_s": 0.088, "t": 1797107938.88955}
+{"ev": "begin", "id": 12, "limit_s": 26.944102352999977, "what": "cd /work && python3 - << 'EOF'\nsrc=open('lns2.c').read()\nsrc=src.replace(\"  build(); clock_t t0=clock();\",\n\"\"\"  build(); clock_t t0=clock();\n  { FILE*f=fopen(\"best_lns.txt\",\"r\");\n    if(f){ int x,y,z,", "t": 1797107943.2731168}
+{"ev": "end", "id": 12, "cpu_s": 18.17073622, "rc": 0, "killed": null, "wall_s": 18.337, "t": 1797107961.6111495}
+{"ev": "begin", "id": 13, "limit_s": 8.773366132999968, "what": "cd /work && ./lns3 6 1200 99 | tail -1; cp best_lns.txt solution.txt; python3 verify.py solution.txt", "t": 1797107964.3448958}
+{"ev": "end", "id": 13, "cpu_s": 6.034561112, "rc": 0, "killed": null, "wall_s": 6.098, "t": 1797107970.4436588}

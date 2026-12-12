@@ -1,0 +1,44 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && ls -la && cat problem.md && echo ---- && cat solution.txt && echo ---- && cat verify.py", "t": 1797107100.9630792}
+{"ev": "end", "id": 0, "cpu_s": 0.011611659, "rc": 0, "killed": null, "wall_s": 0.112, "t": 1797107101.0758617}
+{"ev": "begin", "id": 1, "limit_s": 239.988388341, "what": "cd /work && gcc -O2 -o labs labs.c -lm 2>&1 | head -20 && timeout 5 ./labs 0 1 3 5 15 best_t.txt 2>&1 | head -5", "t": 1797107217.012655}
+{"ev": "end", "id": 1, "cpu_s": 0.146369803, "rc": 0, "killed": null, "wall_s": 0.187, "t": 1797107217.2004821}
+{"ev": "begin", "id": 2, "limit_s": 239.842018538, "what": "cd /work && cat > dbg.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#define N 178\n#define M (N/2)\nstatic int a[N],P[3*N],C[N]; static long E;\nstatic uint64_t", "t": 1797107221.9542096}
+{"ev": "end", "id": 2, "cpu_s": 0.086556764, "rc": 1, "killed": null, "wall_s": 0.142, "t": 1797107222.0968912}
+{"ev": "begin", "id": 3, "limit_s": 239.755461774, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('labs.c').read()\nold=\"\"\"static void apply_flip(int j){\n  int aj=a[j];\n  for(int k=1;k<=j && j+k<N;k++){\n    int s=a[j-k]+a[j+k];\n    int dc=-2*aj*s;\n    ", "t": 1797107226.784371}
+{"ev": "end", "id": 3, "cpu_s": 0.47660571, "rc": 0, "killed": null, "wall_s": 0.858, "t": 1797107227.6429245}
+{"ev": "begin", "id": 4, "limit_s": 239.278856064, "what": "cd /work && cat > dbg2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#define N 178\n#define M (N/2)\nstatic int a[N],P[3*N],C[N]; static long E;\nstatic uint64_", "t": 1797107231.6803339}
+{"ev": "end", "id": 4, "cpu_s": 0.097183483, "rc": 1, "killed": null, "wall_s": 0.36, "t": 1797107232.0410807}
+{"ev": "begin", "id": 5, "limit_s": 239.181672581, "what": "cd /work && cat > bench.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#define N 178\nstatic int a[N],P[3*N],C[N]; static long E;\nstatic uint", "t": 1797107273.0676367}
+{"ev": "end", "id": 5, "cpu_s": 1.598182233, "rc": 0, "killed": null, "wall_s": 2.199, "t": 1797107275.26734}
+{"ev": "begin", "id": 6, "limit_s": 237.583490348, "what": "cd /work && for t in \"5 15 20000\" \"10 25 200000\" \"20 40 200000\"; do set -- $t; echo \"=== tmin=$1 tmax=$2 stall=$3\"; timeout 12 ./labs 0 7 $1 $2 /tmp/o.txt $3 2>&1 | tail -2; done", "t": 1797107285.8075523}
+{"ev": "end", "id": 6, "cpu_s": 22.933852218, "rc": 0, "killed": null, "wall_s": 27.116, "t": 1797107312.9246309}
+{"ev": "begin", "id": 7, "limit_s": 214.64963813, "what": "cd /work && cat > diag.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#define N 178\nstatic int a[N],P[3*N],C[N]; static long E;\nstatic uint6", "t": 1797107323.1129575}
+{"ev": "end", "id": 7, "cpu_s": 8.009232617, "rc": 0, "killed": null, "wall_s": 8.163, "t": 1797107331.2769828}
+{"ev": "begin", "id": 8, "limit_s": 206.640405513, "what": "cd /work && gcc -O3 -march=native -o saw saw.c && timeout 12 ./saw 1 8 100000 /tmp/s.txt 2>&1 | tail -4", "t": 1797107346.6686027}
+{"ev": "end", "id": 8, "cpu_s": 8.180398837, "rc": 0, "killed": null, "wall_s": 8.403, "t": 1797107355.0721753}
+{"ev": "begin", "id": 9, "limit_s": 198.460006676, "what": "cd /work && cat > tcheck.c <<'EOF'\n#define main disabled_main\n#include \"fast.c\"\n#undef main\nint main(){\n  int bad=0;\n  for(int t=0;t<300;t++){\n    for(int i=0;i<N;i++) a[i]=(rnd()&1)?1:-1;\n    sync_pa", "t": 1797107411.42}
+{"ev": "end", "id": 9, "cpu_s": 0.300520323, "rc": 0, "killed": null, "wall_s": 0.343, "t": 1797107411.7640593}
+{"ev": "begin", "id": 10, "limit_s": 198.159486353, "what": "cd /work && gcc -O3 -march=native -o fast fast.c && (timeout 10 ./fast 1 1 8 8 20 20000 /tmp/a.txt | tail -2) && (timeout 10 ./fast 0 2 8 8 20 5000 /tmp/b.txt | tail -2)", "t": 1797107414.935591}
+{"ev": "end", "id": 10, "cpu_s": 16.101421992, "rc": 0, "killed": null, "wall_s": 16.306, "t": 1797107431.2425568}
+{"ev": "begin", "id": 11, "limit_s": 182.058064361, "what": "cd /work && (timeout 11 ./fast 2 3 8 0 0 60000 /tmp/c.txt | tail -1) && (timeout 11 ./fast 1 4 8 20 40 20000 /tmp/d.txt | tail -1) && (timeout 11 ./fast 0 5 8 8 20 2000 /tmp/e.txt | tail -1)", "t": 1797107440.062295}
+{"ev": "end", "id": 11, "cpu_s": 23.561879288, "rc": 0, "killed": null, "wall_s": 24.141, "t": 1797107464.2042766}
+{"ev": "begin", "id": 12, "limit_s": 158.496185073, "what": "cd /work && cat > t2.c <<'EOF'\n#define main disabled_main\n#include \"labs2.c\"\n#undef main\nint chk(void){\n  /* direct recompute of C, Es, R,Q,G,delta,E */\n  long E2=0; int C2[N];\n  for(int k=1;k<N;k++){", "t": 1797107526.2458038}
+{"ev": "end", "id": 12, "cpu_s": 0.02843495, "rc": 1, "killed": null, "wall_s": 0.089, "t": 1797107526.3373668}
+{"ev": "begin", "id": 13, "limit_s": 158.46775012299997, "what": "cd /work && python3 - <<'EOF'\ns=open('labs2.c').read()\ns=s.replace(\"    int lastImp=0;\\n    for(int it=1; it<5000000; it++){\",\"    int lastImp=0; int it;\\n    for(it=1; it<5000000; it++){\")\nopen('labs", "t": 1797107528.1385593}
+{"ev": "end", "id": 13, "cpu_s": 0.184162207, "rc": 1, "killed": null, "wall_s": 0.527, "t": 1797107528.6671145}
+{"ev": "begin", "id": 14, "limit_s": 158.283587916, "what": "cd /work && python3 - <<'EOF'\ns=open('labs2.c').read()\ns=s.replace(\"    G[p] += -2*ap*(2*N + 2*Es[2*p]);\",\"    G[p] += -2*ap*(Q[p]/4);\")\ns=s.replace(\"    Es[2*p] += 2;\",\"    Es[2*p] += 4;\")\nopen('labs", "t": 1797107542.9363682}
+{"ev": "end", "id": 14, "cpu_s": 0.2061241, "rc": 1, "killed": null, "wall_s": 0.44, "t": 1797107543.3777373}
+{"ev": "begin", "id": 15, "limit_s": 158.07746381599998, "what": "cd /work && python3 - <<'EOF'\ns=open('fast.c').read()\n# add EO mode 3 before the final tabu loop\nold=\"\"\"  /* modes 0,1: tabu search */\"\"\"\nnew=\"\"\"  if(mode==3){\n    /* extremal optimisation, tau-EO */\n", "t": 1797107581.055837}
+{"ev": "end", "id": 15, "cpu_s": 30.276510446, "rc": 0, "killed": null, "wall_s": 31.258, "t": 1797107612.3147857}
+{"ev": "begin", "id": 16, "limit_s": 127.80095336999999, "what": "cd /work && python3 - <<'EOF'\ns=open('fast.c').read()\nold=\"\"\"  /* modes 0,1: tabu search */\"\"\"\nnew=\"\"\"  if(mode==4){\n    /* ILS with elite pool */\n    #define POOL 10\n    static long poolE[POOL]; stat", "t": 1797107625.9127846}
+{"ev": "end", "id": 16, "cpu_s": 22.99980819, "rc": 0, "killed": null, "wall_s": 30.926, "t": 1797107656.8397946}
+{"ev": "begin", "id": 17, "limit_s": 104.80114517999999, "what": "cd /work && (timeout 50 ./fast 1 101 48 8 20 20000 /work/bestA.txt | tail -1) && (timeout 46 ./fast 1 202 42 10 25 30000 /work/bestB.txt | tail -1)", "t": 1797107663.744276}
+{"ev": "end", "id": 17, "cpu_s": 83.635865127, "rc": 0, "killed": null, "wall_s": 90.113, "t": 1797107753.8583047}
+{"ev": "begin", "id": 18, "limit_s": 21.165280053000004, "what": "cd /work && cat bestA.txt bestB.txt && python3 verify.py bestA.txt && python3 verify.py bestB.txt", "t": 1797107766.5613596}
+{"ev": "end", "id": 18, "cpu_s": 0.05111372, "rc": 0, "killed": null, "wall_s": 0.09, "t": 1797107766.6523995}
+{"ev": "begin", "id": 19, "limit_s": 21.114166333000014, "what": "cd /work && timeout 16 ./fast 2 303 15 0 0 200000 /work/bestC.txt | tail -1", "t": 1797107773.2750015}
+{"ev": "end", "id": 19, "cpu_s": 15.09239435, "rc": 0, "killed": null, "wall_s": 15.248, "t": 1797107788.5240004}
+{"ev": "begin", "id": 20, "limit_s": 6.021771983000008, "what": "cd /work && cat bestC.txt", "t": 1797107790.3860028}
+{"ev": "end", "id": 20, "cpu_s": 0.007539857, "rc": 0, "killed": null, "wall_s": 0.05, "t": 1797107790.4363253}
+{"ev": "begin", "id": 21, "limit_s": 6.014232125999996, "what": "cd /work && timeout 4.5 ./fast 1 777 4 8 20 20000 /work/bestD.txt | tail -1; cat bestD.txt", "t": 1797107798.012111}
+{"ev": "end", "id": 21, "cpu_s": 4.018744582, "rc": 0, "killed": null, "wall_s": 4.086, "t": 1797107802.0993183}

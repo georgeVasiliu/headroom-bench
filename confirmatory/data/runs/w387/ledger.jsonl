@@ -1,0 +1,36 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1797107899.977268}
+{"ev": "end", "id": 0, "cpu_s": 0.009548441, "rc": 0, "killed": null, "wall_s": 0.048, "t": 1797107900.0263705}
+{"ev": "begin", "id": 1, "limit_s": 239.990451559, "what": "cd /work && ls -la && python3 -c \"print(1)\"", "t": 1797108005.6330009}
+{"ev": "end", "id": 1, "cpu_s": 0.021808528, "rc": 0, "killed": null, "wall_s": 0.137, "t": 1797108005.7710733}
+{"ev": "begin", "id": 2, "limit_s": 239.968643031, "what": "cd /work && gcc -O2 -o snake snake.c && timeout 30 ./snake 12 1 && python3 verify.py best.txt", "t": 1797108012.1770651}
+{"ev": "end", "id": 2, "cpu_s": 12.142905515, "rc": 0, "killed": null, "wall_s": 17.347, "t": 1797108029.5250614}
+{"ev": "begin", "id": 3, "limit_s": 227.825737516, "what": "cd /work && gcc -O2 -o snake snake.c && timeout 40 ./snake 25 1 && python3 verify.py best.txt", "t": 1797108079.7303526}
+{"ev": "end", "id": 3, "cpu_s": 25.203634254, "rc": 0, "killed": null, "wall_s": 25.607, "t": 1797108105.3384423}
+{"ev": "begin", "id": 4, "limit_s": 202.622103262, "what": "cd /work && gcc -O2 -o beam beam.c && timeout 60 ./beam 500 8 0 1 && python3 verify.py best.txt", "t": 1797108191.7309127}
+{"ev": "end", "id": 4, "cpu_s": 0.187164197, "rc": 0, "killed": null, "wall_s": 1.084, "t": 1797108192.8158586}
+{"ev": "begin", "id": 5, "limit_s": 202.43493906499998, "what": "cd /work && for w in 2000 8000 20000; do echo \"W=$w\"; timeout 120 ./beam $w 30 0 1; python3 verify.py best.txt; done", "t": 1797108194.380287}
+{"ev": "end", "id": 5, "cpu_s": 2.170324074, "rc": 0, "killed": null, "wall_s": 4.911, "t": 1797108199.2958791}
+{"ev": "begin", "id": 6, "limit_s": 200.264614991, "what": "cd /work && gcc -O2 -o beam2 beam2.c && timeout 120 ./beam2 300 25 2 0 1; python3 verify.py best.txt", "t": 1797108250.4959753}
+{"ev": "end", "id": 6, "cpu_s": 0.782965124, "rc": 0, "killed": null, "wall_s": 0.969, "t": 1797108251.4661837}
+{"ev": "begin", "id": 7, "limit_s": 199.481649867, "what": "cd /work && for cfg in \"2000 30 2 20\" \"2000 30 2 5\" \"8000 30 0 0\" \"40000 40 0 0\"; do echo \"cfg $cfg\"; timeout 120 ./beam2 $cfg 1; python3 verify.py best.txt; done", "t": 1797108255.6464863}
+{"ev": "end", "id": 7, "cpu_s": 17.408029108, "rc": 0, "killed": null, "wall_s": 21.743, "t": 1797108277.3908093}
+{"ev": "begin", "id": 8, "limit_s": 182.073620759, "what": "cd /work && sed -i 's/else if(HOPT==3)sc=-(cu+co);/else if(HOPT==3)sc=100-(cu+co);/' beam3.c && gcc -O2 -o beam3 beam3.c && for h in 0 1 2 3; do echo \"h=$h\"; timeout 60 ./beam3 7 8 9 3000 10 $h 0 1; p", "t": 1797108326.8049517}
+{"ev": "end", "id": 8, "cpu_s": 1.225839784, "rc": 0, "killed": null, "wall_s": 1.508, "t": 1797108328.3138597}
+{"ev": "begin", "id": 9, "limit_s": 180.84778097499998, "what": "cd /work && for d in \"4 4 4\" \"5 5 5\" \"6 6 6\" \"5 6 7\" \"6 7 8\" \"7 7 7\"; do echo -n \"$d : \"; timeout 60 ./beam3 $d 4000 8 0 0 1 2>&1 | tr '\\n' ' '; echo; done", "t": 1797108330.7479901}
+{"ev": "end", "id": 9, "cpu_s": 0.507397597, "rc": 0, "killed": null, "wall_s": 0.654, "t": 1797108331.4027147}
+{"ev": "begin", "id": 10, "limit_s": 180.34038337799998, "what": "cd /work && gcc -O2 -o dfs dfs.c && timeout 30 ./dfs 4 4 4 15 2>&1 | tail -3 && timeout 40 ./dfs 3 4 5 15 2>&1 | tail -3", "t": 1797108347.7107022}
+{"ev": "end", "id": 10, "cpu_s": 10.433255827, "rc": 0, "killed": null, "wall_s": 10.593, "t": 1797108358.3050334}
+{"ev": "begin", "id": 11, "limit_s": 169.90712755099997, "what": "cd /work && sed -i '/if(q>foundBest+6){/,/^  }$/d' rnr.c && gcc -O2 -o rnr rnr.c 2>&1 | head -5; timeout 60 ./rnr 30 200000 1 2>&1 | tail -5; python3 verify.py best.txt", "t": 1797108445.5253093}
+{"ev": "end", "id": 11, "cpu_s": 30.178090015, "rc": 0, "killed": null, "wall_s": 30.371, "t": 1797108475.897446}
+{"ev": "begin", "id": 12, "limit_s": 139.729037536, "what": "cd /work && ./beam3 7 8 9 20000 12 0 0 7 2>&1|tail -1 && python3 verify.py best.txt && cp best.txt seed.txt && timeout 90 ./rnr 70 300000 3 2>&1 | tail -3 && python3 verify.py best.txt && cp best.txt ", "t": 1797108484.3733962}
+{"ev": "end", "id": 12, "cpu_s": 71.507451932, "rc": 0, "killed": null, "wall_s": 79.605, "t": 1797108563.9790761}
+{"ev": "begin", "id": 13, "limit_s": 68.22158560399998, "what": "cd /work && best=0; for s in 11 22 33; do ./beam3 7 8 9 15000 7 0 0 $s 2>/dev/null; sc=$(python3 verify.py best.txt | cut -d' ' -f2); echo \"seed $s -> $sc\"; if [ \"$sc\" -gt \"$best\" ]; then best=$sc; cp", "t": 1797108584.9043434}
+{"ev": "end", "id": 13, "cpu_s": 3.312915668, "rc": 0, "killed": null, "wall_s": 3.548, "t": 1797108588.4530578}
+{"ev": "begin", "id": 14, "limit_s": 64.908669936, "what": "cd /work && cp keep.txt best.txt; best=216; for s in $(seq 40 70); do ./beam3 7 8 9 15000 5 0 0 $s 2>/dev/null; sc=$(python3 verify.py best.txt | cut -d' ' -f2); if [ \"$sc\" -gt \"$best\" ]; then best=$s", "t": 1797108590.6959178}
+{"ev": "end", "id": 14, "cpu_s": 33.279189907, "rc": 0, "killed": null, "wall_s": 35.764, "t": 1797108626.4609609}
+{"ev": "begin", "id": 15, "limit_s": 31.62948002899998, "what": "cd /work && cp keep.txt best.txt && cp keep.txt solution.txt && python3 verify.py solution.txt && timeout 40 ./rnr 22 300000 5 2>&1 | tail -2 && python3 verify.py best.txt", "t": 1797108628.3665264}
+{"ev": "end", "id": 15, "cpu_s": 22.051317447, "rc": 0, "killed": null, "wall_s": 22.208, "t": 1797108650.5752082}
+{"ev": "begin", "id": 16, "limit_s": 9.578162581999976, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && wc -l solution.txt", "t": 1797108653.0937405}
+{"ev": "end", "id": 16, "cpu_s": 0.025259296, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1797108653.158382}
+{"ev": "begin", "id": 17, "limit_s": 9.552903285999975, "what": "cd /work && timeout 12 ./rnr 8 300000 9 2>&1 | tail -2; s=$(python3 verify.py best.txt|cut -d' ' -f2); echo \"got $s\"; if [ \"$s\" -gt 218 ]; then cp best.txt solution.txt; fi; python3 verify.py solution", "t": 1797108654.523529}
+{"ev": "end", "id": 17, "cpu_s": 8.055160434, "rc": 0, "killed": null, "wall_s": 8.134, "t": 1797108662.6587365}

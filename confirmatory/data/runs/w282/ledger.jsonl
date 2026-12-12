@@ -1,0 +1,24 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ====; cat /work/method.md; echo ====; ls -la /work; echo ====; cat /work/solution.txt", "t": 1797110260.1105793}
+{"ev": "end", "id": 0, "cpu_s": 0.01151063, "rc": 0, "killed": null, "wall_s": 0.049, "t": 1797110260.1606169}
+{"ev": "begin", "id": 1, "limit_s": 239.98848937, "what": "mkdir -p /work/c && cat > /work/c/lib.py <<'EOF'\nimport random, itertools\n\ndef I_of(L):\n    n=len(L); tot=0\n    for r1 in range(n):\n        L1=L[r1]; L2=L[r2] if False else None\n        for r2 in rang", "t": 1797110472.0554607}
+{"ev": "end", "id": 1, "cpu_s": 0.024593685, "rc": 0, "killed": null, "wall_s": 0.07, "t": 1797110472.126824}
+{"ev": "begin", "id": 2, "limit_s": 239.963895685, "what": "cat > /work/c/blk.py <<'EOF'\nimport random, itertools, sys\nsys.path.insert(0,'/work/c')\nfrom lib import I_of, z, dirprod\n\ndef block(M, Ks):\n    # M: m x m Latin, Ks: dict (i,j)-> k x k Latin (on symbo", "t": 1797110477.640301}
+{"ev": "end", "id": 2, "cpu_s": 0.075714106, "rc": 0, "killed": null, "wall_s": 0.124, "t": 1797110477.7651703}
+{"ev": "begin", "id": 3, "limit_s": 239.888181579, "what": "cat > /work/c/bf.py <<'EOF'\nimport sys, random, itertools\nsys.path.insert(0,'/work/c')\nfrom lib import I_of, z, dirprod\n\ndef bf(L):\n    n=len(L); t=0\n    for r1 in range(n):\n        for r2 in range(r1", "t": 1797110493.088473}
+{"ev": "end", "id": 3, "cpu_s": 0.026577668, "rc": 0, "killed": null, "wall_s": 0.07, "t": 1797110493.159665}
+{"ev": "begin", "id": 4, "limit_s": 239.861603911, "what": "cat > /work/c/cat.py <<'EOF'\nimport sys\nsys.path.insert(0,'/work/c')\nfrom lib import z\nM=z(2); K=z(10)\nm=2;k=10\nL=[[M[i//k][j//k]*k+K[i%k][j%k] for j in range(20)] for i in range(20)]\nfrom collections", "t": 1797110497.2581656}
+{"ev": "end", "id": 4, "cpu_s": 0.02544632, "rc": 0, "killed": null, "wall_s": 0.063, "t": 1797110497.3221655}
+{"ev": "begin", "id": 5, "limit_s": 239.836157591, "what": "cat > /work/c/cat2.py <<'EOF'\nimport sys\nsys.path.insert(0,'/work/c')\nfrom lib import z, I_of\nM=z(2); K=z(10); k=10\nL=[[M[i//k][j//k]*k+K[i%k][j%k] for j in range(20)] for i in range(20)]\nprint('I(M)'", "t": 1797110508.4354033}
+{"ev": "end", "id": 5, "cpu_s": 0.02671746, "rc": 0, "killed": null, "wall_s": 0.072, "t": 1797110508.5089173}
+{"ev": "begin", "id": 6, "limit_s": 239.809440131, "what": "cat > /work/c/o5.py <<'EOF'\nimport sys, itertools\nsys.path.insert(0,'/work/c')\nfrom lib import I_of\ndef reduced_ls(n):\n    L=[[-1]*n for _ in range(n)]\n    L[0]=list(range(n))\n    for i in range(1,n):", "t": 1797110527.931039}
+{"ev": "end", "id": 6, "cpu_s": 0.025052205, "rc": 0, "killed": null, "wall_s": 0.067, "t": 1797110527.9992354}
+{"ev": "begin", "id": 7, "limit_s": 239.784387926, "what": "cat > /work/c/grp20.py <<'EOF'\nimport sys, itertools\nsys.path.insert(0,'/work/c')\nfrom lib import I_of, z, dirprod\n\ndef table(elems, mul):\n    idx={e:i for i,e in enumerate(elems)}\n    n=len(elems)\n  ", "t": 1797110618.658518}
+{"ev": "end", "id": 7, "cpu_s": 0.020544086, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1797110618.7173371}
+{"ev": "begin", "id": 8, "limit_s": 239.76384384, "what": "cat > /work/c/sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 20\nstatic int L[N][N];\nstatic int pos[N][N];      // pos[r][s] = col", "t": 1797110794.9964707}
+{"ev": "end", "id": 8, "cpu_s": 0.0090958, "rc": 0, "killed": null, "wall_s": 0.045, "t": 1797110795.0419233}
+{"ev": "begin", "id": 9, "limit_s": 239.75474804, "what": "cat > /work/c/sa2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 20\nstatic int L[N][N],pos[N][N],posc[N][N],cnt[N][N];\nstatic long l", "t": 1797110806.060823}
+{"ev": "end", "id": 9, "cpu_s": 6.418267715, "rc": 0, "killed": null, "wall_s": 6.518, "t": 1797110812.5802276}
+{"ev": "begin", "id": 10, "limit_s": 233.336480325, "what": "cd /work && cp d20.txt solution.txt && cat > /work/c/mk.py <<'PY'\nel=[(i,k) for k in (0,1) for i in range(10)]\ndef dmul(a,b):\n    i,k=a;j,l=b\n    return ((i+j)%10,l) if k==0 else ((i-j)%10,1-l)\nidx={e", "t": 1797110816.2553172}
+{"ev": "end", "id": 10, "cpu_s": 19.337840888, "rc": 0, "killed": null, "wall_s": 19.504, "t": 1797110835.7602823}
+{"ev": "begin", "id": 11, "limit_s": 213.998639437, "what": "cd /work && timeout 100 /work/c/sa2 /work/d20.txt 12000000 6.0 0.2 3 | tail -3; test -f best.txt && (python3 -c \"\nimport sys;sys.path.insert(0,'/work/c')\nfrom lib import I_of\nL=[list(map(int,l.split()", "t": 1797110841.500251}
+{"ev": "end", "id": 11, "cpu_s": 93.327113148, "rc": 1, "killed": null, "wall_s": 93.954, "t": 1797110935.4554284}

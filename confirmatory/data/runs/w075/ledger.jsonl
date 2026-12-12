@@ -1,0 +1,42 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=====METHOD=====\"; cat /work/method.md; echo \"=====LS=====\"; ls -la /work", "t": 1797108840.3989255}
+{"ev": "end", "id": 0, "cpu_s": 0.010731863, "rc": 0, "killed": null, "wall_s": 0.051, "t": 1797108840.4515686}
+{"ev": "begin", "id": 1, "limit_s": 239.989268137, "what": "cat /work/verify.py; echo \"=====SOL=====\"; cat /work/solution.txt; echo; python3 /work/verify.py /work/solution.txt", "t": 1797108841.200409}
+{"ev": "end", "id": 1, "cpu_s": 0.029216644, "rc": 0, "killed": null, "wall_s": 0.074, "t": 1797108841.2788887}
+{"ev": "begin", "id": 2, "limit_s": 239.960051493, "what": "cd /work && python3 - <<'EOF'\ns=open('search.c').read()\nbad='  for(int k=1;k<=hi;k++) C[k]+=dkbuf[j? 0:0], C[k]=C[k]; for(int k=1;k<=hi;k++) C[k]+=dkbuf[k];'\ngood='  for(int k=1;k<=hi;k++) C[k]+=dkbuf", "t": 1797108897.696615}
+{"ev": "end", "id": 2, "cpu_s": 4.729745483, "rc": 0, "killed": null, "wall_s": 5.235, "t": 1797108902.9358213}
+{"ev": "begin", "id": 3, "limit_s": 235.23030601, "what": "cd /work && gcc -O3 -march=native -o search2 search2.c && ./search2 7 6000 /work/t2.txt 20000 /work/log2.txt && tail -3 /work/log2.txt", "t": 1797108984.2560656}
+{"ev": "end", "id": 3, "cpu_s": 4.666698762, "rc": 0, "killed": null, "wall_s": 6.463, "t": 1797108990.719831}
+{"ev": "begin", "id": 4, "limit_s": 230.563607248, "what": "cd /work && gcc -O3 -march=native -o sa sa.c -lm && (./sa 11 12000 /work/sa_a.txt 0 0.03 1.5 300000 /work/sal_a.txt & ./sa 12 12000 /work/sa_b.txt 0 0.01 1.0 300000 /work/sal_b.txt & ./sa 13 12000 /wo", "t": 1797109016.6045198}
+{"ev": "end", "id": 4, "cpu_s": 17.929750675, "rc": 1, "killed": null, "wall_s": 12.261, "t": 1797109028.8691788}
+{"ev": "begin", "id": 5, "limit_s": 212.633856573, "what": "cd /work && gcc -O3 -march=native -o search3 search3.c && (./search3 21 15000 /work/r_a.txt 5 11 20000 7 5 - /work/l_a.txt & ./search3 22 15000 /work/r_b.txt 10 20 60000 9 9 - /work/l_b.txt & ./search", "t": 1797109058.2899292}
+{"ev": "end", "id": 5, "cpu_s": 18.069505633, "rc": 0, "killed": null, "wall_s": 16.273, "t": 1797109074.563841}
+{"ev": "begin", "id": 6, "limit_s": 194.56435094, "what": "cd /work && cat > diag.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#define N 178\nstatic int a[N], b[3*N], C[N], dkbuf[N], E;\nstatic uint6", "t": 1797109098.299068}
+{"ev": "end", "id": 6, "cpu_s": 0.159783349, "rc": 0, "killed": null, "wall_s": 0.209, "t": 1797109098.5087028}
+{"ev": "begin", "id": 7, "limit_s": 194.404567591, "what": "cd /work && cat > bf.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#define MAXN 26\nstatic int a[MAXN], b[3*MAXN], C[MAXN], dk[MAXN], N, E;\nstatic void sync_b", "t": 1797109144.1353168}
+{"ev": "end", "id": 7, "cpu_s": 0.390873545, "rc": 0, "killed": null, "wall_s": 0.446, "t": 1797109144.5818806}
+{"ev": "begin", "id": 8, "limit_s": 194.013694046, "what": "cd /work && sed -e 's/^#define N 178/#ifndef N\\n#define N 178\\n#endif/' search3.c > searchN.c && for n in 40 60 100; do gcc -O3 -march=native -DN=$n -o s$n searchN.c; done && (./s40 5 3000 /work/n40.t", "t": 1797109150.8031867}
+{"ev": "end", "id": 8, "cpu_s": 9.331209002, "rc": 0, "killed": null, "wall_s": 3.6, "t": 1797109154.404613}
+{"ev": "begin", "id": 9, "limit_s": 184.682485044, "what": "cd /work && sed -e 's/^#define N 178/#ifndef N\\n#define N 178\\n#endif/' -e 's/^#define DMAX 600/#ifndef DMAX\\n#define DMAX 600\\n#endif/' sa.c > saN.c && gcc -O3 -march=native -DN=60 -DDMAX=300 -o sa60", "t": 1797109167.7418354}
+{"ev": "end", "id": 9, "cpu_s": 5.689423173, "rc": 0, "killed": null, "wall_s": 4.515, "t": 1797109172.257915}
+{"ev": "begin", "id": 10, "limit_s": 178.993061871, "what": "cd /work && cat > test.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#ifndef N\n#define N 60\n#endif\nstatic int a[N], b[3*N], C[N], dkbuf[N];\nstatic int E;\nsta", "t": 1797109209.3533835}
+{"ev": "end", "id": 10, "cpu_s": 0.088836189, "rc": 0, "killed": null, "wall_s": 0.124, "t": 1797109209.47858}
+{"ev": "begin", "id": 11, "limit_s": 178.904225682, "what": "cd /work && sed -n '55,105p' saN.c", "t": 1797109231.655707}
+{"ev": "end", "id": 11, "cpu_s": 0.007651973, "rc": 0, "killed": null, "wall_s": 0.047, "t": 1797109231.704339}
+{"ev": "begin", "id": 12, "limit_s": 178.896573709, "what": "cd /work && gcc -O3 -march=native -DN=60 -DP=20 -o mem60 mem.c && (./s60 5 12000 /work/q_a.txt 5 11 20000 7 5 - /dev/null & ./mem60 31 12000 /work/q_b.txt 20000 2000 5 11 2 /work/ql_b.txt & ./mem60 32", "t": 1797109291.7642434}
+{"ev": "end", "id": 12, "cpu_s": 46.228615424, "rc": 0, "killed": null, "wall_s": 12.583, "t": 1797109304.3484485}
+{"ev": "begin", "id": 13, "limit_s": 132.667958285, "what": "cd /work && cp t2.txt solution.txt && python3 verify.py solution.txt && cp t2.txt incumbent.txt && python3 - <<'EOF'\ns=open('mem.c').read()\nold=\"\"\"  for(int i=0;i<P;i++){\n    for(int j=0;j<N;j++) a[j]", "t": 1797109316.7358067}
+{"ev": "end", "id": 13, "cpu_s": 0.537688301, "rc": 0, "killed": null, "wall_s": 0.579, "t": 1797109317.3155806}
+{"ev": "begin", "id": 14, "limit_s": 132.130269984, "what": "cd /work && (./mem178 41 22000 /work/m1.txt 3000 0 5 11 2 /work/ml1.txt & ./mem178p50 42 22000 /work/m2.txt 3000 0 5 11 3 /work/ml2.txt & ./mem178 43 22000 /work/m3.txt 3000 0 5 11 1 /work/ml3.txt & .", "t": 1797109331.1730886}
+{"ev": "end", "id": 14, "cpu_s": 59.305983307, "rc": 1, "killed": null, "wall_s": 22.146, "t": 1797109353.32069}
+{"ev": "begin", "id": 15, "limit_s": 72.824286677, "what": "cd /work && python3 - <<'EOF'\ns=open('mem2.c').read()\ns=s.replace(\"else if(rnd()&1){ memcpy(a,pop[besti:0],0); memcpy(a,besta,sizeof a);\",\"else if(rnd()&1){ memcpy(a,besta,sizeof a);\")\nopen('mem2.c','", "t": 1797109395.1015882}
+{"ev": "end", "id": 15, "cpu_s": 1.659289987, "rc": 0, "killed": null, "wall_s": 1.726, "t": 1797109396.828599}
+{"ev": "begin", "id": 16, "limit_s": 71.16499669000001, "what": "cd /work && cat > seedsearch.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#define N 178\nstatic int a[N], b[3*N], C[N], dkbuf[N], E;\nstatic", "t": 1797109412.6645598}
+{"ev": "end", "id": 16, "cpu_s": 0.291417714, "rc": 0, "killed": null, "wall_s": 0.35, "t": 1797109413.01557}
+{"ev": "begin", "id": 17, "limit_s": 70.873578976, "what": "cd /work && (./mem2p50 61 15000 /work/f1.txt 3000 2 5 11 1 0 /work/fl1.txt & ./mem2 62 15000 /work/f2.txt 3000 3 5 11 0 100000 /work/fl2.txt & ./mem2 63 15000 /work/f3.txt 3000 2 5 11 1 200000 /work/f", "t": 1797109419.4500427}
+{"ev": "end", "id": 17, "cpu_s": 38.719822564, "rc": 0, "killed": null, "wall_s": 15.204, "t": 1797109434.6546633}
+{"ev": "begin", "id": 18, "limit_s": 32.15375641200001, "what": "cd /work && cat > polish.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#define N 178\nstatic int a[N], b[3*N], C[N], dkbuf[N], E;\nstatic uin", "t": 1797109467.0059948}
+{"ev": "end", "id": 18, "cpu_s": 0.251454363, "rc": 0, "killed": null, "wall_s": 0.298, "t": 1797109467.304654}
+{"ev": "begin", "id": 19, "limit_s": 31.902302049000014, "what": "cd /work && (./search3 81 10000 /work/g1.txt 4 8 20000 7 5 - /dev/null & ./search3 82 10000 /work/g2.txt 6 14 20000 7 5 - /dev/null & ./search3 83 10000 /work/g3.txt 8 20 12000 9 4 - /dev/null & wait)", "t": 1797109480.116163}
+{"ev": "end", "id": 19, "cpu_s": 23.898707682, "rc": 0, "killed": null, "wall_s": 10.211, "t": 1797109490.327604}
+{"ev": "begin", "id": 20, "limit_s": 8.003594367000005, "what": "cd /work && python3 -c \"\ns=open('solution.txt').read().strip()\nprint(len(s), s.count('+'), s.count('-'))\na=[1 if c=='+' else -1 for c in s]\nE=sum(sum(a[i]*a[i+k] for i in range(178-k))**2 for k in ran", "t": 1797109493.8655162}
+{"ev": "end", "id": 20, "cpu_s": 0.017263994, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1797109493.927677}

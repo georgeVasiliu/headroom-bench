@@ -1,0 +1,22 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ====; cat /work/method.md; echo ====; ls -la /work", "t": 1797110115.2976491}
+{"ev": "end", "id": 0, "cpu_s": 0.011414256, "rc": 0, "killed": null, "wall_s": 0.042, "t": 1797110115.3409758}
+{"ev": "begin", "id": 1, "limit_s": 239.988585744, "what": "cat /work/verify.py; echo ====; cat /work/solution.txt", "t": 1797110116.0418918}
+{"ev": "end", "id": 1, "cpu_s": 0.00847225, "rc": 0, "killed": null, "wall_s": 0.046, "t": 1797110116.0889428}
+{"ev": "begin", "id": 2, "limit_s": 239.980113494, "what": "cd /work && python3 cand.py", "t": 1797110304.8317015}
+{"ev": "end", "id": 2, "cpu_s": 0.096778436, "rc": 0, "killed": null, "wall_s": 0.133, "t": 1797110304.9658086}
+{"ev": "begin", "id": 3, "limit_s": 239.883335058, "what": "cd /work && gcc -O2 -o anneal anneal.c -lm 2>&1 | head -20 && timeout 60 ./anneal 20 1 | tail -20 && python3 -c \"\nexec(open('cand.py').read().split('# cyclic')[0])\nL=[[int(x) for x in l.split()] for l", "t": 1797110342.5859818}
+{"ev": "end", "id": 3, "cpu_s": 20.175933397, "rc": 0, "killed": null, "wall_s": 20.317, "t": 1797110362.9045498}
+{"ev": "begin", "id": 4, "limit_s": 219.707401661, "what": "cd /work && gcc -O2 -o enum enum.c 2>&1|grep -v warning|head -5; timeout 120 ./enum 6 | tail -8", "t": 1797110451.3783574}
+{"ev": "end", "id": 4, "cpu_s": 0.073254494, "rc": 0, "killed": null, "wall_s": 0.116, "t": 1797110451.4957612}
+{"ev": "begin", "id": 5, "limit_s": 219.634147167, "what": "cd /work && sed -i 's/^  rec2:;$/  fillrow(r,0);/' enum.c && sed -i 's/^void fillrow(int r,int c){/void fillrow(int r,int c);\\nvoid fillrow(int r,int c){/' enum.c && gcc -O2 -o enum enum.c 2>&1|grep -", "t": 1797110453.3010976}
+{"ev": "end", "id": 5, "cpu_s": 0.984544261, "rc": 0, "killed": null, "wall_s": 1.031, "t": 1797110454.333153}
+{"ev": "begin", "id": 6, "limit_s": 218.64960290599998, "what": "cd /work && sed -i 's|^    kick:$|    /* kick */|' ils.c && sed -i 's|^    // kick|    /* kick */|' ils.c && gcc -O2 -o ils ils.c -lm 2>&1|grep -c error; (timeout 30 ./ils 10 8 1 /work/b10.txt | tail ", "t": 1797110487.0416672}
+{"ev": "end", "id": 6, "cpu_s": 16.190403092, "rc": 0, "killed": null, "wall_s": 16.359, "t": 1797110503.4017339}
+{"ev": "begin", "id": 7, "limit_s": 202.459199814, "what": "cd /work && python3 -c \"\nL=[[int(x) for x in l.split()] for l in open('b12.txt') if l.strip()]\nn=12\npos=[[0]*n for _ in range(n)]\nfor r in range(n):\n  for c in range(n): pos[r][L[r][c]]=c\ndef pairs(r1", "t": 1797110515.86712}
+{"ev": "end", "id": 7, "cpu_s": 0.018055343, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1797110515.9270568}
+{"ev": "begin", "id": 8, "limit_s": 202.441144471, "what": "cd /work && cat b12.txt && python3 -c \"\nL=[[int(x) for x in l.split()] for l in open('b12.txt') if l.strip()]\nn=12\n# rows as permutations of symbols by column; check if rows are involutions etc\nprint(", "t": 1797110612.181239}
+{"ev": "end", "id": 8, "cpu_s": 0.022344894, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1797110612.2480068}
+{"ev": "begin", "id": 9, "limit_s": 202.41879957700002, "what": "cd /work && timeout 90 ./ils 20 60 7 /work/solution.txt | tail -5; python3 -c \"\nL=[[int(x) for x in l.split()] for l in open('/work/solution.txt') if l.strip()]\nn=20\npos=[[0]*n for _ in range(n)]\nfor ", "t": 1797110666.4803548}
+{"ev": "end", "id": 9, "cpu_s": 60.025129965, "rc": 0, "killed": null, "wall_s": 60.367, "t": 1797110726.8479002}
+{"ev": "begin", "id": 10, "limit_s": 142.393669612, "what": "cd /work && python3 -c \"\nL=[[int(x) for x in l.split()] for l in open('b12.txt') if l.strip()]\nn=12\npos=[[0]*n for _ in range(n)]\nfor r in range(n):\n  for c in range(n): pos[r][L[r][c]]=c\ndef tau(a,b)", "t": 1797110759.4914916}
+{"ev": "end", "id": 10, "cpu_s": 0.021547597, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1797110759.5572002}

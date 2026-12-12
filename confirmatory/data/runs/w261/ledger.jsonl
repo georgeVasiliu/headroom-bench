@@ -1,0 +1,58 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ----; cat /work/method.md; echo ----; ls -la /work", "t": 1797110624.0331867}
+{"ev": "end", "id": 0, "cpu_s": 0.012359922, "rc": 0, "killed": null, "wall_s": 0.051, "t": 1797110624.0850759}
+{"ev": "begin", "id": 1, "limit_s": 239.987640078, "what": "cat /work/verify.py; echo ----; cat /work/solution.txt", "t": 1797110624.8578596}
+{"ev": "end", "id": 1, "cpu_s": 0.00847498, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1797110624.9135242}
+{"ev": "begin", "id": 2, "limit_s": 239.979165098, "what": "mkdir -p /work/c && cat > /work/c/grp.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\n#include <stdlib.h>\n#define N 20\nstatic int L[N][N];\nlong count_inter(int n){\n  long tot=0; int perm[N];\n  for(in", "t": 1797110842.0980477}
+{"ev": "end", "id": 2, "cpu_s": 0.126342601, "rc": 0, "killed": null, "wall_s": 0.168, "t": 1797110842.2664456}
+{"ev": "begin", "id": 3, "limit_s": 239.852822497, "what": "cat > /work/c/dbg.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\n#define N 20\nstatic int L[N][N];\nint main(){\n  int n=20;\n  for(int i=0;i<n;i++)for(int j=0;j<n;j++){\n    int x=i,y=j; int res;\n    if", "t": 1797110851.4551973}
+{"ev": "end", "id": 3, "cpu_s": 0.076641419, "rc": 0, "killed": null, "wall_s": 0.117, "t": 1797110851.5730205}
+{"ev": "begin", "id": 4, "limit_s": 239.776181078, "what": "cat > /work/c/dbg2.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\n#define N 20\nstatic int L[N][N];\nint main(){\n  int n=20;\n  for(int i=0;i<n;i++)for(int j=0;j<n;j++){\n    int x=i,y=j; int res;\n    i", "t": 1797110858.7826166}
+{"ev": "end", "id": 4, "cpu_s": 0.07196175, "rc": 0, "killed": null, "wall_s": 0.122, "t": 1797110858.9055464}
+{"ev": "begin", "id": 5, "limit_s": 239.704219328, "what": "cat > /work/c/grp2.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\n#define N 20\nstatic int L[N][N];\nlong count_inter(int n){\n  long tot=0; int perm[N];\n  for(int r1=0;r1<n;r1++)for(int r2=r1+1;r2<n;r", "t": 1797110865.7993474}
+{"ev": "end", "id": 5, "cpu_s": 0.089355588, "rc": 0, "killed": null, "wall_s": 0.14, "t": 1797110865.9401004}
+{"ev": "begin", "id": 6, "limit_s": 239.61486374, "what": "cat > /work/c/mk.c <<'EOF'\n#include <stdio.h>\nint main(){\n  int n=20;int L[20][20];\n  for(int i=0;i<n;i++)for(int j=0;j<n;j++){\n    int x=i,y=j; int res;\n    if(x<10&&y<10) res=(x+y)%10;\n    else if(x", "t": 1797110868.7855632}
+{"ev": "end", "id": 6, "cpu_s": 0.087116693, "rc": 0, "killed": null, "wall_s": 0.146, "t": 1797110868.9328957}
+{"ev": "begin", "id": 7, "limit_s": 239.527747047, "what": "cat > /work/c/sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define MAXN 24\nstatic int n=20;\nstatic int L[MAXN][MAXN];\nstatic int pm[MAXN][MAXN][MAXN];\nstat", "t": 1797110965.9604008}
+{"ev": "end", "id": 7, "cpu_s": 0.146184792, "rc": 0, "killed": null, "wall_s": 0.198, "t": 1797110966.1599119}
+{"ev": "begin", "id": 8, "limit_s": 239.381562255, "what": "cat > /work/c/gen.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nstatic unsigned long long rs;\nstatic inline unsigned long long xrnd(){ rs^=rs<<13; rs^=rs>>7; rs^=rs<<17; return ", "t": 1797110973.2225492}
+{"ev": "end", "id": 8, "cpu_s": 0.073759961, "rc": 0, "killed": null, "wall_s": 0.12, "t": 1797110973.3433702}
+{"ev": "begin", "id": 9, "limit_s": 239.307802294, "what": "cd /work/c && python3 - <<'EOF'\ns=open('sa.c').read()\ns=s.replace('static int L[MAXN][MAXN];','static int L[MAXN][MAXN];\\nstatic int BL[MAXN][MAXN];')\ns=s.replace('  full(); long best=score;','  full(", "t": 1797110979.5361059}
+{"ev": "end", "id": 9, "cpu_s": 0.211809585, "rc": 0, "killed": null, "wall_s": 0.253, "t": 1797110979.7898762}
+{"ev": "begin", "id": 10, "limit_s": 239.095992709, "what": "cd /work/c && ./gen 8 1 r8.txt && time ./sa 8 12345 2000000 1.0 0.05 z8.txt o8a.txt && time ./sa 8 999 2000000 1.0 0.05 r8.txt o8b.txt", "t": 1797110981.7276204}
+{"ev": "end", "id": 10, "cpu_s": 1.171098533, "rc": 0, "killed": null, "wall_s": 1.21, "t": 1797110982.9386585}
+{"ev": "begin", "id": 11, "limit_s": 237.924894176, "what": "cd /work/c && cat r8.txt && python3 - <<'EOF'\nrows=[list(map(int,l.split())) for l in open('/work/c/r8.txt') if l.strip()]\nn=len(rows)\nok=all(sorted(r)==list(range(n)) for r in rows) and all(sorted(ro", "t": 1797110988.0537326}
+{"ev": "end", "id": 11, "cpu_s": 0.022420461, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1797110988.1113915}
+{"ev": "begin", "id": 12, "limit_s": 237.902473715, "what": "cat > /work/c/gen.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nstatic unsigned long long rs;\nstatic inline unsigned long long xrnd(){ rs^=rs<<13; rs^=rs>>7; rs^=rs<<17; return ", "t": 1797110993.592973}
+{"ev": "end", "id": 12, "cpu_s": 0.087392724, "rc": 0, "killed": null, "wall_s": 0.142, "t": 1797110993.7365248}
+{"ev": "begin", "id": 13, "limit_s": 237.815080991, "what": "cd /work/c && time ./sa 8 999 2000000 1.0 0.05 r8.txt o8b.txt && ./gen 12 7 r12.txt && ./mkinit 12 1 d12.txt && time ./sa 12 5 4000000 1.0 0.05 d12.txt o12a.txt && time ./sa 12 6 4000000 1.0 0.05 r12.", "t": 1797110995.5552328}
+{"ev": "end", "id": 13, "cpu_s": 12.998815414, "rc": 0, "killed": null, "wall_s": 13.147, "t": 1797111008.7038493}
+{"ev": "begin", "id": 14, "limit_s": 224.816265577, "what": "cat > /work/c/an.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nint n,L[32][32];\nint t[32][32];\nint main(int argc,char**argv){\n  n=atoi(argv[1]); FILE*f=fopen(argv[2],\"r\"); for(i", "t": 1797111037.3233435}
+{"ev": "end", "id": 14, "cpu_s": 0.083755631, "rc": 0, "killed": null, "wall_s": 0.15, "t": 1797111037.4750314}
+{"ev": "begin", "id": 15, "limit_s": 224.732509946, "what": "cd /work/c && cat o12a.txt", "t": 1797111057.4123628}
+{"ev": "end", "id": 15, "cpu_s": 0.008269722, "rc": 0, "killed": null, "wall_s": 0.048, "t": 1797111057.4610398}
+{"ev": "begin", "id": 16, "limit_s": 224.724240224, "what": "cat > /work/c/sa2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define MAXN 24\nstatic int n=20;\nstatic int L[MAXN][MAXN];\nstatic int BL[MAXN][MAXN];\nstatic in", "t": 1797111085.9734619}
+{"ev": "end", "id": 16, "cpu_s": 1.986068192, "rc": 0, "killed": null, "wall_s": 2.047, "t": 1797111088.0212886}
+{"ev": "begin", "id": 17, "limit_s": 222.738172032, "what": "cd /work/c && python3 - <<'EOF'\ns=open('sa2.c').read()\ns=s.replace(\"\"\"    long old=oldc(i,j);\n    for(int c=0;c<n;c++) if(insel[L[i][c]]){ int t2=L[i][c]; L[i][c]=L[j][c]; L[j][c]=t2; }\"\"\",\n\"\"\"    lon", "t": 1797111092.662503}
+{"ev": "end", "id": 17, "cpu_s": 1.884806183, "rc": 0, "killed": null, "wall_s": 1.933, "t": 1797111094.596476}
+{"ev": "begin", "id": 18, "limit_s": 220.853365849, "what": "cat > /work/c/t1.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nint n=12,L[24][24];\nint islatin(){ for(int i=0;i<n;i++){int s[24]={0};for(int j=0;j<n;j++)s[L[i][j]]++;for(int k=0", "t": 1797111102.1591904}
+{"ev": "end", "id": 18, "cpu_s": 0.100316073, "rc": 0, "killed": null, "wall_s": 0.143, "t": 1797111102.303447}
+{"ev": "begin", "id": 19, "limit_s": 220.753049776, "what": "cd /work/c && python3 - <<'EOF'\ns=open('sa2.c').read()\ns=s.replace(\"\"\"    int i=ri(n),j=ri(n); if(i==j) continue;\"\"\",\n\"\"\"    if((it%20000)==0){ long real=0; for(int x=0;x<n;x++)for(int y=x+1;y<n;y++){", "t": 1797111112.5625818}
+{"ev": "end", "id": 19, "cpu_s": 0.203804343, "rc": 2, "killed": null, "wall_s": 0.257, "t": 1797111112.8212237}
+{"ev": "begin", "id": 20, "limit_s": 220.549245433, "what": "cd /work/c && python3 - <<'EOF'\ns=open('sa2.c').read()\ns=s.replace(\"\"\"    int i=ri(n),j=ri(n); if(i==j) continue;\"\"\",\n\"\"\"    if(it<60){ int bad=0; for(int x=0;x<n;x++){int ss[MAXN]={0};for(int y=0;y<n", "t": 1797111118.2154307}
+{"ev": "end", "id": 20, "cpu_s": 0.390117516, "rc": 0, "killed": null, "wall_s": 0.441, "t": 1797111118.6579902}
+{"ev": "begin", "id": 21, "limit_s": 220.159127917, "what": "cd /work/c && python3 - <<'EOF'\ns=open('sa2.c').read()\ns=s.replace(\"\"\"    if(acc){ score+=d;\"\"\",\"\"\"    if(it<200){ long real=0; for(int x=0;x<n;x++)for(int y=x+1;y<n;y++){const int*a2=L[x],*b2=L[y];in", "t": 1797111127.583328}
+{"ev": "end", "id": 21, "cpu_s": 0.173378065, "rc": 0, "killed": null, "wall_s": 0.205, "t": 1797111127.789795}
+{"ev": "begin", "id": 22, "limit_s": 219.985749852, "what": "cd /work/c && python3 - <<'EOF'\ns=open('sa2.c').read()\ns=s.replace(\"\"\"  }\n  printf(\"best=%ld\\\\n\",best);\"\"\",\"\"\"    { long real=0; for(int x=0;x<n;x++)for(int y=x+1;y<n;y++){const int*a2=L[x],*b2=L[y];i", "t": 1797111134.3640165}
+{"ev": "end", "id": 22, "cpu_s": 0.145935256, "rc": 4, "killed": null, "wall_s": 0.192, "t": 1797111134.5568187}
+{"ev": "begin", "id": 23, "limit_s": 219.839814596, "what": "cd /work/c && python3 - <<'EOF'\ns=open('sa2.c').read()\ns=s.replace(\"\"\"  }\n  printf(\"best=%ld\\\\n\",best);\"\"\",\"\"\"    { for(int x=0;x<n;x++)for(int y=x+1;y<n;y++){const int*a2=L[x],*b2=L[y];int pp[MAXN];f", "t": 1797111143.0581903}
+{"ev": "end", "id": 23, "cpu_s": 0.167980195, "rc": 5, "killed": null, "wall_s": 0.218, "t": 1797111143.2775688}
+{"ev": "begin", "id": 24, "limit_s": 219.671834401, "what": "cd /work/c && sed -n '40,110p' sa2.c", "t": 1797111153.4734898}
+{"ev": "end", "id": 24, "cpu_s": 0.009459051, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1797111153.5300553}
+{"ev": "begin", "id": 25, "limit_s": 219.66237535, "what": "cd /work/c && sed -n '1,40p' sa2.c", "t": 1797111163.9558556}
+{"ev": "end", "id": 25, "cpu_s": 0.00774583, "rc": 0, "killed": null, "wall_s": 0.048, "t": 1797111164.0045402}
+{"ev": "begin", "id": 26, "limit_s": 219.65462952000001, "what": "cd /work/c && python3 - <<'EOF'\ns=open('sa2.c').read()\ns=s.replace(\"\"\"    long nw=contrib(i,j);\n    long d=nw-old;\"\"\",\"\"\"    if(it>=104&&it<=109){ printf(\"it=%ld i=%d j=%d old=%ld sel=\",it,i,j,old); f", "t": 1797111174.8287163}
+{"ev": "end", "id": 26, "cpu_s": 0.173870643, "rc": 0, "killed": null, "wall_s": 0.22, "t": 1797111175.0502915}
+{"ev": "begin", "id": 27, "limit_s": 219.480758877, "what": "cd /work/c && python3 - <<'EOF'\ns=open('sa2.c').read()\ns=s.replace(\"\"\"    long nw=contrib(i,j);\n    long d=nw-old;\"\"\",\"\"\"    { int bad=0; for(int x=0;x<n;x++){int ss[MAXN]={0};for(int y=0;y<n;y++)ss[L", "t": 1797111186.3031378}
+{"ev": "end", "id": 27, "cpu_s": 0.186277531, "rc": 6, "killed": null, "wall_s": 0.215, "t": 1797111186.5194752}
+{"ev": "begin", "id": 28, "limit_s": 219.294481346, "what": "cd /work/c && python3 - <<'EOF'\ns=open('sa2.c').read()\ns=s.replace(\"\"\"    char insel[MAXN];\"\"\",\"\"\"    if(it<3){ printf(\"it=%ld i=%d j=%d nc=%d pi:\",it,i,j,nc); for(int x=0;x<n;x++)printf(\" %d->%d\",x,p", "t": 1797111199.4074087}
+{"ev": "end", "id": 28, "cpu_s": 0.35202531, "rc": 0, "killed": null, "wall_s": 0.388, "t": 1797111199.7967854}

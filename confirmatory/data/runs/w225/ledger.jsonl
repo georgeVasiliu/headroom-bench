@@ -1,0 +1,18 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/method.md; echo ---; cat /work/solution.txt; echo ---; ls /work", "t": 1797106586.0382512}
+{"ev": "end", "id": 0, "cpu_s": 0.012352107, "rc": 0, "killed": null, "wall_s": 0.063, "t": 1797106586.102151}
+{"ev": "begin", "id": 1, "limit_s": 239.987647893, "what": "cd /work && cat verify.py | head -60 && python3 -c \"\nN=650\ndef E(x):\n    tot=0\n    for d in range(1,N+1):\n        s=0\n        for k in range(1,N//d+1):\n            s+=x[(k*d)-1]\n            tot+=s*s\n ", "t": 1797106625.3420541}
+{"ev": "end", "id": 1, "cpu_s": 0.028954025, "rc": 0, "killed": null, "wall_s": 0.069, "t": 1797106625.412901}
+{"ev": "begin", "id": 2, "limit_s": 239.958693868, "what": "cd /work && python3 -c \"\nN=650\nx=[(-1)**bin(n-1).count('1') for n in range(1,N+1)]\nopen('solution.txt','w').write(''.join('+' if v>0 else '-' for v in x))\n\" && python3 verify.py solution.txt", "t": 1797106649.1130507}
+{"ev": "end", "id": 2, "cpu_s": 0.036788906, "rc": 0, "killed": null, "wall_s": 0.086, "t": 1797106649.199678}
+{"ev": "begin", "id": 3, "limit_s": 239.921904962, "what": "cd /work && cat > ann.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 650\nstatic int L[N+1], off[N+1], Ai[N+1];\nstatic long long *suf", "t": 1797106659.3407245}
+{"ev": "end", "id": 3, "cpu_s": 0.123695285, "rc": 0, "killed": null, "wall_s": 0.171, "t": 1797106659.512684}
+{"ev": "begin", "id": 4, "limit_s": 239.798209677, "what": "cd /work && python3 -c \"\nN=650\nx=[(-1)**bin(n-1).count('1') for n in range(1,N+1)]\nopen('tm.txt','w').write(''.join('+' if v>0 else '-' for v in x))\n\" && time ./ann tm.txt b1.txt 5 1 2000 1 2>&1 | tai", "t": 1797106661.0873547}
+{"ev": "end", "id": 4, "cpu_s": 4.941579767, "rc": 0, "killed": null, "wall_s": 5.065, "t": 1797106666.153619}
+{"ev": "begin", "id": 5, "limit_s": 234.85662991, "what": "cd /work && python3 -c \"import numpy; print(numpy.__version__)\" ; python3 - <<'EOF'\nimport numpy as np, time\nN=650\nL=[0]+[N//d for d in range(1,N+1)]\nt0=time.time()\nA=np.zeros((N+1,N+1))\nfor d in rang", "t": 1797106688.9423125}
+{"ev": "end", "id": 5, "cpu_s": 0.331491938, "rc": 0, "killed": null, "wall_s": 0.386, "t": 1797106689.3298728}
+{"ev": "begin", "id": 6, "limit_s": 234.525137972, "what": "cd /work && python3 - <<'EOF'\nimport numpy as np, time\nN=650\nL=[0]+[N//d for d in range(1,N+1)]\nA=np.zeros((N+1,N+1))\nfor d in range(1,N+1):\n    ms=[k*d for k in range(1,L[d]+1)]\n    for i in ms:\n    ", "t": 1797106701.8772557}
+{"ev": "end", "id": 6, "cpu_s": 0.254526881, "rc": 0, "killed": null, "wall_s": 0.303, "t": 1797106702.1807337}
+{"ev": "begin", "id": 7, "limit_s": 234.270611091, "what": "cd /work && cat > ann.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 650\nstatic int L[N+1], off[N+1], Ai[N+1];\nstatic long long *S;\n", "t": 1797106729.6391313}
+{"ev": "end", "id": 7, "cpu_s": 8.009701448, "rc": 0, "killed": null, "wall_s": 8.17, "t": 1797106737.8107388}
+{"ev": "begin", "id": 8, "limit_s": 226.260909643, "what": "cd /work && cp b1.txt solution.txt && python3 verify.py solution.txt && cat > ann2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 65", "t": 1797106748.3315957}
+{"ev": "end", "id": 8, "cpu_s": 226.262527954, "rc": -9, "killed": "cpu", "wall_s": 247.419, "t": 1797106995.7518268}

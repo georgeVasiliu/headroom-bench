@@ -1,0 +1,119 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+#include <time.h>
+
+static int n = 20;
+static int L[20][20];
+static unsigned long long rs = 88172645463325252ULL;
+static inline unsigned long long rnd(void){ rs^=rs<<13; rs^=rs>>7; rs^=rs<<17; return rs; }
+static inline int rndint(int m){ return (int)(rnd()%(unsigned long long)m); }
+
+static int count_all(void){
+  int tot=0;
+  for(int r1=0;r1<n;r1++) for(int r2=r1+1;r2<n;r2++){
+    int perm[20];
+    for(int c=0;c<n;c++) perm[L[r1][c]]=L[r2][c];
+    for(int i=0;i<n;i++) if(perm[i]>i && perm[perm[i]]==i) tot++;
+  }
+  return tot;
+}
+
+static int cyc[20];
+static void rowmove(int r1,int r2,int c0){
+  int nc=0,c=c0;
+  do{ cyc[nc++]=c; int s=L[r2][c]; int cc=0; while(L[r1][cc]!=s)cc++; c=cc; }while(c!=c0);
+  for(int i=0;i<nc;i++){ int cc=cyc[i]; int t=L[r1][cc]; L[r1][cc]=L[r2][cc]; L[r2][cc]=t; }
+}
+static void colmove(int c1,int c2,int r0){
+  int nc=0,r=r0;
+  do{ cyc[nc++]=r; int s=L[r][c2]; int rr=0; while(L[rr][c1]!=s)rr++; r=rr; }while(r!=r0);
+  for(int i=0;i<nc;i++){ int rr=cyc[i]; int t=L[rr][c1]; L[rr][c1]=L[rr][c2]; L[rr][c2]=t; }
+}
+static void symmove(int s1,int s2){
+  int r0=rndint(n), c0=0;
+  while(L[r0][c0]!=s1)c0++;
+  int nr=0; int rows[40],cols[40];
+  int r=r0,c=c0;
+  while(1){
+    rows[nr]=r; cols[nr]=c; nr++;              /* s1 cell */
+    int rr=0; while(L[rr][c]!=s2)rr++;
+    rows[nr]=rr; cols[nr]=c; nr++;             /* s2 cell in same column */
+    int cc=0; while(L[rr][cc]!=s1)cc++;
+    if(rr==r0&&cc==c0) break;
+    r=rr; c=cc;
+  }
+  for(int i=0;i<nr;i++){ int *p=&L[rows[i]][cols[i]]; *p = (*p==s1)? s2 : s1; }
+}
+
+static double now(void){ struct timespec ts; clock_gettime(CLOCK_MONOTONIC,&ts); return ts.tv_sec+1e-9*ts.tv_nsec; }
+
+static void save(const char*fn){
+  FILE*f=fopen(fn,"w");
+  for(int r=0;r<n;r++){ for(int c=0;c<n;c++){ if(c)fputc(' ',f); fprintf(f,"%d",L[r][c]); } fputc('\n',f); }
+  fclose(f);
+}
+static int load(const char*fn){
+  FILE*f=fopen(fn,"r"); if(!f) return -1;
+  for(int r=0;r<n;r++) for(int c=0;c<n;c++) if(fscanf(f,"%d",&L[r][c])!=1){fclose(f);return -1;}
+  fclose(f); return 0;
+}
+
+static void init_dihedral(void){
+  int m=n/2;
+  for(int a=0;a<n;a++)for(int b=0;b<n;b++){
+    int A=a<m?0:1, i=a%m, B=b<m?0:1, j=b%m, k;
+    if(A==0&&B==0) k=(i+j)%m;
+    else if(A==0&&B==1) k=(i+j)%m;
+    else k=((i-j)%m+m)%m;
+    L[a][b] = (A==0&&B==0)||(A==1&&B==1) ? k : m+k;
+  }
+}
+static void init_cyclic(void){ for(int r=0;r<n;r++)for(int c=0;c<n;c++)L[r][c]=(r+c)%n; }
+static void randomise(long steps){
+  for(long s=0;s<steps;s++){
+    int t=rndint(3),a=rndint(n),b=rndint(n),c=rndint(n);
+    while(b==a)b=rndint(n);
+    if(t==0) rowmove(a,b,c); else if(t==1) colmove(a,b,c); else symmove(a,b);
+  }
+}
+
+int main(int argc,char**argv){
+  n=atoi(argv[1]);
+  int mode=atoi(argv[2]);
+  double tlimit=atof(argv[3]);
+  unsigned long long seed=strtoull(argv[4],0,10);
+  const char*out=argv[5];
+  rs = seed*2654435761ULL+12345;
+  if(mode==0) init_dihedral();
+  else if(mode==1) init_cyclic();
+  else if(mode==2){ init_cyclic(); randomise(20000L*n); }
+  else if(mode==3){ if(load(argv[6])){ printf("load fail\n"); return 1; } }
+  else if(mode==4){ init_dihedral(); randomise(50L); }
+
+  double t0=now();
+  int cur=count_all(), best=cur;
+  save(out);
+  long iters=0, acc=0;
+  double T0=3.0, T1=0.03;
+  while(1){
+    double el=now()-t0;
+    if(el>tlimit) break;
+    double T=T0*pow(T1/T0, el/tlimit);
+    int t=rndint(100), a=0,b=0,c=0, typ;
+    if(t<60){ typ=0; a=rndint(n); b=rndint(n); while(b==a)b=rndint(n); c=rndint(n); rowmove(a,b,c); }
+    else if(t<80){ typ=1; a=rndint(n); b=rndint(n); while(b==a)b=rndint(n); c=rndint(n); colmove(a,b,c); }
+    else { typ=2; a=rndint(n); b=rndint(n); while(b==a)b=rndint(n); symmove(a,b); }
+    int nv=count_all(); iters++;
+    int d=nv-cur;
+    if(d>=0 || (double)(rnd()%1000000ULL)/1e6 < exp(d/T)){
+      cur=nv; acc++;
+      if(cur>best){ best=cur; save(out); }
+    } else {
+      if(typ==0) rowmove(a,b,c); else if(typ==1) colmove(a,b,c); else symmove(a,b);
+    }
+  }
+  printf("n=%d mode=%d best=%d iters=%ld acc=%ld time=%.1f\n",n,mode,best,iters,acc,now()-t0);
+  return 0;
+}

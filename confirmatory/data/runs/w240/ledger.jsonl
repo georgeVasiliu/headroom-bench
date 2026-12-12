@@ -1,0 +1,34 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ----; cat /work/solution.txt; echo ----; cat /work/verify.py", "t": 1797107975.7905939}
+{"ev": "end", "id": 0, "cpu_s": 0.011530846, "rc": 0, "killed": null, "wall_s": 0.049, "t": 1797107975.8408444}
+{"ev": "begin", "id": 1, "limit_s": 239.988469154, "what": "cd /work && cat > shapes.py << 'EOF'\nP = ((0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1))\ndef norm(cells):\n    mx=min(c[0] for c in cells); my=min(c[1] for c in cells)\n    return tuple(sorted((c[0]-mx,c[1]", "t": 1797107986.5921764}
+{"ev": "end", "id": 1, "cpu_s": 0.019473655, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1797107986.6486018}
+{"ev": "begin", "id": 2, "limit_s": 239.968995499, "what": "cd /work && cat > rect.py << 'EOF'\nimport sys\nfrom functools import lru_cache\nP = ((0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1))\ndef norm(cells):\n    mx=min(c[0] for c in cells); my=min(c[1] for c in cel", "t": 1797107990.5087621}
+{"ev": "end", "id": 2, "cpu_s": 0.024472253, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1797107990.5734007}
+{"ev": "begin", "id": 3, "limit_s": 239.944523246, "what": "cd /work && cat > rect2.py << 'EOF'\nexec(open('rect.py').read().split('for (W,H)')[0])\nres=[]\nfor W in range(2,13):\n    for H in range(2,13):\n        if (W*H)%7: continue\n        sols,pl,cells=tile(W,", "t": 1797107992.0581243}
+{"ev": "end", "id": 3, "cpu_s": 0.048759893, "rc": 0, "killed": null, "wall_s": 0.091, "t": 1797107992.1496787}
+{"ev": "begin", "id": 4, "limit_s": 239.895763353, "what": "cd /work && sed -i 's/range(H-hh)/range(H-hh+1)/; s/range(W-ww)/range(W-ww+1)/' rect.py && cat > rect2.py << 'EOF'\nexec(open('rect.py').read().split('for (W,H)')[0])\nres=[]\nfor W in range(2,13):\n    f", "t": 1797107993.6165688}
+{"ev": "end", "id": 4, "cpu_s": 0.041534632, "rc": 1, "killed": null, "wall_s": 0.093, "t": 1797107993.7104583}
+{"ev": "begin", "id": 5, "limit_s": 239.854228721, "what": "cd /work && sed -i 's/range(H-hh+1)/range(max(0,H-hh))/; s/range(W-ww+1)/range(max(0,W-ww))/' rect.py && timeout 200 python3 rect2.py", "t": 1797107995.3500934}
+{"ev": "end", "id": 5, "cpu_s": 0.036490376, "rc": 0, "killed": null, "wall_s": 0.084, "t": 1797107995.4347126}
+{"ev": "begin", "id": 6, "limit_s": 239.817738345, "what": "cd /work && python3 -c \"\nexec(open('rect.py').read().split('for (W,H)')[0])\nsols,pl,cells=tile(5,7,limit=3)\nprint(len(pl))\nprint(len(sols))\nsols,pl,cells=tile(7,7,limit=3)\nprint(len(pl), len(sols))\n\"", "t": 1797107998.2483504}
+{"ev": "end", "id": 6, "cpu_s": 0.025105653, "rc": 0, "killed": null, "wall_s": 0.069, "t": 1797107998.3180718}
+{"ev": "begin", "id": 7, "limit_s": 239.792632692, "what": "cd /work && python3 -c \"\nexec(open('rect.py').read().split('for (W,H)')[0])\n# instrument\nimport itertools\ndef tile2(W,H):\n    cells=[(x,y) for y in range(H) for x in range(W)]\n    idx={c:i for i,c in ", "t": 1797108001.4503958}
+{"ev": "end", "id": 7, "cpu_s": 0.029172966, "rc": 0, "killed": null, "wall_s": 0.063, "t": 1797108001.5143607}
+{"ev": "begin", "id": 8, "limit_s": 239.763459726, "what": "cd /work && cat > torus.py << 'EOF'\nexec(open('rect.py').read().split('def tile')[0])\ndef torus(W,H,limit=1):\n    cells=[(x,y) for y in range(H) for x in range(W)]\n    idx={c:i for i,c in enumerate(ce", "t": 1797108012.596234}
+{"ev": "end", "id": 8, "cpu_s": 176.698587829, "rc": 124, "killed": null, "wall_s": 200.092, "t": 1797108212.6892827}
+{"ev": "begin", "id": 9, "limit_s": 63.06487189700002, "what": "cd /work && cat > pack.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 47\n#define NC (N*N)\nstatic int shapes[8][7][2]; static int nsh=0;\nstatic int np", "t": 1797108243.9770093}
+{"ev": "end", "id": 9, "cpu_s": 0.107789981, "rc": 0, "killed": null, "wall_s": 0.146, "t": 1797108244.1242168}
+{"ev": "begin", "id": 10, "limit_s": 62.95708191600002, "what": "cd /work && sed -i 's/static int percell_cnt\\[NC\\], percell_start\\[NC\\], percell_list\\[NC\\*40\\];/static int percell_cnt[NC], percell_start[NC]; static int *percell_list;/' ls.c && sed -i 's/  int \\*fi", "t": 1797108260.8276386}
+{"ev": "end", "id": 10, "cpu_s": 8.167284125, "rc": 0, "killed": null, "wall_s": 11.659, "t": 1797108272.4874458}
+{"ev": "begin", "id": 11, "limit_s": 54.78979779100001, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && sed -i 's/\"best.txt\"/\"pack_best.txt\"/' pack.c && gcc -O2 -o pack pack.c && (timeout 10 ./pack 100000000000 7 4 2>&1 | tail -3)", "t": 1797108291.8881989}
+{"ev": "end", "id": 11, "cpu_s": 10.092641304, "rc": 2, "killed": null, "wall_s": 10.215, "t": 1797108302.1039624}
+{"ev": "begin", "id": 12, "limit_s": 44.697156487, "what": "cd /work && cat > lp.py << 'EOF'\nP=((0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1))\ndef norm(cells):\n    mx=min(c[0] for c in cells); my=min(c[1] for c in cells)\n    return tuple(sorted((c[0]-mx,c[1]-my) f", "t": 1797108328.3240786}
+{"ev": "end", "id": 12, "cpu_s": 0.022853877, "rc": 0, "killed": null, "wall_s": 0.067, "t": 1797108328.3920772}
+{"ev": "begin", "id": 13, "limit_s": 44.67430261000001, "what": "cd /work && gcc -O2 -o ls2 ls2.c && timeout 14 ./ls2 12 5 24 2>&1 | tail -4 && python3 verify.py best2.txt", "t": 1797108352.1195126}
+{"ev": "end", "id": 13, "cpu_s": 12.209289013, "rc": 0, "killed": null, "wall_s": 12.48, "t": 1797108364.6003458}
+{"ev": "begin", "id": 14, "limit_s": 32.46501359700002, "what": "cd /work && cp best2.txt solution.txt && python3 verify.py solution.txt && timeout 24 ./ls2 22 99 32 2>&1 | tail -3", "t": 1797108368.9486942}
+{"ev": "end", "id": 14, "cpu_s": 22.037580085, "rc": 0, "killed": null, "wall_s": 22.191, "t": 1797108391.1403081}
+{"ev": "begin", "id": 15, "limit_s": 10.427433512000022, "what": "cd /work && python3 - << 'EOF'\ns=open('ls2.c').read()\ns=s.replace('''static int SAMPLE=20;''','''static int SAMPLE=20;\nstatic int sw[8],sh_[8],soff[8];''')\ns=s.replace('''static void buildplacements()", "t": 1797108399.7855172}
+{"ev": "end", "id": 15, "cpu_s": 6.187595275, "rc": 0, "killed": null, "wall_s": 6.55, "t": 1797108406.3365397}
+{"ev": "begin", "id": 16, "limit_s": 4.239838237000015, "what": "cd /work && for s in 21 22; do timeout 1.8 ./ls3 1.5 $s 28 solution.txt 2>&1 | tail -1; done; if [ $(wc -l < best2.txt) -gt $(wc -l < solution.txt) ]; then cp best2.txt solution.txt; fi; python3 verif", "t": 1797108410.423095}
+{"ev": "end", "id": 16, "cpu_s": 3.045873685, "rc": 0, "killed": null, "wall_s": 3.103, "t": 1797108413.5272334}

@@ -1,0 +1,42 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; ls /work", "t": 1797108347.2909918}
+{"ev": "end", "id": 0, "cpu_s": 0.009847064, "rc": 0, "killed": null, "wall_s": 0.051, "t": 1797108347.342723}
+{"ev": "begin", "id": 1, "limit_s": 239.990152936, "what": "cat /work/verify.py; echo ----; head -3 /work/solution.txt; wc -l /work/solution.txt", "t": 1797108348.1014035}
+{"ev": "end", "id": 1, "cpu_s": 0.009506375, "rc": 0, "killed": null, "wall_s": 0.046, "t": 1797108348.147991}
+{"ev": "begin", "id": 2, "limit_s": 239.980646561, "what": "cd /work && cat > orients.py << 'EOF'\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(a for a,b in c); my=min(b for a,b in c)\n    return tuple(sorted((a-mx,b-my) for a,b in c))\nS", "t": 1797108358.9173815}
+{"ev": "end", "id": 2, "cpu_s": 0.021156949, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1797108358.9824443}
+{"ev": "begin", "id": 3, "limit_s": 239.959489612, "what": "cd /work && cat > rect.py << 'EOF'\nimport sys\nsys.setrecursionlimit(10000)\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(a for a,b in c); my=min(b for a,b in c)\n    return tupl", "t": 1797108362.8765206}
+{"ev": "end", "id": 3, "cpu_s": 0.063282249, "rc": 0, "killed": null, "wall_s": 0.109, "t": 1797108362.9861233}
+{"ev": "begin", "id": 4, "limit_s": 239.896207363, "what": "cd /work && cat > torus.py << 'EOF'\nimport sys,time\nsys.setrecursionlimit(100000)\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(a for a,b in c); my=min(b for a,b in c)\n    retu", "t": 1797108376.7622674}
+{"ev": "end", "id": 4, "cpu_s": 115.534231514, "rc": 124, "killed": null, "wall_s": 120.068, "t": 1797108496.8318698}
+{"ev": "begin", "id": 5, "limit_s": 124.361975849, "what": "cd /work && gcc -O2 -o pack pack.c 2>&1 | head -20 && echo COMPILED && timeout 20 ./pack 8 1 && wc -l sol_best.txt", "t": 1797108549.6236722}
+{"ev": "end", "id": 5, "cpu_s": 7.567897885, "rc": 0, "killed": null, "wall_s": 8.302, "t": 1797108557.9266014}
+{"ev": "begin", "id": 6, "limit_s": 116.79407796400001, "what": "cd /work && gcc -O2 -o pack2 pack2.c 2>&1|head -5 && timeout 20 ./pack2 6 1 2>&1 | tail -5 && wc -l sol_best.txt && python3 verify.py sol_best.txt", "t": 1797108584.0826101}
+{"ev": "end", "id": 6, "cpu_s": 5.515748486, "rc": 0, "killed": null, "wall_s": 5.607, "t": 1797108589.6899977}
+{"ev": "begin", "id": 7, "limit_s": 111.27832947800002, "what": "cd /work && sed -e 's/int saved\\[24\\]\\[7\\]/int saved[220][7]/' -e 's/int nsaved=0;/int nsaved=0;/' -e 's/u128 bestset\\[24\\], curset\\[24\\];/u128 bestset[40], curset[40];/' pack2.c > pack3.c && grep -n ", "t": 1797108604.9020982}
+{"ev": "end", "id": 7, "cpu_s": 12.136049186, "rc": 0, "killed": null, "wall_s": 12.38, "t": 1797108617.2830496}
+{"ev": "begin", "id": 8, "limit_s": 99.14228029200001, "what": "cd /work && gcc -O2 -o pack4 pack4.c 2>&1|head -5 && timeout 25 ./pack4 12 7 2>&1|tail -3 && python3 verify.py sol_best.txt", "t": 1797108666.1832561}
+{"ev": "end", "id": 8, "cpu_s": 12.21236786, "rc": 0, "killed": null, "wall_s": 12.33, "t": 1797108678.5139065}
+{"ev": "begin", "id": 9, "limit_s": 86.92991243200001, "what": "cd /work && sed -i -e 's/if(occ\\[c\\]>=0) continue;/if(occ[c]!=-1) continue;/' -e 's/for(int q=0;q<7;q++) if(occ\\[PL\\[p\\]\\[q\\]\\]>=0){ ok=0;break; }/for(int q=0;q<7;q++) if(occ[PL[p][q]]!=-1){ ok=0;brea", "t": 1797108685.0956912}
+{"ev": "end", "id": 9, "cpu_s": 12.234022085, "rc": 0, "killed": null, "wall_s": 12.309, "t": 1797108697.4061153}
+{"ev": "begin", "id": 10, "limit_s": 74.69589034700002, "what": "cd /work && grep -n \"curstamp++\" pack4.c && sed -i '/int area=bw\\*bh;/,/fullmask/ s/    curstamp++;//' pack4.c && grep -n \"curstamp\" pack4.c | head && gcc -O2 -o pack4 pack4.c && timeout 25 ./pack4 12", "t": 1797108703.7830653}
+{"ev": "end", "id": 10, "cpu_s": 12.239270172, "rc": 0, "killed": null, "wall_s": 12.351, "t": 1797108716.1351771}
+{"ev": "begin", "id": 11, "limit_s": 62.45662017500001, "what": "cd /work && gcc -O2 -o pack5 pack5.c 2>&1|head -5 && timeout 20 ./pack5 8 11 2>&1|tail -3 && python3 verify.py sol_best.txt", "t": 1797108752.4484882}
+{"ev": "end", "id": 11, "cpu_s": 8.06357365, "rc": 0, "killed": null, "wall_s": 8.306, "t": 1797108760.755384}
+{"ev": "begin", "id": 12, "limit_s": 54.39304652500002, "what": "cd /work && python3 - << 'EOF'\nimport re\nsrc=open('pack5.c').read()\n# keep everything up to \"static void greedyInit\" and the main, we will write new main\ni=src.index('static void greedyInit(void)')\nhe", "t": 1797108786.809437}
+{"ev": "end", "id": 12, "cpu_s": 0.026025606, "rc": 0, "killed": null, "wall_s": 0.074, "t": 1797108786.884547}
+{"ev": "begin", "id": 13, "limit_s": 54.367020919000026, "what": "cd /work && cat > pack6_tail.c << 'EOF'\n\n/* ================= torus tiling search ================= */\n#define TW 14\n#define TH 7\n#define TC (TW*TH)\nstatic u128 tLM[400];\nstatic int tLo[400],tLx[400],", "t": 1797108806.5231583}
+{"ev": "end", "id": 13, "cpu_s": 0.342671126, "rc": 0, "killed": null, "wall_s": 0.541, "t": 1797108807.0647626}
+{"ev": "begin", "id": 14, "limit_s": 54.02434979300003, "what": "cd /work && timeout 30 ./pack6 6 5 2>&1|tail -14 && python3 verify.py sol_best.txt", "t": 1797108808.988123}
+{"ev": "end", "id": 14, "cpu_s": 0.033190977, "rc": 0, "killed": null, "wall_s": 0.173, "t": 1797108809.1619034}
+{"ev": "begin", "id": 15, "limit_s": 53.99115881600002, "what": "cd /work && ./pack6 3 5; echo \"exit=$?\"", "t": 1797108810.674947}
+{"ev": "end", "id": 15, "cpu_s": 0.008618933, "rc": 0, "killed": null, "wall_s": 0.106, "t": 1797108810.7819269}
+{"ev": "begin", "id": 16, "limit_s": 53.982539883000015, "what": "cd /work && sed -i -e 's/static u128 tLM\\[400\\];/static u128 tLM[900];/' -e 's/static int tLo\\[400\\],tLx\\[400\\],tLy\\[400\\];/static int tLo[900],tLx[900],tLy[900];/' -e 's/static int tlopStart\\[TC+1\\],", "t": 1797108813.9001398}
+{"ev": "end", "id": 16, "cpu_s": 4.851944059, "rc": 0, "killed": null, "wall_s": 5.455, "t": 1797108819.356338}
+{"ev": "begin", "id": 17, "limit_s": 49.13059582400001, "what": "cd /work && python3 - << 'EOF'\ns=open('pack6.c').read()\ns=s.replace(\"\"\"        int hx=hc%N, hy=hc/N;\n        int w,h;\n        unsigned r=rnd()%100;\n        if(r<50){ w=4+rnd()%3; h=4+rnd()%3; }\n      ", "t": 1797108840.9194999}
+{"ev": "end", "id": 17, "cpu_s": 5.334437698, "rc": 0, "killed": null, "wall_s": 5.454, "t": 1797108846.374417}
+{"ev": "begin", "id": 18, "limit_s": 43.79615812600002, "what": "cd /work && ./pack7 14 5 2>&1|tail -2 && cp sol_best.txt s1.txt && ./pack7 14 777 2>&1|tail -2 && cp sol_best.txt s2.txt && for f in s1.txt s2.txt; do echo -n \"$f \"; python3 verify.py $f; done", "t": 1797108850.5049944}
+{"ev": "end", "id": 18, "cpu_s": 27.478501352, "rc": 0, "killed": null, "wall_s": 28.099, "t": 1797108878.6049495}
+{"ev": "begin", "id": 19, "limit_s": 16.317656774000028, "what": "cd /work && cp s2.txt best298.txt && ./pack7 11 4242 2>&1|tail -2 && cp sol_best.txt s3.txt && python3 verify.py s3.txt && if [ $(grep -c . s3.txt) -gt $(grep -c . best298.txt) ]; then cp s3.txt sol_b", "t": 1797108882.3218367}
+{"ev": "end", "id": 19, "cpu_s": 10.844877683, "rc": 0, "killed": null, "wall_s": 11.124, "t": 1797108893.446835}
+{"ev": "begin", "id": 20, "limit_s": 5.472779091000035, "what": "cd /work && cp best298.txt solution.txt && wc -l solution.txt && head -1 solution.txt && wc -c solution.txt", "t": 1797108896.175147}
+{"ev": "end", "id": 20, "cpu_s": 0.011843892, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1797108896.2335162}

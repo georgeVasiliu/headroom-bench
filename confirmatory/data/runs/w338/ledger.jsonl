@@ -1,0 +1,30 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ====; cat /work/method.md; echo ====; ls -la /work", "t": 1797109721.5182185}
+{"ev": "end", "id": 0, "cpu_s": 0.010446368, "rc": 0, "killed": null, "wall_s": 0.043, "t": 1797109721.5627217}
+{"ev": "begin", "id": 1, "limit_s": 239.989553632, "what": "cat /work/verify.py; echo ====; cat /work/solution.txt; python3 /work/verify.py /work/solution.txt", "t": 1797109722.3335388}
+{"ev": "end", "id": 1, "cpu_s": 0.033887431, "rc": 0, "killed": null, "wall_s": 0.076, "t": 1797109722.410388}
+{"ev": "begin", "id": 2, "limit_s": 239.955666201, "what": "cd /work && python3 -c \"import numpy; print(numpy.__version__)\"; nproc", "t": 1797109952.9573784}
+{"ev": "end", "id": 2, "cpu_s": 0.083540616, "rc": 0, "killed": null, "wall_s": 0.226, "t": 1797109953.1844552}
+{"ev": "begin", "id": 3, "limit_s": 239.872125585, "what": "cd /work && cat > lib.py << 'EOF'\nimport numpy as np, itertools, random\n\ndef score(L):\n    n=len(L); c=0\n    A=np.array(L,dtype=np.int64)\n    for r1 in range(n):\n        a=A[r1]\n        for r2 in rang", "t": 1797109959.8719463}
+{"ev": "end", "id": 3, "cpu_s": 0.130635428, "rc": 0, "killed": null, "wall_s": 0.315, "t": 1797109960.187815}
+{"ev": "begin", "id": 4, "limit_s": 239.741490157, "what": "cd /work && python3 - << 'EOF'\nimport numpy as np\nfrom collections import Counter\ndef enum_reduced(n):\n    L=[[-1]*n for _ in range(n)]\n    res=[]\n    rowsym=[set() for _ in range(n)]; colsym=[set() f", "t": 1797109966.5859764}
+{"ev": "end", "id": 4, "cpu_s": 0.098027251, "rc": 1, "killed": null, "wall_s": 0.211, "t": 1797109966.79787}
+{"ev": "begin", "id": 5, "limit_s": 239.643462906, "what": "cd /work && python3 - << 'EOF'\ndef enum_reduced(n):\n    L=[[-1]*n for _ in range(n)]\n    res=[]\n    rowsym=[set() for _ in range(n)]; colsym=[set() for _ in range(n)]\n    def rec(r,c):\n        if r==n", "t": 1797109972.713176}
+{"ev": "end", "id": 5, "cpu_s": 0.019300735, "rc": 0, "killed": null, "wall_s": 0.097, "t": 1797109972.8107605}
+{"ev": "begin", "id": 6, "limit_s": 239.624162171, "what": "cd /work && cat > lib.py << 'EOF'\nimport numpy as np\n\ndef score(L):\n    n=len(L); A=np.array(L,dtype=np.int64); c=0\n    idx=np.arange(n)\n    for r1 in range(n):\n        a=A[r1]\n        for r2 in range", "t": 1797109977.8332565}
+{"ev": "end", "id": 6, "cpu_s": 0.131901827, "rc": 0, "killed": null, "wall_s": 0.204, "t": 1797109978.03828}
+{"ev": "begin", "id": 7, "limit_s": 239.492260344, "what": "cd /work && cat > o5.py << 'EOF'\nimport itertools, numpy as np, pickle\nn=5\ndef enum_firstrow_id(n):\n    L=[[-1]*n for _ in range(n)]; res=[]\n    rowsym=[set() for _ in range(n)]; colsym=[set() for _ i", "t": 1797110100.9347463}
+{"ev": "end", "id": 7, "cpu_s": 5.663278502, "rc": 0, "killed": null, "wall_s": 5.72, "t": 1797110106.6557236}
+{"ev": "begin", "id": 8, "limit_s": 233.828981842, "what": "cd /work && cat > neff.py << 'EOF'\nimport numpy as np, pickle\nperms,pidx,inv=pickle.load(open('perms5.pkl','rb'))\nS=np.load('S5.npy'); Is=np.load('I5.npy')\nn=5\ncomp=np.zeros((120,120),dtype=np.int64)\n", "t": 1797110112.8627055}
+{"ev": "end", "id": 8, "cpu_s": 0.155529152, "rc": 0, "killed": null, "wall_s": 0.208, "t": 1797110113.071767}
+{"ev": "begin", "id": 9, "limit_s": 233.67345269, "what": "cd /work && cat > build.py << 'EOF'\nimport numpy as np, itertools, pickle, lib\nperms,pidx,inv=pickle.load(open('perms5.pkl','rb'))\nS5=np.load('S5.npy'); I5=np.load('I5.npy')\ndef sq(i): return [list(pe", "t": 1797110119.1591494}
+{"ev": "end", "id": 9, "cpu_s": 0.137029151, "rc": 0, "killed": null, "wall_s": 0.185, "t": 1797110119.3450575}
+{"ev": "begin", "id": 10, "limit_s": 233.536423539, "what": "cd /work && python3 - << 'EOF'\nimport numpy as np, build, lib\nS5=build.S5; I5=build.I5\nidx4=[i for i in range(len(I5)) if I5[i]==4][0]\ntau=build.sq(idx4); print('tau',tau)\nL=build.build(4,5,[[tau]*4 f", "t": 1797110125.2998369}
+{"ev": "end", "id": 10, "cpu_s": 0.157733524, "rc": 0, "killed": null, "wall_s": 0.205, "t": 1797110125.5061793}
+{"ev": "begin", "id": 11, "limit_s": 233.378690015, "what": "cd /work && python3 - << 'EOF'\nimport numpy as np, pickle\nperms,pidx,inv=pickle.load(open('perms5.pkl','rb'))\nS=np.load('S5.npy'); Is=np.load('I5.npy')\nn=5\ncomp=np.zeros((120,120),dtype=np.int64)\nfor ", "t": 1797110175.7820365}
+{"ev": "end", "id": 11, "cpu_s": 0.191187785, "rc": 0, "killed": null, "wall_s": 0.246, "t": 1797110176.0285792}
+{"ev": "begin", "id": 12, "limit_s": 233.18750223, "what": "cd /work && python3 - << 'EOF'\nimport numpy as np, pickle, itertools\nperms,pidx,inv=pickle.load(open('perms5.pkl','rb'))\nS=np.load('S5.npy'); Is=np.load('I5.npy')\ncomp=np.zeros((120,120),dtype=np.int6", "t": 1797110193.3941398}
+{"ev": "end", "id": 12, "cpu_s": 0.131081784, "rc": 0, "killed": null, "wall_s": 0.18, "t": 1797110193.5755897}
+{"ev": "begin", "id": 13, "limit_s": 233.056420446, "what": "cd /work && python3 - << 'EOF'\nimport numpy as np, pickle, itertools\nperms,pidx,inv=pickle.load(open('perms5.pkl','rb'))\ncomp=np.zeros((120,120),dtype=np.int64)\nfor i,p in enumerate(perms):\n    for j,", "t": 1797110200.3131495}
+{"ev": "end", "id": 13, "cpu_s": 0.096081459, "rc": 0, "killed": null, "wall_s": 0.135, "t": 1797110200.448973}
+{"ev": "begin", "id": 14, "limit_s": 232.960338987, "what": "cd /work && python3 - << 'EOF'\nimport numpy as np, pickle\nperms,pidx,inv=pickle.load(open('perms5.pkl','rb'))\nS=np.load('S5.npy'); Is=np.load('I5.npy')\ncomp=np.zeros((120,120),dtype=np.int64)\nfor i,p ", "t": 1797110210.1427531}
+{"ev": "end", "id": 14, "cpu_s": 0.218281902, "rc": 0, "killed": null, "wall_s": 0.265, "t": 1797110210.4089098}

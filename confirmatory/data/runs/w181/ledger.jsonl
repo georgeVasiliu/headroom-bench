@@ -1,0 +1,32 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/method.md; echo ===; ls -la /work", "t": 1797109098.031585}
+{"ev": "end", "id": 0, "cpu_s": 0.009154552, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1797109098.0893087}
+{"ev": "begin", "id": 1, "limit_s": 239.990845448, "what": "cat /work/verify.py; echo ===; cat /work/solution.txt; echo; python3 /work/verify.py /work/solution.txt", "t": 1797109099.0765092}
+{"ev": "end", "id": 1, "cpu_s": 0.024423266, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797109099.1428487}
+{"ev": "begin", "id": 2, "limit_s": 239.966422182, "what": "cd /work && gcc -O2 -o search search.c -lm && echo built && for m in 0 1 2; do ./search $m 1 4 5.0 /work/b_$m.txt; done", "t": 1797109197.7025774}
+{"ev": "end", "id": 2, "cpu_s": 12.137823385, "rc": 0, "killed": null, "wall_s": 12.273, "t": 1797109209.9767585}
+{"ev": "begin", "id": 3, "limit_s": 227.828598797, "what": "cd /work && for m in 0 1; do ./search $m 1 10 200 /work/b_${m}big.txt; done; ./search 3 1 10 20 /work/b_3.txt", "t": 1797109212.7475514}
+{"ev": "end", "id": 3, "cpu_s": 30.017543166, "rc": 0, "killed": null, "wall_s": 30.302, "t": 1797109243.0500343}
+{"ev": "begin", "id": 4, "limit_s": 197.811055631, "what": "grep -m1 flags /proc/cpuinfo | tr ' ' '\\n' | grep -E '^(avx2|avx512f|sse4_2|avx)$' ; nproc; grep -m1 'model name' /proc/cpuinfo", "t": 1797109275.127161}
+{"ev": "end", "id": 4, "cpu_s": 0.015244024, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1797109275.1939824}
+{"ev": "begin", "id": 5, "limit_s": 197.79581160700002, "what": "cd /work && gcc -O3 -march=native -o search2 search2.c && ./search2 0 1 8 89 20000 /work/t2.txt && cat /work/t2.txt && python3 verify.py /work/t2.txt", "t": 1797109303.6548786}
+{"ev": "end", "id": 5, "cpu_s": 8.373955378, "rc": 0, "killed": null, "wall_s": 8.661, "t": 1797109312.3172028}
+{"ev": "begin", "id": 6, "limit_s": 189.421856229, "what": "cd /work && for t in 20 40 89 130; do ./search2 0 7 6 $t 1000000000 /work/u_$t.txt; done", "t": 1797109321.2466824}
+{"ev": "end", "id": 6, "cpu_s": 24.014424042, "rc": 0, "killed": null, "wall_s": 26.134, "t": 1797109347.381184}
+{"ev": "begin", "id": 7, "limit_s": 165.407432187, "what": "cd /work && cat >> /dev/null <<'EOF'\nEOF\npython3 - <<'PY'\nimport re\np='/work/search2.c'\ns=open(p).read()\ns=s.replace('''  save_best(outpath);\n  printf(\"mode=%d bestE=%d score=%lld steps=%lld rate=%.0f", "t": 1797109371.2912235}
+{"ev": "end", "id": 7, "cpu_s": 3.321018933, "rc": 0, "killed": null, "wall_s": 3.423, "t": 1797109374.714676}
+{"ev": "begin", "id": 8, "limit_s": 162.086413254, "what": "cd /work && for t in 3 5 8 12; do ./search2 0 11 5 $t 1000000000 /work/w_$t.txt; done", "t": 1797109387.6271021}
+{"ev": "end", "id": 8, "cpu_s": 20.014610857, "rc": 0, "killed": null, "wall_s": 20.248, "t": 1797109407.8760982}
+{"ev": "begin", "id": 9, "limit_s": 142.071802397, "what": "cd /work && ./search2 0 21 8 5 1000000000 /work/x0.txt; ./search2 1 21 8 5 3000 /work/x1.txt; ./search2 1 21 8 12 3000 /work/x2.txt", "t": 1797109418.1373835}
+{"ev": "end", "id": 9, "cpu_s": 24.013143616, "rc": 0, "killed": null, "wall_s": 25.236, "t": 1797109443.374595}
+{"ev": "begin", "id": 10, "limit_s": 118.05865878099999, "what": "cd /work && python3 - <<'PY'\np='/work/skew.c'\ns=open(p).read()\ns=s.replace(\"  if(t==0||t==N-1-NF+1){ } /* handled below */\\n\",\"\")\ns=s.replace('''  bestE=INT_MAX;\n  double t0=cpu_now();''','''  bestE=I", "t": 1797109518.4085493}
+{"ev": "end", "id": 10, "cpu_s": 0.66826298, "rc": 0, "killed": null, "wall_s": 0.733, "t": 1797109519.142603}
+{"ev": "begin", "id": 11, "limit_s": 117.390395801, "what": "cd /work && gcc -O3 -march=native -o skew skew.c && ./skew 1 1 0 5 5 3000 /work/st.txt st | tail -3 && ./skew 5 10 0 5 5 3000 /work/sk10.txt", "t": 1797109562.1668642}
+{"ev": "end", "id": 11, "cpu_s": 10.705566551, "rc": 0, "killed": null, "wall_s": 10.917, "t": 1797109573.0850441}
+{"ev": "begin", "id": 12, "limit_s": 106.68482925, "what": "cd /work && python3 - <<'PY'\np='/work/skew.c'\ns=open(p).read()\ns=s.replace('''static int8_t f[NF];''','''static int8_t f[NF];\nstatic int8_t bestf[NF];''')\ns=s.replace('''    if(bestE<INT_MAX && rnd(3)", "t": 1797109585.909909}
+{"ev": "end", "id": 12, "cpu_s": 5.606484052, "rc": 0, "killed": null, "wall_s": 5.705, "t": 1797109591.6159136}
+{"ev": "begin", "id": 13, "limit_s": 101.078345198, "what": "cd /work && cp sk5.txt solution.txt && python3 verify.py solution.txt && ./skew 777 70 24 5 5 3000 /work/final1.txt", "t": 1797109594.948688}
+{"ev": "end", "id": 13, "cpu_s": 94.032512028, "rc": 0, "killed": null, "wall_s": 94.802, "t": 1797109689.7513118}
+{"ev": "begin", "id": 14, "limit_s": 7.04583316999998, "what": "cd /work && cp final1.txt solution.txt && python3 verify.py solution.txt", "t": 1797109699.6851592}
+{"ev": "end", "id": 14, "cpu_s": 0.038784935, "rc": 0, "killed": null, "wall_s": 0.083, "t": 1797109699.7713528}
+{"ev": "begin", "id": 15, "limit_s": 7.007048234999985, "what": "cd /work && python3 - <<'PY'\np='/work/search2.c'\ns=open(p).read()\ns=s.replace('''  bestE=INT_MAX;\n  double t0=cpu_now();\n  int8_t seq[N];''','''  bestE=INT_MAX;\n  double t0=cpu_now();\n  int8_t seq[N];", "t": 1797109705.6566782}
+{"ev": "end", "id": 15, "cpu_s": 5.343907599, "rc": 0, "killed": null, "wall_s": 5.42, "t": 1797109711.0773952}

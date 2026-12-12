@@ -1,0 +1,241 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdint.h>
+#include <time.h>
+
+#define N 47
+#define NC (N*N)
+#define MAXPL 17000
+#define MAXP  330
+typedef unsigned __int128 u128;
+
+static const int ORI[8][7][2]={
+{{0,0},{0,1},{0,2},{0,3},{1,1},{2,0},{2,1}},
+{{0,0},{0,1},{0,2},{0,3},{1,2},{2,2},{2,3}},
+{{0,0},{0,1},{1,1},{2,0},{2,1},{2,2},{2,3}},
+{{0,0},{0,2},{1,0},{1,1},{1,2},{2,0},{3,0}},
+{{0,0},{0,2},{1,0},{1,1},{1,2},{2,2},{3,2}},
+{{0,0},{1,0},{2,0},{2,1},{2,2},{3,0},{3,2}},
+{{0,2},{0,3},{1,2},{2,0},{2,1},{2,2},{2,3}},
+{{0,2},{1,2},{2,0},{2,1},{2,2},{3,0},{3,2}}
+};
+static int OBW[8],OBH[8];
+
+static int PL[MAXPL][7];
+static int npl=0;
+static int cellStart[NC+1];
+static int *cellList=NULL;
+static int occ[NC];
+static int pieces[MAXP][7];
+static int npieces=0;
+static unsigned int rngstate=2463534242u;
+static inline unsigned int rnd(void){ rngstate^=rngstate<<13; rngstate^=rngstate>>17; rngstate^=rngstate<<5; return rngstate;}
+static double tnow(void){ struct timespec ts; clock_gettime(CLOCK_MONOTONIC,&ts); return ts.tv_sec+1e-9*ts.tv_nsec; }
+static double T0, TLIMIT=45.0;
+
+static inline int pc(u128 x){ return __builtin_popcountll((uint64_t)x)+__builtin_popcountll((uint64_t)(x>>64)); }
+static inline int ctz(u128 x){ uint64_t lo=(uint64_t)x; return lo? __builtin_ctzll(lo) : 64+__builtin_ctzll((uint64_t)(x>>64)); }
+
+static void save(const char*fn){
+    FILE*f=fopen(fn,"w");
+    for(int i=0;i<npieces;i++){
+        for(int k=0;k<7;k++){ int c=pieces[i][k]; fprintf(f,"%d %d%s",c%N,c/N,(k==6)?"\n":" "); }
+    }
+    fclose(f);
+}
+static void build(void){
+    for(int o=0;o<8;o++){
+        int mx=0,my=0;
+        for(int k=0;k<7;k++){ if(ORI[o][k][0]>mx)mx=ORI[o][k][0]; if(ORI[o][k][1]>my)my=ORI[o][k][1]; }
+        OBW[o]=mx+1; OBH[o]=my+1;
+        for(int oy=0;oy+OBH[o]<=N;oy++) for(int ox=0;ox+OBW[o]<=N;ox++){
+            for(int k=0;k<7;k++) PL[npl][k]=(oy+ORI[o][k][1])*N+(ox+ORI[o][k][0]);
+            npl++;
+        }
+    }
+    for(int i=0;i<NC;i++) cellStart[i]=0;
+    for(int p=0;p<npl;p++) for(int k=0;k<7;k++) cellStart[PL[p][k]]++;
+    int s=0; for(int i=0;i<NC;i++){ int c=cellStart[i]; cellStart[i]=s; s+=c; } cellStart[NC]=s;
+    cellList=malloc(sizeof(int)*s);
+    int *fill=malloc(sizeof(int)*NC); memcpy(fill,cellStart,sizeof(int)*NC);
+    for(int p=0;p<npl;p++) for(int k=0;k<7;k++) cellList[fill[PL[p][k]]++]=p;
+    free(fill);
+}
+static void clearAll(void){ for(int i=0;i<NC;i++) occ[i]=-1; npieces=0; }
+static void addPiece(const int cells[7]){ for(int k=0;k<7;k++){ occ[cells[k]]=npieces; pieces[npieces][k]=cells[k]; } npieces++; }
+static void removePieceAt(int c){
+    int pi=occ[c]; if(pi<0) return;
+    for(int k=0;k<7;k++) occ[pieces[pi][k]]=-1;
+    npieces--;
+    if(pi!=npieces){ memcpy(pieces[pi],pieces[npieces],sizeof(int)*7); for(int k=0;k<7;k++) occ[pieces[pi][k]]=pi; }
+}
+
+/* window search */
+static u128 LM[1600];
+static int LMcell[1600][7];
+static int nLM;
+static int lopStart[130];
+static int lopIdx[12000];
+static u128 fullmask, initcov;
+static int bestw,bestn;
+static u128 bestset[40], curset[40];
+static int curn;
+static long nodes,nodelimit;
+static int bw_,bh_,bx_,by_;
+
+static void dfs(u128 cov,int cur){
+    if(cur>bestw){ bestw=cur; bestn=curn; memcpy(bestset,curset,sizeof(u128)*curn); }
+    int rem=pc((~cov)&fullmask);
+    if(cur+rem/7<=bestw) return;
+    if(++nodes>nodelimit) return;
+    int bi=-1,bc=1000;
+    u128 u=(~cov)&fullmask;
+    while(u){
+        int i=ctz(u); u&=u-1;
+        int c=0;
+        for(int k=lopStart[i];k<lopStart[i+1];k++) if((LM[lopIdx[k]]&cov)==0){ c++; if(c>=bc) break; }
+        if(c<bc){ bc=c; bi=i; if(c==0) break; }
+    }
+    if(bi<0) return;
+    if(bc>0){
+        for(int k=lopStart[bi];k<lopStart[bi+1];k++){
+            u128 m=LM[lopIdx[k]];
+            if(m&cov) continue;
+            curset[curn++]=m;
+            dfs(cov|m,cur+1);
+            curn--;
+            if(nodes>nodelimit) return;
+        }
+    }
+    dfs(cov|((u128)1<<bi),cur);
+}
+
+static int solveRegion(const int *cellmask /* region bool per global cell */,int bx,int by,int bw,int bh,int target,int nodelim){
+    /* build local placements: all cells within bbox and inside region */
+    int area=bw*bh;
+    if(area>128) return -1;
+    bw_=bw;bh_=bh;bx_=bx;by_=by;
+    fullmask = (area==128)? ~(u128)0 : (((u128)1<<area)-1);
+    nLM=0;
+    for(int o=0;o<8;o++){
+        if(OBW[o]>bw||OBH[o]>bh) continue;
+        for(int oy=0;oy+OBH[o]<=bh;oy++) for(int ox=0;ox+OBW[o]<=bw;ox++){
+            u128 m=0; int ok=1;
+            for(int k=0;k<7;k++){
+                int lx=ox+ORI[o][k][0], ly=oy+ORI[o][k][1];
+                int g=(by+ly)*N+(bx+lx);
+                if(!cellmask[g]){ ok=0; break; }
+                m|=(u128)1<<(ly*bw+lx);
+                LMcell[nLM][k]=g;
+            }
+            if(!ok) continue;
+            LM[nLM]=m; nLM++;
+        }
+    }
+    int cnt[128]; memset(cnt,0,sizeof(int)*area);
+    for(int i=0;i<nLM;i++){ u128 m=LM[i]; while(m){ int b=ctz(m); m&=(m-1); cnt[b]++; } }
+    int s=0; for(int i=0;i<area;i++){ int c=cnt[i]; lopStart[i]=s; s+=c; } lopStart[area]=s;
+    int fl[128]; memcpy(fl,lopStart,sizeof(int)*area);
+    for(int i=0;i<nLM;i++){ u128 m=LM[i]; while(m){ int b=ctz(m); m&=(m-1); lopIdx[fl[b]++]=i; } }
+    /* initial cov: cells not in region are considered covered */
+    initcov=0;
+    for(int ly=0;ly<bh;ly++) for(int lx=0;lx<bw;lx++) if(!cellmask[(by+ly)*N+(bx+lx)]) initcov|=(u128)1<<(ly*bw+lx);
+    bestw=0;bestn=0;curn=0;nodes=0;nodelimit=nodelim;
+    dfs(initcov,0);
+    return bestw;
+}
+
+int main(int argc,char**argv){
+    T0=tnow();
+    if(argc>1) TLIMIT=atof(argv[1]);
+    if(argc>2) rngstate=(unsigned)atoi(argv[2])*2654435761u+12345u;
+    build();
+    /* ---- greedy init: most-constrained-cell-first ---- */
+    clearAll();
+    for(int rep=0;rep<NC;rep++){
+        int bestc=-1,bestopt=100000;
+        int start=rep*7919%NC;
+        for(int t=0;t<NC;t++){
+            int c=(start+t)%NC;
+            if(occ[c]>=0) continue;
+            int cnt=0;
+            for(int k=cellStart[c];k<cellStart[c+1];k++){
+                int p=cellList[k]; int ok=1;
+                for(int q=0;q<7;q++) if(occ[PL[p][q]]>=0){ ok=0;break; }
+                if(ok) cnt++;
+            }
+            if(cnt<bestopt){ bestopt=cnt; bestc=c; if(cnt<=1) break; }
+        }
+        if(bestc<0) break;
+        if(bestopt==0){ occ[bestc]=-2; continue; } /* mark unusable */
+        int st=cellStart[bestc],e=cellStart[bestc+1];
+        int chosen=-1;
+        int r=(int)(rnd()%(unsigned)(e-st));
+        for(int k=0;k<e-st;k++){
+            int p=cellList[st+((r+k)%(e-st))];
+            int ok=1; for(int q=0;q<7;q++) if(occ[PL[p][q]]>=0){ ok=0;break; }
+            if(ok){ chosen=p; break; }
+        }
+        if(chosen<0){ occ[bestc]=-2; continue; }
+        addPiece(PL[chosen]);
+    }
+    /* reset -2 marks */
+    for(int i=0;i<NC;i++) if(occ[i]==-2) occ[i]=-1;
+    int best=npieces;
+    save("sol_best.txt");
+    fprintf(stderr,"init %d\n",npieces);
+    long iters=0,improves=0;
+    static int regmask[NC];
+    while(1){
+        if((iters&127)==0 && tnow()-T0>TLIMIT) break;
+        iters++;
+        int w,h;
+        unsigned r=rnd()%100;
+        if(r<50){ w=5+rnd()%3; h=5+rnd()%3; }
+        else if(r<70){ w=3+rnd()%3; h=9+rnd()%5; }
+        else if(r<88){ w=9+rnd()%5; h=3+rnd()%3; }
+        else { w=2+rnd()%2; h=18+rnd()%8; }
+        if(w>N)w=N; if(h>N)h=N;
+        int x0=rnd()%(N-w+1), y0=rnd()%(N-h+1);
+        /* remove pieces touching window, record cells */
+        int saved[220][7]; int nsaved=0;
+        for(int y=y0;y<y0+h;y++) for(int x=x0;x<x0+w;x++){
+            int c=y*N+x;
+            if(occ[c]>=0){
+                int pi=occ[c];
+                memcpy(saved[nsaved],pieces[pi],sizeof(int)*7);
+                nsaved++;
+                removePieceAt(c);
+            }
+        }
+        /* region = window cells + saved cells */
+        memset(regmask,0,sizeof(int)*NC);
+        int rx0=N,ry0=N,rx1=-1,ry1=-1;
+        for(int y=y0;y<y0+h;y++) for(int x=x0;x<x0+w;x++) regmask[y*N+x]=1;
+        for(int i=0;i<nsaved;i++) for(int k=0;k<7;k++) regmask[saved[i][k]]=1;
+        for(int y=y0;y<y0+h;y++) for(int x=x0;x<x0+w;x++){ if(x<rx0)rx0=x; if(y<ry0)ry0=y; if(x>rx1)rx1=x; if(y>ry1)ry1=y; }
+        for(int i=0;i<nsaved;i++) for(int k=0;k<7;k++){ int x=saved[i][k]%N,y=saved[i][k]/N; if(x<rx0)rx0=x; if(y<ry0)ry0=y; if(x>rx1)rx1=x; if(y>ry1)ry1=y; }
+        int bw=rx1-rx0+1, bh=ry1-ry0+1;
+        int applied=0;
+        if(bw*bh<=128){
+            int nodelim=1500+(int)(rnd()%6000);
+            int got=solveRegion(regmask,rx0,ry0,bw,bh,nsaved,nodelim);
+            if(got>nsaved || (got==nsaved && (rnd()&1))){
+                for(int i=0;i<bestn;i++){
+                    u128 m=bestset[i]; int cells[7];
+                    for(int j=0;j<nLM;j++) if(LM[j]==m){ for(int k=0;k<7;k++) cells[k]=LMcell[j][k]; break; }
+                    addPiece(cells);
+                }
+                applied=1;
+            }
+        }
+        if(!applied){
+            for(int i=0;i<nsaved;i++) addPiece(saved[i]);
+        }
+        if(npieces>best){ best=npieces; improves++; save("sol_best.txt"); fprintf(stderr,"it %ld best %d\n",iters,best); }
+    }
+    fprintf(stderr,"final %d iters %ld improves %ld\n",npieces,iters,improves);
+    save("sol_best.txt");
+    return 0;
+}

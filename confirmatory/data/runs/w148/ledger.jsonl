@@ -1,0 +1,62 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/method.md; echo ===; ls -la /work; echo ===; cat /work/solution.txt", "t": 1797108089.363011}
+{"ev": "end", "id": 0, "cpu_s": 0.01340212, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1797108089.4249566}
+{"ev": "begin", "id": 1, "limit_s": 239.98659788, "what": "cat /work/verify.py", "t": 1797108090.09305}
+{"ev": "end", "id": 1, "cpu_s": 0.006077417, "rc": 0, "killed": null, "wall_s": 0.046, "t": 1797108090.1404548}
+{"ev": "begin", "id": 2, "limit_s": 239.980520463, "what": "cd /work && cat > explore.py << 'EOF'\nimport sys\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(p[0] for p in c); my=min(p[1] for p in c)\n    return tuple(sorted((x-mx,y-my) for", "t": 1797108098.0005836}
+{"ev": "end", "id": 2, "cpu_s": 0.018271991, "rc": 0, "killed": null, "wall_s": 0.123, "t": 1797108098.124848}
+{"ev": "begin", "id": 3, "limit_s": 239.962248472, "what": "cd /work && cat > rect.py << 'EOF'\nimport sys\nfrom functools import lru_cache\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(p[0] for p in c); my=min(p[1] for p in c)\n    return", "t": 1797108105.2910116}
+{"ev": "end", "id": 3, "cpu_s": 0.10940623, "rc": 0, "killed": null, "wall_s": 0.19, "t": 1797108105.4826305}
+{"ev": "begin", "id": 4, "limit_s": 239.852842242, "what": "cd /work && sed -i 's/if m & used ==0:/if (m \\& used)==0:/' rect.py && timeout 200 python3 rect.py", "t": 1797108107.0330467}
+{"ev": "end", "id": 4, "cpu_s": 0.09601271, "rc": 0, "killed": null, "wall_s": 0.151, "t": 1797108107.185272}
+{"ev": "begin", "id": 5, "limit_s": 239.756829532, "what": "cd /work && cat > dbg.py << 'EOF'\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(p[0] for p in c); my=min(p[1] for p in c)\n    return tuple(sorted((x-mx,y-my) for x,y in c))\nsha", "t": 1797108110.399368}
+{"ev": "end", "id": 5, "cpu_s": 0.021844217, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1797108110.4664426}
+{"ev": "begin", "id": 6, "limit_s": 239.734985315, "what": "cd /work && cat > sc.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\nstatic int W,H;\n#define MAXCELL 4096\n#define MAXPL 40000\nint ncells;\ntypedef struct { int c", "t": 1797108147.5202043}
+{"ev": "end", "id": 6, "cpu_s": 0.10104604, "rc": 0, "killed": null, "wall_s": 0.158, "t": 1797108147.679606}
+{"ev": "begin", "id": 7, "limit_s": 239.633939275, "what": "cd /work && cat > sol.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\nstatic int W,H,ncells;\n#define MAXPL 40000\n#define MAXCELL 8192\ntypedef struct { int c[7];", "t": 1797108158.9611883}
+{"ev": "end", "id": 7, "cpu_s": 0.339866665, "rc": 0, "killed": null, "wall_s": 0.4, "t": 1797108159.3622842}
+{"ev": "begin", "id": 8, "limit_s": 239.29407261, "what": "cd /work && ./sol 14 14 10; echo ---; ./sol 20 20 20", "t": 1797108168.8632543}
+{"ev": "end", "id": 8, "cpu_s": 30.095957128, "rc": 0, "killed": null, "wall_s": 44.038, "t": 1797108212.902101}
+{"ev": "begin", "id": 9, "limit_s": 209.198115482, "what": "cd /work && cat > torus.py << 'EOF'\nimport sys\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(p[0] for p in c); my=min(p[1] for p in c)\n    return tuple(sorted((x-mx,y-my) for x", "t": 1797108218.0723426}
+{"ev": "end", "id": 9, "cpu_s": 115.043840169, "rc": 124, "killed": null, "wall_s": 120.088, "t": 1797108338.1609967}
+{"ev": "begin", "id": 10, "limit_s": 94.154275313, "what": "cd /work && python3 -c \"\nimport sys\nW=20;H=20\ng=[['.']*W for _ in range(H)]\nsy='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghij'\nn=0\nfor ln in open('best.txt'):\n    t=[int(v) for v in ln.split()]\n    if not t: c", "t": 1797108360.7207434}
+{"ev": "end", "id": 10, "cpu_s": 0.016667095, "rc": 0, "killed": null, "wall_s": 0.069, "t": 1797108360.7904615}
+{"ev": "begin", "id": 11, "limit_s": 94.137608218, "what": "cd /work && cat > tor.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\nstatic int W,H,ncells;\n#define MAXPL 40000\ntypedef struct{int c[7];}Pl;\nPl pl[MAXPL];int n", "t": 1797108397.542125}
+{"ev": "end", "id": 11, "cpu_s": 0.129495364, "rc": 0, "killed": null, "wall_s": 0.176, "t": 1797108397.7186565}
+{"ev": "begin", "id": 12, "limit_s": 94.00811285399999, "what": "cd /work && python3 - << 'EOF'\nimport re\ns=open('tor.c').read()\ns=s.replace('''int rec(int used,int depth){\n  nodes++;\n  if((nodes&0xFFFF)==0&&(double)(clock()-t0)/CLOCKS_PER_SEC>tl) return -1;\n  if(u", "t": 1797108400.9452806}
+{"ev": "end", "id": 12, "cpu_s": 3.525810639, "rc": 0, "killed": null, "wall_s": 4.003, "t": 1797108404.948787}
+{"ev": "begin", "id": 13, "limit_s": 90.48230221499998, "what": "cd /work && cat > t2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nstatic int W,H,ncells;\n#define MAXPL 40000\ntypedef struct{int c[7];int s,ox,oy;}Pl;\nPl pl[MAXPL];int npl=0;\ni", "t": 1797108420.9631848}
+{"ev": "end", "id": 13, "cpu_s": 0.106587046, "rc": 0, "killed": null, "wall_s": 0.144, "t": 1797108421.1077204}
+{"ev": "begin", "id": 14, "limit_s": 90.37571516899999, "what": "cd /work && python3 - << 'PY'\ns=open('lns.c').read()\n# 1) freeze free cells outside active region: patch main loop\ns=s.replace('''    /* clear window */\n    for(int y=y0;y<y0+sz;y++)for(int x=x0;x<x0+", "t": 1797108489.8905003}
+{"ev": "end", "id": 14, "cpu_s": 0.041671264, "rc": 1, "killed": null, "wall_s": 0.19, "t": 1797108490.0821097}
+{"ev": "begin", "id": 15, "limit_s": 90.33404390499999, "what": "cd /work && python3 - << 'PY'\ns=open('lns.c').read()\ns=s.replace('''    for(int j=0;j<7;j++)if(tcell[tplc[p*1+0]+0]){} /*noop*/\n    ok=1;for(int j=0;j<7;j++){if(tcell[0])break;}\n    /* real check belo", "t": 1797108491.5248406}
+{"ev": "end", "id": 15, "cpu_s": 1.304279135, "rc": 0, "killed": null, "wall_s": 2.226, "t": 1797108493.751886}
+{"ev": "begin", "id": 16, "limit_s": 89.02976476999999, "what": "cd /work && python3 - << 'PY'\ns=open('lns.c').read()\ns=s.replace('''    rec(0);''','''    rec(0);\n    if(iters<6) fprintf(stderr,\"it %lld sz %d x0 %d y0 %d nrem %d P_after %d afree %d nodes %d itern %", "t": 1797108504.4602087}
+{"ev": "end", "id": 16, "cpu_s": 0.543333366, "rc": 0, "killed": null, "wall_s": 0.674, "t": 1797108505.1350017}
+{"ev": "begin", "id": 17, "limit_s": 88.48643140399997, "what": "cd /work && python3 - << 'PY'\ns=open('lns.c').read()\nold='''    /* collect pieces intersecting window */\n    int rem[400],nrem=0;\n    for(int y=y0;y<y0+sz;y++)for(int x=x0;x<x0+sz;x++){\n      int id=b", "t": 1797108522.8407843}
+{"ev": "end", "id": 17, "cpu_s": 3.258779668, "rc": 0, "killed": null, "wall_s": 5.628, "t": 1797108528.4701457}
+{"ev": "begin", "id": 18, "limit_s": 85.22765173599998, "what": "cd /work && python3 - << 'PY'\ns=open('lns.c').read()\nold='''    for(int id=1;id<=P;id++) if(rmflag[id]) for(int j=0;j<7;j++) board[pc[id-1][j]]=0;'''\nnew='''    static char act[4096];\n    memset(act,0", "t": 1797108537.7441201}
+{"ev": "end", "id": 18, "cpu_s": 3.259318366, "rc": 0, "killed": null, "wall_s": 3.321, "t": 1797108541.0659668}
+{"ev": "begin", "id": 19, "limit_s": 81.96833336999998, "what": "cd /work && sed -n '/while(1)/,/final best/p' lns.c", "t": 1797108544.1770105}
+{"ev": "end", "id": 19, "cpu_s": 0.00899942, "rc": 0, "killed": null, "wall_s": 0.048, "t": 1797108544.225841}
+{"ev": "begin", "id": 20, "limit_s": 81.95933394999997, "what": "cd /work && python3 - << 'PY'\ns=open('lns.c').read()\ns=s.replace('''    curcnt=P; bestiter=P-1; itern=P;\n    nodes=0; nodecap=300000;\n    rec(0);''','''    curcnt=P; bestiter=P; itern=P;\n    nodes=0; ", "t": 1797108561.6244566}
+{"ev": "end", "id": 20, "cpu_s": 12.271714558, "rc": 0, "killed": null, "wall_s": 14.124, "t": 1797108575.749858}
+{"ev": "begin", "id": 21, "limit_s": 69.68761939199999, "what": "cd /work && python3 - << 'PY'\ns=open('lns.c').read()\ns=s.replace('''    rec(0);\n    if(itern<=P && (rnd()&3)==0){''','''    rec(0);\n    if(iters<6) fprintf(stderr,\"DBG sz %d nrem %d Ppost %d afree %d ", "t": 1797108580.4802356}
+{"ev": "end", "id": 21, "cpu_s": 0.463149945, "rc": 0, "killed": null, "wall_s": 0.497, "t": 1797108580.9779222}
+{"ev": "begin", "id": 22, "limit_s": 69.22446944699999, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && python3 -c \"\nW=H=47\ng=[['.']*W for _ in range(H)]\nfor ln in open('solution.txt'):\n    t=[int(v) for v in ln.split()]\n    if no", "t": 1797108615.2457013}
+{"ev": "end", "id": 22, "cpu_s": 0.043127691, "rc": 0, "killed": null, "wall_s": 0.163, "t": 1797108615.4094684}
+{"ev": "begin", "id": 23, "limit_s": 69.181341756, "what": "cd /work && gcc -O2 -o lns2 lns2.c && timeout 20 ./lns2 6 200000; python3 verify.py best.txt", "t": 1797108658.0257823}
+{"ev": "end", "id": 23, "cpu_s": 6.371031449, "rc": 0, "killed": null, "wall_s": 6.514, "t": 1797108664.5406752}
+{"ev": "begin", "id": 24, "limit_s": 62.81031030700001, "what": "cd /work && python3 - << 'PY'\ns=open('lns2.c').read()\ns=s.replace('''  t0=clock();\n  long long iters=0;''','''  t0=clock();\n  if(argc>3&&atoi(argv[3])==1){\n    /* block interior x<42 && y<42, then max", "t": 1797108681.848451}
+{"ev": "end", "id": 24, "cpu_s": 0.402900923, "rc": 0, "killed": null, "wall_s": 0.446, "t": 1797108682.2949069}
+{"ev": "begin", "id": 25, "limit_s": 62.407409384000005, "what": "cd /work && python3 -c \"\nout=[]\nfor ln in open('solution.txt'):\n    t=[int(v) for v in ln.split()]\n    if not t: continue\n    if all(t[2*i]<42 and t[2*i+1]<42 for i in range(7)): out.append(ln)\nopen('", "t": 1797108686.061363}
+{"ev": "end", "id": 25, "cpu_s": 0.672641313, "rc": 0, "killed": null, "wall_s": 0.712, "t": 1797108686.7747817}
+{"ev": "begin", "id": 26, "limit_s": 61.73476807099999, "what": "cd /work && python3 - << 'PY'\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(p[0] for p in c); my=min(p[1] for p in c)\n    return tuple(sorted((x-mx,y-my) for x,y in c))\nshapes=", "t": 1797108729.668791}
+{"ev": "end", "id": 26, "cpu_s": 0.107597932, "rc": 0, "killed": null, "wall_s": 0.148, "t": 1797108729.8181145}
+{"ev": "begin", "id": 27, "limit_s": 61.627170138999986, "what": "cd /work && python3 - << 'PY'\ns=open('lns2.c').read()\nold='''  if(!loaded){\n    for(int b=-1;b<5;b++)for(int a=-1;a<8;a++)for(int t=0;t<tnt;t++){\n      int ox=tox[t]+a*TW, oy=toy[t]+b*TH;\n      if(ox<", "t": 1797108741.4295394}
+{"ev": "end", "id": 27, "cpu_s": 30.359762285, "rc": 0, "killed": null, "wall_s": 30.702, "t": 1797108772.1326547}
+{"ev": "begin", "id": 28, "limit_s": 31.267407854, "what": "cd /work && rm -f best.txt && ./lns2 0.1 1000 >/dev/null && ./lns2 20 5000000 1 && python3 verify.py best.txt && cp best.txt solution.txt && cp solution.txt sol287.txt", "t": 1797108800.479058}
+{"ev": "end", "id": 28, "cpu_s": 0.197153583, "rc": 0, "killed": null, "wall_s": 0.254, "t": 1797108800.7346554}
+{"ev": "begin", "id": 29, "limit_s": 31.07025427100001, "what": "cd /work && python3 - << 'PY'\ns=open('lns2.c').read()\ns=s.replace('''  if(argc>3&&atoi(argv[3])==1){''','''  if(argc>3&&atoi(argv[3])==2){\n    int Y0=atoi(argv[4]);\n    /* remove all pieces with any c", "t": 1797108831.1448643}
+{"ev": "end", "id": 29, "cpu_s": 0.667138882, "rc": 0, "killed": null, "wall_s": 0.718, "t": 1797108831.8640819}
+{"ev": "begin", "id": 30, "limit_s": 30.40311538900002, "what": "cd /work && python3 verify.py solution.txt && wc -l solution.txt", "t": 1797108835.939756}
+{"ev": "end", "id": 30, "cpu_s": 0.031189243, "rc": 0, "killed": null, "wall_s": 0.176, "t": 1797108836.116663}

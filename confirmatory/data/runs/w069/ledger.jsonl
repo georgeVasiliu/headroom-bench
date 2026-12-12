@@ -1,0 +1,50 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ====; cat /work/solution.txt; echo ====; cat /work/verify.py", "t": 1797106585.7936883}
+{"ev": "end", "id": 0, "cpu_s": 0.017269463, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1797106585.862967}
+{"ev": "begin", "id": 1, "limit_s": 239.982730537, "what": "nproc; gcc --version | head -2; python3 -c \"print(1)\"; free -g | head -2", "t": 1797106612.2887945}
+{"ev": "end", "id": 1, "cpu_s": 0.029230064, "rc": 0, "killed": null, "wall_s": 0.074, "t": 1797106612.3632686}
+{"ev": "begin", "id": 2, "limit_s": 239.953500473, "what": "cd /work && gcc -O2 -march=native -o solve solve.c 2>&1 | head -5 && time ./solve 1 5 /work/best1.txt", "t": 1797106652.4715402}
+{"ev": "end", "id": 2, "cpu_s": 0.143229453, "rc": 136, "killed": null, "wall_s": 0.188, "t": 1797106652.6603634}
+{"ev": "begin", "id": 3, "limit_s": 239.81027102, "what": "cd /work && gcc -O0 -g -o solve_dbg solve.c && (ulimit -c 0; gdb -batch -ex run -ex bt --args ./solve_dbg 1 1 /work/best1.txt 2>&1 | tail -20)", "t": 1797106657.3835735}
+{"ev": "end", "id": 3, "cpu_s": 0.273499256, "rc": 0, "killed": null, "wall_s": 0.359, "t": 1797106657.7434127}
+{"ev": "begin", "id": 4, "limit_s": 239.536771764, "what": "cd /work && sed -i 's/  long long cur = computeE();/  randomInit();\\n  long long cur = computeE();/' solve.c && sed -i 's|fprintf(stderr,\"E=%lld score=%lld\\\\n\", e, 15842000000LL/e);|fprintf(stderr,\"E=", "t": 1797106660.7533226}
+{"ev": "end", "id": 4, "cpu_s": 5.015356169, "rc": 0, "killed": null, "wall_s": 5.171, "t": 1797106665.924913}
+{"ev": "begin", "id": 5, "limit_s": 234.521415595, "what": "cd /work && gcc -O2 -march=native -o solve2 solve2.c -lm && ./solve2 0 7 10 200 /work/b_L200.txt 2>&1 | tail -6 && ./solve2 0 7 10 2000 /work/b_L2000.txt 2>&1 | tail -6 && ./solve2 0 7 10 20000 /work/", "t": 1797106695.454168}
+{"ev": "end", "id": 5, "cpu_s": 29.346808974, "rc": 0, "killed": null, "wall_s": 30.185, "t": 1797106725.6405988}
+{"ev": "begin", "id": 6, "limit_s": 205.174606621, "what": "cd /work && python3 verify.py b_L20k.txt && cat > t.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\n#include <string.h>\n#define N 178\nstatic int pbuf[3*N+16]; static int *p=pbuf+N", "t": 1797106733.0855825}
+{"ev": "end", "id": 6, "cpu_s": 0.113499855, "rc": 0, "killed": null, "wall_s": 0.147, "t": 1797106733.2335565}
+{"ev": "begin", "id": 7, "limit_s": 205.061106766, "what": "cd /work && cat > diag.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\n#include <string.h>\n#include <time.h>\n#define N 178\nstatic int pbuf[3*N+16]; static int *p=pbuf+N+8; static ", "t": 1797106748.4527054}
+{"ev": "end", "id": 7, "cpu_s": 5.01082492, "rc": 0, "killed": null, "wall_s": 6.127, "t": 1797106754.5812318}
+{"ev": "begin", "id": 8, "limit_s": 200.050281846, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('solve2.c').read()\nnew_mode1 = r'''  } else if(mode==1){ /* SA with cooling cycles + restarts from best */\n    double T0 = argc>6? atof(argv[6]) : 100.0;", "t": 1797106775.6321106}
+{"ev": "end", "id": 8, "cpu_s": 11.402774949, "rc": 0, "killed": null, "wall_s": 12.245, "t": 1797106787.8784928}
+{"ev": "begin", "id": 9, "limit_s": 188.647506897, "what": "cd /work && python3 - <<'EOF'\ns=open('solve2.c').read()\ns=s.replace('''          int d=deltaE(j);\n          if(d<=0 || (xr()%1000000) < (uint64_t)(1000000.0*exp(-(double)d/temp))){''','''          int", "t": 1797106798.3462343}
+{"ev": "end", "id": 9, "cpu_s": 19.591593471, "rc": 0, "killed": null, "wall_s": 30.307, "t": 1797106828.655808}
+{"ev": "begin", "id": 10, "limit_s": 169.05591342600002, "what": "cd /work && python3 - <<'EOF'\ns=open('solve2.c').read()\nadd = r'''  } else if(mode==2){ /* tabu search, best improvement over full neighbourhood */\n    int ttmin = argc>6? atoi(argv[6]) : 5;\n    int t", "t": 1797106859.9583247}
+{"ev": "end", "id": 10, "cpu_s": 0.046354088, "rc": 1, "killed": null, "wall_s": 0.237, "t": 1797106860.1958363}
+{"ev": "begin", "id": 11, "limit_s": 169.009559338, "what": "cd /work && sed -n 118,152p solve2.c", "t": 1797106861.5569434}
+{"ev": "end", "id": 11, "cpu_s": 0.007274195, "rc": 0, "killed": null, "wall_s": 0.107, "t": 1797106861.6678088}
+{"ev": "begin", "id": 12, "limit_s": 169.002285143, "what": "cd /work && sed -i '148d' solve2.c && gcc -O2 -march=native -o solve2 solve2.c -lm && ./solve2 2 3 10 0 /work/tA.txt 5 15 200000 2>&1|tail -3", "t": 1797106864.6241245}
+{"ev": "end", "id": 12, "cpu_s": 0.030331252, "rc": 1, "killed": null, "wall_s": 0.159, "t": 1797106864.7877986}
+{"ev": "begin", "id": 13, "limit_s": 168.971953891, "what": "cd /work && sed -n 140,152p solve2.c", "t": 1797106866.3670156}
+{"ev": "end", "id": 13, "cpu_s": 0.007443388, "rc": 0, "killed": null, "wall_s": 0.09, "t": 1797106866.4627724}
+{"ev": "begin", "id": 14, "limit_s": 168.964510503, "what": "cd /work && sed -i '148d' solve2.c && gcc -O2 -march=native -o solve2 solve2.c -lm && ./solve2 2 3 10 0 /work/tA.txt 5 15 200000 2>&1|tail -3", "t": 1797106868.1651704}
+{"ev": "end", "id": 14, "cpu_s": 0.035155329, "rc": 1, "killed": null, "wall_s": 0.182, "t": 1797106868.347785}
+{"ev": "begin", "id": 15, "limit_s": 168.92935517400002, "what": "cd /work && sed -n 142,150p solve2.c | cat -n", "t": 1797106870.10086}
+{"ev": "end", "id": 15, "cpu_s": 0.009206487, "rc": 0, "killed": null, "wall_s": 0.076, "t": 1797106870.179979}
+{"ev": "begin", "id": 16, "limit_s": 168.920148687, "what": "cd /work && sed -i '147d' solve2.c && gcc -O2 -march=native -o solve2 solve2.c -lm && ./solve2 2 3 10 0 /work/tA.txt 5 15 200000 2>&1|tail -3", "t": 1797106872.8197181}
+{"ev": "end", "id": 16, "cpu_s": 9.818601437, "rc": 0, "killed": null, "wall_s": 10.235, "t": 1797106883.0560513}
+{"ev": "begin", "id": 17, "limit_s": 159.10154725, "what": "cd /work && cat > t2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\n#include <string.h>\n#define N 178\nstatic int pbuf[3*N+16]; static int *p=pbuf+N+8; static int C[N];\nstatic uin", "t": 1797106898.3991761}
+{"ev": "end", "id": 17, "cpu_s": 0.0876814, "rc": 1, "killed": null, "wall_s": 0.263, "t": 1797106898.6626916}
+{"ev": "begin", "id": 18, "limit_s": 159.01386585, "what": "cd /work && ./solve2 1 21 40 0 /work/long40.txt 300 5 100000 2>&1 | tail -12", "t": 1797106916.0334177}
+{"ev": "end", "id": 18, "cpu_s": 38.743392293, "rc": 0, "killed": null, "wall_s": 40.057, "t": 1797106956.0913556}
+{"ev": "begin", "id": 19, "limit_s": 120.27047355700002, "what": "cd /work && ./solve2 2 33 20 0 /work/t20.txt 5 15 50000 2>&1 | tail -3", "t": 1797106992.1896825}
+{"ev": "end", "id": 19, "cpu_s": 18.106998911, "rc": 0, "killed": null, "wall_s": 20.085, "t": 1797107012.2762291}
+{"ev": "begin", "id": 20, "limit_s": 102.16347464600003, "what": "cd /work && gcc -O2 -march=native -o solve3 solve3.c -lm && ./solve3 9 5 1 x /work/junk.txt 2>&1 | tail -3", "t": 1797107056.362679}
+{"ev": "end", "id": 20, "cpu_s": 2.390081465, "rc": 0, "killed": null, "wall_s": 2.46, "t": 1797107058.8239043}
+{"ev": "begin", "id": 21, "limit_s": 99.77339318100002, "what": "cd /work && cat > tt.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\n#include <string.h>\n#include <time.h>\n#include <immintrin.h>\n#define N 178\nstatic int pbuf[3*N+64]; static int", "t": 1797107064.9000905}
+{"ev": "end", "id": 21, "cpu_s": 2.121697887, "rc": 0, "killed": null, "wall_s": 2.229, "t": 1797107067.1306014}
+{"ev": "begin", "id": 22, "limit_s": 97.651695294, "what": "cd /work && ./solve3 0 101 80 x /work/best3.txt 5 15 200000 2>&1 | tail -8", "t": 1797107073.7163312}
+{"ev": "end", "id": 22, "cpu_s": 77.418166133, "rc": 0, "killed": null, "wall_s": 80.055, "t": 1797107153.7721756}
+{"ev": "begin", "id": 23, "limit_s": 20.233529161000007, "what": "cd /work && cp best3.txt solution.txt && python3 verify.py solution.txt", "t": 1797107159.5007825}
+{"ev": "end", "id": 23, "cpu_s": 0.030778643, "rc": 0, "killed": null, "wall_s": 0.09, "t": 1797107159.5923622}
+{"ev": "begin", "id": 24, "limit_s": 20.202750518000016, "what": "cd /work && ./solve3 0 777 14 x /work/best4.txt 6 20 20000 2>&1 | tail -4", "t": 1797107165.9592564}
+{"ev": "end", "id": 24, "cpu_s": 13.806869537, "rc": 0, "killed": null, "wall_s": 14.049, "t": 1797107180.009673}

@@ -1,0 +1,24 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/method.md; echo ===; cat /work/solution.txt; echo ===; ls -la /work", "t": 1797109524.1476908}
+{"ev": "end", "id": 0, "cpu_s": 0.011238141, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1797109524.2078717}
+{"ev": "begin", "id": 1, "limit_s": 239.988761859, "what": "cd /work && cat verify.py && python3 - <<'EOF'\nn=20\ndef cnt(L):\n    inv=[[0]*n for _ in range(n)]\n    for r in range(n):\n        for c in range(n): inv[r][L[r][c]]=c\n    tot=0\n    for i in range(n):\n ", "t": 1797109924.3385184}
+{"ev": "end", "id": 1, "cpu_s": 0.02469352, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1797109924.4166605}
+{"ev": "begin", "id": 2, "limit_s": 239.964068339, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\nold=s[s.index('static void load'):s.index('int main')]\nnew='static void load(const char*p){FILE*f=fopen(p,\"r\");for(int r=0;r<N;r++)for(int c=0;c<N;c", "t": 1797109940.9680164}
+{"ev": "end", "id": 2, "cpu_s": 0.126943299, "rc": 139, "killed": null, "wall_s": 0.168, "t": 1797109941.136533}
+{"ev": "begin", "id": 3, "limit_s": 239.83712504, "what": "cd /work && gcc -g -fsanitize=address -o sad sa.c -lm && timeout 20 ./sad 1 - t1.txt 2 2>&1 | head -20", "t": 1797109946.606037}
+{"ev": "end", "id": 3, "cpu_s": 0.164316391, "rc": 0, "killed": null, "wall_s": 0.22, "t": 1797109946.8269455}
+{"ev": "begin", "id": 4, "limit_s": 239.672808649, "what": "cd /work && sed -i 's/10+(j-10-i)%10/10+((j-10-i)%10+10)%10/; s/10+(i-10+j)%10/10+((i-10+j)%10+10)%10/' sa.c && gcc -O2 -o sa sa.c -lm && timeout 40 ./sa 1 - t1.txt 12 && head -1 t1.txt", "t": 1797109950.0058334}
+{"ev": "end", "id": 4, "cpu_s": 12.157548584, "rc": 0, "killed": null, "wall_s": 14.566, "t": 1797109964.5723517}
+{"ev": "begin", "id": 5, "limit_s": 227.515260065, "what": "cd /work && python3 -c \"\nprint('\\n'.join(' '.join(str((i+j)%20) for j in range(20)) for i in range(20)))\" > z20.txt && timeout 20 ./sa 2 z20.txt t2.txt 8 && timeout 20 ./sa 3 - t3.txt 8", "t": 1797109971.9485326}
+{"ev": "end", "id": 5, "cpu_s": 16.026123967, "rc": 0, "killed": null, "wall_s": 16.333, "t": 1797109988.282424}
+{"ev": "begin", "id": 6, "limit_s": 211.489136098, "what": "cd /work && python3 - <<'EOF'\ns=open('sa2.c').read()\ns=s.replace('if(!ok){for(int t=nc-1;t>=0;t--){int r=cellr[t],cc=cellc[t];unsigned char ov=cello[t];inv[r][L[r][cc]]=-1;L[r][cc]=ov;inv[r][ov]=cc;} ", "t": 1797110046.5299067}
+{"ev": "end", "id": 6, "cpu_s": 0.176183475, "rc": 139, "killed": null, "wall_s": 0.226, "t": 1797110046.7563472}
+{"ev": "begin", "id": 7, "limit_s": 211.312952623, "what": "cd /work && sed -i 's/int cellr\\[9\\],cellc\\[9\\]; unsigned char cello\\[9\\]/int cellr[64],cellc[64]; unsigned char cello[64]/' sa2.c && gcc -O2 -o sa2 sa2.c -lm && timeout 30 ./sa2 1 - b1.txt 20 30", "t": 1797110048.7293048}
+{"ev": "end", "id": 7, "cpu_s": 20.148759069, "rc": 0, "killed": null, "wall_s": 20.279, "t": 1797110069.008744}
+{"ev": "begin", "id": 8, "limit_s": 191.164193554, "what": "cd /work && sed 's/#define N 20//' sa.c > sg.c && gcc -O2 -DN=10 -o sa10 sg.c -lm && gcc -O2 -DN=5 -o sa5 sg.c -lm && timeout 40 ./sa10 7 - k10.txt 12 && timeout 15 ./sa5 9 - k5.txt 5 && python3 - <<'", "t": 1797110085.6371613}
+{"ev": "end", "id": 8, "cpu_s": 12.264983618, "rc": 139, "killed": null, "wall_s": 12.387, "t": 1797110098.024888}
+{"ev": "begin", "id": 9, "limit_s": 178.899209936, "what": "cd /work && python3 -c \"\nn=10\ndef mul(x,y):\n    if x<5:\n        return (x+y)%5 if y<5 else 5+((y-5-x)%5+5)%5\n    else:\n        return 5+((x-5+y)%5+5)%5 if y<5 else ((y-5-(x-5))%5+5)%5\nprint('\\n'.join(", "t": 1797110102.5346494}
+{"ev": "end", "id": 9, "cpu_s": 15.037410598, "rc": 0, "killed": null, "wall_s": 15.16, "t": 1797110117.6954803}
+{"ev": "begin", "id": 10, "limit_s": 163.861799338, "what": "cd /work && cp b1.txt solution.txt && python3 verify.py solution.txt && python3 -c \"\nprint('\\n'.join(' '.join(str((i+j)%10) for j in range(10)) for i in range(10)))\" > z10.txt && sed 's/#define N 20//", "t": 1797110132.5279386}
+{"ev": "end", "id": 10, "cpu_s": 36.229627054, "rc": 0, "killed": null, "wall_s": 36.471, "t": 1797110168.9998841}
+{"ev": "begin", "id": 11, "limit_s": 127.632172284, "what": "cd /work && timeout 130 ./sa2 21 b1.txt b2.txt 100 50", "t": 1797110175.5906746}
+{"ev": "end", "id": 11, "cpu_s": 100.010541795, "rc": 0, "killed": null, "wall_s": 100.632, "t": 1797110276.2231898}

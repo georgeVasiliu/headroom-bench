@@ -1,0 +1,18 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ====; cat /work/method.md; echo ====; ls -la /work", "t": 1797108584.5840223}
+{"ev": "end", "id": 0, "cpu_s": 0.009662645, "rc": 0, "killed": null, "wall_s": 0.049, "t": 1797108584.6343946}
+{"ev": "begin", "id": 1, "limit_s": 239.990337355, "what": "cat /work/verify.py; echo ====; cat /work/solution.txt; echo ====; cd /work && python3 verify.py solution.txt", "t": 1797108585.481482}
+{"ev": "end", "id": 1, "cpu_s": 0.029507985, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1797108585.5592487}
+{"ev": "begin", "id": 2, "limit_s": 239.96082937, "what": "cd /work && cat > lam.py <<'EOF'\nimport numpy as np\nN=650\n# Liouville\nspf=list(range(N+1))\nfor i in range(2,int(N**0.5)+1):\n    if spf[i]==i:\n        for j in range(i*i,N+1,i):\n            if spf[j]==", "t": 1797108628.5515172}
+{"ev": "end", "id": 2, "cpu_s": 0.083359507, "rc": 0, "killed": null, "wall_s": 0.122, "t": 1797108628.6744802}
+{"ev": "begin", "id": 3, "limit_s": 239.877469863, "what": "cd /work && cat > lb.py <<'EOF'\nN=650\n# parity bound: pairs (d,m) with m odd contribute >=1\nprint(\"parity LB\", sum(N//m for m in range(1,N+1,2)))\n# random energy estimate: diagonal D\nprint(\"diag\", sum", "t": 1797108635.7442262}
+{"ev": "end", "id": 3, "cpu_s": 0.019873487, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1797108635.7982001}
+{"ev": "begin", "id": 4, "limit_s": 239.857596376, "what": "cd /work && cat > mult.py <<'EOF'\nimport numpy as np, random, math, time\nN=650\n# smallest prime factor\nspf=list(range(N+1))\nfor i in range(2,int(N**0.5)+1):\n    if spf[i]==i:\n        for j in range(i*", "t": 1797108654.5384476}
+{"ev": "end", "id": 4, "cpu_s": 6.500751873, "rc": 0, "killed": null, "wall_s": 6.569, "t": 1797108661.1086397}
+{"ev": "begin", "id": 5, "limit_s": 233.356844503, "what": "cd /work && cat > ls.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 650\nstatic int B[N][N];\nstatic int C[N];\nstatic int x[N+1], W[N+", "t": 1797108704.6522737}
+{"ev": "end", "id": 5, "cpu_s": 1.222528667, "rc": 0, "killed": null, "wall_s": 1.271, "t": 1797108705.9236517}
+{"ev": "begin", "id": 6, "limit_s": 232.134315836, "what": "cd /work && python3 -c \"\nimport numpy as np\na=np.load('best_mult.npy')\nprint(len(a))\nopen('best_mult.txt','w').write(''.join('+' if v>0 else '-' for v in a)+'\\n')\n\" && ./ls best_mult.txt 0 300000 2 2>", "t": 1797108708.2455978}
+{"ev": "end", "id": 6, "cpu_s": 1.417583082, "rc": 0, "killed": null, "wall_s": 1.478, "t": 1797108709.7240617}
+{"ev": "begin", "id": 7, "limit_s": 230.716732754, "what": "cd /work && cat > mult2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define N 650\nstatic int spf[N+1], primes[200], np;\nstatic signed char Ip[200][N+1];\nstat", "t": 1797108741.136781}
+{"ev": "end", "id": 7, "cpu_s": 0.032158133, "rc": 1, "killed": null, "wall_s": 0.067, "t": 1797108741.20489}
+{"ev": "begin", "id": 8, "limit_s": 230.684574621, "what": "cd /work && cat > mult2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 650\nstatic int spf[N+1], primes[200], np, pidx[N+1];\nstatic signed char Ip[200][N+1];\nstatic int ", "t": 1797108746.4871988}
+{"ev": "end", "id": 8, "cpu_s": 230.696153103, "rc": -9, "killed": "cpu", "wall_s": 244.311, "t": 1797108990.7998261}
