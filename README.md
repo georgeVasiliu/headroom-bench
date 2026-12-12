@@ -2,7 +2,7 @@
 
 Does a written "process skill" make an AI coding agent find better solutions than the same agent with no method, a brainstorm instruction, or one sentence of advice?
 
-**Status: harness built, tasks screened, no confirmatory result yet.**
+**Status: harness built, tasks screened, experiment pre-registered, no confirmatory result yet.**
 
 ## How it is measured
 
@@ -23,8 +23,8 @@ Budgets are enforced and equal across arms: CPU-seconds over all processes, and 
 
 ## Findings so far (plain arm only)
 
-- [Screening](pilots/2026-12-08-screen-dsflash/README.md), 12 tasks x 3 runs: 5 tasks have clean headroom, 2 are saturated, 1 is bimodal.
-- The other 4 look like headroom only because runs spent the token budget before saving anything.
+- [Screening](pilots/2026-12-08-screen-dsflash/README.md), 12 tasks x 3 runs: several "headroom" labels came from runs that spent the token budget before saving anything. The outcome is now the best checkpoint.
+- [Variance pilot and power](pilots/2026-12-09-variance-dsflash/README.md), 10 tasks x 6 runs: 5 tasks qualify. The planned experiment can detect large effects only.
 - [Open-model pilot](pilots/2026-12-08-open-models/README.md), 6 models x 2 tasks: the harness works live; a billed-token cap spoiled half the runs.
 
 ## Run
@@ -40,4 +40,4 @@ sudo env "PATH=$PATH" HEADROOM_API_KEY=... python3 -m headroom.solve \
 
 ## Next
 
-Power analysis, pre-registration with a sequential stopping rule, then confirmatory runs.
+Confirmatory experiment, 480 runs: [`confirmatory/PREREG.md`](confirmatory/PREREG.md). Later: the same harness for software-workflow skills.

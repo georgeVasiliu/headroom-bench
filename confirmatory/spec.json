@@ -1,0 +1,23 @@
+{
+ "phase": "confirm-dsflash",
+ "seed": 20261212,
+ "tasks_dir": "tasks",
+ "tasks": ["acorr", "apdisc", "intercal", "polypack", "snake"],
+ "arms": {
+  "P": {},
+  "B": {"extra": "B"},
+  "N": {"extra": "N"},
+  "S1": {"skill": "skills/disposition.md"},
+  "S2": {"skill": "skills/kill-loop.md"},
+  "S3": {"skill": "skills/reformulate.md"}
+ },
+ "reps": 16,
+ "cpu_s": 240,
+ "tokens": 100000,
+ "max_turns": 60,
+ "model": {
+  "base_url": "https://openrouter.ai/api/v1",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "extra_body": {"provider": {"order": ["DeepInfra"], "quantizations": ["fp8"], "allow_fallbacks": true}}
+ }
+}

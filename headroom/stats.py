@@ -1,5 +1,6 @@
 """The tests the pre-registration uses. Standard library only, exact where
 feasible, deterministic everywhere."""
+import math
 import random
 
 EXACT_MAX_PAIRS = 20
@@ -56,3 +57,15 @@ def split_alpha(alpha, looks):
     if looks < 1 or not 0 < alpha < 1:
         raise ValueError("need looks >= 1 and 0 < alpha < 1")
     return alpha / looks
+
+
+def sign_test_p(diffs):
+    """One-sided exact sign test. H0: a non-zero difference is as likely
+    negative as positive. p = P(at least this many positives among the
+    non-zero differences). Zeros are dropped. Only signs are used, so no
+    task's scale or noise can dominate."""
+    d = [x for x in diffs if x != 0]
+    if any(x != x for x in d):
+        raise ValueError("differences must be numbers")
+    n, wins = len(d), sum(1 for x in d if x > 0)
+    return sum(math.comb(n, k) for k in range(wins, n + 1)) / 2 ** n

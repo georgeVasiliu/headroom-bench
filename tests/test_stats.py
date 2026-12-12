@@ -134,3 +134,37 @@ def test_split_alpha_keeps_the_overall_rate():
     for bad in ((0.05, 0), (0, 3), (1, 3)):
         with pytest.raises(ValueError):
             split_alpha(*bad)
+
+
+# ---- sign test ---------------------------------------------------------------
+from headroom.stats import sign_test_p
+
+
+@pytest.mark.parametrize("diffs,p", [
+    ([], 1.0), ([0, 0.0], 1.0), ([1], 0.5), ([-1], 1.0),
+    ([1, 1, 1], 1 / 8), ([1, 1, -1], 4 / 8), ([-5, -5, 0.001], 7 / 8),
+    ([3] * 10, 1 / 1024), ([1e-12, 1e9, -7], 4 / 8),
+])
+def test_sign_test_known_values(diffs, p):
+    assert sign_test_p(diffs) == p
+
+
+def test_sign_test_equals_sign_flip_on_signs_and_ignores_magnitude():
+    rng = random.Random(5)
+    for _ in range(200):
+        d = [rng.choice((-1, 0, 1)) * rng.uniform(0.001, 1000) for _ in range(rng.randint(0, 14))]
+        signs = [(x > 0) - (x < 0) for x in d]
+        assert abs(sign_test_p(d) - sign_flip_p(signs)) < 1e-12
+        assert sign_test_p(d) == sign_test_p(signs) == sign_test_p(d + [0, 0])
+
+
+def test_sign_test_is_exact_for_many_pairs_and_holds_its_level():
+    assert sign_test_p([1] * 60) == 2.0 ** -60
+    rng = random.Random(9)
+    hits = sum(sign_test_p([rng.gauss(0, 1) for _ in range(60)]) <= 0.05 for _ in range(4000))
+    assert hits / 4000 <= 0.05 + 0.011      # discrete test: at or under nominal
+
+
+def test_sign_test_rejects_nan():
+    with pytest.raises(ValueError):
+        sign_test_p([1.0, float("nan")])

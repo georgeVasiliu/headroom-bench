@@ -78,6 +78,12 @@ MUTATIONS = [
  ("no checkpoint before the first turn", "headroom/agent.py", "        status = None\n        self.env.checkpoint()\n", "        status = None\n"),
  ("no checkpoint after each turn", "headroom/agent.py", "            self.env.checkpoint()\n            fresh_est = added", "            fresh_est = added"),
  ("unchanged file scored again", "headroom/runenv.py", " or digest == self._seen", ""),
+ ("sign test counts one win too few", "headroom/stats.py", "range(wins, n + 1)", "range(wins + 1, n + 1)"),
+ ("sign test keeps ties", "headroom/stats.py", "    d = [x for x in diffs if x != 0]\n    if any(x != x for x in d):", "    d = list(diffs)\n    if any(x != x for x in d):"),
+ ("sign test counts losses as wins", "headroom/stats.py", "sum(1 for x in d if x > 0)", "sum(1 for x in d if x != 0)"),
+ ("analysis skips Holm", "analysis/confirm.py", 'out[arm]["beats_plain"] = adj <= ALPHA', 'out[arm]["beats_plain"] = out[arm]["p"] <= ALPHA'),
+ ("analysis pairs across repetitions", "analysis/confirm.py", "n[(arm, t, rep)] - n[(CONTROL, t, rep)] for a, t, rep in sorted(n)\n             if a == arm and (CONTROL, t, rep) in n", "n[(arm, t, rep)] - n[(CONTROL, t, '0')] for a, t, rep in sorted(n)\n             if a == arm and (CONTROL, t, '0') in n"),
+ ("analysis counts void runs", "analysis/confirm.py", 'if r["status"] in ("pending", "void") or', 'if'),
 ]
 
 
