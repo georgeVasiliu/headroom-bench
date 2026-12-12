@@ -1,0 +1,10 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && ls -la && cat problem.md", "t": 1797069028.1252344}
+{"ev": "end", "id": 0, "cpu_s": 0.010802288, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1797069028.188595}
+{"ev": "begin", "id": 1, "limit_s": 239.989197712, "what": "cd /work && cat verify.py && echo ---- && cat solution.txt", "t": 1797069028.1889546}
+{"ev": "end", "id": 1, "cpu_s": 0.008750794, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1797069028.2492692}
+{"ev": "begin", "id": 2, "limit_s": 239.980446918, "what": "cd /work && python3 -c \"\nn=20\nL=[[0]*n for _ in range(n)]\ndef elt(idx):\n    return (idx%10, idx//10)\ndef mul(x,y):\n    i,a=x; j,b=y\n    return ((i + (j if a==0 else -j))%10, (a+b)%2)\nfor r in range(n)", "t": 1797069462.8593292}
+{"ev": "end", "id": 2, "cpu_s": 0.041202753, "rc": 0, "killed": null, "wall_s": 0.083, "t": 1797069462.945452}
+{"ev": "begin", "id": 3, "limit_s": 239.939244165, "what": "cd /work && gcc -O2 -o search search.c -lm 2>&1 | head -20 && ./search sol_d20.txt out1.txt 200000 1 0.5 0.05 2>&1 | tail -5 && python3 verify.py out1.txt", "t": 1797069490.2603526}
+{"ev": "end", "id": 3, "cpu_s": 0.670524299, "rc": 0, "killed": null, "wall_s": 0.732, "t": 1797069490.9934468}
+{"ev": "begin", "id": 4, "limit_s": 239.268719866, "what": "cd /work && cat > ls5.py <<'EOF'\nimport itertools, sys\nfrom collections import Counter\n\ndef perms_of(n):\n    return list(itertools.permutations(range(n)))\n\ndef gen_reduced(n):\n    # backtracking: row0", "t": 1797069574.2498083}
+{"ev": "end", "id": 4, "cpu_s": 0.029420277, "rc": 0, "killed": null, "wall_s": 0.079, "t": 1797069574.3302152}

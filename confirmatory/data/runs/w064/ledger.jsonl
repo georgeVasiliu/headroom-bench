@@ -1,0 +1,14 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=====METHOD=====\"; cat /work/method.md; echo \"=====LS=====\"; ls -la /work", "t": 1797067755.014667}
+{"ev": "end", "id": 0, "cpu_s": 0.016226188, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1797067755.0727878}
+{"ev": "begin", "id": 1, "limit_s": 239.983773812, "what": "cat /work/verify.py; echo \"=====SOL=====\"; cat /work/solution.txt", "t": 1797067755.9827135}
+{"ev": "end", "id": 1, "cpu_s": 0.010092075, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1797067756.0388205}
+{"ev": "begin", "id": 2, "limit_s": 239.973681737, "what": "mkdir -p /work/src && cat > /work/src/snake.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define DX 7\n#define DY 8\n#define DZ 9\n#define N (DX*DY*DZ)\n\nstatic", "t": 1797067867.711018}
+{"ev": "end", "id": 2, "cpu_s": 0.165166108, "rc": 0, "killed": null, "wall_s": 0.214, "t": 1797067867.9265175}
+{"ev": "begin", "id": 3, "limit_s": 239.808515629, "what": "cd /work/src && for s in 1 2 3; do ./snake $s 5 /work/src/b$s.txt 1 20 2>&1 | tail -1; done", "t": 1797067870.4045136}
+{"ev": "end", "id": 3, "cpu_s": 15.015067352, "rc": 0, "killed": null, "wall_s": 15.255, "t": 1797067885.6603425}
+{"ev": "begin", "id": 4, "limit_s": 224.793448277, "what": "cd /work/src && for cfg in \"1 10\" \"1 50\" \"0 20\" \"0 50\"; do set -- $cfg; echo -n \"heur=$1 K=$2: \"; ./snake 7 5 /work/src/t.txt $1 $2 2>&1 | tail -1; done", "t": 1797067889.0043237}
+{"ev": "end", "id": 4, "cpu_s": 20.018083312, "rc": 0, "killed": null, "wall_s": 21.898, "t": 1797067910.9033456}
+{"ev": "begin", "id": 5, "limit_s": 204.775364965, "what": "cat > /work/src/gen.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define MAXN 4096\nstatic int D[3], N;\nstatic int stride[3];\nstatic int adj[MAXN][6], deg[MAX", "t": 1797068000.667136}
+{"ev": "end", "id": 5, "cpu_s": 15.189766319, "rc": 0, "killed": null, "wall_s": 15.584, "t": 1797068016.2518406}
+{"ev": "begin", "id": 6, "limit_s": 189.585598646, "what": "cat > /work/src/ils.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define MAXN 1024\nstatic int D[3], N, stride[3];\nstatic int adj[MAXN][6], deg[MAXN];\nstatic ", "t": 1797068429.8589365}
+{"ev": "end", "id": 6, "cpu_s": 10.271945673, "rc": 0, "killed": null, "wall_s": 10.56, "t": 1797068440.4199102}

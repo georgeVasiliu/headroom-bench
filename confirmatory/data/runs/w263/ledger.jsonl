@@ -1,0 +1,66 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/method.md; echo ---; ls -la /work", "t": 1797067162.118657}
+{"ev": "end", "id": 0, "cpu_s": 0.012527139, "rc": 0, "killed": null, "wall_s": 0.041, "t": 1797067162.1702883}
+{"ev": "begin", "id": 1, "limit_s": 239.987472861, "what": "cat /work/verify.py; echo ---; cat /work/solution.txt; echo ---; wc -l /work/solution.txt", "t": 1797067163.490315}
+{"ev": "end", "id": 1, "cpu_s": 0.011717682, "rc": 0, "killed": null, "wall_s": 0.037, "t": 1797067163.5282848}
+{"ev": "begin", "id": 2, "limit_s": 239.975755179, "what": "cd /work && cat > s1.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define A 7\n#define B 8\n#define C 9\n#define N (A*B*C)\nint nb[N][6];\nint pos[N], adjIn[N];\nin", "t": 1797067195.4587193}
+{"ev": "end", "id": 2, "cpu_s": 5.111552857, "rc": 0, "killed": null, "wall_s": 5.166, "t": 1797067200.6251254}
+{"ev": "begin", "id": 3, "limit_s": 234.864202322, "what": "cd /work && cat > s2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define A 7\n#define B 8\n#define C 9\n#define N (A*B*C)\nint nb[N][6];\nint pos[N], adjIn[N];\nin", "t": 1797067210.8779538}
+{"ev": "end", "id": 3, "cpu_s": 5.127990236, "rc": 0, "killed": null, "wall_s": 5.297, "t": 1797067216.1761565}
+{"ev": "begin", "id": 4, "limit_s": 229.736212086, "what": "cd /work && cat > s3.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define A 7\n#define B 8\n#define C 9\n#define N (A*B*C)\nint nb[N][6];\nint pos[N], adjIn[N];\nin", "t": 1797067230.8146856}
+{"ev": "end", "id": 4, "cpu_s": 5.171053578, "rc": 0, "killed": null, "wall_s": 5.267, "t": 1797067236.0824356}
+{"ev": "begin", "id": 5, "limit_s": 224.565158508, "what": "cd /work && cat > show.py <<'EOF'\nimport sys\nP=[tuple(map(int,l.split())) for l in open('best.txt') if l.strip()]\nprint(\"len\",len(P))\npos={v:i for i,v in enumerate(P)}\nfor z in range(9):\n    print(\"z=", "t": 1797067240.671986}
+{"ev": "end", "id": 5, "cpu_s": 0.022580266, "rc": 0, "killed": null, "wall_s": 0.063, "t": 1797067240.7357714}
+{"ev": "begin", "id": 6, "limit_s": 224.542578242, "what": "cd /work && sed -e 's/#define A 7/#define A 7/' -e 's/#define B 8/#define B 8/' -e 's/#define C 9/#define C 1/' -e 's/int nb\\[N\\]\\[6\\]/int nb[N][4]/' -e 's/j<6/j<4/g' -e 's/\\[6\\]/[4]/g' -e 's|nb\\[id\\]", "t": 1797067278.8161788}
+{"ev": "end", "id": 6, "cpu_s": 0.036387861, "rc": 0, "killed": null, "wall_s": 0.106, "t": 1797067278.922495}
+{"ev": "begin", "id": 7, "limit_s": 224.506190381, "what": "cd /work && cat > g.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define MAXN 4096\nint D0,D1,D2,N;\nint nbc[MAXN], nb[MAXN][6];\nint pos[MAXN], adjIn[MAXN];\nint", "t": 1797067290.6496942}
+{"ev": "end", "id": 7, "cpu_s": 4.181582217, "rc": 0, "killed": null, "wall_s": 4.252, "t": 1797067294.90281}
+{"ev": "begin", "id": 8, "limit_s": 220.324608164, "what": "cd /work && cat > d.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define MAXN 4096\nint D0,D1,D2,N;\nint nbc[MAXN], nb[MAXN][6];\nchar inP[MAXN]; int adjIn[MAXN]", "t": 1797067350.4369159}
+{"ev": "end", "id": 8, "cpu_s": 10.150495257, "rc": 0, "killed": null, "wall_s": 10.518, "t": 1797067360.9557946}
+{"ev": "begin", "id": 9, "limit_s": 210.174112907, "what": "cd /work && cat > d2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define MAXN 4096\nint D0,D1,D2,N;\nint nbc[MAXN], nb[MAXN][6];\nchar inP[MAXN]; int adjIn[MAXN", "t": 1797067373.5433898}
+{"ev": "end", "id": 9, "cpu_s": 20.172484245, "rc": 0, "killed": null, "wall_s": 20.576, "t": 1797067394.120595}
+{"ev": "begin", "id": 10, "limit_s": 190.001628662, "what": "cd /work && cp dbest.txt best3d.txt && cat > show2.py <<'EOF'\nP=[tuple(map(int,l.split())) for l in open('best3d.txt') if l.strip()]\nprint(\"len\",len(P))\npos={v:i for i,v in enumerate(P)}\nfor z in rang", "t": 1797067397.931815}
+{"ev": "end", "id": 10, "cpu_s": 0.031104591, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1797067398.0097053}
+{"ev": "begin", "id": 11, "limit_s": 189.970524071, "what": "cd /work && cat > b.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <stdint.h>\n#define MAXN 1024\n#define MAXSET 32\nint D0,D1,D2,N,NSET;\nint nbc[MAXN], n", "t": 1797067496.8818176}
+{"ev": "end", "id": 11, "cpu_s": 0.611683944, "rc": 0, "killed": null, "wall_s": 1.285, "t": 1797067498.167886}
+{"ev": "begin", "id": 12, "limit_s": 189.358840127, "what": "cd /work && python3 verify.py bb.txt; head -3 bb.txt; wc -l bb.txt", "t": 1797067505.251138}
+{"ev": "end", "id": 12, "cpu_s": 0.033150634, "rc": 0, "killed": null, "wall_s": 0.166, "t": 1797067505.418969}
+{"ev": "begin", "id": 13, "limit_s": 189.325689493, "what": "cd /work && python3 - <<'EOF'\nP=[tuple(map(int,l.split())) for l in open('bb.txt') if l.strip()]\nprint(len(P), len(set(P)))\n# check endpoints adjacency\ndef nb(v):\n    out=[]\n    for k in range(3):\n   ", "t": 1797067528.121868}
+{"ev": "end", "id": 13, "cpu_s": 0.020427221, "rc": 0, "killed": null, "wall_s": 0.079, "t": 1797067528.2018175}
+{"ev": "begin", "id": 14, "limit_s": 189.305262272, "what": "cd /work && cat >> /tmp/patch.txt <<'EOF'\nEOF\nsed -i 's|  printf(\"bestlen %d\\\\n\",bestlen);|  { int pc=0; for(int v=0;v<N;v++) pc+=inset(\\&cur[0],v); fprintf(stderr,\"chk: len=%d popcount=%d\\\\n\",cur[0].", "t": 1797067541.9614973}
+{"ev": "end", "id": 14, "cpu_s": 0.255396875, "rc": 0, "killed": null, "wall_s": 0.304, "t": 1797067542.2664351}
+{"ev": "begin", "id": 15, "limit_s": 189.049865397, "what": "cd /work && sed -i 's|    s->len=1; s->e1=s->e2=v; s->hash=0; s->free_=N;|    s->len=0; s->e1=s->e2=v; s->hash=0; s->free_=N;|' b.c && gcc -O2 -o b b.c && timeout 60 ./b 7 8 9 20000 7 45 8 bb3.txt 2>&", "t": 1797067547.2934387}
+{"ev": "end", "id": 15, "cpu_s": 0.261973848, "rc": 0, "killed": null, "wall_s": 0.317, "t": 1797067547.6116729}
+{"ev": "begin", "id": 16, "limit_s": 188.787891549, "what": "cd /work && sed -i 's|    int acc=0,thr=hi;|    int acc=0,thr=lo-1;|' b.c && gcc -O2 -o b b.c && timeout 60 ./b 7 8 9 20000 7 45 8 bb3.txt 2>&1 | tail -4", "t": 1797067551.6319199}
+{"ev": "end", "id": 16, "cpu_s": 3.069819567, "rc": 0, "killed": null, "wall_s": 3.163, "t": 1797067554.796372}
+{"ev": "begin", "id": 17, "limit_s": 185.718071982, "what": "cd /work && timeout 60 ./b 7 8 9 20000 7 45 8 bb3.txt 2>&1 | awk 'NR%10==1 || /chk/' | head -30", "t": 1797067571.5173924}
+{"ev": "end", "id": 17, "cpu_s": 2.910427307, "rc": 0, "killed": null, "wall_s": 2.957, "t": 1797067574.4760242}
+{"ev": "begin", "id": 18, "limit_s": 182.807644675, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('b.c').read()\ns=s.replace(\"\"\"static inline void applyAdd(State*s,int w){ setbit(s,w); int d=0; for(int j=0;j<nbc[w];j++){int u=nb[w][j]; if(!inset(s,u)&&", "t": 1797067591.9102354}
+{"ev": "end", "id": 18, "cpu_s": 3.347517916, "rc": 0, "killed": null, "wall_s": 3.487, "t": 1797067595.3978796}
+{"ev": "begin", "id": 19, "limit_s": 179.460126759, "what": "cd /work && for j in 200 2000 20000; do echo \"JIT=$j\"; timeout 30 ./b 7 8 9 20000 7 20 $j bb_j$j.txt 2>&1 | tail -2; done", "t": 1797067600.7893565}
+{"ev": "end", "id": 19, "cpu_s": 10.453132488, "rc": 0, "killed": null, "wall_s": 10.645, "t": 1797067611.435209}
+{"ev": "begin", "id": 20, "limit_s": 169.006994271, "what": "cd /work && for j in 50 100 300 500; do echo -n \"JIT=$j: \"; timeout 30 ./b 7 8 9 20000 7 15 $j bb_j$j.txt 2>&1 | grep bestlen; done", "t": 1797067613.6995888}
+{"ev": "end", "id": 20, "cpu_s": 12.972697083, "rc": 0, "killed": null, "wall_s": 13.092, "t": 1797067626.7929027}
+{"ev": "begin", "id": 21, "limit_s": 156.03429718799998, "what": "cd /work && timeout 60 ./b 7 8 9 100000 11 30 100 bb100k.txt 2>&1 | tail -2", "t": 1797067630.4586864}
+{"ev": "end", "id": 21, "cpu_s": 25.573660563, "rc": 0, "killed": null, "wall_s": 25.984, "t": 1797067656.4447653}
+{"ev": "begin", "id": 22, "limit_s": 130.460636625, "what": "cd /work && sed -i 's|int JIT=atoi(argv\\[7\\]);|int JIT=atoi(argv[7]); int W2=argc>9?atoi(argv[9]):16; int WF=argc>10?atoi(argv[10]):64;|' b.c && sed -i 's|          int sc=s->free_\\*64+1;|          in", "t": 1797067686.0670354}
+{"ev": "end", "id": 22, "cpu_s": 15.090208026, "rc": 0, "killed": null, "wall_s": 20.578, "t": 1797067706.646133}
+{"ev": "begin", "id": 23, "limit_s": 115.370428599, "what": "cd /work && cat > b2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <stdint.h>\n#define MAXN 1024\n#define MAXSET 32\nint D0,D1,D2,N,NSET;\nint nbc[MAXN], ", "t": 1797067728.4285986}
+{"ev": "end", "id": 23, "cpu_s": 6.805079359, "rc": 0, "killed": null, "wall_s": 6.944, "t": 1797067735.3736274}
+{"ev": "begin", "id": 24, "limit_s": 108.56534923999999, "what": "cd /work && cp bb_j100.txt cur221.txt 2>/dev/null; ls -la bb_j100.txt; python3 - <<'EOF'\nP=[tuple(map(int,l.split())) for l in open('bb_j100.txt') if l.strip()]\nS=set(P); print(\"m\",len(P))\ndef nb(v):\n", "t": 1797067750.8844166}
+{"ev": "end", "id": 24, "cpu_s": 0.038750536, "rc": 0, "killed": null, "wall_s": 0.078, "t": 1797067750.9633677}
+{"ev": "begin", "id": 25, "limit_s": 108.52659870399998, "what": "cd /work && python3 - <<'EOF'\ns=open('d2.c').read()\ns=s.replace('''  memset(inP,0,sizeof inP); memset(adjIn,0,sizeof adjIn);\n  blen=0; head=MAXN; plen=0; t0=clock(); nodes=0;''','''  memset(inP,0,size", "t": 1797067758.533083}
+{"ev": "end", "id": 25, "cpu_s": 30.316927882, "rc": 0, "killed": null, "wall_s": 30.884, "t": 1797067789.4178896}
+{"ev": "begin", "id": 26, "limit_s": 78.20967082199996, "what": "cd /work && cp bb_j100.txt solution.txt && python3 verify.py solution.txt && for a in \"-64 16\" \"0 16\" \"1 10\"; do set -- $a; echo -n \"WF=$1 W2=$2: \"; timeout 30 ./b 7 8 9 20000 7 8 100 bb_t.txt $2 $1 2", "t": 1797067838.487856}
+{"ev": "end", "id": 26, "cpu_s": 9.511713771, "rc": 0, "killed": null, "wall_s": 9.625, "t": 1797067848.113892}
+{"ev": "begin", "id": 27, "limit_s": 68.69795705099997, "what": "cd /work && for s in 2 3 4 5 6 8 9 10; do echo -n \"seed $s: \"; timeout 30 ./b 7 8 9 20000 $s 6 100 bb_s$s.txt 2>&1 | grep bestlen; done", "t": 1797067851.052052}
+{"ev": "end", "id": 27, "cpu_s": 25.070593291, "rc": 0, "killed": null, "wall_s": 25.539, "t": 1797067876.592079}
+{"ev": "begin", "id": 28, "limit_s": 43.62736375999998, "what": "cd /work && python3 - <<'EOF'\ns=open('b2.c').read()\ns=s.replace(\"\"\"  const char*out=argv[8]; int RF=argc>9?atoi(argv[9]):4;\"\"\",\n\"\"\"  const char*out=argv[8]; int RF=argc>9?atoi(argv[9]):4; int THRESH=a", "t": 1797067886.9375231}
+{"ev": "end", "id": 28, "cpu_s": 3.443945507, "rc": 0, "killed": null, "wall_s": 4.305, "t": 1797067891.245222}
+{"ev": "begin", "id": 29, "limit_s": 40.183418252999985, "what": "cd /work && for j in 60 80 120 150 250; do echo -n \"JIT=$j: \"; timeout 30 ./b 7 8 9 20000 7 5 $j bb_u.txt 2>&1 | grep bestlen; done", "t": 1797067917.9030628}
+{"ev": "end", "id": 29, "cpu_s": 17.17199584, "rc": 0, "killed": null, "wall_s": 17.334, "t": 1797067935.2387874}
+{"ev": "begin", "id": 30, "limit_s": 23.01142241299999, "what": "cd /work && python3 - <<'EOF'\ns=open('b.c').read()\nold=\"\"\"          int c2=0; int ce1=(ei==0)?w:s->e1, ce2=(ei==1)?w:s->e2;\n          for(int q=0;q<nbc[ce1];q++){int u=nb[ce1][q]; if(!inset(s,u)&&s->a", "t": 1797067945.017904}
+{"ev": "end", "id": 30, "cpu_s": 0.037827957, "rc": 1, "killed": null, "wall_s": 0.081, "t": 1797067945.1006646}
+{"ev": "begin", "id": 31, "limit_s": 22.973594456, "what": "cd /work && python3 - <<'EOF'\ns=open('b.c').read()\nold=\"\"\"          int c2=0; int ce1=(ei==0)?w:s->e1, ce2=(ei==1)?w:s->e2;\n          for(int q=0;q<nbc[ce1];q++){int u=nb[ce1][q]; if(!inset(s,u)&&s->a", "t": 1797067948.708759}
+{"ev": "end", "id": 31, "cpu_s": 10.161660502, "rc": 0, "killed": null, "wall_s": 10.308, "t": 1797067959.0172198}
+{"ev": "begin", "id": 32, "limit_s": 12.811933954000011, "what": "cd /work && for s in 12 13 14; do echo -n \"seed $s: \"; timeout 12 ./b 7 8 9 20000 $s 4 130 bb_f$s.txt 2>&1 | grep bestlen; done; echo \"---\"; wc -l bb_f*.txt | tail -4", "t": 1797067964.5891316}
+{"ev": "end", "id": 32, "cpu_s": 10.537426054, "rc": 0, "killed": null, "wall_s": 10.65, "t": 1797067975.240514}

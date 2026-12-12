@@ -1,0 +1,24 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ----; cat /work/method.md; echo ----; ls -la /work; echo ----; cat /work/solution.txt", "t": 1797069303.7988913}
+{"ev": "end", "id": 0, "cpu_s": 0.014139353, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1797069303.8598573}
+{"ev": "begin", "id": 1, "limit_s": 239.985860647, "what": "cat /work/verify.py; python3 /work/verify.py /work/solution.txt", "t": 1797069304.6434283}
+{"ev": "end", "id": 1, "cpu_s": 0.036478657, "rc": 0, "killed": null, "wall_s": 0.081, "t": 1797069304.7267725}
+{"ev": "begin", "id": 2, "limit_s": 239.94938199, "what": "cd /work && gcc -O2 -o sq sq.c -lm 2>&1 | head -5 && ./sq group 20 1 d20.txt && ./sq group 10 1 d10.txt && ./sq inflate d10.txt 2 inf_d10_2.txt 1 && ./sq count solution.txt", "t": 1797069735.2638469}
+{"ev": "end", "id": 2, "cpu_s": 0.315998377, "rc": 0, "killed": null, "wall_s": 0.375, "t": 1797069735.6403477}
+{"ev": "begin", "id": 3, "limit_s": 239.633383613, "what": "cd /work && for s in 1 2 3 4 5; do ./sq sa d10.txt b10_$s.txt 2000000 4 0.02 $s | tail -3; done", "t": 1797069738.3101335}
+{"ev": "end", "id": 3, "cpu_s": 2.267762368, "rc": 0, "killed": null, "wall_s": 2.369, "t": 1797069740.6801443}
+{"ev": "begin", "id": 4, "limit_s": 237.365621245, "what": "cd /work && ./sq group 8 2 z8.txt && ./sq group 6 1 d6.txt && for s in 1 2 3; do ./sq sa z8.txt z8_$s.txt 3000000 6 0.05 $s | sed -n '1p;3p'; done; for s in 1 2 3; do ./sq sa d6.txt d6_$s.txt 3000000 ", "t": 1797069744.6549613}
+{"ev": "end", "id": 4, "cpu_s": 12.058416696, "rc": 0, "killed": null, "wall_s": 12.233, "t": 1797069756.8895416}
+{"ev": "begin", "id": 5, "limit_s": 225.307204549, "what": "cd /work && gcc -O2 -o enum enum.c && ./enum 4 | head -2 && ./enum 5 | head -2 && timeout 120 ./enum 6 | head -8", "t": 1797069859.0766823}
+{"ev": "end", "id": 5, "cpu_s": 0.076148589, "rc": 0, "killed": null, "wall_s": 0.124, "t": 1797069859.2022295}
+{"ev": "begin", "id": 6, "limit_s": 225.23105596, "what": "cd /work && python3 - <<'EOF'\ns=open('enum.c').read()\ns=s.replace('''  if(c==n){ rec(r+1,0,(int[MAXN]){0}); return; }''','''  if(c==n){ int u2[MAXN]; memset(u2,0,sizeof u2); if(r+1<n) u2[L[r+1][0]]=1;", "t": 1797069863.6649613}
+{"ev": "end", "id": 6, "cpu_s": 0.116167828, "rc": 0, "killed": null, "wall_s": 0.159, "t": 1797069863.8245676}
+{"ev": "begin", "id": 7, "limit_s": 225.114888132, "what": "cd /work && ./enum 5 | tail -6 > m5.txt && cat m5.txt && for s in 21 22 23 24; do ./sq sa d10.txt c10_$s.txt 20000000 10 0.1 $s | sed -n '3p'; done", "t": 1797069891.8106701}
+{"ev": "end", "id": 7, "cpu_s": 83.327608895, "rc": 0, "killed": null, "wall_s": 84.359, "t": 1797069976.1712618}
+{"ev": "begin", "id": 8, "limit_s": 141.787279237, "what": "cd /work && cp d20.txt solution.txt && python3 verify.py solution.txt && for s in 31 32 33; do ./sq sa d20.txt e20_$s.txt 3000000 3 0.05 $s | sed -n '3p'; done", "t": 1797069980.7426717}
+{"ev": "end", "id": 8, "cpu_s": 10.136681662, "rc": 0, "killed": null, "wall_s": 10.279, "t": 1797069991.0225925}
+{"ev": "begin", "id": 9, "limit_s": 131.650597575, "what": "cd /work && for s in 41 42 43 44; do ./sq sa d20.txt f20_$s.txt 10000000 8 0.05 $s | sed -n '3p'; done; ./sq rand 20 7 r20.txt && ./sq sa r20.txt g20.txt 6000000 8 0.05 55 | sed -n '1p;3p'", "t": 1797070044.318103}
+{"ev": "end", "id": 9, "cpu_s": 88.281781235, "rc": 0, "killed": null, "wall_s": 89.093, "t": 1797070133.412578}
+{"ev": "begin", "id": 10, "limit_s": 43.36881634000002, "what": "cd /work && python3 - <<'EOF'\nn=20\n# circle-method 1-factorization of K_n, n even: vertices 0..n-2 on circle + n-1 fixed\nV=list(range(n-1))\nfac=[]\nfor r in range(n-1):\n    m=[(V[i],V[(-i-1)%(n-1)]) fo", "t": 1797070139.8185592}
+{"ev": "end", "id": 10, "cpu_s": 0.030245909, "rc": 0, "killed": null, "wall_s": 0.076, "t": 1797070139.8956864}
+{"ev": "begin", "id": 11, "limit_s": 43.33857043100002, "what": "cd /work && python3 verify.py solution.txt && head -2 solution.txt", "t": 1797070141.6248674}
+{"ev": "end", "id": 11, "cpu_s": 0.038493313, "rc": 0, "killed": null, "wall_s": 0.09, "t": 1797070141.7159712}

@@ -1,0 +1,30 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1797067981.314966}
+{"ev": "end", "id": 0, "cpu_s": 0.012914404, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1797067981.378124}
+{"ev": "begin", "id": 1, "limit_s": 239.987085596, "what": "cd /work && python3 -c \"\nN=650\nx=[1 if c=='+' else -1 for c in open('solution.txt').read().replace('\\n','').replace(' ','').replace('\\t','')]\nprint(len(x))\nE=0\nfor d in range(1,N+1):\n    t=0\n    for i", "t": 1797068023.8472438}
+{"ev": "end", "id": 1, "cpu_s": 0.03280947, "rc": 0, "killed": null, "wall_s": 0.084, "t": 1797068023.9328065}
+{"ev": "begin", "id": 2, "limit_s": 239.954276126, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\nold=s[s.index('  int run=0;'):s.index('  setx(bestx);')]\nnew='''  int run=0;\n  double tstart = (double)clock()/CLOCKS_PER_SEC;\n  double alpha = pow(", "t": 1797068053.902385}
+{"ev": "end", "id": 2, "cpu_s": 0.048029975, "rc": 1, "killed": null, "wall_s": 0.098, "t": 1797068054.0008435}
+{"ev": "begin", "id": 3, "limit_s": 239.906246151, "what": "cd /work && sed -i '4a #include <time.h>' sa.c && gcc -O2 -o sa sa.c -lm && echo ok && timeout 20 ./sa b1.txt 8 30 0.4 3000 1 2>&1 | tail -20", "t": 1797068055.2041442}
+{"ev": "end", "id": 3, "cpu_s": 8.18695149, "rc": 0, "killed": null, "wall_s": 8.4, "t": 1797068063.604858}
+{"ev": "begin", "id": 4, "limit_s": 231.719294661, "what": "cd /work && for cfg in \"0.5 0.5\" \"3 0.3\" \"10 0.5\"; do set -- $cfg; echo \"=== T0=$1 T1=$2\"; timeout 12 ./sa b_$1.txt 10 $1 $2 20000 0 2>&1 | tail -2; done", "t": 1797068093.947642}
+{"ev": "end", "id": 4, "cpu_s": 28.970973936, "rc": 0, "killed": null, "wall_s": 32.919, "t": 1797068126.867454}
+{"ev": "begin", "id": 5, "limit_s": 202.74832072499999, "what": "cd /work && python3 - <<'EOF'\nN=650\ndef E(x):\n    e=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d,N+1,d):\n            t+=x[i-1]; e+=t*t\n    return e\ndef tm(n): # thue-morse t_{n-1}", "t": 1797068143.3560262}
+{"ev": "end", "id": 5, "cpu_s": 0.023921391, "rc": 0, "killed": null, "wall_s": 0.149, "t": 1797068143.5058804}
+{"ev": "begin", "id": 6, "limit_s": 202.724399334, "what": "cd /work && python3 - <<'EOF'\nN=650\ndef contrib(x):\n    out=[]\n    for d in range(1,N+1):\n        t=0;e=0\n        for i in range(d,N+1,d):\n            t+=x[i-1]; e+=t*t\n        out.append(e)\n    retur", "t": 1797068147.1840456}
+{"ev": "end", "id": 6, "cpu_s": 0.022518754, "rc": 0, "killed": null, "wall_s": 0.069, "t": 1797068147.253504}
+{"ev": "begin", "id": 7, "limit_s": 202.70188058, "what": "cd /work && python3 - <<'EOF'\nN=650\ndef E(x):\n    e=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d,N+1,d):\n            t+=x[i-1]; e+=t*t\n    return e\nimport itertools\nbest={}\nfor p ", "t": 1797068179.4619918}
+{"ev": "end", "id": 7, "cpu_s": 1.217131998, "rc": 0, "killed": null, "wall_s": 1.277, "t": 1797068180.7404764}
+{"ev": "begin", "id": 8, "limit_s": 201.484748582, "what": "cd /work && gcc -O3 -march=native -o tabu tabu.c -lm && rm -f seed.txt && timeout 25 ./tabu t1.txt 15 8 18 100000 2>&1 | tail -12", "t": 1797068213.1127882}
+{"ev": "end", "id": 8, "cpu_s": 15.49115565, "rc": 0, "killed": null, "wall_s": 17.953, "t": 1797068231.0671613}
+{"ev": "begin", "id": 9, "limit_s": 185.993592932, "what": "cd /work && sed -i 's/    long long lastImp=0;/    long long lastImp=iter;/' tabu.c && gcc -O3 -march=native -o tabu tabu.c -lm && timeout 30 ./tabu t2.txt 20 8 18 300000 2>&1 | tail -8", "t": 1797068234.8665817}
+{"ev": "end", "id": 9, "cpu_s": 20.207082455, "rc": 0, "killed": null, "wall_s": 20.574, "t": 1797068255.4413674}
+{"ev": "begin", "id": 10, "limit_s": 165.786510477, "what": "cd /work && python3 -c \"import numpy; print(numpy.__version__)\" 2>&1; python3 - <<'EOF'\nimport numpy as np\nN=650\n# build Q via counts: Q[i][j] = sum_{d | gcd(i,j)} (N//d - L//d + 1)\nQ=np.zeros((N,N))\n", "t": 1797068288.7627146}
+{"ev": "end", "id": 10, "cpu_s": 0.483352482, "rc": 0, "killed": null, "wall_s": 0.557, "t": 1797068289.320186}
+{"ev": "begin", "id": 11, "limit_s": 165.303157995, "what": "cd /work && gcc -O3 -march=native -o opt opt.c -lm && for n in 16 20 22 24; do ./opt $n $n 5 x.txt - 8 18 300000; done 2>&1 | grep -E \"EXH|N=\"", "t": 1797068312.4249096}
+{"ev": "end", "id": 11, "cpu_s": 3.336449637, "rc": 0, "killed": null, "wall_s": 3.438, "t": 1797068315.863953}
+{"ev": "begin", "id": 12, "limit_s": 161.966708358, "what": "cd /work && for n in 32 64 128 256; do timeout 12 ./opt $n $n 4 x.txt - 8 18 200000 2>&1 | grep \"N=\" ; python3 -c \"\nn=$n\nlb=sum((n//d+1)//2 for d in range(1,n+1))\nprint('  LB',lb)\"; done", "t": 1797068320.13255}
+{"ev": "end", "id": 12, "cpu_s": 16.089470706, "rc": 0, "killed": null, "wall_s": 16.406, "t": 1797068336.5400252}
+{"ev": "begin", "id": 13, "limit_s": 145.87723765200002, "what": "cd /work && for D in 1 2 3 4 6 8 16 32 64; do timeout 8 ./opt 650 $D 2 x.txt - 8 18 200000 2>&1 | grep \"N=\" ; done", "t": 1797068343.6004694}
+{"ev": "end", "id": 13, "cpu_s": 18.187384175, "rc": 0, "killed": null, "wall_s": 19.446, "t": 1797068363.047553}
+{"ev": "begin", "id": 14, "limit_s": 127.68985347700001, "what": "cd /work && python3 - <<'EOF'\nimport random\nN=650\ndef greedy_d1(x):\n    # maintain P and suffix sums\n    P=[0]*(N+1)\n    for m in range(1,N+1): P[m]=P[m-1]+x[m-1]\n    E=sum(p*p for p in P)\n    suf=[0]", "t": 1797068386.8198564}
+{"ev": "end", "id": 14, "cpu_s": 127.698955253, "rc": -9, "killed": "cpu", "wall_s": 129.011, "t": 1797068515.8319721}

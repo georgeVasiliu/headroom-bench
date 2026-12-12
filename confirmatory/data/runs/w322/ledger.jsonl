@@ -1,0 +1,10 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/method.md; echo ===; ls -la /work; echo ===; cat /work/solution.txt", "t": 1797067939.0773907}
+{"ev": "end", "id": 0, "cpu_s": 0.012918256, "rc": 0, "killed": null, "wall_s": 0.051, "t": 1797067939.1298935}
+{"ev": "begin", "id": 1, "limit_s": 239.987081744, "what": "cat /work/verify.py; python3 -c \"import numpy; print(numpy.__version__)\"; gcc --version | head -1", "t": 1797067969.813045}
+{"ev": "end", "id": 1, "cpu_s": 0.099893674, "rc": 0, "killed": null, "wall_s": 0.137, "t": 1797067969.9510655}
+{"ev": "begin", "id": 2, "limit_s": 239.88718807, "what": "cd /work && cat > probe.py <<'EOF'\nimport numpy as np, random\nN=650\ndef E(x):\n    x=[0]+list(x); tot=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d,N+1,d):\n            t+=x[i]; tot+", "t": 1797067973.3120625}
+{"ev": "end", "id": 2, "cpu_s": 0.270741057, "rc": 0, "killed": null, "wall_s": 0.321, "t": 1797067973.6341724}
+{"ev": "begin", "id": 3, "limit_s": 239.616447013, "what": "cd /work && cat > ls.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 650\nstatic int x[N+1];\nstatic int M[N+1];\nstatic int *S[N+1];\nstatic int divs[N+1]", "t": 1797067995.0637145}
+{"ev": "end", "id": 3, "cpu_s": 0.025436057, "rc": 1, "killed": null, "wall_s": 0.075, "t": 1797067995.1397042}
+{"ev": "begin", "id": 4, "limit_s": 239.591010956, "what": "cd /work && sed -i 's/if(bi){apply(i); improved=1; iters++;}/if(bi){apply(bi); improved=1; iters++;}/' ls.c && gcc -O2 -o ls ls.c && ./ls 20 12345", "t": 1797067996.3657427}
+{"ev": "end", "id": 4, "cpu_s": 239.603892248, "rc": -9, "killed": "cpu", "wall_s": 246.868, "t": 1797068243.2348006}

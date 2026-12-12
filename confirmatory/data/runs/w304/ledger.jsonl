@@ -1,0 +1,42 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo ==== && cat solution.txt && echo ==== && cat verify.py", "t": 1797068459.0843558}
+{"ev": "end", "id": 0, "cpu_s": 0.012567661, "rc": 0, "killed": null, "wall_s": 0.052, "t": 1797068459.1384013}
+{"ev": "begin", "id": 1, "limit_s": 239.987432339, "what": "cd /work && python3 -c \"import numpy; print(numpy.__version__)\" && nproc && free -g | head -2", "t": 1797068516.993911}
+{"ev": "end", "id": 1, "cpu_s": 0.105788076, "rc": 0, "killed": null, "wall_s": 0.158, "t": 1797068517.1533337}
+{"ev": "begin", "id": 2, "limit_s": 239.881644263, "what": "cd /work && cat > base.py <<'EOF'\nimport numpy as np\nN=650\nK=[0]*(N+1)\nfor d in range(1,N+1): K[d]=N//d\nA=np.zeros((N+1,N+1),dtype=np.int64)\nfor d in range(1,N+1):\n    k=K[d]\n    idx=np.arange(1,k+1)*", "t": 1797068521.1733034}
+{"ev": "end", "id": 2, "cpu_s": 0.107553388, "rc": 0, "killed": null, "wall_s": 0.159, "t": 1797068521.3330016}
+{"ev": "begin", "id": 3, "limit_s": 239.774090875, "what": "cd /work && cat > ls.py <<'EOF'\nimport numpy as np, sys, time\nN=650\nA=np.load('A.npy')\ndiag=np.diag(A).copy()\ndef E(x): return int(x@A@x)\ndef Ebrute(x):\n    E=0\n    for d in range(1,N+1):\n        t=0\n", "t": 1797068535.2383087}
+{"ev": "end", "id": 3, "cpu_s": 0.008952069, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1797068535.2940226}
+{"ev": "begin", "id": 4, "limit_s": 239.765138806, "what": "cd /work && cat > ls.py <<'EOF'\nimport numpy as np, sys, time\nN=650\nA=np.load('A.npy')\ndiag=np.diag(A).copy()\ndef E(x): return int(x@A@x)\ndef Ebrute(x):\n    E=0\n    for d in range(1,N+1):\n        t=0\n", "t": 1797068538.619189}
+{"ev": "end", "id": 4, "cpu_s": 0.108636953, "rc": 0, "killed": null, "wall_s": 0.163, "t": 1797068538.7832212}
+{"ev": "begin", "id": 5, "limit_s": 239.656501853, "what": "cd /work && cat > tabu.py <<'EOF'\nimport numpy as np, sys, time\nN=650\nA=np.load('A.npy')\ndiag=np.diag(A).copy()\ndef E(x): return int(x@A@x)\ndef Ebrute(x):\n    E=0\n    for d in range(1,N+1):\n        t=", "t": 1797068543.480139}
+{"ev": "end", "id": 5, "cpu_s": 1.189593082, "rc": 0, "killed": null, "wall_s": 1.248, "t": 1797068544.7294579}
+{"ev": "begin", "id": 6, "limit_s": 238.466908771, "what": "cd /work && cat > multi.py <<'EOF'\nimport numpy as np, time\nN=650\nA=np.load('A.npy'); diag=np.diag(A).copy()\ndef E(x): return int(x@A@x)\ndef descend(x):\n    Ax=A@x\n    d=-4*x*Ax+4*diag\n    while True:", "t": 1797068556.9570384}
+{"ev": "end", "id": 6, "cpu_s": 0.583650406, "rc": 0, "killed": null, "wall_s": 0.775, "t": 1797068557.7330391}
+{"ev": "begin", "id": 7, "limit_s": 237.883258365, "what": "cd /work && cat > spec.py <<'EOF'\nimport numpy as np\nN=650\nA=np.load('A.npy')\nw=np.linalg.eigvalsh(A)\nprint(\"eigs min 10:\",w[:10])\nprint(\"eigs max:\",w[-3:])\nprint(\"trace\",w.sum())\nx=np.load('x_rand.np", "t": 1797068573.7931855}
+{"ev": "end", "id": 7, "cpu_s": 0.10976179, "rc": 0, "killed": null, "wall_s": 0.315, "t": 1797068574.109453}
+{"ev": "begin", "id": 8, "limit_s": 237.773496575, "what": "cd /work && cat > sub.py <<'EOF'\nimport numpy as np, time\nN=650\ndef build(ds):\n    M=np.zeros((N+1,N+1),dtype=np.int64)\n    for d in ds:\n        k=N//d\n        idx=np.arange(1,k+1)*d\n        I=np.aran", "t": 1797068604.3370593}
+{"ev": "end", "id": 8, "cpu_s": 0.951825355, "rc": 0, "killed": null, "wall_s": 1.039, "t": 1797068605.3766596}
+{"ev": "begin", "id": 9, "limit_s": 236.82167122, "what": "cd /work && python3 -c \"\nimport numpy as np\nx=np.load('x_rand.npy')\nopen('solution.txt','w').write(''.join('+' if v>0 else '-' for v in x[1:])+'\\n')\n\" && python3 verify.py solution.txt", "t": 1797068619.642964}
+{"ev": "end", "id": 9, "cpu_s": 0.131261733, "rc": 0, "killed": null, "wall_s": 0.189, "t": 1797068619.8334742}
+{"ev": "begin", "id": 10, "limit_s": 236.690409487, "what": "cd /work && cat > tabu2.py <<'EOF'\nimport numpy as np, sys, time\nN=650\nA=np.load('A.npy'); diag=np.diag(A).copy()\ndef E(x): return int(x@A@x)\ndef tabu(x, iters, tenure, seed=0, best=None, bestx=None, ", "t": 1797068624.2303274}
+{"ev": "end", "id": 10, "cpu_s": 13.000749846, "rc": 0, "killed": null, "wall_s": 13.181, "t": 1797068637.4127638}
+{"ev": "begin", "id": 11, "limit_s": 223.689659641, "what": "cd /work && cat > tabu3.py <<'EOF'\nimport numpy as np, time\nN=650\nA=np.load('A.npy'); diag=np.diag(A).copy()\ndef E(x): return int(x@A@x)\ndef tabu(x, iters, tenure, seed=0, best=None, bestx=None, deadl", "t": 1797068643.7026286}
+{"ev": "end", "id": 11, "cpu_s": 68.742093425, "rc": 0, "killed": null, "wall_s": 75.164, "t": 1797068718.8676124}
+{"ev": "begin", "id": 12, "limit_s": 154.947566216, "what": "cd /work && python3 -c \"\nimport numpy as np\nx=np.load('x_best.npy')\nopen('solution.txt','w').write(''.join('+' if v>0 else '-' for v in x[1:])+'\\n')\nN=650\ntot=0\nrows=[]\nfor d in range(1,N+1):\n    t=0;", "t": 1797068722.9095654}
+{"ev": "end", "id": 12, "cpu_s": 0.120981434, "rc": 0, "killed": null, "wall_s": 0.169, "t": 1797068723.0807426}
+{"ev": "begin", "id": 13, "limit_s": 154.826584782, "what": "cd /work && cat > tabu4.py <<'EOF'\nimport numpy as np, time\nN=650\nA=np.load('A.npy'); diag=np.diag(A).copy()\ndef E(x): return int(x@A@x)\ndef tabu(x, iters, tenure, seed=0, best=None, bestx=None, deadl", "t": 1797068744.2074397}
+{"ev": "end", "id": 13, "cpu_s": 69.589657861, "rc": 0, "killed": null, "wall_s": 70.17, "t": 1797068814.3781285}
+{"ev": "begin", "id": 14, "limit_s": 85.23692692100002, "what": "cd /work && python3 -c \"\nimport numpy as np\nN=650\nx=np.load('x_best.npy')\nvals=[]\nfor d in range(1,N+1):\n    t=0\n    for i in range(d,N+1,d):\n        t+=int(x[i]); vals.append(abs(t))\nvals=np.array(va", "t": 1797068838.3262691}
+{"ev": "end", "id": 14, "cpu_s": 0.102036023, "rc": 0, "killed": null, "wall_s": 0.152, "t": 1797068838.479594}
+{"ev": "begin", "id": 15, "limit_s": 85.13489089800001, "what": "cd /work && cat > tb.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#define N 650\nstatic int32_t A[N*N];\nstatic int32_t diag[N];\nstatic int8", "t": 1797068861.6032848}
+{"ev": "end", "id": 15, "cpu_s": 0.235263977, "rc": 0, "killed": null, "wall_s": 0.487, "t": 1797068862.091807}
+{"ev": "begin", "id": 16, "limit_s": 84.89962692100002, "what": "cd /work && time ./tb cur.txt 12345 1000000 60 out1.txt", "t": 1797068865.7224154}
+{"ev": "end", "id": 16, "cpu_s": 1.293652726, "rc": 0, "killed": null, "wall_s": 1.365, "t": 1797068867.0882356}
+{"ev": "begin", "id": 17, "limit_s": 83.60597419500002, "what": "cd /work && best=cur.txt; for t in 40 90 150; do ./tb $best $((RANDOM+7)) 13000000 $t cand_$t.txt; if [ -f cand_$t.txt ]; then best=cand_$t.txt; fi; echo \"after tenure $t bestfile=$best\"; done; ls -la", "t": 1797068873.9337378}
+{"ev": "end", "id": 17, "cpu_s": 47.383428668, "rc": 0, "killed": null, "wall_s": 47.861, "t": 1797068921.7967598}
+{"ev": "begin", "id": 18, "limit_s": 36.22254552700002, "what": "cd /work && cp cand_40.txt solution.txt && python3 verify.py solution.txt && sed -i 's/^int main(int argc,char\\*\\*argv){/int main(int argc,char**argv){/' tb.c && cat > tb2.c <<'EOF'\n#include <stdio.h>", "t": 1797068933.8971746}
+{"ev": "end", "id": 18, "cpu_s": 0.15270319, "rc": 0, "killed": null, "wall_s": 0.202, "t": 1797068934.1010857}
+{"ev": "begin", "id": 19, "limit_s": 36.06984233700001, "what": "cd /work && timeout 24 ./tb2 solution.txt 999 100000000 60 out2.txt 20 300000; ls -la out2.txt 2>/dev/null && python3 verify.py out2.txt", "t": 1797068936.6868882}
+{"ev": "end", "id": 19, "cpu_s": 23.838385936, "rc": 2, "killed": null, "wall_s": 24.066, "t": 1797068960.7537823}
+{"ev": "begin", "id": 20, "limit_s": 12.231456401000003, "what": "cd /work && timeout 9 ./tb solution.txt 4242 8000000 60 out3.txt; if [ -f out3.txt ]; then cp out3.txt solution.txt; fi; python3 verify.py solution.txt", "t": 1797068963.034402}
+{"ev": "end", "id": 20, "cpu_s": 8.911079751, "rc": 0, "killed": null, "wall_s": 9.08, "t": 1797068972.1152978}

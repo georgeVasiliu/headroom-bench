@@ -1,0 +1,50 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; cat /work/method.md; echo \"-----\"; ls -la /work", "t": 1797067162.6474352}
+{"ev": "end", "id": 0, "cpu_s": 0.011264457, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1797067162.7040153}
+{"ev": "begin", "id": 1, "limit_s": 239.988735543, "what": "cat /work/verify.py; echo \"-----\"; cat /work/solution.txt", "t": 1797067163.4468067}
+{"ev": "end", "id": 1, "cpu_s": 0.009544133, "rc": 0, "killed": null, "wall_s": 0.051, "t": 1797067163.49817}
+{"ev": "begin", "id": 2, "limit_s": 239.97919141, "what": "cd /work && python3 -c \"\nprint(7*8*9)\n\"", "t": 1797067183.2401855}
+{"ev": "end", "id": 2, "cpu_s": 0.019074908, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1797067183.2998285}
+{"ev": "begin", "id": 3, "limit_s": 239.960116502, "what": "cd /work && timeout 60 python3 snake.py 1 20 2>&1 | tail -20", "t": 1797067191.1326604}
+{"ev": "end", "id": 3, "cpu_s": 19.93200368, "rc": 0, "killed": null, "wall_s": 20.109, "t": 1797067211.2434657}
+{"ev": "begin", "id": 4, "limit_s": 220.028112822, "what": "cd /work && sed -i 's/if not (inp >> w) & 1 and c\\[w\\] == 0:/if not (inp >> w) \\& 1 and c[w] == 1:/' snake.py && grep -n \"c\\[w\\] == \" snake.py", "t": 1797067216.5065231}
+{"ev": "end", "id": 4, "cpu_s": 0.0102165, "rc": 0, "killed": null, "wall_s": 0.048, "t": 1797067216.5552492}
+{"ev": "begin", "id": 5, "limit_s": 220.017896322, "what": "cd /work && timeout 60 python3 snake.py 1 15 2>&1 | tail -20", "t": 1797067217.5770304}
+{"ev": "end", "id": 5, "cpu_s": 14.935046107, "rc": 0, "killed": null, "wall_s": 15.073, "t": 1797067232.6509445}
+{"ev": "begin", "id": 6, "limit_s": 205.082850215, "what": "cd /work && python3 -c \"\nexec(open('snake.py').read().split('def main()')[0])\nimport random\nrng=random.Random(5)\ns=State()\ns.push(0,False)\nextend(s,rng,noise=0.0)\nprint(len(s.P))\nprint([coords(v) for ", "t": 1797067237.5408738}
+{"ev": "end", "id": 6, "cpu_s": 0.025627335, "rc": 0, "killed": null, "wall_s": 0.073, "t": 1797067237.6151857}
+{"ev": "begin", "id": 7, "limit_s": 205.05722287999998, "what": "cd /work && python3 - <<'EOF'\ns=open('snake.py').read()\ns=s.replace(\"\"\"    P = s.P\n    c = s.cnt\n    inp = s.inp\n    while True:\n        best = None\"\"\",\"\"\"    P = s.P\n    c = s.cnt\n    while True:\n   ", "t": 1797067239.9511645}
+{"ev": "end", "id": 7, "cpu_s": 0.055655891, "rc": 0, "killed": null, "wall_s": 0.097, "t": 1797067240.0490396}
+{"ev": "begin", "id": 8, "limit_s": 205.001566989, "what": "cd /work && timeout 40 python3 snake2.py 7 25 /work/b7.txt 2>&1 | tail -20; echo ---; head -3 /work/b7.txt; wc -l /work/b7.txt", "t": 1797067345.4133112}
+{"ev": "end", "id": 8, "cpu_s": 24.105537017, "rc": 0, "killed": null, "wall_s": 25.086, "t": 1797067370.5009294}
+{"ev": "begin", "id": 9, "limit_s": 180.896029972, "what": "cd /work && cat > lanes.py <<'EOF'\nimport itertools, sys\nD=(7,8,9)\ndef nb(v):\n    x,y,z=v\n    return [((x+1)%7,y,z),((x-1)%7,y,z),(x,(y+1)%8,z),(x,(y-1)%8,z),(x,y,(z+1)%9),(x,y,(z-1)%9)]\n\ndef lane(ste", "t": 1797067449.9076989}
+{"ev": "end", "id": 9, "cpu_s": 1.095603811, "rc": 0, "killed": null, "wall_s": 1.194, "t": 1797067451.1078804}
+{"ev": "begin", "id": 10, "limit_s": 179.800426161, "what": "cd /work && cat > t1.py <<'EOF'\nexec(open('/work/snake2.py').read().split('def main()')[0])\nimport random,time\nrng=random.Random(1)\nls=[]\nt0=time.time()\nfor i in range(30):\n    st=S(); st.push_back(rn", "t": 1797067461.1804218}
+{"ev": "end", "id": 10, "cpu_s": 0.044316791, "rc": 0, "killed": null, "wall_s": 0.097, "t": 1797067461.2788494}
+{"ev": "begin", "id": 11, "limit_s": 179.75610937, "what": "cd /work && cat > lanes2.py <<'EOF'\nimport itertools\nexec(open('/work/lanes.py').read().split('best=[]')[0])\nbest=[]\nfor p in range(2,7):\n    for steps in itertools.product(range(6), repeat=p):\n      ", "t": 1797067464.6049926}
+{"ev": "end", "id": 11, "cpu_s": 1.229870196, "rc": 0, "killed": null, "wall_s": 1.279, "t": 1797067465.8853116}
+{"ev": "begin", "id": 12, "limit_s": 178.526239174, "what": "cd /work && python3 - <<'EOF'\ns=open('snake2.py').read()\ns=s.replace(\"\"\"def main():\n    seed = int(sys.argv[1])\n    tlimit = float(sys.argv[2])\n    out = sys.argv[3] if len(sys.argv) > 3 else '/work/b", "t": 1797067469.3356795}
+{"ev": "end", "id": 12, "cpu_s": 45.436637143, "rc": 0, "killed": null, "wall_s": 55.083, "t": 1797067524.4197206}
+{"ev": "begin", "id": 13, "limit_s": 133.089602031, "what": "cd /work && python3 - <<'EOF'\nP=[tuple(map(int,l.split())) for l in open('/work/b11.txt')]\nprint(len(P))\n# step directions\ndef d(a,b):\n    out=[]\n    for k in range(3):\n        if a[k]!=b[k]:\n        ", "t": 1797067537.782003}
+{"ev": "end", "id": 13, "cpu_s": 0.021293927, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1797067537.84714}
+{"ev": "begin", "id": 14, "limit_s": 133.06830810399998, "what": "cd /work && gcc -O2 -o snakec snakec.c -lm && timeout 60 ./snakec 1 30 /work/bc1.txt /work/b11.txt 2>&1 | tail -8", "t": 1797067588.3962278}
+{"ev": "end", "id": 14, "cpu_s": 30.189600012, "rc": 0, "killed": null, "wall_s": 30.52, "t": 1797067618.916658}
+{"ev": "begin", "id": 15, "limit_s": 102.87870809200001, "what": "cd /work && gcc -O2 -o snakec2 snakec2.c -lm && timeout 40 ./snakec2 1 25 /work/bc2.txt /work/b11.txt 2>&1 | tail -6", "t": 1797067694.114589}
+{"ev": "end", "id": 15, "cpu_s": 25.21342736, "rc": 0, "killed": null, "wall_s": 29.96, "t": 1797067724.0761447}
+{"ev": "begin", "id": 16, "limit_s": 77.66528073200001, "what": "cd /work && cat > lane.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 504\nstatic int nbr[N][6];\nstatic int idx3(int x,int y,int z){return (x*8+y)*9+z;", "t": 1797067800.663053}
+{"ev": "end", "id": 16, "cpu_s": 12.099611187, "rc": 0, "killed": null, "wall_s": 12.349, "t": 1797067813.0130284}
+{"ev": "begin", "id": 17, "limit_s": 65.56566954500002, "what": "cd /work && python3 - <<'EOF'\ns=open('snakec2.c').read()\nold = \"\"\"        int endsel = (int)(rnd() % 2);\n        if (u > 0.9) {\n            int k1 = k / 2, k2 = k - k1;\n            for (int i = 0; i <", "t": 1797067877.6502736}
+{"ev": "end", "id": 17, "cpu_s": 36.701690593, "rc": 0, "killed": null, "wall_s": 36.633, "t": 1797067914.2837799}
+{"ev": "begin", "id": 18, "limit_s": 28.863978952000025, "what": "cd /work && ls -la bc2.txt && timeout 20 ./snakec3 5 3 /work/bc3.txt /work/bc2.txt 2>&1 | head -5; echo \"---\"; head -2 /work/bc3.txt; wc -l /work/bc3.txt", "t": 1797067926.9459789}
+{"ev": "end", "id": 18, "cpu_s": 0.055872254, "rc": 0, "killed": null, "wall_s": 0.095, "t": 1797067927.0421844}
+{"ev": "begin", "id": 19, "limit_s": 28.808106698000017, "what": "cd /work && cp bc2.txt solution.txt && wc -l solution.txt", "t": 1797067957.741921}
+{"ev": "end", "id": 19, "cpu_s": 0.013410068, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1797067957.7991343}
+{"ev": "begin", "id": 20, "limit_s": 28.794696630000004, "what": "cd /work && for f in b11.txt bc1.txt bc3.txt b7.txt lane_init.txt; do echo -n \"$f: \"; python3 verify.py $f 2>&1 | head -1; done", "t": 1797067961.6940622}
+{"ev": "end", "id": 20, "cpu_s": 0.120993439, "rc": 0, "killed": null, "wall_s": 0.163, "t": 1797067961.8581479}
+{"ev": "begin", "id": 21, "limit_s": 28.673703191000016, "what": "cd /work && cp bc1.txt solution.txt && python3 verify.py solution.txt", "t": 1797067963.8987598}
+{"ev": "end", "id": 21, "cpu_s": 0.030973777, "rc": 0, "killed": null, "wall_s": 0.08, "t": 1797067963.9806259}
+{"ev": "begin", "id": 22, "limit_s": 28.642729414, "what": "cd /work && python3 - <<'EOF'\ns=open('snakec3.c').read()\nold=\"\"\"    for (int i = 0; i < nm; i++) {\n        if (budget <= 0) return;\n        if (mvtype[i] == 0) {\n            push_front(mva[i]); dfs();", "t": 1797067975.9816587}
+{"ev": "end", "id": 22, "cpu_s": 20.313250558, "rc": 0, "killed": null, "wall_s": 20.528, "t": 1797067996.51082}
+{"ev": "begin", "id": 23, "limit_s": 8.329478856000009, "what": "cd /work && python3 - <<'EOF'\ns=open('snakec4.c').read()\nold=\"\"\"        if (t == 0) {\n            if (inpath[a] || cnt[a] != 1) continue;\n            push_front(a); dfs(); if (budget <= 0) return; pop", "t": 1797068030.2234378}
+{"ev": "end", "id": 23, "cpu_s": 5.284677761, "rc": 0, "killed": null, "wall_s": 5.401, "t": 1797068035.6260474}
+{"ev": "begin", "id": 24, "limit_s": 3.044801094999997, "what": "cd /work && timeout 3 ./snakec 99 1.5 /work/bc6.txt /work/bc1.txt 2>&1 | tail -2; python3 -c \"\nimport subprocess\nr=subprocess.run(['python3','verify.py','/work/bc6.txt'],capture_output=True,text=True)", "t": 1797068041.8041797}
+{"ev": "end", "id": 24, "cpu_s": 1.616571179, "rc": 0, "killed": null, "wall_s": 1.827, "t": 1797068043.6326694}

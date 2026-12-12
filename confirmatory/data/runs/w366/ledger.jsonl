@@ -1,0 +1,50 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo \"=====METHOD=====\" && cat method.md && echo \"=====LS=====\" && ls -la", "t": 1797067936.6471841}
+{"ev": "end", "id": 0, "cpu_s": 0.011084885, "rc": 0, "killed": null, "wall_s": 0.047, "t": 1797067936.6959956}
+{"ev": "begin", "id": 1, "limit_s": 239.988915115, "what": "cd /work && cat verify.py && cat solution.txt && python3 verify.py solution.txt", "t": 1797067937.4271498}
+{"ev": "end", "id": 1, "cpu_s": 0.035360576, "rc": 0, "killed": null, "wall_s": 0.084, "t": 1797067937.5127823}
+{"ev": "begin", "id": 2, "limit_s": 239.953554539, "what": "cd /work && python3 -c \"\nN=650\nimport random\nrandom.seed(1)\nx=[0]+[random.choice([1,-1]) for _ in range(N)]\nE=0\nfor d in range(1,N+1):\n    t=0\n    for i in range(d,N+1,d):\n        t+=x[i]; E+=t*t\nprin", "t": 1797067969.7580528}
+{"ev": "end", "id": 2, "cpu_s": 0.024389749, "rc": 0, "killed": null, "wall_s": 0.08, "t": 1797067969.8388386}
+{"ev": "begin", "id": 3, "limit_s": 239.92916479, "what": "cd /work && python3 -c \"\nN=650\nimport random\nrandom.seed(1)\nx=[0]+[random.choice([1,-1]) for _ in range(N)]\nt=0;E1=0\nfor m in range(1,N+1):\n    t+=x[m];E1+=t*t\nprint('d=1 contribution',E1)\nE=0\nfor d i", "t": 1797067974.2622597}
+{"ev": "end", "id": 3, "cpu_s": 0.02441624, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1797067974.3294683}
+{"ev": "begin", "id": 4, "limit_s": 239.90474855, "what": "cd /work && python3 -c \"\nimport random\nrandom.seed(1)\nx=[random.choice([1,-1]) for _ in range(20)]\nprint(x)\nprint(sum(x))\nrandom.seed(1)\ny=[random.getrandbits(1)*2-1 for _ in range(20)]\nprint(y)\n\"", "t": 1797067976.8723674}
+{"ev": "end", "id": 4, "cpu_s": 0.022568138, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1797067976.9414933}
+{"ev": "begin", "id": 5, "limit_s": 239.882180412, "what": "cd /work && python3 -c \"\nimport random\nrandom.seed(1)\nN=650\nx=[0]+[random.choice([1,-1]) for _ in range(N)]\nprint(len(x))\nt=0;mx=0;s=0\nfor m in range(1,N+1):\n    t+=x[m]; mx=max(mx,abs(t)); s+=t*t\npri", "t": 1797067980.5995846}
+{"ev": "end", "id": 5, "cpu_s": 0.026415933, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1797067980.6715019}
+{"ev": "begin", "id": 6, "limit_s": 239.855764479, "what": "cd /work && python3 -c \"\nimport random\nfor seed in range(5):\n    random.seed(seed)\n    N=650\n    x=[0]+[random.choice([1,-1]) for _ in range(N)]\n    t=0;mx=0;s=0\n    for m in range(1,N+1):\n        t+=", "t": 1797067983.4540238}
+{"ev": "end", "id": 6, "cpu_s": 0.031881861, "rc": 0, "killed": null, "wall_s": 0.082, "t": 1797067983.5370095}
+{"ev": "begin", "id": 7, "limit_s": 239.823882618, "what": "cd /work && python3 -c \"\nimport numpy as np\nrng=np.random.default_rng(0)\nvals=[]\nfor t in range(50):\n    x=rng.integers(0,2,650)*2-1\n    s=np.cumsum(x)\n    vals.append((s**2).sum())\nprint('mean sumsq ", "t": 1797067987.734979}
+{"ev": "end", "id": 7, "cpu_s": 0.128719081, "rc": 0, "killed": null, "wall_s": 0.187, "t": 1797067987.923154}
+{"ev": "begin", "id": 8, "limit_s": 239.695163537, "what": "cd /work && cat > q.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define N 650\nstatic int x[N+1], Kd[N+1];\nstatic int W[N*N]; /* W[i*N+j] = W(i+1,j+1) */\nsta", "t": 1797068019.284884}
+{"ev": "end", "id": 8, "cpu_s": 0.077503429, "rc": 0, "killed": null, "wall_s": 0.122, "t": 1797068019.4078639}
+{"ev": "begin", "id": 9, "limit_s": 239.617660108, "what": "cd /work && cat > s.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 650\nstatic int x[N+1], Kd[N+1], W[N*N], diag[N+1];\nstatic long l", "t": 1797068036.5333261}
+{"ev": "end", "id": 9, "cpu_s": 0.128758227, "rc": 1, "killed": null, "wall_s": 0.157, "t": 1797068036.6911979}
+{"ev": "begin", "id": 10, "limit_s": 239.488901881, "what": "cd /work && gcc -O2 -o s s.c -lm && ./s 1 12345 5 b1.txt 0 && python3 verify.py b1.txt", "t": 1797068038.0154471}
+{"ev": "end", "id": 10, "cpu_s": 5.158929833, "rc": 0, "killed": null, "wall_s": 5.385, "t": 1797068043.401822}
+{"ev": "begin", "id": 11, "limit_s": 234.329972048, "what": "cd /work && cp b1.txt solution.txt && python3 verify.py solution.txt && python3 -c \"\ns=open('solution.txt').read().strip()\nx=[0]+[1 if c=='+' else -1 for c in s]\nN=650\ntot=0\nimport collections\nper={}\n", "t": 1797068053.981445}
+{"ev": "end", "id": 11, "cpu_s": 0.043696826, "rc": 0, "killed": null, "wall_s": 0.089, "t": 1797068054.0711079}
+{"ev": "begin", "id": 12, "limit_s": 234.286275222, "what": "cd /work && cat > t.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 650\nstatic int x[N+1], Kd[N+1], W[N*N], diag[N+1];\nstatic long l", "t": 1797068079.625361}
+{"ev": "end", "id": 12, "cpu_s": 24.16100746, "rc": 0, "killed": null, "wall_s": 24.724, "t": 1797068104.350906}
+{"ev": "begin", "id": 13, "limit_s": 210.125267762, "what": "cd /work && cp o0.txt solution.txt && python3 verify.py solution.txt && sed -i 's/int k=2+(int)(urand()\\*7),q;/int k=kmin+(int)(urand()*(kmax-kmin+1)),q;/' t.c && sed -i 's/double Tacc=atof(argv\\[5\\])", "t": 1797068109.9283872}
+{"ev": "end", "id": 13, "cpu_s": 0.17649042, "rc": 0, "killed": null, "wall_s": 0.553, "t": 1797068110.485289}
+{"ev": "begin", "id": 14, "limit_s": 209.948777342, "what": "cd /work && nproc && (./t 999 10 g1.txt 6 2 8 400 > l1.txt & ./t 999 10 g2.txt 6 1 4 400 > l2.txt & ./t 999 10 g3.txt 6 3 12 400 > l3.txt & ./t 999 10 g4.txt 20 2 8 400 > l4.txt & ./t 999 10 g5.txt 2 ", "t": 1797068114.4642155}
+{"ev": "end", "id": 14, "cpu_s": 0.024298499, "rc": 0, "killed": null, "wall_s": 0.131, "t": 1797068114.595804}
+{"ev": "begin", "id": 15, "limit_s": 209.924478843, "what": "cd /work && (./t 0 999 8 g1.txt 6 2 8 400 >l1.txt & ./t 0 999 8 g2.txt 15 2 8 400 >l2.txt & ./t 0 999 8 g3.txt 6 1 3 400 >l3.txt & ./t 0 999 8 g4.txt 6 2 8 60 >l4.txt & wait); for f in l1 l2 l3 l4; do", "t": 1797068119.368496}
+{"ev": "end", "id": 15, "cpu_s": 32.025289451, "rc": 0, "killed": null, "wall_s": 25.826, "t": 1797068145.1955626}
+{"ev": "begin", "id": 16, "limit_s": 177.89918939199998, "what": "cd /work && cp g3.txt solution.txt && python3 verify.py solution.txt && cat > u.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 650\n", "t": 1797068162.8641508}
+{"ev": "end", "id": 16, "cpu_s": 21.591804862, "rc": 0, "killed": null, "wall_s": 16.792, "t": 1797068179.6569772}
+{"ev": "begin", "id": 17, "limit_s": 156.30738452999998, "what": "cd /work && sed -i 's/long long d=di+d1\\[j\\]-4LL\\*row\\[j-1\\]\\*xi\\*x\\[j\\];/long long d=di+d1[j]+8LL*row[j-1]*xi*x[j];/' u.c && gcc -O2 -o u u.c -lm && (./u 0 555 10 u0.txt 6 400 2 >m0.txt & ./u 0 777 1", "t": 1797068191.4847965}
+{"ev": "end", "id": 17, "cpu_s": 20.173752505, "rc": 0, "killed": null, "wall_s": 11.32, "t": 1797068202.8059814}
+{"ev": "begin", "id": 18, "limit_s": 136.133632025, "what": "cd /work && cp u2.txt solution.txt && python3 verify.py solution.txt && (./u 0 1234 10 v1.txt 6 400 3 >n1.txt & ./u 0 1234 10 v2.txt 10 250 4 >n2.txt & wait); tail -1 n1.txt; tail -1 n2.txt", "t": 1797068211.9040813}
+{"ev": "end", "id": 18, "cpu_s": 20.042802267, "rc": 0, "killed": null, "wall_s": 17.791, "t": 1797068229.696186}
+{"ev": "begin", "id": 19, "limit_s": 116.090829758, "what": "cd /work && python3 - << 'EOF'\nimport re\ns=open('u.c').read()\nadd='''\nstatic int xb[N+1]; static long long Hb[N+1], Eb;\nstatic void store(void){ memcpy(xb,x,sizeof(x)); memcpy(Hb,H,sizeof(H)); Eb=E; }", "t": 1797068237.8487089}
+{"ev": "end", "id": 19, "cpu_s": 12.24406378, "rc": 0, "killed": null, "wall_s": 12.516, "t": 1797068250.3654075}
+{"ev": "begin", "id": 20, "limit_s": 103.84676597800001, "what": "cd /work && cp w1.txt solution.txt && python3 verify.py solution.txt && timeout 70 ./u 2 909 55 w2.txt 6 250 2 solution.txt | tail -3", "t": 1797068256.0936158}
+{"ev": "end", "id": 20, "cpu_s": 55.040293041, "rc": 0, "killed": null, "wall_s": 55.565, "t": 1797068311.6593158}
+{"ev": "begin", "id": 21, "limit_s": 48.806472937000024, "what": "cd /work && cp w2.txt solution.txt && python3 verify.py solution.txt && python3 -c \"\ns=open('solution.txt').read().strip()\nx=[1 if c=='+' else -1 for c in s]\n# RLE\nr=[];c=1\nfor i in range(1,len(x)):\n ", "t": 1797068316.5732737}
+{"ev": "end", "id": 21, "cpu_s": 0.043901193, "rc": 0, "killed": null, "wall_s": 0.081, "t": 1797068316.661341}
+{"ev": "begin", "id": 22, "limit_s": 48.76257174400001, "what": "cd /work && timeout 60 ./u 2 31337 45 w3.txt 6 200 2 solution.txt | tail -3", "t": 1797068321.043351}
+{"ev": "end", "id": 22, "cpu_s": 45.021189869, "rc": 0, "killed": null, "wall_s": 45.67, "t": 1797068366.714308}
+{"ev": "begin", "id": 23, "limit_s": 3.741381875000002, "what": "cd /work && sed -i 's|static void save(const char\\*p,long long e){ FILE\\*f=fopen(p,\"w\"); int i; for(i=1;i<=N;i++) fputc(x\\[i\\]>0?.+.?:.-.,f); fputc(.\\\\n.,f); fclose(f); }|X|' u.c; python3 - << 'EOF'\ns", "t": 1797068381.2941139}
+{"ev": "end", "id": 23, "cpu_s": 3.036011328, "rc": 0, "killed": null, "wall_s": 3.164, "t": 1797068384.4589865}
+{"ev": "begin", "id": 24, "limit_s": 0.7053705470000011, "what": "cd /work && cp w2.txt solution.txt && echo restored", "t": 1797068389.2289042}
+{"ev": "end", "id": 24, "cpu_s": 0.010792456, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1797068389.2880847}

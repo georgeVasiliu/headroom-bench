@@ -1,0 +1,22 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo ==== && cat method.md && echo ==== && ls -la", "t": 1797068731.9753616}
+{"ev": "end", "id": 0, "cpu_s": 0.012636019, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1797068732.0298452}
+{"ev": "begin", "id": 1, "limit_s": 239.987363981, "what": "cd /work && cat verify.py && echo ==== && cat solution.txt && python3 verify.py solution.txt", "t": 1797068733.2244892}
+{"ev": "end", "id": 1, "cpu_s": 0.029666771, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1797068733.2964203}
+{"ev": "begin", "id": 2, "limit_s": 239.95769721, "what": "cd /work && cat > tile.py << 'EOF'\nimport sys\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-my) for x,y ", "t": 1797068750.8371637}
+{"ev": "end", "id": 2, "cpu_s": 0.084511227, "rc": 0, "killed": null, "wall_s": 0.178, "t": 1797068751.0171347}
+{"ev": "begin", "id": 3, "limit_s": 239.873185983, "what": "cd /work && cat > t2.py << 'EOF'\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-my) for x,y in c))\norient", "t": 1797068757.505944}
+{"ev": "end", "id": 3, "cpu_s": 0.023574686, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1797068757.5736253}
+{"ev": "begin", "id": 4, "limit_s": 239.849611297, "what": "cd /work && cat > blocks.py << 'EOF'\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-my) for x,y in c))\nor", "t": 1797068812.601576}
+{"ev": "end", "id": 4, "cpu_s": 0.031579648, "rc": 0, "killed": null, "wall_s": 0.08, "t": 1797068812.682374}
+{"ev": "begin", "id": 5, "limit_s": 239.818031649, "what": "cd /work && cat >> blocks.py << 'EOF'\n\nprint(\"---- extra\")\nfor W,H in [(4,5),(3,5),(5,4),(5,3),(3,4),(3,3),(4,3),(2,6),(2,5),(2,3),(3,2),(6,5)]:\n    s=solve_box(W,H)\n    print(W,H,len(s))\n    if s: pr", "t": 1797068819.6070306}
+{"ev": "end", "id": 5, "cpu_s": 0.034838062, "rc": 0, "killed": null, "wall_s": 0.089, "t": 1797068819.6969337}
+{"ev": "begin", "id": 6, "limit_s": 239.783193587, "what": "cd /work && cat > region.py << 'EOF'\nimport sys\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-my) for x,", "t": 1797068832.759654}
+{"ev": "end", "id": 6, "cpu_s": 0.033397276, "rc": 0, "killed": null, "wall_s": 0.078, "t": 1797068832.8388214}
+{"ev": "begin", "id": 7, "limit_s": 239.749796311, "what": "cd /work && cat > build.py << 'EOF'\nimport sys\nsys.setrecursionlimit(10000)\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tup", "t": 1797068839.0378783}
+{"ev": "end", "id": 7, "cpu_s": 0.067484485, "rc": 0, "killed": null, "wall_s": 0.118, "t": 1797068839.1570692}
+{"ev": "begin", "id": 8, "limit_s": 239.682311826, "what": "cd /work && python3 -c \"\nexec(open('build.py').read().split('for j in range(7)')[0])\nprint('test', solve_region(0,0,4,6))\n\"", "t": 1797068844.2004292}
+{"ev": "end", "id": 8, "cpu_s": 0.038766108, "rc": 0, "killed": null, "wall_s": 0.093, "t": 1797068844.2942123}
+{"ev": "begin", "id": 9, "limit_s": 239.643545718, "what": "cd /work && sed -i 's/    ok=rec(frozenset(),\\[\\])/    ok=rec(frozenset(),sol)/' build.py && timeout 120 python3 build.py && python3 verify.py solution.txt", "t": 1797068846.8701026}
+{"ev": "end", "id": 9, "cpu_s": 0.074264945, "rc": 0, "killed": null, "wall_s": 0.112, "t": 1797068846.9831774}
+{"ev": "begin", "id": 10, "limit_s": 239.569280773, "what": "cd /work && wc -c solution.txt && python3 verify.py solution.txt && head -2 solution.txt", "t": 1797068850.3444722}
+{"ev": "end", "id": 10, "cpu_s": 0.032352812, "rc": 0, "killed": null, "wall_s": 0.072, "t": 1797068850.4177382}

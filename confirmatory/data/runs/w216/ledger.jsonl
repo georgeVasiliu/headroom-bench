@@ -1,0 +1,80 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; ls /work; echo ---; cat /work/solution.txt", "t": 1797068752.4896476}
+{"ev": "end", "id": 0, "cpu_s": 0.013868098, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1797068752.5538626}
+{"ev": "begin", "id": 1, "limit_s": 239.986131902, "what": "cat /work/verify.py", "t": 1797068753.467349}
+{"ev": "end", "id": 1, "cpu_s": 0.009886594, "rc": 0, "killed": null, "wall_s": 0.05, "t": 1797068753.5189369}
+{"ev": "begin", "id": 2, "limit_s": 239.976245308, "what": "cd /work && python3 -c \"\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-my) for x,y in c))\nS=set()\ncur=li", "t": 1797068761.5877879}
+{"ev": "end", "id": 2, "cpu_s": 0.020875632, "rc": 0, "killed": null, "wall_s": 0.073, "t": 1797068761.6619248}
+{"ev": "begin", "id": 3, "limit_s": 239.955369676, "what": "mkdir -p /work/src && cat > /work/src/tile.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nstatic const int SH[8][7][2] = {\n {{0,0},{0,1},{0,2},{0,3},{1,1},{2,0},{2,1}},\n {{0,0},", "t": 1797068768.1542408}
+{"ev": "end", "id": 3, "cpu_s": 0.129336216, "rc": 0, "killed": null, "wall_s": 0.18, "t": 1797068768.335569}
+{"ev": "begin", "id": 4, "limit_s": 239.82603346, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('src/tile.c').read()\ns=s.replace(\"\"\"  for(int k=0;k<nplace;k++){\n    if(pidx[k]!=c) continue;\"\"\",\"\"\"  for(int k=0;k<nplace;k++){\n    {int has=0;for(int t", "t": 1797068771.1792645}
+{"ev": "end", "id": 4, "cpu_s": 0.242272254, "rc": 0, "killed": null, "wall_s": 0.286, "t": 1797068771.4669268}
+{"ev": "begin", "id": 5, "limit_s": 239.583761206, "what": "cat > /work/src/pack.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\nstatic const int SH[8][7][2] = {\n {{0,0},{0,1},{0,2},{0,3},{1,1},{2,0},{2,1}},\n {{0,0},{0,1", "t": 1797068787.905481}
+{"ev": "end", "id": 5, "cpu_s": 3.014607809, "rc": 0, "killed": null, "wall_s": 3.187, "t": 1797068791.0959709}
+{"ev": "begin", "id": 6, "limit_s": 236.569153397, "what": "cat > /work/src/torus.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nstatic const int SH[8][7][2] = {\n {{0,0},{0,1},{0,2},{0,3},{1,1},{2,0},{2,1}},\n {{0,0},{0,1},{0,2},{0,3},{1,2", "t": 1797068799.8361137}
+{"ev": "end", "id": 6, "cpu_s": 89.104075659, "rc": 124, "killed": null, "wall_s": 90.153, "t": 1797068889.9899755}
+{"ev": "begin", "id": 7, "limit_s": 147.465077738, "what": "cat > /work/src/torusout.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nstatic const int SH[8][7][2] = {\n {{0,0},{0,1},{0,2},{0,3},{1,1},{2,0},{2,1}},\n {{0,0},{0,1},{0,2},{0,3},{", "t": 1797068905.7739325}
+{"ev": "end", "id": 7, "cpu_s": 0.112023614, "rc": 0, "killed": null, "wall_s": 0.179, "t": 1797068905.9539404}
+{"ev": "begin", "id": 8, "limit_s": 147.35305412399998, "what": "cd /work && python3 - <<'EOF'\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-my) for x,y in c))\nS=set(); ", "t": 1797068924.9743474}
+{"ev": "end", "id": 8, "cpu_s": 0.126425307, "rc": 0, "killed": null, "wall_s": 0.175, "t": 1797068925.1506903}
+{"ev": "begin", "id": 9, "limit_s": 147.226628817, "what": "cd /work && python3 - <<'EOF'\nimport json\nlifts=json.load(open('lifts.json'))\nlifts=[[tuple(c) for c in p] for p in lifts]\nW,H=14,7\n# check plane tiling in window -40..80\nfrom collections import Count", "t": 1797068927.378336}
+{"ev": "end", "id": 9, "cpu_s": 0.052254295, "rc": 0, "killed": null, "wall_s": 0.09, "t": 1797068927.4694338}
+{"ev": "begin", "id": 10, "limit_s": 147.174374522, "what": "cd /work && python3 - <<'EOF'\nimport json\nlifts=[[tuple(c) for c in p] for p in json.load(open('lifts.json'))]\nN=47\nbest=(0,None,None)\nfor a in range(14):\n  for b in range(7):\n    pieces=[]\n    for i ", "t": 1797068930.2868214}
+{"ev": "end", "id": 10, "cpu_s": 0.363804667, "rc": 0, "killed": null, "wall_s": 0.406, "t": 1797068930.6935434}
+{"ev": "begin", "id": 11, "limit_s": 146.81056985499998, "what": "cd /work && python3 - <<'EOF'\nimport json\nlifts=[[tuple(c) for c in p] for p in json.load(open('lifts.json'))]\nN=47\npieces=[]\nfor i in range(-5,6):\n  for j in range(-10,11):\n    for p in lifts:\n      ", "t": 1797068950.8331828}
+{"ev": "end", "id": 11, "cpu_s": 0.05870372, "rc": 0, "killed": null, "wall_s": 0.108, "t": 1797068950.9419334}
+{"ev": "begin", "id": 12, "limit_s": 146.751866135, "what": "cat > /work/src/lns.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\nstatic const int SH[8][7][2] = {\n {{0,0},{0,1},{0,2},{0,3},{1,1},{2,0},{2,1}},\n {{0,0},{0,1}", "t": 1797068968.443631}
+{"ev": "end", "id": 12, "cpu_s": 30.2178924, "rc": 0, "killed": null, "wall_s": 30.507, "t": 1797068998.9519694}
+{"ev": "begin", "id": 13, "limit_s": 116.533973735, "what": "cd /work && sed -e 's|/\\* greedy: iterate free cells in random-ish order.*|static int freecells[900];\\nstatic void refill_mrv(int x0,int y0,int w,int h){|' src/lns.c > /tmp/x.c; echo skip", "t": 1797069013.4923673}
+{"ev": "end", "id": 13, "cpu_s": 0.009671798, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1797069013.5468097}
+{"ev": "begin", "id": 14, "limit_s": 116.524301937, "what": "cat > /work/src/lns2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\nstatic const int SH[8][7][2] = {\n {{0,0},{0,1},{0,2},{0,3},{1,1},{2,0},{2,1}},\n {{0,0},{0,1}", "t": 1797069025.9981709}
+{"ev": "end", "id": 14, "cpu_s": 20.226104479, "rc": 0, "killed": null, "wall_s": 20.441, "t": 1797069046.4400563}
+{"ev": "begin", "id": 15, "limit_s": 96.298197458, "what": "cd /work && python3 - <<'EOF'\nN=47\npieces=[]\nfor l in open('pat_sol.txt'):\n    v=list(map(int,l.split())); pieces.append([(v[2*i],v[2*i+1]) for i in range(7)])\ncov=set()\nfor p in pieces: cov|=set(p)\nu", "t": 1797069058.4970958}
+{"ev": "end", "id": 15, "cpu_s": 0.025701527, "rc": 0, "killed": null, "wall_s": 0.075, "t": 1797069058.5738544}
+{"ev": "begin", "id": 16, "limit_s": 96.27249593100001, "what": "cd /work && python3 - <<'EOF'\nW,H=14,7\nlines=[list(map(int,l.split())) for l in open('pat14x7.txt') if l.strip()]\ng=[['.']*W for _ in range(H)]\nfor i,v in enumerate(lines):\n    for t in range(7):\n    ", "t": 1797069066.6192174}
+{"ev": "end", "id": 16, "cpu_s": 0.020061354, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1797069066.6770637}
+{"ev": "begin", "id": 17, "limit_s": 96.252434577, "what": "cat > /work/src/strip.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nstatic const int SH[8][7][2] = {\n {{0,0},{0,1},{0,2},{0,3},{1,1},{2,0},{2,1}},\n {{0,0},{0,1},{0,2},{0,3},{1,2", "t": 1797069137.3875878}
+{"ev": "end", "id": 17, "cpu_s": 0.009556418, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1797069137.442837}
+{"ev": "begin", "id": 18, "limit_s": 96.24287815900001, "what": "cat > /work/src/strip.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nstatic const int SH[8][7][2] = {\n {{0,0},{0,1},{0,2},{0,3},{1,1},{2,0},{2,1}},\n {{0,0},{0,1},{0,2},{0,3},{1,2", "t": 1797069152.0292485}
+{"ev": "end", "id": 18, "cpu_s": 0.02999964, "rc": 1, "killed": null, "wall_s": 0.074, "t": 1797069152.1041667}
+{"ev": "begin", "id": 19, "limit_s": 96.21287851900001, "what": "cd /work && sed -i 's/int bestbuf\\[16\\],bestn=nout; memcpy(bestbuf,out,sizeof(int)\\*nout);/int bestbuf[16],bestn=*nout; memcpy(bestbuf,out,sizeof(int)*(*nout));/; s/bestn=nout; memcpy(bestbuf,out,size", "t": 1797069154.1753078}
+{"ev": "end", "id": 19, "cpu_s": 0.206585725, "rc": 0, "killed": null, "wall_s": 0.271, "t": 1797069154.4476867}
+{"ev": "begin", "id": 20, "limit_s": 96.00629279400002, "what": "cd /work && cat > /tmp/dbg.c <<'EOF'\n#include <stdio.h>\nint main(){return 0;}\nEOF\nsed -n '20,45p' src/strip.c", "t": 1797069168.5435772}
+{"ev": "end", "id": 20, "cpu_s": 0.01098692, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1797069168.5999439}
+{"ev": "begin", "id": 21, "limit_s": 95.99530587400002, "what": "cd /work && sed -i 's|printf(\"W=%d H=%d max=%d\\\\n\",W,H,dp\\[0\\]);|printf(\"W=%d H=%d max=%d npl=%d\\\\n\",W,H,dp[0],npl); for(int yy=0;yy<H;yy++)printf(\"row %d st0=%d\\\\n\",yy,dp[yy*S]);|' src/strip.c && gcc", "t": 1797069175.3437164}
+{"ev": "end", "id": 21, "cpu_s": 0.183560229, "rc": 0, "killed": null, "wall_s": 0.234, "t": 1797069175.5788817}
+{"ev": "begin", "id": 22, "limit_s": 95.81174564500003, "what": "cd /work && cat > /tmp/d2.c <<'EOF'\nEOF\npython3 - <<'PY'\ns=open('/work/src/strip.c').read()\ns=s.replace('''  int x=0; while(o0>>x&1)x++;\n  int best=dfs(y,o0|(1<<x),o1,o2,o3,cnt);''','''  int x=0; whil", "t": 1797069188.8822925}
+{"ev": "end", "id": 22, "cpu_s": 0.144746759, "rc": 0, "killed": null, "wall_s": 0.189, "t": 1797069189.0723867}
+{"ev": "begin", "id": 23, "limit_s": 95.66699888600004, "what": "cd /work && python3 - <<'PY'\ns=open('/work/src/strip.c').read()\ns=s.replace('for(int t=0;t<7;t++){int c=cells[t];int dy=c/W,dx=c%W;if(dy==0)bycell[y][dx][nbycell[y][dx]++]=npl;}',\n            'for(int", "t": 1797069193.3250895}
+{"ev": "end", "id": 23, "cpu_s": 0.158478593, "rc": 134, "killed": null, "wall_s": 0.21, "t": 1797069193.5359387}
+{"ev": "begin", "id": 24, "limit_s": 95.50852029300003, "what": "cat > /work/src/strip.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nstatic const int SH[8][7][2] = {\n {{0,0},{0,1},{0,2},{0,3},{1,1},{2,0},{2,1}},\n {{0,0},{0,1},{0,2},{0,3},{1,2", "t": 1797069208.3791115}
+{"ev": "end", "id": 24, "cpu_s": 0.385165266, "rc": 0, "killed": null, "wall_s": 0.435, "t": 1797069208.8150718}
+{"ev": "begin", "id": 25, "limit_s": 95.12335502700003, "what": "cat > /work/src/strip2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nstatic const int SH[8][7][2] = {\n {{0,0},{0,1},{0,2},{0,3},{1,1},{2,0},{2,1}},\n {{0,0},{0,1},{0,2},{0,3},{1,", "t": 1797069272.6318128}
+{"ev": "end", "id": 25, "cpu_s": 0.153029225, "rc": 0, "killed": null, "wall_s": 0.202, "t": 1797069272.8348541}
+{"ev": "begin", "id": 26, "limit_s": 94.97032580200002, "what": "cd /work && python3 - <<'PY'\ns=open('src/strip2.c').read()\ns=s.replace('''      int pcs=0;\n      for(int i=0;i<nplaced;i++) pcs|=outbest[i]<<(7*i);\n      rows[y+1][idx].pcs=pcs;''','''      int pcs=0;", "t": 1797069282.38759}
+{"ev": "end", "id": 26, "cpu_s": 0.19568419, "rc": 0, "killed": null, "wall_s": 0.254, "t": 1797069282.6432335}
+{"ev": "begin", "id": 27, "limit_s": 94.77464161200001, "what": "cd /work && python3 - <<'PY'\ns=open('src/strip2.c').read()\ns=s.replace('static int currow;','static int currow; static int curval;')\ns=s.replace('    int val=cnt;','    int val=curval+cnt;')\ns=s.repla", "t": 1797069287.1115484}
+{"ev": "end", "id": 27, "cpu_s": 0.165619615, "rc": 0, "killed": null, "wall_s": 0.211, "t": 1797069287.3233693}
+{"ev": "begin", "id": 28, "limit_s": 94.60902199700001, "what": "cd /work && for a in \"5 7\" \"6 14\" \"7 14\" \"6 20\" \"5 14\"; do ./src/strip2 $a; done", "t": 1797069291.5232954}
+{"ev": "end", "id": 28, "cpu_s": 0.026777526, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1797069291.6018693}
+{"ev": "begin", "id": 29, "limit_s": 94.58224447100002, "what": "cd /work && for a in \"3 4\" \"3 7\" \"7 4\" \"7 7\" \"4 7\" \"5 7\" \"6 7\" \"7 8\"; do ./src/strip2 $a; done", "t": 1797069299.6292388}
+{"ev": "end", "id": 29, "cpu_s": 0.035876873, "rc": 0, "killed": null, "wall_s": 0.09, "t": 1797069299.719899}
+{"ev": "begin", "id": 30, "limit_s": 94.54636759800002, "what": "cat > /work/src/bf.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nstatic const int SH[8][7][2] = {\n {{0,0},{0,1},{0,2},{0,3},{1,1},{2,0},{2,1}},\n {{0,0},{0,1},{0,2},{0,3},{1,2},{", "t": 1797069310.1808414}
+{"ev": "end", "id": 30, "cpu_s": 0.151633666, "rc": 0, "killed": null, "wall_s": 0.203, "t": 1797069310.3848972}
+{"ev": "begin", "id": 31, "limit_s": 94.39473393200001, "what": "cd /work && python3 - <<'PY'\ns=open('src/strip2.c').read()\ns=s.replace('  int bi=lookup[0];','  for(int i=0;i<=H;i++) fprintf(stderr,\"row %d nstates %d\\\\n\",i,nrows[i]);\\n  int bi=lookup[0];')\nopen('sr", "t": 1797069331.2043326}
+{"ev": "end", "id": 31, "cpu_s": 0.14157705, "rc": 0, "killed": null, "wall_s": 0.187, "t": 1797069331.3926263}
+{"ev": "begin", "id": 32, "limit_s": 94.25315688200001, "what": "cd /work && grep -n \"bycell\" src/strip2.c | head; python3 - <<'PY'\ns=open('src/strip2.c').read()\ns=s.replace('  for(int i=0;i<=H;i++) fprintf(stderr,\"row %d nstates %d\\\\n\",i,nrows[i]);','  for(int i=0", "t": 1797069336.9659405}
+{"ev": "end", "id": 32, "cpu_s": 0.150800662, "rc": 0, "killed": null, "wall_s": 0.191, "t": 1797069337.1584384}
+{"ev": "begin", "id": 33, "limit_s": 94.10235622000002, "what": "cd /work && python3 - <<'PY'\ns=open('src/bf.c').read()\ns=s.replace('void dfs(int covered,int cnt){','int sol[50];int nsol;\\nvoid dfs(int covered,int cnt){')\ns=s.replace('  if(cnt>best)best=cnt;','  if", "t": 1797069359.7754722}
+{"ev": "end", "id": 33, "cpu_s": 0.098557634, "rc": 0, "killed": null, "wall_s": 0.139, "t": 1797069359.9159598}
+{"ev": "begin", "id": 34, "limit_s": 94.00379858600002, "what": "cd /work && python3 - <<'PY'\ns=open('src/strip2.c').read()\ns=s.replace('''  for(int i=0;i<=H;i++) fprintf(stderr,\"row %d nstates %d\\\\n\",i,nrows[i]);''','''  for(int i=0;i<=H;i++) fprintf(stderr,\"row %", "t": 1797069374.6213977}
+{"ev": "end", "id": 34, "cpu_s": 0.154482092, "rc": 0, "killed": null, "wall_s": 0.197, "t": 1797069374.8192818}
+{"ev": "begin", "id": 35, "limit_s": 93.84931649400002, "what": "cd /work && python3 - <<'PY'\ns=open('src/strip2.c').read()\ns=s.replace('''  int x=0; while(o0>>x&1)x++;\n  /* leave empty */''','''  int x=0; while(o0>>x&1)x++;\n  if(y==0) fprintf(stderr,\"  dfs y=0 o0=", "t": 1797069396.816465}
+{"ev": "end", "id": 35, "cpu_s": 0.155581371, "rc": 0, "killed": null, "wall_s": 0.199, "t": 1797069397.0162838}
+{"ev": "begin", "id": 36, "limit_s": 93.69373512300001, "what": "cd /work && python3 - <<'PY'\ns=open('src/strip2.c').read()\ns=s.replace('static int pl_rel[MAXPL][7];','static int pl_rel[MAXPL][7];\\nstatic int pl_abs[MAXPL][7];')\ns=s.replace('    for(int t=0;t<7;t++", "t": 1797069418.616804}
+{"ev": "end", "id": 36, "cpu_s": 0.254821548, "rc": 0, "killed": null, "wall_s": 0.313, "t": 1797069418.930714}
+{"ev": "begin", "id": 37, "limit_s": 93.43891357500002, "what": "cd /work && ./src/strip2 5 47 >/dev/null && cp strip_out.txt sA.txt && ./src/strip2 5 42 >/dev/null && cp strip_out.txt sB.txt && wc -l sA.txt sB.txt && python3 - <<'EOF'\nimport json\nN=47\nlifts=[[tupl", "t": 1797069443.2175636}
+{"ev": "end", "id": 37, "cpu_s": 0.056890379, "rc": 0, "killed": null, "wall_s": 0.109, "t": 1797069443.3275557}
+{"ev": "begin", "id": 38, "limit_s": 93.382023196, "what": "cd /work && (timeout 30 ./src/lns2 12345 26 14 26 2>&1 | tail -3) ; echo \"---\"; cp lns_best.txt lns_try1.txt; wc -l lns_try1.txt", "t": 1797069470.3817875}
+{"ev": "end", "id": 38, "cpu_s": 26.061161851, "rc": 0, "killed": null, "wall_s": 26.322, "t": 1797069496.7048416}
+{"ev": "begin", "id": 39, "limit_s": 67.320861345, "what": "cd /work && cp pat_sol.txt solution.txt && python3 verify.py solution.txt", "t": 1797069499.1602678}
+{"ev": "end", "id": 39, "cpu_s": 0.027050196, "rc": 0, "killed": null, "wall_s": 0.067, "t": 1797069499.228438}

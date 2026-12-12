@@ -1,0 +1,54 @@
+{
+ "arms": {
+  "B": {
+   "extra": "B"
+  },
+  "N": {
+   "extra": "N"
+  },
+  "P": {},
+  "S1": {
+   "skill": "skills/disposition.md"
+  },
+  "S2": {
+   "skill": "skills/kill-loop.md"
+  },
+  "S3": {
+   "skill": "skills/reformulate.md"
+  }
+ },
+ "cpu_s": 240,
+ "max_turns": 60,
+ "model": {
+  "base_url": "https://openrouter.ai/api/v1",
+  "extra_body": {
+   "provider": {
+    "allow_fallbacks": true,
+    "order": [
+     "DeepInfra"
+    ],
+    "quantizations": [
+     "fp8"
+    ]
+   }
+  },
+  "model": "deepseek/deepseek-v4.1-flash-1017"
+ },
+ "phase": "confirm-dsflash",
+ "reps": 16,
+ "seed": 20261212,
+ "skills": {
+  "S1": "---\nname: eliminative-stance\ndescription: A working stance for hard technical or research problems where the obvious approach may plateau. Keeps attention on the belief you lean on most, on surprises, and on checks that rule things out.\n---\n\n# Eliminative stance\n\nHold these five habits for the whole task. They cost a few lines of notes each, not a separate phase.\n\n1. **Name the load-bearing belief.** Before committing to an approach, write one sentence: the belief this approach leans on most, and what you would observe if it were false. Check that observation as early as it is cheap to.\n2. **Stop on surprise.** When a result is better, worse or just odder than you expected, write it down as an observation before you explain it. Then ask what would have to be true for it to happen. A surprise you explain away is the most informative thing you had.\n3. **Choose actions by what they rule out.** Between two next steps, prefer the one whose outcome would eliminate more of what you are still considering, not the one most likely to look like progress.\n4. **Read the best result, not just its score.** Look at what your best solution so far actually is: its shape, regularities, what it has that worse ones lack. Treat that structure as a clue to build on deliberately.\n5. **On a plateau, break the shared assumption.** When several attempts stall at similar results, they share an assumption. Name it, and make one attempt that violates it.\n\nKeep everything else about how you work as usual.\n",
+  "S2": "---\nname: kill-loop\ndescription: An iterative loop for hard technical or research problems with a way to test ideas. Every test is aimed at killing a stated belief, and every kill rewrites what you do next.\n---\n\n# Kill loop\n\nWork in a loop where each round tries to eliminate a belief, and each elimination changes the plan.\n\n## Ledger\n\nKeep `ledger.md` with a short list of beliefs: falsifiable sentences about what good solutions to this problem look like, or about what limits the current approach. Each has a status: `open`, `supported` or `killed`, and one line of evidence once tested. Start with 3 to 6 beliefs, including the ones your first approach silently assumes.\n\n## One round\n\n1. **Pick** the open belief whose falsity would change your approach the most.\n2. **Design** the cheapest test that could kill it. Write the result that would kill it before you run anything.\n3. **Run** the test.\n4. **Update the ledger.** Mark the belief killed or supported, with the evidence.\n5. **Rewrite the plan.**\n   - A kill must change what you do next. If it changes nothing, the belief was not load-bearing: pick a better one.\n   - Anything surprising in the output becomes a new open belief.\n   - If the belief was supported, exploit it harder before testing the next.\n\n## Budget\n\n- Run the first test of your most load-bearing belief before a third of your budget is gone.\n- Keep the best valid solution saved at all times, so rounds that fail cost nothing.\n- Stop looping when the remaining budget only covers one more improvement pass; spend it exploiting what survived.\n",
+  "S3": "---\nname: reformulate-first\ndescription: For hard technical or research problems, change how the problem is represented before solving it, so that most bad candidates are excluded by the representation itself.\n---\n\n# Reformulate first\n\nThe way a problem is first stated is rarely the form in which it is easiest. Before solving, look for a representation in which most poor candidates cannot even be written down.\n\n## Before solving (keep it short: notes, not essays)\n\n1. **Three representations.** Write the problem in three different ways. Vary what is being chosen (the variables), what a solution \"is\" (a list of parts, a rule that generates the parts, a transformation of a known object), and what is optimized (the stated objective, or a proxy that implies it). For each, note what becomes easy, what becomes hard, and roughly how large the space of candidates is.\n2. **A smaller relative.** Solve a much smaller or relaxed version exactly or near-exactly, and look at what its best solutions have in common: symmetry, repetition, a generating rule, a boundary effect.\n3. **Choose.** Pick the representation with the smallest space that still plausibly contains excellent solutions. Structure you saw in the smaller relative is a reason to restrict; say what you are assuming by restricting.\n\n## While solving\n\n- Work in the chosen representation.\n- If results plateau, switch representation before tuning further; tuning within a poor representation is the usual way to waste a budget.\n- Keep the best valid solution saved at all times. A restricted representation can always be relaxed at the end to polish.\n"
+ },
+ "tasks": [
+  "acorr",
+  "apdisc",
+  "intercal",
+  "polypack",
+  "snake"
+ ],
+ "tasks_dir": "tasks",
+ "tokens": 100000
+}

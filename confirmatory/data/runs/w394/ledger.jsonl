@@ -1,0 +1,6 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/method.md; echo ---; cat /work/solution.txt | head -50; echo ---; ls -la /work", "t": 1797067838.639313}
+{"ev": "end", "id": 0, "cpu_s": 0.014930978, "rc": 0, "killed": null, "wall_s": 0.063, "t": 1797067838.7028985}
+{"ev": "begin", "id": 1, "limit_s": 239.985069022, "what": "cat /work/verify.py; echo ---; python3 /work/verify.py /work/solution.txt", "t": 1797067840.543095}
+{"ev": "end", "id": 1, "cpu_s": 0.031241795, "rc": 0, "killed": null, "wall_s": 0.087, "t": 1797067840.631603}
+{"ev": "begin", "id": 2, "limit_s": 239.953827227, "what": "mkdir -p /work/c && cat > /work/c/snake.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define DX 7\n#define DY 8\n#define DZ 9\n#define N 504\n\nstatic int nb[N][6", "t": 1797067887.4976914}
+{"ev": "end", "id": 2, "cpu_s": 239.971824409, "rc": -9, "killed": "cpu", "wall_s": 248.463, "t": 1797068135.9617918}
