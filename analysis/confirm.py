@@ -33,18 +33,28 @@ def analyse(rows, ref):
                     "ties": sum(x == 0 for x in d), "mean_d": sum(d) / len(d) if d else 0.0, "p": sign_test_p(d)}
     for arm, adj in holm({a: v["p"] for a, v in out.items()}).items():
         out[arm]["p_holm"] = adj
-        out[arm]["beats_plain"] = adj <= ALPHA
+        out[arm]["beats_plain"] = adj <= ALPHA and out[arm]["mean_d"] > 0
     return out
+
+
+def above_best_known(rows, ref):
+    """Runs scoring above the best known solution: to be inspected by hand
+    (a better construction, or a hole in the verifier)."""
+    return [r for r in rows if r.get("best_score") not in ("", None)
+            and float(r["best_score"]) > ref[r["task"]]["best_known"]]
 
 
 def main(argv):
     ref = json.load(open(os.path.join(REPO, "tasks", "reference.json")))
-    res = analyse(list(csv.DictReader(open(argv[1]))), ref)
+    rows = list(csv.DictReader(open(argv[1])))
+    res = analyse(rows, ref)
     print("arm, pairs, wins, losses, ties, mean d, p, Holm p, beats plain")
     for arm, v in res.items():
         print("%s, %d, %d, %d, %d, %+.3f, %.4f, %.4f, %s" % (
             arm, v["pairs"], v["wins"], v["losses"], v["ties"], v["mean_d"], v["p"], v["p_holm"],
             "yes" if v["beats_plain"] else "no"))
+    for r in above_best_known(rows, ref):
+        print("above best known: %s %s arm %s score %s" % (r["run"], r["task"], r["arm"], r["best_score"]))
 
 
 if __name__ == "__main__":

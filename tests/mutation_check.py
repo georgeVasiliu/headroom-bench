@@ -84,6 +84,8 @@ MUTATIONS = [
  ("analysis skips Holm", "analysis/confirm.py", 'out[arm]["beats_plain"] = adj <= ALPHA', 'out[arm]["beats_plain"] = out[arm]["p"] <= ALPHA'),
  ("analysis pairs across repetitions", "analysis/confirm.py", "n[(arm, t, rep)] - n[(CONTROL, t, rep)] for a, t, rep in sorted(n)\n             if a == arm and (CONTROL, t, rep) in n", "n[(arm, t, rep)] - n[(CONTROL, t, '0')] for a, t, rep in sorted(n)\n             if a == arm and (CONTROL, t, '0') in n"),
  ("analysis counts void runs", "analysis/confirm.py", 'if r["status"] in ("pending", "void") or', 'if'),
+ ("analysis ignores the direction of the mean", "analysis/confirm.py", ' and out[arm]["mean_d"] > 0', ""),
+ ("solver sees the whole task directory", "headroom/runenv.py", 'for name in ("problem.md", "verify.py"):', 'for name in ("problem.md", "verify.py", "best_known.txt"):'),
 ]
 
 

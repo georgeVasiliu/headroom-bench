@@ -5,7 +5,7 @@ import random
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "analysis"))
-from confirm import analyse  # noqa: E402
+from confirm import above_best_known, analyse  # noqa: E402
 
 REF = {"a": {"baseline": 0.0, "best_known": 100.0}, "b": {"baseline": 1000.0, "best_known": 2000.0}}
 
@@ -70,3 +70,22 @@ def test_false_positive_rate_under_no_effect():
         res = analyse(table(lambda t, a, r: base(t) + rng.random() * 100, arms=("P",) + tuple("ABCDEFG"), reps=6), REF)
         hits += any(v["beats_plain"] for v in res.values())
     assert hits / trials <= 0.05 + 0.03
+
+
+def test_many_small_wins_with_a_few_collapses_is_not_better():
+    """Wins 17 of 20 pairs by a hair, loses 3 by everything: mean d < 0."""
+    def score(t, a, r):
+        if a == "P":
+            return base(t) + 50
+        return base(t) + (0 if r == 0 or (t, r) == ("a", 1) else 51)
+    res = analyse(table(score, arms=("P", "X")), REF)
+    assert res["X"]["wins"] == 17 and res["X"]["p_holm"] <= 0.05 and res["X"]["mean_d"] < 0
+    assert not res["X"]["beats_plain"]
+
+
+def test_scores_above_best_known_are_listed_not_dropped():
+    rows = table(lambda t, a, r: REF[t]["best_known"] + (1 if (t, a, r) == ("b", "X", 3) else 0), arms=("P", "X"))
+    rows[0]["best_score"] = ""
+    flagged = above_best_known(rows, REF)
+    assert [(r["task"], r["arm"], r["rep"]) for r in flagged] == [("b", "X", 3)]
+    assert analyse(rows, REF)["X"]["wins"] == 1

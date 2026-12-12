@@ -17,7 +17,7 @@ Does a method instruction make an AI coding agent reach better solutions to open
 
 ## Outcome
 
-Per run: n = (best_score - baseline) / (best_known - baseline), where best_score is the best valid `solution.txt` at the end of any turn, scored by the harness (`tasks/reference.json` for the other two). It cannot fall below 0.
+Per run: n = (best_score - baseline) / (best_known - baseline), where best_score is the best valid `solution.txt` at the end of any turn, scored by the harness (`tasks/reference.json` for the other two; each task folder holds the solutions that score them). It cannot fall below 0. The test uses only which run of a pair scored higher, so it does not depend on best_known.
 
 ## Hypotheses and test
 
@@ -25,7 +25,7 @@ Five hypotheses: each of B, N, S1, S2, S3 reaches higher n than P.
 
 - One pair per block: d = n(arm) - n(P).
 - One-sided exact sign test on the signs of d; ties are dropped.
-- Holm correction over the five tests. **"Beats plain" = adjusted p <= 0.05.**
+- Holm correction over the five tests. **"Beats plain" = adjusted p <= 0.05 and mean d > 0** (so a few collapses cannot hide behind many small wins).
 - One analysis, after all 80 blocks. No interim look.
 - Code: `analysis/confirm.py`, written and tested before the runs.
 
@@ -43,11 +43,11 @@ A result of "no arm beats plain" will therefore rule out large effects only.
 
 ## Reported without a claim
 
-Per arm and task: wins, losses, ties, mean d; arm against arm; tokens and CPU used; share of runs stopped by a budget. Whatever the direction.
+Every run scoring above the best known solution is listed and inspected by hand (better construction, or a hole in the verifier), and kept either way. Per arm and task: wins, losses, ties, mean d; arm against arm; tokens and CPU used; share of runs stopped by a budget. Whatever the direction.
 
 ## Limits known now
 
-One model, one budget, five tasks of one kind, three skills written by the experimenter. Pilot runs are excluded. The pilot had six runs per task, so the power figures are rough.
+One model, one budget, five tasks of one kind, three skills written by the experimenter. Pilot runs are excluded, as is a six-run check on `tricover` that every arm receives its instruction. The pilot had six runs per task, so the power figures are rough.
 
 ## Frozen files (sha256, first 16 hex digits)
 
@@ -56,4 +56,5 @@ One model, one budget, five tasks of one kind, three skills written by the exper
 - `skills/reformulate.md` `796b0836248a6d34`
 - `headroom/prompts.py` `eb0a8e684703c499`
 - `confirmatory/spec.json` `c00d697b5568acae`
-- `analysis/confirm.py` `b0c4edd8a8283475`
+- `analysis/confirm.py` `4688554e676f9511`
+- `tasks/reference.json` `198e36b85e1fa184`
