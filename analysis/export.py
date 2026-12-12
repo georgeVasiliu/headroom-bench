@@ -4,9 +4,11 @@ or files over 300 kB (listed in OMITTED_FILES.txt).
     python3 analysis/export.py ROOT PHASE DEST
 
 DEST gets runs/, hidden/ (spec, arm map, attempt log) and results.csv.
-Copying DEST/runs and DEST/hidden back under ROOT is enough to resume.
+Transcripts are gzipped. Copying DEST/runs and DEST/hidden back under ROOT
+is enough to resume.
 """
 import csv
+import gzip
 import os
 import shutil
 import sys
@@ -37,7 +39,12 @@ def main(root, phase, dest):
                     continue
                 q = os.path.join(dest, rel)
                 os.makedirs(os.path.dirname(q), exist_ok=True)
-                shutil.copyfile(p, q)
+                if f == "transcript.jsonl":          # the bulk of the data; gunzip to read or resume
+                    with open(p, "rb") as fh, open(q + ".gz", "wb") as raw, \
+                            gzip.GzipFile(fileobj=raw, mode="wb", mtime=0) as gz:
+                        shutil.copyfileobj(fh, gz)
+                else:
+                    shutil.copyfile(p, q)
     with open(os.path.join(dest, "OMITTED_FILES.txt"), "w") as f:
         f.write("\n".join(sorted(omitted)) + "\n")
     rows = experiment.collect(root, phase)
