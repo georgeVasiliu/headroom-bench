@@ -68,7 +68,7 @@ python3 analysis/confirm.py results.csv
 sha256sum skills/*.md headroom/prompts.py experiments/process-skills/spec.json analysis/confirm.py tasks/reference.json | cut -c1-16,65-
 ```
 
-Compare with "Frozen files" in `experiments/process-skills/PREREG.md`. If the harness has changed since, check out tag `process-skills-v1`.
+Compare with "Frozen files" in `experiments/process-skills/PREREG.md`. If the harness has changed since, check out commit `63b0413`.
 
 ## What will not match exactly
 
