@@ -1,43 +1,49 @@
 # headroom-bench
 
-Does a written "process skill" make an AI coding agent find better solutions than the same agent with no method, a brainstorm instruction, or one sentence of advice?
+A harness for honest experiments on AI coding agents: equal enforced budgets, tamper-proof scoring, blinded runs, analysis fixed in advance.
 
-**Status: confirmatory experiment done. No instruction beat the plain agent** ([result](confirmatory/RESULTS.md)). Replication on a stronger model is next.
+## Experiments
 
-## How it is measured
+| Experiment | Question | Result |
+|---|---|---|
+| [process-skills](experiments/process-skills/README.md) | Does telling an agent how to think (brainstorm, a one-sentence nudge, three written methods) make it find better solutions? | No arm beat the plain agent (480 runs, one model). |
 
-Each run gives one model one construction task (`tasks/`), scored by the task's own verifier. Arms differ by one paragraph of prompt; everything else is identical.
+Next: the same experiment on a stronger model; then software-workflow skills.
 
-| Arm | Adds |
+## How a run works
+
+One model gets one task from `tasks/`: improve `solution.txt`, scored by the task's verifier. Arms differ by one paragraph of prompt or one method file; everything else is identical.
+
+- **Budgets** are enforced, not requested: CPU-seconds over all processes, and tokens counted once each.
+- **Score** is the best valid solution the run had after any turn, checked by the harness outside the agent's reach.
+- **Blinding:** run folders are named `w001`, `w002`, ...; the arm map is hidden from the agent.
+
+Details and known limits: [`docs/design.md`](docs/design.md).
+
+## Layout
+
+| Path | What |
 |---|---|
-| P plain | nothing |
-| B brainstorm | "write 10 approaches, pick one" |
-| N nudge | one sentence of advice |
-| skill | a method file from `skills/` (`disposition`, `kill-loop`, `reformulate`) |
-
-Budgets are enforced and equal across arms: CPU-seconds over all processes, and tokens counted once each (written, or read for the first time). The outcome is the best valid `solution.txt` the run had at the end of any turn, scored by the harness.
-
-## What is built
-
-`headroom/`, standard library only: sandbox (no network, private filesystem, cgroup CPU meter, tamper-proof scoring), agent loop over any OpenAI-compatible API, orchestrator (blinded run names, randomised blocks, frozen spec, void retries), exact paired sign-flip test with Holm correction. Design and known limits: [`docs/design.md`](docs/design.md).
-
-## Findings so far (plain arm only)
-
-- [Screening](pilots/2026-12-08-screen-dsflash/README.md), 12 tasks x 3 runs: several "headroom" labels came from runs that spent the token budget before saving anything. The outcome is now the best checkpoint.
-- [Variance pilot and power](pilots/2026-12-09-variance-dsflash/README.md), 10 tasks x 6 runs: 5 tasks qualify. The planned experiment can detect large effects only.
-- [Open-model pilot](pilots/2026-12-08-open-models/README.md), 6 models x 2 tasks: the harness works live; a billed-token cap spoiled half the runs.
+| `headroom/` | The harness. Standard library only. |
+| `tasks/` | 12 construction puzzles, each with a verifier, a starting solution and a best-known solution |
+| `skills/` | Method files given to skill arms |
+| `analysis/` | `confirm.py` (each arm against plain), `power.py`, `export.py` |
+| `experiments/<name>/` | One experiment: plan, spec, data, result |
+| `tests/` | Attack tests and a mutation check |
 
 ## Run
 
-Linux, root, Python 3.12+, cgroups.
+Linux, root, Python 3.12+, cgroups. Replicating an experiment: [`REPLICATION_INDICATIONS.md`](REPLICATION_INDICATIONS.md).
 
 ```
 sudo env "PATH=$PATH" python3 -m pytest
 sudo env "PATH=$PATH" HEADROOM_API_KEY=... python3 -m headroom.solve \
-    --task tasks/tricover --run-dir runs/w001 \
+    --task tasks/tricover --run-dir /tmp/runs/w001 \
     --base-url https://openrouter.ai/api/v1 --model VENDOR/MODEL --arm N
 ```
 
-## Next
+## Add an experiment
 
-Confirmatory experiment, 480 runs: [plan](confirmatory/PREREG.md), [result](confirmatory/RESULTS.md). Later: the same harness for software-workflow skills.
+1. Write `experiments/<name>/spec.json` (fields: `headroom/experiment.py` docstring) and `PREREG.md`. Commit both before any run.
+2. Plan, run, collect, export (commands in `REPLICATION_INDICATIONS.md`).
+3. Write the result as `experiments/<name>/README.md` and add a row to the table above.

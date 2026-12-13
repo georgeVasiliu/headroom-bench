@@ -1,6 +1,6 @@
 # Pre-registration: confirmatory experiment
 
-Written 12 December 2026, before any confirmatory run. Changes after this commit are deviations and will be listed as such.
+Written 12 December 2026, before any confirmatory run. Changes after this commit are deviations and will be listed as such. Paths below were updated on 13 December 2026 when the repository was reorganised; file contents and hashes are unchanged.
 
 ## Question
 
@@ -9,7 +9,7 @@ Does a method instruction make an AI coding agent reach better solutions to open
 ## Design
 
 - **Arms (6):** P plain; B brainstorm 10 approaches then pick; N one-sentence nudge; S1 `disposition`, S2 `kill-loop`, S3 `reformulate` (skill files). Texts: `headroom/prompts.py`, `skills/`.
-- **Tasks (5):** `acorr`, `apdisc`, `intercal`, `polypack`, `snake`, chosen by a plain-arm-only rule fixed in advance (`pilots/2026-12-09-variance-dsflash/`).
+- **Tasks (5):** `acorr`, `apdisc`, `intercal`, `polypack`, `snake`, chosen by a plain-arm-only rule fixed in advance (`pilots/2026-12-09-variance-dsflash/`, in this folder).
 - **Runs:** 16 per task and arm = 480. One block = one task repetition with all six arms in random order. Run folders carry no arm label.
 - **Model:** `deepseek/deepseek-v4.1-flash-1017` through OpenRouter, 8-bit hosts only, DeepInfra first.
 - **Budgets per run:** 240 CPU-seconds, 100,000 tokens (each counted once), 60 turns. Enforced by the harness.
@@ -55,6 +55,6 @@ One model, one budget, five tasks of one kind, three skills written by the exper
 - `skills/kill-loop.md` `443e0548c036d19d`
 - `skills/reformulate.md` `796b0836248a6d34`
 - `headroom/prompts.py` `eb0a8e684703c499`
-- `confirmatory/spec.json` `c00d697b5568acae`
+- `experiments/process-skills/spec.json` `c00d697b5568acae`
 - `analysis/confirm.py` `4688554e676f9511`
 - `tasks/reference.json` `198e36b85e1fa184`

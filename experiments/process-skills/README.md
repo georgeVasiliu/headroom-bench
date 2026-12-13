@@ -1,7 +1,11 @@
-# Confirmatory result
+# Experiment: process skills
 
-**No arm beat the plain agent.** 480 runs, DeepSeek V4.1 Flash, analysed once as registered in
-[`PREREG.md`](PREREG.md). Reproduce: `python3 analysis/confirm.py confirmatory/data/results.csv`.
+**Question.** Does telling an AI coding agent *how to think* make it find better solutions?
+
+**Answer. No arm beat the plain agent.** 480 runs, DeepSeek V4.1 Flash, 12 December 2026,
+analysed once as registered in [`PREREG.md`](PREREG.md).
+Reproduce: `python3 analysis/confirm.py experiments/process-skills/data/results.csv`
+(full steps: [`REPLICATION_INDICATIONS.md`](../../REPLICATION_INDICATIONS.md)).
 
 | arm | pairs | wins | losses | ties | mean d | p (sign) | Holm p | beats plain |
 |---|---|---|---|---|---|---|---|---|
@@ -51,3 +55,20 @@ Median normalised score per task:
   it is told. That task carried almost no information.
 - Largest single cells, wins-losses against plain: S1 on `apdisc` 12-4; B on `polypack` 3-12;
   S3 on `snake` 3-13. With 25 cells, a few this lopsided are expected by chance.
+
+## Files
+
+| Path | What |
+|---|---|
+| `PREREG.md` | Plan, written before the runs |
+| `spec.json` | Exact run configuration (frozen) |
+| `data/results.csv` | One row per run |
+| `data/runs/wNNN/` | Each run: transcript, best solution, CPU ledger, work directory |
+| `data/hidden/` | Which run was which arm; attempt log |
+| `pilots/` | Plain-arm runs that chose the tasks and sized the experiment |
+
+## Pilots (plain arm only)
+
+- [Open models](pilots/2026-12-08-open-models/README.md), 6 models x 2 tasks: the harness works live.
+- [Screening](pilots/2026-12-08-screen-dsflash/README.md), 12 tasks x 3 runs: led to scoring the best checkpoint instead of the final file.
+- [Variance and power](pilots/2026-12-09-variance-dsflash/README.md), 10 tasks x 6 runs: 5 tasks qualify; only large effects are detectable.

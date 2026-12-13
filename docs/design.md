@@ -23,7 +23,7 @@ Tools: `bash` (charged CPU), `write_file` and `score` (free).
 | Safe writes | `write_file` runs inside the sandbox as the solver; a symlink cannot redirect it. |
 | Budget survives crashes | The ledger is outside `/work` and written before each command; a command with no recorded end is charged its full limit. |
 
-Each test is an attack that must fail; the suite refuses to run without root. `tests/mutation_check.py` weakens the harness in 53 ways and checks the suite catches each.
+Each test is an attack that must fail; the suite refuses to run without root. `tests/mutation_check.py` weakens the harness in 71 ways and checks the suite catches each.
 
 ## Budgets
 
@@ -57,8 +57,7 @@ Spec fields are in the `headroom/experiment.py` docstring. Run directories are n
 - **Kernel exploits** are out of scope; unprivileged user namespaces remain available inside the sandbox.
 - **The work directory's host path** shows in `/proc/self/mountinfo`: run directories need neutral names, never the arm.
 - **CPU time is not work:** a slower or busier machine gets less done per budget.
-- **A run can die with nothing saved** when long reasoning spends the token budget first (seen in screening).
-- **Provider fields** (reasoning tokens, provider pinning) are lightly exercised; upstream hosts are not pinned.
-- **No power analysis yet;** `headroom/stats.py` holds the tests it will use.
+- **A run can end at the starting score** when long reasoning spends the token budget before anything better is saved.
+- **Provider fields** (reasoning tokens) are lightly exercised. Upstream hosts are pinned only through `extra_body` in the spec.
 
 Needs Linux, root, Python 3.12+, cgroups (v1 `cpuacct` or v2), x86-64 or arm64.
