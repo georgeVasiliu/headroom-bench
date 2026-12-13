@@ -1,0 +1,40 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ====; cat /work/method.md; echo ====; ls -la /work", "t": 1797108618.4581175}
+{"ev": "end", "id": 0, "cpu_s": 0.009530683, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1797108618.514232}
+{"ev": "begin", "id": 1, "limit_s": 239.990469317, "what": "cat /work/verify.py; echo ====; head -c 700 /work/solution.txt", "t": 1797108619.377207}
+{"ev": "end", "id": 1, "cpu_s": 0.009521308, "rc": 0, "killed": null, "wall_s": 0.048, "t": 1797108619.4266672}
+{"ev": "begin", "id": 2, "limit_s": 239.980948009, "what": "cd /work && python3 -c \"\nN=650\ndef E(x):\n    s=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d,N+1,d):\n            t+=x[i-1]; s+=t*t\n    return s\nalt=[1 if i%2==0 else -1 for i in ra", "t": 1797108660.8413525}
+{"ev": "end", "id": 2, "cpu_s": 0.018319006, "rc": 0, "killed": null, "wall_s": 0.13, "t": 1797108660.972603}
+{"ev": "begin", "id": 3, "limit_s": 239.962629003, "what": "cd /work && gcc -O2 -o search search.c -lm 2>&1 | head && timeout 40 ./search 1", "t": 1797108670.7037706}
+{"ev": "end", "id": 3, "cpu_s": 0.095430052, "rc": 1, "killed": null, "wall_s": 0.128, "t": 1797108670.832529}
+{"ev": "begin", "id": 4, "limit_s": 239.867198951, "what": "cd /work && python3 -c \"\ndef Edir(x):\n    N=len(x); s=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d,N+1,d):\n            t+=x[i-1]; s+=t*t\n    return s\ndef Equad(x):\n    N=len(x)\n  ", "t": 1797108674.5933254}
+{"ev": "end", "id": 4, "cpu_s": 0.022423283, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1797108674.6604695}
+{"ev": "begin", "id": 5, "limit_s": 239.844775668, "what": "cd /work && python3 -c \"\nN=6\nx=[1,-1,1,-1,1,-1]\ns=0\nfor d in range(1,N+1):\n    t=0\n    for i in range(d,N+1,d):\n        t+=x[i-1]; s+=t*t\n    print('d',d,'k',N//d,'contrib',sum([0]))\nprint('Edir',s)\nA", "t": 1797108681.6004314}
+{"ev": "end", "id": 5, "cpu_s": 0.017811424, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1797108681.662917}
+{"ev": "begin", "id": 6, "limit_s": 239.826964244, "what": "cd /work && python3 -c \"\ndef Edir(x):\n    N=len(x); s=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d,N+1,d):\n            t+=x[i-1]; s+=t*t\n    return s\ndef Equad(x):\n    N=len(x)\n  ", "t": 1797108685.2350419}
+{"ev": "end", "id": 6, "cpu_s": 0.021092553, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1797108685.2897966}
+{"ev": "begin", "id": 7, "limit_s": 239.805871691, "what": "cd /work && sed -i 's/A\\[(a-1)\\*d\\]\\[(b-1)\\*d\\]/A[a*d-1][b*d-1]/' search.c && grep -n 'A\\[a\\*d' search.c && gcc -O2 -o search search.c -lm && timeout 60 ./search 1", "t": 1797108689.8572476}
+{"ev": "end", "id": 7, "cpu_s": 7.38132124, "rc": 0, "killed": null, "wall_s": 7.573, "t": 1797108697.4310517}
+{"ev": "begin", "id": 8, "limit_s": 232.424550451, "what": "cd /work && python3 -c \"\ns=open('best.txt').read().strip()\nx=[1 if c=='+' else -1 for c in s]\nN=650\ntot=0\nrows=[]\nfor d in range(1,N+1):\n    t=0; c=0\n    for i in range(d,N+1,d):\n        t+=x[i-1]; c+", "t": 1797108703.643715}
+{"ev": "end", "id": 8, "cpu_s": 0.021721396, "rc": 0, "killed": null, "wall_s": 0.067, "t": 1797108703.7114642}
+{"ev": "begin", "id": 9, "limit_s": 232.402829055, "what": "cd /work && gcc -O2 -o tabu tabu.c -lm && timeout 100 ./tabu 7 12 200000", "t": 1797108732.3263984}
+{"ev": "end", "id": 9, "cpu_s": 3.558785296, "rc": 0, "killed": null, "wall_s": 3.683, "t": 1797108736.010441}
+{"ev": "begin", "id": 10, "limit_s": 228.844043759, "what": "cd /work && python3 -c \"\nimport math\nN=650\ndef E(x):\n    s=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d,N+1,d):\n            t+=x[i-1]; s+=t*t\n    return s\ndef pc(i): return bin(i)", "t": 1797108760.3171659}
+{"ev": "end", "id": 10, "cpu_s": 0.081802422, "rc": 0, "killed": null, "wall_s": 0.287, "t": 1797108760.6053557}
+{"ev": "begin", "id": 11, "limit_s": 228.762241337, "what": "cd /work && gcc -O2 -o opt opt.c -lm && timeout 120 ./opt 24 2>&1 | tail -30", "t": 1797108784.5736804}
+{"ev": "end", "id": 11, "cpu_s": 36.654225547, "rc": 0, "killed": null, "wall_s": 37.65, "t": 1797108822.2247028}
+{"ev": "begin", "id": 12, "limit_s": 192.10801579, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && python3 -c \"\ns=open('best.txt').read().strip()\nx=[1 if c=='+' else -1 for c in s]\nN=650\nrows=[]\nfor d in range(1,N+1):\n    t=0", "t": 1797108827.9257817}
+{"ev": "end", "id": 12, "cpu_s": 2.043853203, "rc": 0, "killed": null, "wall_s": 2.115, "t": 1797108830.0418472}
+{"ev": "begin", "id": 13, "limit_s": 190.064162587, "what": "cd /work && gcc -O2 -o opt2 opt2.c -lm && timeout 90 ./opt2 300 150000 40 1 2>&1 | tail -20", "t": 1797108863.7869387}
+{"ev": "end", "id": 13, "cpu_s": 69.684784221, "rc": 0, "killed": null, "wall_s": 72.81, "t": 1797108936.5980735}
+{"ev": "begin", "id": 14, "limit_s": 120.379378366, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && python3 -c \"\ns=open('best.txt').read().strip()\nx=[1 if c=='+' else -1 for c in s]\nN=650\nrows=[]\nfor d in range(1,N+1):\n    t=0", "t": 1797108941.4747312}
+{"ev": "end", "id": 14, "cpu_s": 0.042808714, "rc": 0, "killed": null, "wall_s": 0.164, "t": 1797108941.6398115}
+{"ev": "begin", "id": 15, "limit_s": 120.336569652, "what": "cd /work && timeout 130 ./opt2 200 250000 80 2 2>&1 | tail -8", "t": 1797108946.1770039}
+{"ev": "end", "id": 15, "cpu_s": 74.160350516, "rc": 0, "killed": null, "wall_s": 82.182, "t": 1797109028.3594985}
+{"ev": "begin", "id": 16, "limit_s": 46.176219135999986, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && timeout 40 ./opt2 80 200000 120 3 2>&1 | tail -4; cp best.txt solution.txt; python3 verify.py solution.txt", "t": 1797109036.463451}
+{"ev": "end", "id": 16, "cpu_s": 23.96189384, "rc": 0, "killed": null, "wall_s": 25.782, "t": 1797109062.2463865}
+{"ev": "begin", "id": 17, "limit_s": 22.214325296, "what": "cd /work && timeout 30 ./opt2 3 3000000 25 5 2>&1 | tail -3; cp best.txt solution.txt; python3 verify.py solution.txt", "t": 1797109065.4999108}
+{"ev": "end", "id": 17, "cpu_s": 13.267426985, "rc": 0, "killed": null, "wall_s": 17.532, "t": 1797109083.0331268}
+{"ev": "begin", "id": 18, "limit_s": 8.946898310999984, "what": "cd /work && timeout 20 ./opt2 16 200000 400 9 2>&1 | tail -3; cp best.txt solution.txt; python3 verify.py solution.txt", "t": 1797109085.790938}
+{"ev": "end", "id": 18, "cpu_s": 4.886549252, "rc": 0, "killed": null, "wall_s": 5.035, "t": 1797109090.826973}
+{"ev": "begin", "id": 19, "limit_s": 4.060349058999975, "what": "cd /work && python3 -c \"\ns=open('solution.txt').read().strip(); print(len(s), set(s))\" ; ls -l solution.txt", "t": 1797109094.5044487}
+{"ev": "end", "id": 19, "cpu_s": 0.020081538, "rc": 0, "killed": null, "wall_s": 0.079, "t": 1797109094.5839121}

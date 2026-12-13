@@ -1,0 +1,22 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; ls -la /work", "t": 1797074812.4309368}
+{"ev": "end", "id": 0, "cpu_s": 0.010289965, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1797074812.498095}
+{"ev": "begin", "id": 1, "limit_s": 239.989710035, "what": "cat /work/verify.py", "t": 1797074812.4986124}
+{"ev": "end", "id": 1, "cpu_s": 0.008619138, "rc": 0, "killed": null, "wall_s": 0.046, "t": 1797074812.5450625}
+{"ev": "begin", "id": 2, "limit_s": 239.981090897, "what": "cat /work/solution.txt; python3 /work/verify.py /work/solution.txt", "t": 1797074936.769069}
+{"ev": "end", "id": 2, "cpu_s": 0.034451393, "rc": 0, "killed": null, "wall_s": 0.208, "t": 1797074936.9781277}
+{"ev": "begin", "id": 3, "limit_s": 239.946639504, "what": "cd /work && gcc -O2 -o snake snake.c && time ./snake 15 1 0 /work/test1.txt && python3 verify.py test1.txt", "t": 1797074947.2341402}
+{"ev": "end", "id": 3, "cpu_s": 14.967029658, "rc": 0, "killed": null, "wall_s": 15.307, "t": 1797074962.5426807}
+{"ev": "begin", "id": 4, "limit_s": 224.979609846, "what": "cd /work && sed -n '15,25p;85,90p' test1.txt && wc -l test1.txt", "t": 1797074979.2993917}
+{"ev": "end", "id": 4, "cpu_s": 0.009466869, "rc": 0, "killed": null, "wall_s": 0.05, "t": 1797074979.3500795}
+{"ev": "begin", "id": 5, "limit_s": 224.970142977, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('snake.c').read()\ns=s.replace('static inline int rint(int n)','static inline int myr(int n)')\ns=s.replace('rint(','myr(')\ns=s.replace('static inline int ", "t": 1797074994.7268915}
+{"ev": "end", "id": 5, "cpu_s": 14.995269431, "rc": 0, "killed": null, "wall_s": 15.3, "t": 1797075010.028212}
+{"ev": "begin", "id": 6, "limit_s": 209.974873546, "what": "cd /work && gcc -O2 -o snake2 snake2.c -lm 2>/dev/null; for cfg in \"0 0.0\" \"1 0.0\" \"2 0.0\" \"0 0.8\"; do set -- $cfg; ./snake2 9 $((RANDOM)) $1 $2 /work/c_$1_$2.txt 2>&1 | tail -1; done", "t": 1797075340.1989546}
+{"ev": "end", "id": 6, "cpu_s": 35.781022491, "rc": 0, "killed": null, "wall_s": 36.336, "t": 1797075376.5353267}
+{"ev": "begin", "id": 7, "limit_s": 174.19385105499998, "what": "cd /work && python3 verify.py c_1_0.0.txt && cp c_1_0.0.txt solution.txt; for cfg in \"1 0.5\" \"1 1.2\"; do set -- $cfg; ./snake2 10 $((RANDOM)) $1 $2 /work/d_$2.txt 2>&1|tail -1; done", "t": 1797075378.937557}
+{"ev": "end", "id": 7, "cpu_s": 19.846405942, "rc": 0, "killed": null, "wall_s": 20.111, "t": 1797075399.0500157}
+{"ev": "begin", "id": 8, "limit_s": 154.347445113, "what": "cd /work && python3 verify.py d_1.20.txt && cp d_1.20.txt solution.txt; for T in 2.0 3.5; do ./snake2 12 $((RANDOM)) 1 $T /work/e_$T.txt 2>&1|tail -1; done", "t": 1797075401.0027893}
+{"ev": "end", "id": 8, "cpu_s": 23.821206527, "rc": 0, "killed": null, "wall_s": 24.082, "t": 1797075425.0854278}
+{"ev": "begin", "id": 9, "limit_s": 130.52623858599998, "what": "cd /work && python3 verify.py e_2.0.txt && cp e_2.0.txt solution.txt; ./snake2 40 777 1 2.5 /work/f1.txt 2>&1|tail -1; ./snake2 40 12345 1 3.0 /work/f2.txt 2>&1|tail -1; for f in f1.txt f2.txt; do pyt", "t": 1797075428.2591598}
+{"ev": "end", "id": 9, "cpu_s": 77.930432652, "rc": 0, "killed": null, "wall_s": 80.123, "t": 1797075508.3835104}
+{"ev": "begin", "id": 10, "limit_s": 52.595805934, "what": "cd /work && cp f2.txt solution.txt; ./snake2 26 999 1 3.5 /work/g1.txt 2>&1|tail -1; ./snake2 26 424242 1 4.5 /work/g2.txt 2>&1|tail -1; for f in g1.txt g2.txt; do python3 verify.py $f; done", "t": 1797075510.5757222}
+{"ev": "end", "id": 10, "cpu_s": 50.36437662, "rc": 0, "killed": null, "wall_s": 52.107, "t": 1797075562.68354}

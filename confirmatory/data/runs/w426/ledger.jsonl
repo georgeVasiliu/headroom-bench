@@ -1,0 +1,44 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; ls -la /work; echo ---; cat /work/solution.txt | head -50", "t": 1797091146.0926557}
+{"ev": "end", "id": 0, "cpu_s": 0.011402657, "rc": 0, "killed": null, "wall_s": 0.087, "t": 1797091146.1811516}
+{"ev": "begin", "id": 1, "limit_s": 239.988597343, "what": "cat /work/verify.py", "t": 1797091146.1814165}
+{"ev": "end", "id": 1, "cpu_s": 0.00686366, "rc": 0, "killed": null, "wall_s": 0.076, "t": 1797091146.258096}
+{"ev": "begin", "id": 2, "limit_s": 239.981733683, "what": "mkdir -p /work/src && cat > /work/src/labs.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <limits.h>\n\n#define NMAX 256\nstatic int n = 178;\nstatic signe", "t": 1797091192.1508656}
+{"ev": "end", "id": 2, "cpu_s": 0.030537849, "rc": 0, "killed": null, "wall_s": 0.088, "t": 1797091192.2394474}
+{"ev": "begin", "id": 3, "limit_s": 239.951195834, "what": "cat > /work/src/labs.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <limits.h>\n\n#define NMAX 256\nstatic int n = 178;\nstatic signed char a[NMAX];\nstatic", "t": 1797091197.8824503}
+{"ev": "end", "id": 3, "cpu_s": 3.385963934, "rc": 0, "killed": null, "wall_s": 4.717, "t": 1797091202.599878}
+{"ev": "begin", "id": 4, "limit_s": 236.5652319, "what": "cat > /work/src/check.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <time.h>\n#define NMAX 256\nstatic int n=178; static signed char a[NMAX]; static int C[NMAX]; static int E;\nstatic void co", "t": 1797091218.0585542}
+{"ev": "end", "id": 4, "cpu_s": 0.223625804, "rc": 0, "killed": null, "wall_s": 0.377, "t": 1797091218.4360907}
+{"ev": "begin", "id": 5, "limit_s": 236.341606096, "what": "cd /work/src && for cfg in \"5 10 1000000000\" \"10 20 1000000000\" \"20 40 1000000000\" \"44 89 1000000000\" \"89 89 1000000000\" \"20 40 50000\" \"10 20 20000\" \"5 15 20000\"; do set -- $cfg; (./labs 4 $((RANDOM+7", "t": 1797091223.41627}
+{"ev": "end", "id": 5, "cpu_s": 32.030018562, "rc": 0, "killed": null, "wall_s": 32.159, "t": 1797091255.5765166}
+{"ev": "begin", "id": 6, "limit_s": 204.311587534, "what": "cat > /work/src/labs2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <limits.h>\n\n#define NN 256\nstatic int n=178;\nstatic int ap[3*NN];\n#define a (ap+NN", "t": 1797091283.176764}
+{"ev": "end", "id": 6, "cpu_s": 4.179974725, "rc": 0, "killed": null, "wall_s": 5.117, "t": 1797091288.2944126}
+{"ev": "begin", "id": 7, "limit_s": 200.131612809, "what": "cd /work/src && sed 's|if(E<bestE){bestE=E;memcpy(besta,a,sizeof(int)\\*NN);save_best();sinceBest=0;}|if(E<bestE){bestE=E;memcpy(besta,a,sizeof(int)*NN);save_best();sinceBest=0;fprintf(stderr,\"%.1f %d\\", "t": 1797091299.7343283}
+{"ev": "end", "id": 7, "cpu_s": 80.224014859, "rc": 0, "killed": null, "wall_s": 42.107, "t": 1797091341.8427052}
+{"ev": "begin", "id": 8, "limit_s": 119.90759795, "what": "cd /work && python3 -c \"\nimport sys\nfor f in ['tr_5_10.txt','tr_20_40.txt','tr_44_89.txt','tr_89_133.txt']:\n    s=open(f).read().strip()\n    a=[1 if c=='+' else -1 for c in s]\n    n=len(a)\n    E=sum(s", "t": 1797091354.180744}
+{"ev": "end", "id": 8, "cpu_s": 0.023983861, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797091354.247123}
+{"ev": "begin", "id": 9, "limit_s": 119.88361408899999, "what": "cd /work && head -3 log_5_10.txt; echo ...; tail -3 log_5_10.txt; wc -l log_5_10.txt log_20_40.txt", "t": 1797091357.1993475}
+{"ev": "end", "id": 9, "cpu_s": 0.011389239, "rc": 0, "killed": null, "wall_s": 0.049, "t": 1797091357.2486432}
+{"ev": "begin", "id": 10, "limit_s": 119.87222485, "what": "cat > /work/src/lib.h <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <limits.h>\n#define NN 256\n#define OFF NN\nstatic int m;                 /* length */\n", "t": 1797091423.8047495}
+{"ev": "end", "id": 10, "cpu_s": 12.252452946, "rc": 0, "killed": null, "wall_s": 12.409, "t": 1797091436.2145202}
+{"ev": "begin", "id": 11, "limit_s": 107.619771904, "what": "cd /work && python3 -c \"\ns=open('sk1.txt').read().strip()\na=[1 if c=='+' else -1 for c in s]\nm=len(a)\nC=[0]*m\nfor k in range(1,m):\n    C[k]=sum(a[i]*a[i+k] for i in range(m-k))\nbest=None\nfor p in rang", "t": 1797091438.7383811}
+{"ev": "end", "id": 11, "cpu_s": 0.145870785, "rc": 0, "killed": null, "wall_s": 0.199, "t": 1797091438.9389138}
+{"ev": "begin", "id": 12, "limit_s": 107.473901119, "what": "cat > /work/src/gen.c <<'EOF'\n#include \"lib.h\"\nstatic int g[NN],h[NN],dEv[NN],basev[NN],tabu[NN];\nstatic int bestE; static int besta[NN]; static const char*outfile;\nstatic void eval_all(void){\n    for", "t": 1797091451.2756734}
+{"ev": "end", "id": 12, "cpu_s": 0.232223973, "rc": 0, "killed": null, "wall_s": 0.286, "t": 1797091451.5628607}
+{"ev": "begin", "id": 13, "limit_s": 107.241677146, "what": "cd /work && python3 -c \"\ns=open('sk1.txt').read().strip()\na=[1 if c=='+' else -1 for c in s]\nm=len(a)\nbest=None\nfor p in range(m):\n    b=a[:p]+a[p+1:]\n    n=len(b)\n    E=sum(sum(b[i]*b[i+k] for i in r", "t": 1797091453.933641}
+{"ev": "end", "id": 13, "cpu_s": 8.141582369, "rc": 0, "killed": null, "wall_s": 8.619, "t": 1797091462.5536258}
+{"ev": "begin", "id": 14, "limit_s": 99.10009477700001, "what": "cat > /work/src/eo.c <<'EOF'\n#include \"lib.h\"\nstatic int g[NN];\nstatic int idx[NN]; static int lam[NN];\nstatic int bestE; static const char*outfile;\nstatic inline int cmpi(const void*x,const void*y){\n", "t": 1797091496.2075903}
+{"ev": "end", "id": 14, "cpu_s": 0.037336152, "rc": 0, "killed": null, "wall_s": 0.084, "t": 1797091496.2927577}
+{"ev": "begin", "id": 15, "limit_s": 99.06275862500001, "what": "cd /work/src && python3 - <<'EOF'\ns=open('eo.c').read()\ns=s.replace('int a=*(const int*)x,b=*(const int*)y;','int ia=*(const int*)x,ib=*(const int*)y;')\ns=s.replace('if(lam[a]!=lam[b]) return lam[b]-l", "t": 1797091499.2179248}
+{"ev": "end", "id": 15, "cpu_s": 30.281336927, "rc": 0, "killed": null, "wall_s": 14.576, "t": 1797091513.7953718}
+{"ev": "begin", "id": 16, "limit_s": 68.781421698, "what": "cd /work && cp seed178.txt solution.txt && python3 verify.py solution.txt\ncat > /work/src/conskew.c <<'EOF'\n#include \"lib.h\"\n/* tabu search over skew-symmetric-179-minus-one submanifold of length-178 ", "t": 1797091541.3173566}
+{"ev": "end", "id": 16, "cpu_s": 0.071318739, "rc": 0, "killed": null, "wall_s": 0.126, "t": 1797091541.4441035}
+{"ev": "begin", "id": 17, "limit_s": 68.71010295900001, "what": "cd /work/src && sed -i 's/int ii=i1<j?i1:i2, jj=i1<i2?i2:i1;/int ii=i1<i2?i1:i2, jj=i1<i2?i2:i1;/' conskew.c && gcc -O3 -march=native -funroll-loops -o conskew conskew.c && ./conskew 8 555 5 10 /work/", "t": 1797091543.4525762}
+{"ev": "end", "id": 17, "cpu_s": 8.319152092, "rc": 0, "killed": null, "wall_s": 8.503, "t": 1797091551.9561694}
+{"ev": "begin", "id": 18, "limit_s": 60.390950867000015, "what": "cd /work/src && (./skew 17 1001 5 10 1000000000 /work/skA.txt 2>/work/logA.txt) & (cd /work/src && ./skew 17 2002 10 20 1000000000 /work/skB.txt 2>/work/logB.txt) & (cd /work/src && ./skew 17 3003 3 8", "t": 1797091570.3988793}
+{"ev": "end", "id": 18, "cpu_s": 51.020825994, "rc": 0, "killed": null, "wall_s": 18.833, "t": 1797091589.2324665}
+{"ev": "begin", "id": 19, "limit_s": 9.370124873000009, "what": "cd /work && python3 -c \"\nimport glob\nbest=None\nfor fn in ['sk1.txt','skA.txt','skB.txt','skC.txt']:\n    s=open(fn).read().strip()\n    a=[1 if c=='+' else -1 for c in s]\n    L=len(a)\n    C=[0]*L\n    fo", "t": 1797091595.4242477}
+{"ev": "end", "id": 19, "cpu_s": 0.089240805, "rc": 0, "killed": null, "wall_s": 0.344, "t": 1797091595.7696903}
+{"ev": "begin", "id": 20, "limit_s": 9.280884068000006, "what": "cat > /work/src/del.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\n#include <limits.h>\nstatic int rd(const char*fn,int*out){FILE*f=fopen(fn,\"r\");int c,n=0;while((c=fgetc(f))!=EOF){if(c=='+')out[n++]", "t": 1797091619.2311928}
+{"ev": "end", "id": 20, "cpu_s": 0.102108776, "rc": 0, "killed": null, "wall_s": 0.143, "t": 1797091619.3758626}
+{"ev": "begin", "id": 21, "limit_s": 9.178775292000012, "what": "cd /work/src && python3 - <<'EOF'\ns=open('skew.c').read()\n# add deletion-aware tracking: track best length-178 sequence over all single deletions\ns=s.replace('#include \"lib.h\"','#include \"lib.h\"\\nstat", "t": 1797091628.7708602}
+{"ev": "end", "id": 21, "cpu_s": 8.332679464, "rc": 0, "killed": null, "wall_s": 8.506, "t": 1797091637.278038}

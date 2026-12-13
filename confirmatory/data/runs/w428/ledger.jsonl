@@ -1,0 +1,44 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ----; cat /work/verify.py; echo ----; cat /work/solution.txt", "t": 1797093193.1026194}
+{"ev": "end", "id": 0, "cpu_s": 0.010882542, "rc": 0, "killed": null, "wall_s": 0.104, "t": 1797093193.2072332}
+{"ev": "begin", "id": 1, "limit_s": 239.989117458, "what": "cd /work && gcc -O2 -o solver solver.c 2>&1 | head -20 && timeout 40 ./solver 20 1 2>&1 | tail -20", "t": 1797093244.0242093}
+{"ev": "end", "id": 1, "cpu_s": 20.229909429, "rc": 0, "killed": null, "wall_s": 24.114, "t": 1797093268.1391737}
+{"ev": "begin", "id": 2, "limit_s": 219.759208029, "what": "cd /work && cat > ec.py <<'EOF'\nimport sys\nfrom functools import lru_cache\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cs):\n    mx=min(c[0] for c in cs); my=min(c[1] for c in cs)\n    return", "t": 1797093280.745317}
+{"ev": "end", "id": 2, "cpu_s": 0.033052305, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1797093280.8233469}
+{"ev": "begin", "id": 3, "limit_s": 219.726155724, "what": "cd /work && cat > rect.py <<'EOF'\nimport sys\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cs):\n    mx=min(c[0] for c in cs); my=min(c[1] for c in cs)\n    return tuple(sorted((c[0]-mx,c[1]-my", "t": 1797093294.582804}
+{"ev": "end", "id": 3, "cpu_s": 0.084178722, "rc": 0, "killed": null, "wall_s": 0.132, "t": 1797093294.715773}
+{"ev": "begin", "id": 4, "limit_s": 219.641977002, "what": "cd /work && cat > maxpack.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\n#include <string.h>\n#include <time.h>\nstatic int PX[7]={0,0,0,0,1,2,2}, PY[7]={0,1,2,3,1,0,1};\nint W,H,NC", "t": 1797093318.664984}
+{"ev": "end", "id": 4, "cpu_s": 0.127938688, "rc": 0, "killed": null, "wall_s": 0.373, "t": 1797093319.0389502}
+{"ev": "begin", "id": 5, "limit_s": 219.514038314, "what": "cd /work && cat > dbg.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\n#include <string.h>\nstatic int PX[7]={0,0,0,0,1,2,2}, PY[7]={0,1,2,3,1,0,1};\ntypedef unsigned __int128 u128;\n", "t": 1797093330.3080294}
+{"ev": "end", "id": 5, "cpu_s": 0.078825108, "rc": 0, "killed": null, "wall_s": 0.303, "t": 1797093330.6118066}
+{"ev": "begin", "id": 6, "limit_s": 219.43521320600001, "what": "cd /work && sed -i 's|if(depth>best){best=depth;|if(depth>best){best=depth; if(getenv(\"DBG\"))fprintf(stderr,\"d=%d\\\\n\",depth);|' maxpack.c && gcc -O2 -o maxpack maxpack.c && DBG=1 timeout 5 ./maxpack 7", "t": 1797093337.1038783}
+{"ev": "end", "id": 6, "cpu_s": 0.140075578, "rc": 0, "killed": null, "wall_s": 0.188, "t": 1797093337.2925363}
+{"ev": "begin", "id": 7, "limit_s": 219.295137628, "what": "cd /work && cat > dbg2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\n#include <string.h>\nstatic int PX[7]={0,0,0,0,1,2,2}, PY[7]={0,1,2,3,1,0,1};\ntypedef unsigned __int128 u128;", "t": 1797093348.5788329}
+{"ev": "end", "id": 7, "cpu_s": 0.107213593, "rc": 0, "killed": null, "wall_s": 0.158, "t": 1797093348.7378247}
+{"ev": "begin", "id": 8, "limit_s": 219.187924035, "what": "cd /work && cat > maxpack.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\n#include <string.h>\n#include <time.h>\nstatic int PX[7]={0,0,0,0,1,2,2}, PY[7]={0,1,2,3,1,0,1};\nint W,H,NC", "t": 1797093364.5113032}
+{"ev": "end", "id": 8, "cpu_s": 32.265594645, "rc": 0, "killed": null, "wall_s": 40.469, "t": 1797093404.9819236}
+{"ev": "begin", "id": 9, "limit_s": 186.92232939000002, "what": "cd /work && python3 -c \"import numpy, scipy; print(numpy.__version__, scipy.__version__)\" 2>&1 | head -3; python3 -c \"import pulp\" 2>&1|head -2", "t": 1797093424.1662164}
+{"ev": "end", "id": 9, "cpu_s": 0.140967605, "rc": 0, "killed": null, "wall_s": 0.191, "t": 1797093424.3583846}
+{"ev": "begin", "id": 10, "limit_s": 186.781361785, "what": "cd /work && cat > lp.py <<'EOF'\nimport numpy as np, scipy.sparse as sp\nfrom scipy.optimize import linprog\nN=47\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cs):\n    mx=min(c[0] for c in cs);", "t": 1797093428.7244434}
+{"ev": "end", "id": 10, "cpu_s": 63.721924427, "rc": 0, "killed": null, "wall_s": 64.339, "t": 1797093493.0643313}
+{"ev": "begin", "id": 11, "limit_s": 123.059437358, "what": "cd /work && cat > perlp.py <<'EOF'\nimport numpy as np\nfrom scipy.optimize import linprog\nN=47\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cs):\n    mx=min(c[0] for c in cs); my=min(c[1] for ", "t": 1797093513.6218216}
+{"ev": "end", "id": 11, "cpu_s": 0.838214691, "rc": 0, "killed": null, "wall_s": 0.906, "t": 1797093514.5289543}
+{"ev": "begin", "id": 12, "limit_s": 122.22122266699999, "what": "cd /work && python3 - <<'EOF'\nimport numpy as np\nfrom scipy.optimize import linprog\nN=47\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cs):\n    mx=min(c[0] for c in cs); my=min(c[1] for c in ", "t": 1797093522.7710056}
+{"ev": "end", "id": 12, "cpu_s": 0.749037337, "rc": 0, "killed": null, "wall_s": 0.809, "t": 1797093523.5807078}
+{"ev": "begin", "id": 13, "limit_s": 121.47218532999999, "what": "cd /work && cat > milp.py <<'EOF'\nimport numpy as np, scipy.sparse as sp, sys\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cs):\n    ", "t": 1797093536.8247004}
+{"ev": "end", "id": 13, "cpu_s": 11.007825465, "rc": 0, "killed": null, "wall_s": 13.05, "t": 1797093549.875953}
+{"ev": "begin", "id": 14, "limit_s": 110.46435986499998, "what": "cd /work && python3 - <<'PYEOF'\nimport re\nsrc=open('solver2.c').read()\nstart=src.index('    rebuildCov();\\n    /* multi-restart refill */')\nend=src.index('  fprintf(stderr,\"iters %ld best %d\\\\n\",iters", "t": 1797093596.7288625}
+{"ev": "end", "id": 14, "cpu_s": 20.288343566, "rc": 0, "killed": null, "wall_s": 20.532, "t": 1797093617.2616765}
+{"ev": "begin", "id": 15, "limit_s": 90.17601629899997, "what": "cd /work && python3 - <<'PYEOF'\nsrc=open('solver2.c').read()\n# output path + init load\nsrc=src.replace('''int main(int argc,char**argv){\n  double tlim = argc>1? atof(argv[1]) : 10.0;''','''static int ", "t": 1797093657.5958016}
+{"ev": "end", "id": 15, "cpu_s": 0.046763952, "rc": 1, "killed": null, "wall_s": 0.086, "t": 1797093657.6830053}
+{"ev": "begin", "id": 16, "limit_s": 90.12925234699998, "what": "cd /work && sed -i 's|int p=findPlacement(m); if(p<0) continue;|int pp=findPlacement(m); if(pp<0) continue;|; s|placedP\\[nplaced++\\]=p; cnt++;|placedP[nplaced++]=pp; cnt++;|' solver3.c && gcc -O2 -o s", "t": 1797093659.3523264}
+{"ev": "end", "id": 16, "cpu_s": 10.294062516, "rc": 0, "killed": null, "wall_s": 10.653, "t": 1797093670.0063887}
+{"ev": "begin", "id": 17, "limit_s": 79.83518983099998, "what": "cd /work && for s in 101 202 303 404; do timeout 22 ./solver3 17 $s /work/b1.txt /work/b1.txt 2>&1 | grep -E \"^(warm|init|iters)\" ; done; wc -l b1.txt", "t": 1797093682.2474463}
+{"ev": "end", "id": 17, "cpu_s": 68.040567608, "rc": 0, "killed": null, "wall_s": 69.023, "t": 1797093751.2719302}
+{"ev": "begin", "id": 18, "limit_s": 11.794622222999976, "what": "cd /work && cp b1.txt solution.txt && python3 verify.py solution.txt && ls -l solution.txt", "t": 1797093754.1999695}
+{"ev": "end", "id": 18, "cpu_s": 0.037946622, "rc": 0, "killed": null, "wall_s": 0.078, "t": 1797093754.2794838}
+{"ev": "begin", "id": 19, "limit_s": 11.756675600999984, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && wc -l solution.txt", "t": 1797093769.0832086}
+{"ev": "end", "id": 19, "cpu_s": 0.038038465, "rc": 0, "killed": null, "wall_s": 0.09, "t": 1797093769.1739917}
+{"ev": "begin", "id": 20, "limit_s": 11.718637135999984, "what": "cd /work && sed -i 's|bestCount=nplaced; bestN=nplaced; writeBest|bestCount=nplaced; bestN=nplaced; memcpy(bestP,placedP,nplaced*sizeof(int)); writeBest|' solver3.c && sed -i 's|long iters=0, sinceImp", "t": 1797093774.9426692}
+{"ev": "end", "id": 20, "cpu_s": 8.321691127, "rc": 0, "killed": null, "wall_s": 8.481, "t": 1797093783.4244874}
+{"ev": "begin", "id": 21, "limit_s": 3.3969460089999757, "what": "cd /work && cp b2.txt solution.txt && python3 verify.py solution.txt", "t": 1797093785.149793}
+{"ev": "end", "id": 21, "cpu_s": 0.031802852, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1797093785.221335}

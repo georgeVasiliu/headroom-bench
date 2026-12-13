@@ -1,0 +1,42 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#define N 650
+int K[N+1],off[N+1];
+int Q[5200], g[N+1], cst[N+1], x[N+1];
+int divs[N+1][24], ndiv[N+1];
+long long E;
+void build(void){
+  int tot=0;
+  for(int d=1;d<=N;d++){K[d]=N/d;off[d]=tot;tot+=K[d]+1;}
+  for(int d=1;d<=N;d++)ndiv[d]=0;
+  for(int d=1;d<=N;d++)for(int j=d;j<=N;j+=d)divs[j][ndiv[j]++]=d;
+  for(int j=1;j<=N;j++){int c=0;for(int q=0;q<ndiv[j];q++){int d=divs[j][q];c+=K[d]-j/d+1;}cst[j]=c;}
+}
+void full(void){
+  static int S[5200];
+  E=0;
+  for(int d=1;d<=N;d++){int t=0;for(int m=1;m<=K[d];m++){t+=x[m*d];S[off[d]+m]=t;E+=(long long)t*t;}}
+  for(int d=1;d<=N;d++){int s=0;for(int m=K[d];m>=1;m--){s+=S[off[d]+m];Q[off[d]+m]=s;}}
+  for(int j=1;j<=N;j++){g[j]=0;for(int q=0;q<ndiv[j];q++){int d=divs[j][q];g[j]+=Q[off[d]+j/d];}}
+}
+int main(){
+  build(); srand(5);
+  for(int j=1;j<=N;j++)x[j]=(rand()&1)?1:-1;
+  full();
+  for(int step=0;step<200;step++){
+    int j=1+rand()%N; int a=x[j];
+    E+=4LL*cst[j]-4LL*x[j]*g[j];
+    for(int q=0;q<ndiv[j];q++){
+      int d=divs[j][q], m0=j/d, kd=K[d];
+      for(int m=1;m<=kd;m++){int cnt=kd-(m>m0?m:m0)+1;int dec=2*a*cnt;Q[off[d]+m]-=dec;g[m*d]-=dec;}
+    }
+    x[j]=-a;
+    static int Qs[5200], gs[N+1]; memcpy(Qs,Q,sizeof(Q)); memcpy(gs,g,sizeof(g));
+    long long Es=E; full();
+    if(Es!=E||memcmp(gs,g,sizeof(g))){printf("REAL BAD step %d\n",step);break;}
+    int diffs=0;
+    for(int i=0;i<5200;i++) if(Qs[i]!=Q[i]){ if(diffs<3)printf("step %d Qdiff idx %d: %d vs %d\n",step,i,Qs[i],Q[i]); diffs++;}
+  }
+  printf("ok\n");
+}

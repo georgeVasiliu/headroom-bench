@@ -1,0 +1,50 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; ls -la /work", "t": 1797107185.7537012}
+{"ev": "end", "id": 0, "cpu_s": 0.010752464, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1797107185.8075848}
+{"ev": "begin", "id": 1, "limit_s": 239.989247536, "what": "cat /work/verify.py", "t": 1797107185.8079789}
+{"ev": "end", "id": 1, "cpu_s": 0.010706585, "rc": 0, "killed": null, "wall_s": 0.031, "t": 1797107185.8396258}
+{"ev": "begin", "id": 2, "limit_s": 239.978540951, "what": "cd /work; cat solution.txt; echo; python3 verify.py solution.txt; python3 -c \"\ns=open('solution.txt').read().replace('\\n','').replace(' ','')\na=[1 if c=='+' else -1 for c in s]\nn=len(a)\nprint(n, sum((", "t": 1797107213.8118675}
+{"ev": "end", "id": 2, "cpu_s": 0.043702199, "rc": 0, "killed": null, "wall_s": 0.091, "t": 1797107213.9033327}
+{"ev": "begin", "id": 3, "limit_s": 239.934838752, "what": "cd /work && gcc -O2 -o labs labs.c && ./labs 200000 10 20 1 /tmp/s1.txt && time ./labs 2000000 10 20 2 /tmp/s2.txt", "t": 1797107226.032412}
+{"ev": "end", "id": 3, "cpu_s": 73.154369503, "rc": 0, "killed": null, "wall_s": 83.349, "t": 1797107309.3819075}
+{"ev": "begin", "id": 4, "limit_s": 166.78046924900002, "what": "grep -o -m1 -E 'avx2|avx512f|sse2' /proc/cpuinfo | sort -u; nproc; gcc --version | head -1", "t": 1797107373.055307}
+{"ev": "end", "id": 4, "cpu_s": 0.017065135, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1797107373.117809}
+{"ev": "begin", "id": 5, "limit_s": 166.76340411400002, "what": "cd /work && sed -i 's/    b\\[OFF+j\\] = (int16_t)(-aj);/    a[j] = (signed char)(-aj);\\n    b[OFF+j] = (int16_t)(-aj);/' fast.c && gcc -O3 -mavx2 -o fast fast.c && sed -n '40,50p' fast.c", "t": 1797107382.3066232}
+{"ev": "end", "id": 5, "cpu_s": 0.422802633, "rc": 0, "killed": null, "wall_s": 0.471, "t": 1797107382.7785828}
+{"ev": "begin", "id": 6, "limit_s": 166.34060148100002, "what": "cd /work && python3 - <<'EOF'\ns=open('fast.c').read()\ns=s.replace('int main(int argc,char**argv){','#ifndef TEST\\nint main(int argc,char**argv){',1)\ns=s.rstrip()+'\\n#endif\\n'\nopen('fast.c','w').write(", "t": 1797107386.819684}
+{"ev": "end", "id": 6, "cpu_s": 0.621785066, "rc": 0, "killed": null, "wall_s": 0.692, "t": 1797107387.5131304}
+{"ev": "begin", "id": 7, "limit_s": 165.718816415, "what": "cd /work && ./fast 300000 10 20 7 /tmp/a.txt 2>&1 | tail -1", "t": 1797107389.8536005}
+{"ev": "end", "id": 7, "cpu_s": 0.715302288, "rc": 0, "killed": null, "wall_s": 0.766, "t": 1797107390.6204438}
+{"ev": "begin", "id": 8, "limit_s": 165.00351412700002, "what": "cd /work && for t in \"10 20\" \"20 40\" \"40 80\" \"5 10\"; do echo -n \"tenure $t : \"; ./fast 1300000 $t 11 /tmp/b.txt 2>&1 | tail -1; done", "t": 1797107392.954448}
+{"ev": "end", "id": 8, "cpu_s": 10.800415267, "rc": 0, "killed": null, "wall_s": 10.891, "t": 1797107403.8464007}
+{"ev": "begin", "id": 9, "limit_s": 154.20309886, "what": "cd /work && for t in \"10 20\" \"20 40\" \"5 10\"; do echo -n \"long $t : \"; ./fast 1400000 $t 21 /tmp/c.txt 100000000 2>&1 | tail -1; done", "t": 1797107408.0639634}
+{"ev": "end", "id": 9, "cpu_s": 9.13686119, "rc": 0, "killed": null, "wall_s": 9.342, "t": 1797107417.4105017}
+{"ev": "begin", "id": 10, "limit_s": 145.06623767, "what": "cd /work && python3 - <<'EOF'\ns=open('fast.c').read()\ns=s.replace('    int KP = n-1; KPAD','    if(argc>7) n=atoi(argv[7]);\\n    int KP = n-1; KPAD')\nopen('fast.c','w').write(s)\nEOF\ngcc -O3 -mavx2 -o ", "t": 1797107426.6356409}
+{"ev": "end", "id": 10, "cpu_s": 0.908162546, "rc": 0, "killed": null, "wall_s": 0.962, "t": 1797107427.5987875}
+{"ev": "begin", "id": 11, "limit_s": 144.158075124, "what": "cd /work && python3 - <<'EOF'\ns=open('search.c').read()\ns=s.replace(\"for(int q=0;q<p;q++) a[rnd(n)]=(signed char)-a[rnd(n)];\",\"for(int q=0;q<p;q++){ int p2=rnd(n); a[p2]=(signed char)-a[p2]; }\")\ns=s.r", "t": 1797107453.3373983}
+{"ev": "end", "id": 11, "cpu_s": 5.281744895, "rc": 0, "killed": null, "wall_s": 5.394, "t": 1797107458.7327425}
+{"ev": "begin", "id": 12, "limit_s": 138.876330229, "what": "cd /work && for t in \"3 6\" \"5 10\" \"10 20\" \"20 40\" \"2 4\"; do echo -n \"n=100 ten $t : \"; ./search 2000000 $t 9 /tmp/g.txt 100000000 100 4 2>&1|tail -1; done", "t": 1797107463.0508482}
+{"ev": "end", "id": 12, "cpu_s": 7.746542455, "rc": 0, "killed": null, "wall_s": 8.218, "t": 1797107471.2694619}
+{"ev": "begin", "id": 13, "limit_s": 131.129787774, "what": "cd /work && for t in \"30 60\" \"60 120\" \"15 30\" \"8 16\"; do echo -n \"n=100 ten $t : \"; ./search 2000000 $t 9 /tmp/g.txt 100000000 100 4 2>&1|tail -1; done", "t": 1797107476.7302587}
+{"ev": "end", "id": 13, "cpu_s": 7.038105735, "rc": 0, "killed": null, "wall_s": 7.129, "t": 1797107483.860294}
+{"ev": "begin", "id": 14, "limit_s": 124.09168203899999, "what": "cd /work && python3 - <<'EOF'\ns=open('search.c').read()\nold=\"\"\"            int bi=-1,bd=1<<30;\n            for(int i=0;i<n;i++){\n                if(tabu[i]>it && !(E+d[i]<best_E)) continue;\n          ", "t": 1797107492.7779534}
+{"ev": "end", "id": 14, "cpu_s": 6.234716482, "rc": 0, "killed": null, "wall_s": 6.339, "t": 1797107499.1181626}
+{"ev": "begin", "id": 15, "limit_s": 117.856965557, "what": "cd /work && python3 - <<'EOF'\ns=open('search.c').read()\ns=s.replace(\"\"\"            if(E<best_E){ best_E=E; memcpy(best_a,a,n); savebest(); stall=0; }\"\"\",\"\"\"            if(E<best_E){ best_E=E; memcpy(b", "t": 1797107505.5522852}
+{"ev": "end", "id": 15, "cpu_s": 27.975586324, "rc": 0, "killed": null, "wall_s": 30.602, "t": 1797107536.155185}
+{"ev": "begin", "id": 16, "limit_s": 89.88137923299999, "what": "cd /work && time ./search 3000000 10 20 77 /tmp/h.txt 100000000 178 4 2>&1 | tail -2", "t": 1797107541.4123645}
+{"ev": "end", "id": 16, "cpu_s": 6.171589226, "rc": 0, "killed": null, "wall_s": 6.329, "t": 1797107547.7426405}
+{"ev": "begin", "id": 17, "limit_s": 83.70979000699998, "what": "cd /work && for T in 100 300 800 2000; do echo -n \"SA T0=$T : \"; ./search 100000000 0 0 3 /tmp/sa.txt 0 178 0 1 $T 2.0 0.6 2>&1|tail -1; done", "t": 1797107560.5271716}
+{"ev": "end", "id": 17, "cpu_s": 7.919713605, "rc": 0, "killed": null, "wall_s": 10.509, "t": 1797107571.0371323}
+{"ev": "begin", "id": 18, "limit_s": 75.79007640199998, "what": "cd /work && ls -la /tmp/*.txt 2>/dev/null | head; for f in /tmp/*.txt; do echo -n \"$f \"; python3 -c \"\nimport sys\ns=open('$f').read().replace('\\n','').strip()\na=[1 if c=='+' else -1 for c in s]\nn=len(a", "t": 1797107605.489668}
+{"ev": "end", "id": 18, "cpu_s": 0.031706813, "rc": 1, "killed": null, "wall_s": 0.084, "t": 1797107605.574937}
+{"ev": "begin", "id": 19, "limit_s": 75.75836958899998, "what": "cd /work && python3 - <<'EOF'\ns=open('search.c').read()\n# load existing best if present\ns=s.replace(\"\"\"    int KP=n-1; KPAD=((KP+15)/16)*16;\"\"\",\"\"\"    int KP=n-1; KPAD=((KP+15)/16)*16;\n    { FILE *f=f", "t": 1797107613.650363}
+{"ev": "end", "id": 19, "cpu_s": 0.501743713, "rc": 0, "killed": null, "wall_s": 0.574, "t": 1797107614.2266326}
+{"ev": "begin", "id": 20, "limit_s": 75.25662587599999, "what": "cd /work && python3 - <<'EOF'\ns=open('search.c').read()\nold=\"\"\"    if(mode==1){\n        for(int i=0;i<n;i++) a[i]=(xr()&1)?1:-1;\n        setseq(a); computeC();\n        best_E=energy(); memcpy(best_a,a", "t": 1797107617.885164}
+{"ev": "end", "id": 20, "cpu_s": 12.972939031, "rc": 0, "killed": null, "wall_s": 15.288, "t": 1797107633.174175}
+{"ev": "begin", "id": 21, "limit_s": 62.28368684499998, "what": "cd /work && gcc -O3 -o skew skew.c && ./skew 300000 2 5 1 /tmp/sk.txt 100000000 13 2>&1|tail -1 && ./skew 300000 4 9 1 /tmp/sk.txt 100000000 25 2>&1|tail -1", "t": 1797107679.7704291}
+{"ev": "end", "id": 21, "cpu_s": 0.390279597, "rc": 0, "killed": null, "wall_s": 0.881, "t": 1797107680.652581}
+{"ev": "begin", "id": 22, "limit_s": 61.89340724799999, "what": "cd /work && python3 - <<'EOF'\ns=open('skew.c').read()\ns=s.replace('int main(int argc,char**argv){','#ifndef TEST\\nint main(int argc,char**argv){',1)\ns=s.rstrip()+'\\n#endif\\n'\nopen('skew.c','w').write(", "t": 1797107684.8610265}
+{"ev": "end", "id": 22, "cpu_s": 0.101240952, "rc": 0, "killed": null, "wall_s": 0.356, "t": 1797107685.2177799}
+{"ev": "begin", "id": 23, "limit_s": 61.79216629599998, "what": "cd /work && cat > /work/t2.c <<'EOF'\n#define TEST 1\n#include \"skew.c\"\nint main(){\n    n=13;c=6;int nf=c+1;\n    /* Barker13: + + + + + - - + + - + - + */\n    signed char h[MAXN];\n    signed char b13[13", "t": 1797107693.2617228}
+{"ev": "end", "id": 23, "cpu_s": 0.075722052, "rc": 0, "killed": null, "wall_s": 0.33, "t": 1797107693.5925794}
+{"ev": "begin", "id": 24, "limit_s": 61.71644424399997, "what": "cd /work && ./skew 8000000 10 20 5 /work/sk177.txt 100000000 177 2>&1|tail -1", "t": 1797107709.1519966}
+{"ev": "end", "id": 24, "cpu_s": 61.722624443, "rc": -9, "killed": "cpu", "wall_s": 63.934, "t": 1797107773.0868595}

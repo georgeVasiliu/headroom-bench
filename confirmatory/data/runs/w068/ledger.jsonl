@@ -1,0 +1,6 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ----; cat /work/verify.py; echo ----; cat /work/solution.txt", "t": 1797093791.5874352}
+{"ev": "end", "id": 0, "cpu_s": 0.011621345, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1797093791.6488554}
+{"ev": "begin", "id": 1, "limit_s": 239.988378655, "what": "cd /work && ls -la && nproc && python3 -c \"print(1)\"", "t": 1797093804.557363}
+{"ev": "end", "id": 1, "cpu_s": 0.024110474, "rc": 0, "killed": null, "wall_s": 0.067, "t": 1797093804.6259136}
+{"ev": "begin", "id": 2, "limit_s": 239.964268181, "what": "cd /work && python3 - <<'EOF'\ns=open('tile.c').read()\ns=s.replace(\"\"\"  if(S[c]==0){\n    // hole mode: leave this cell uncovered\n    if(k - nsel_used_placeholder() , 0);\n    return 0;\n  }\n\"\"\",\"\"\"  if(S", "t": 1797093817.2090294}
+{"ev": "end", "id": 2, "cpu_s": 239.977233406, "rc": -9, "killed": "cpu", "wall_s": 242.351, "t": 1797094059.5611098}

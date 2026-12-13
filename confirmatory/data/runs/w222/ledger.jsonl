@@ -1,0 +1,60 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1797108911.3485286}
+{"ev": "end", "id": 0, "cpu_s": 0.010564758, "rc": 0, "killed": null, "wall_s": 0.089, "t": 1797108911.4386585}
+{"ev": "begin", "id": 1, "limit_s": 239.989435242, "what": "cd /work && gcc -O2 -o labs labs.c && ./labs 10 1 40 90 4000 | tail -3", "t": 1797108939.3537812}
+{"ev": "end", "id": 1, "cpu_s": 10.105644086, "rc": 0, "killed": null, "wall_s": 13.511, "t": 1797108952.8660958}
+{"ev": "begin", "id": 2, "limit_s": 229.883791156, "what": "grep -m1 flags /proc/cpuinfo | tr ' ' '\\n' | grep -E 'avx|sse4' | tr '\\n' ' '; nproc", "t": 1797108972.0543973}
+{"ev": "end", "id": 2, "cpu_s": 0.01110257, "rc": 0, "killed": null, "wall_s": 0.095, "t": 1797108972.1504393}
+{"ev": "begin", "id": 3, "limit_s": 229.872688586, "what": "cd /work && cat > test.c <<'EOF'\n#define main orig_main\n#include \"labs2.c\"\n#undef main\nint main(){\n  rs=12345;\n  for(int trial=0;trial<50;trial++){\n    for(int i=0;i<n;i++) a16[i]=(rnd()&1)?1:-1;\n    ", "t": 1797109000.865354}
+{"ev": "end", "id": 3, "cpu_s": 0.299211328, "rc": 1, "killed": null, "wall_s": 0.547, "t": 1797109001.4126341}
+{"ev": "begin", "id": 4, "limit_s": 229.573477258, "what": "cd /work && gcc -O2 -march=native -o test test.c 2>&1 | head -3 && ./test", "t": 1797109002.4124095}
+{"ev": "end", "id": 4, "cpu_s": 0.276489286, "rc": 1, "killed": null, "wall_s": 0.594, "t": 1797109003.0075948}
+{"ev": "begin", "id": 5, "limit_s": 229.296987972, "what": "cd /work && cat > test2.c <<'EOF'\n#define main orig_main\n#include \"labs2.c\"\n#undef main\nint main(){\n  rs=12345;\n  for(int i=0;i<n;i++) a16[i]=(rnd()&1)?1:-1;\n  recompute_all();\n  int p=1;\n  int len1=n", "t": 1797109013.730966}
+{"ev": "end", "id": 5, "cpu_s": 0.249218612, "rc": 0, "killed": null, "wall_s": 0.56, "t": 1797109014.291806}
+{"ev": "begin", "id": 6, "limit_s": 229.04776936, "what": "cd /work && cat > test3.c <<'EOF'\n#define main orig_main\n#include \"labs2.c\"\n#undef main\nint main(){\n  rs=12345;\n  for(int i=0;i<n;i++) a16[i]=(rnd()&1)?1:-1;\n  recompute_all();\n  long long E0=E;\n  for", "t": 1797109021.7433047}
+{"ev": "end", "id": 6, "cpu_s": 0.253392483, "rc": 0, "killed": null, "wall_s": 0.454, "t": 1797109022.1986263}
+{"ev": "begin", "id": 7, "limit_s": 228.794376877, "what": "cd /work && cat > test4.c <<'EOF'\n#define main orig_main\n#include \"labs2.c\"\n#undef main\nstatic inline int delta_flip_dbg(int p){\n  int len1 = n-1-p, len2 = p;\n  int m = len1<len2?len1:len2;\n  int s1 =", "t": 1797109032.3472}
+{"ev": "end", "id": 7, "cpu_s": 0.266032657, "rc": 0, "killed": null, "wall_s": 0.309, "t": 1797109032.6566672}
+{"ev": "begin", "id": 8, "limit_s": 228.52834422, "what": "cd /work && cat > test.c <<'EOF'\n#define main orig_main\n#include \"labs2.c\"\n#undef main\nint main(){\n  rs=12345;\n  for(int trial=0;trial<30;trial++){\n    for(int i=0;i<n;i++) a16[i]=(rnd()&1)?1:-1;\n    ", "t": 1797109036.776324}
+{"ev": "end", "id": 8, "cpu_s": 0.384511976, "rc": 0, "killed": null, "wall_s": 0.742, "t": 1797109037.5191557}
+{"ev": "begin", "id": 9, "limit_s": 228.143832244, "what": "cd /work && gcc -O3 -march=native -o labs2 labs2.c && ./labs2 10 1 40 90 4000 0 2>&1 | head -2", "t": 1797109040.3121026}
+{"ev": "end", "id": 9, "cpu_s": 10.253278855, "rc": 0, "killed": null, "wall_s": 10.87, "t": 1797109051.1831946}
+{"ev": "begin", "id": 10, "limit_s": 217.890553389, "what": "cd /work && ./labs2 8 7 40 90 1000000000 0 2>&1 | head -1; ./labs2 8 7 60 120 1000000000 0 2>&1 | head -1; ./labs2 8 7 20 60 1000000000 0 2>&1 | head -1", "t": 1797109053.6687562}
+{"ev": "end", "id": 10, "cpu_s": 24.014157975, "rc": 0, "killed": null, "wall_s": 31.257, "t": 1797109084.9263318}
+{"ev": "begin", "id": 11, "limit_s": 193.876395414, "what": "cd /work && gcc -O3 -march=native -o labs3 labs3.c && ./labs3 6 11 1 0 0 0 8 0.4 1 2>&1|head -2 && cp cur_best.txt sa_best.txt; ./labs3 6 11 0 5 20 1000000000 0 0 1 2>&1|head -2; ./labs3 6 11 0 150 25", "t": 1797109128.4736648}
+{"ev": "end", "id": 11, "cpu_s": 0.292066036, "rc": 0, "killed": null, "wall_s": 0.346, "t": 1797109128.8205838}
+{"ev": "begin", "id": 12, "limit_s": 193.584329378, "what": "cd /work && gcc -O3 -march=native -o labs3 labs3.c -lm && ./labs3 6 11 1 0 0 0 8 0.4 1 2>&1|head -2 && cp cur_best.txt sa_best.txt; ./labs3 6 11 0 5 20 1000000000 0 0 1 2>&1|head -2; ./labs3 6 11 0 15", "t": 1797109130.079089}
+{"ev": "end", "id": 12, "cpu_s": 18.31218807, "rc": 0, "killed": null, "wall_s": 18.433, "t": 1797109148.512821}
+{"ev": "begin", "id": 13, "limit_s": 175.27214130800002, "what": "cd /work && sed -i 's/^  fprintf(stderr,\"bestE %lld iters %lld restarts %lld time %.1f\\\\n\", bestE, iters, restarts, elapsed()-t0);/  fprintf(stderr,\"bestE %lld iters %lld restarts %lld time %.1f\\\\n\", ", "t": 1797109155.5609992}
+{"ev": "end", "id": 13, "cpu_s": 0.118710705, "rc": 0, "killed": null, "wall_s": 0.164, "t": 1797109155.7258103}
+{"ev": "begin", "id": 14, "limit_s": 175.153430603, "what": "cd /work && sed -n '/SA with repeated cooling/,/^  }$/p' labs3.c | head -50", "t": 1797109157.9892266}
+{"ev": "end", "id": 14, "cpu_s": 0.011186604, "rc": 0, "killed": null, "wall_s": 0.052, "t": 1797109158.0421038}
+{"ev": "begin", "id": 15, "limit_s": 175.14224399900002, "what": "cd /work && for cfg in \"0 2 8\" \"0 10 40\"; do ./labs3 6 11 $cfg 1000000000 0 0 1 2>&1|head -1; done; ./labs3 6 11 1 0 0 0 400 3 1 2>&1|head -1", "t": 1797109165.150816}
+{"ev": "end", "id": 15, "cpu_s": 18.016704923, "rc": 0, "killed": null, "wall_s": 18.348, "t": 1797109183.499424}
+{"ev": "begin", "id": 16, "limit_s": 157.125539076, "what": "cd /work && python3 - <<'EOF'\ns=open('labs3.c').read()\ns=s.replace(\"long long cnt=0;\",\"long long cnt=0; long long att=0;\")\ns=s.replace(\"        cnt++;\\n\",\"        cnt++; att++;\\n\")\ns=s.replace('fprint", "t": 1797109190.1210072}
+{"ev": "end", "id": 16, "cpu_s": 2.38671373, "rc": 0, "killed": null, "wall_s": 2.444, "t": 1797109192.5663621}
+{"ev": "begin", "id": 17, "limit_s": 154.738825346, "what": "cd /work && ./labs3 20 11 0 2 8 1000000000 0 0 1 2>&1|head -1; cat cur_best.txt | tail -1", "t": 1797109204.7549572}
+{"ev": "end", "id": 17, "cpu_s": 20.012006345, "rc": 0, "killed": null, "wall_s": 20.111, "t": 1797109224.8667328}
+{"ev": "begin", "id": 18, "limit_s": 134.726819001, "what": "cd /work && python3 - <<'EOF'\ns=open('cur_best.txt').read().split('\\n')[0].strip()\nprint(len(s), s.count('+'))\na=[1 if c=='+' else -1 for c in s]\nn=len(a)\nE=sum(sum(a[i]*a[i+k] for i in range(n-k))**2", "t": 1797109233.515969}
+{"ev": "end", "id": 18, "cpu_s": 0.020306438, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1797109233.5770793}
+{"ev": "begin", "id": 19, "limit_s": 134.706512563, "what": "cd /work && cp cur_best.txt solution.txt && python3 - <<'EOF'\nimport random\nn=178\ndef energy(a):\n    E=0\n    for k in range(1,n):\n        c=sum(a[i]*a[i+k] for i in range(n-k))\n        E+=c*c\n    retu", "t": 1797109250.472348}
+{"ev": "end", "id": 19, "cpu_s": 0.43932592, "rc": 0, "killed": null, "wall_s": 0.48, "t": 1797109250.9533262}
+{"ev": "begin", "id": 20, "limit_s": 134.267186643, "what": "cd /work && sed 's/labs2.c/labs4.c/' test.c > test4b.c && gcc -O3 -march=native -o test4b test4b.c -lm 2>&1|head -3 && ./test4b && gcc -O3 -march=native -o labs4 labs4.c -lm && ./labs4 10 11 45 135 20", "t": 1797109282.0638902}
+{"ev": "end", "id": 20, "cpu_s": 10.743443322, "rc": 0, "killed": null, "wall_s": 10.85, "t": 1797109292.9149532}
+{"ev": "begin", "id": 21, "limit_s": 123.52374332099998, "what": "cd /work && python3 - <<'EOF'\ns=open('labs4.c').read()\ns=s.replace(\"\"\"static inline int hsum512(__m512i v){\n  return _mm512_reduce_add_epi32(v);\n}\"\"\",\"\"\"static inline int hsum512(__m512i v){\n  __m256i", "t": 1797109310.6882548}
+{"ev": "end", "id": 21, "cpu_s": 10.743697666, "rc": 0, "killed": null, "wall_s": 10.881, "t": 1797109321.5699058}
+{"ev": "begin", "id": 22, "limit_s": 112.78004565499998, "what": "cd /work && python3 - <<'EOF'\ns=open('cur_best.txt').read().split('\\n')[0].strip()\na=[1 if c=='+' else -1 for c in s]\nn=len(a)\ndef Cs(a):\n    return [0]+[sum(a[i]*a[i+k] for i in range(n-k)) for k in ", "t": 1797109345.185348}
+{"ev": "end", "id": 22, "cpu_s": 0.027639311, "rc": 0, "killed": null, "wall_s": 0.087, "t": 1797109345.2727017}
+{"ev": "begin", "id": 23, "limit_s": 112.75240634399998, "what": "cd /work && python3 - <<'EOF'\nimport numpy as np\nn=178\nrng=np.random.default_rng(1)\ndef E(a):\n    c=np.correlate(a,a,'full')[n:]\n    return int((c.astype(np.int64)**2).sum())\ndef F1():\n    b=np.zeros(", "t": 1797109362.40067}
+{"ev": "end", "id": 23, "cpu_s": 0.202089383, "rc": 0, "killed": null, "wall_s": 0.25, "t": 1797109362.6518538}
+{"ev": "begin", "id": 24, "limit_s": 112.55031696099998, "what": "cd /work && python3 - <<'EOF'\ns=open('labs4.c').read()\n# add SAW mode: replace the whole while loop body selection with mode switch\ns=s.replace(\"\"\"int main(int argc,char**argv){\"\"\",\"\"\"#define TSIZE (1", "t": 1797109383.34075}
+{"ev": "end", "id": 24, "cpu_s": 10.507754544, "rc": 0, "killed": null, "wall_s": 10.618, "t": 1797109393.9594703}
+{"ev": "begin", "id": 25, "limit_s": 102.04256241699997, "what": "cd /work && python3 - <<'EOF'\ns=open('labs5.c').read()\n# 1) start builder: smaller perturbations + occasional random start (applies to both modes)\ns=s.replace(\"\"\"      else {\n        memcpy(a16,besta,", "t": 1797109408.5661438}
+{"ev": "end", "id": 25, "cpu_s": 8.472463062, "rc": 0, "killed": null, "wall_s": 8.577, "t": 1797109417.1441438}
+{"ev": "begin", "id": 26, "limit_s": 93.57009935499997, "what": "cd /work && python3 - <<'EOF'\ns=open('labs6.c').read()\ns=s.replace('  int sa_mode = argc>6 ? atoi(argv[6]) : 0;','  int sa_mode = argc>6 ? atoi(argv[6]) : 0;\\n  if(argc>10){ n = atoi(argv[10]); }')\nop", "t": 1797109424.451152}
+{"ev": "end", "id": 26, "cpu_s": 5.565351817, "rc": 0, "killed": null, "wall_s": 6.435, "t": 1797109430.8866835}
+{"ev": "begin", "id": 27, "limit_s": 88.00474753799998, "what": "cd /work && cp cur_best.txt prev_best.txt; ./labs6 70 987654321 2 8 3000 0 0 0 0 178 2>&1|head -1; echo \"---\"; cat cur_best.txt|tail -1", "t": 1797109437.1682353}
+{"ev": "end", "id": 27, "cpu_s": 70.014513468, "rc": 0, "killed": null, "wall_s": 70.862, "t": 1797109508.0314786}
+{"ev": "begin", "id": 28, "limit_s": 17.990234069999985, "what": "cd /work && head -1 cur_best.txt > solution.txt && python3 verify.py solution.txt && cat prev_best.txt|tail -1", "t": 1797109510.0483305}
+{"ev": "end", "id": 28, "cpu_s": 0.033766061, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1797109510.1267}
+{"ev": "begin", "id": 29, "limit_s": 17.95646800899999, "what": "cd /work && python3 - <<'EOF'\ns=open('labs6.c').read()\ns=s.replace(\"  int first=1;\",\"\"\"  int first=1;\n  if(argc>11){\n    FILE*f=fopen(\"/work/cur_best.txt\",\"r\");\n    if(f){ char buf[512]; if(fgets(buf,", "t": 1797109516.6122968}
+{"ev": "end", "id": 29, "cpu_s": 13.591485874, "rc": 0, "killed": null, "wall_s": 13.721, "t": 1797109530.333728}

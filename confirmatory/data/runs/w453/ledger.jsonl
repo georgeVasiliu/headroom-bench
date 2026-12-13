@@ -1,0 +1,48 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ====; cat /work/method.md; echo ====; ls -la /work", "t": 1797091077.720156}
+{"ev": "end", "id": 0, "cpu_s": 0.010028334, "rc": 0, "killed": null, "wall_s": 0.086, "t": 1797091077.8096066}
+{"ev": "begin", "id": 1, "limit_s": 239.989971666, "what": "cat /work/verify.py; echo ====; cat /work/solution.txt; echo ====; python3 /work/verify.py /work/solution.txt", "t": 1797091078.898928}
+{"ev": "end", "id": 1, "cpu_s": 0.032302726, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1797091078.9771507}
+{"ev": "begin", "id": 2, "limit_s": 239.95766894, "what": "cd /work && sed -i 's/applyFlip(bi); E+=bd;/deltaE(bi); applyFlip(bi); E+=bd;/' sa.c ts.c && grep -n \"deltaE(bi)\" sa.c ts.c && gcc -O2 -march=native -o sa sa.c -lm && gcc -O2 -march=native -o ts ts.c ", "t": 1797091156.0850945}
+{"ev": "end", "id": 2, "cpu_s": 0.272943367, "rc": 0, "killed": null, "wall_s": 0.321, "t": 1797091156.407249}
+{"ev": "begin", "id": 3, "limit_s": 239.684725573, "what": "cd /work && time ./sa 1 200 1 3 - s1.txt 0.9 100 1 ; time ./ts 1 3 - t1.txt 5 15 50 1", "t": 1797091158.0655982}
+{"ev": "end", "id": 3, "cpu_s": 5.94730504, "rc": 0, "killed": null, "wall_s": 6.065, "t": 1797091164.13199}
+{"ev": "begin", "id": 4, "limit_s": 233.737420533, "what": "cd /work && python3 verify.py s1.txt && python3 verify.py t1.txt && python3 -c \"\nimport sys\nfor fn in ['s1.txt','t1.txt']:\n    a=[1 if c=='+' else -1 for c in open(fn).read().strip()]\n    N=len(a); E=", "t": 1797091167.6315382}
+{"ev": "end", "id": 4, "cpu_s": 0.063229878, "rc": 0, "killed": null, "wall_s": 0.097, "t": 1797091167.7295554}
+{"ev": "begin", "id": 5, "limit_s": 233.674190655, "what": "cd /work && gcc -O2 -march=native -o ts2 ts2.c -lm && for m in 178 40 16; do ./ts2 7 5 - x_$m.txt 8 20 50 1 $m; done; ./sa 3 200 1 5 - sa2.txt 0.9 100 1; ./sa 4 60 1 5 - sa3.txt 0.95 30 1", "t": 1797091189.2427566}
+{"ev": "end", "id": 5, "cpu_s": 20.305083964, "rc": 0, "killed": null, "wall_s": 25.202, "t": 1797091214.4451976}
+{"ev": "begin", "id": 6, "limit_s": 213.369106691, "what": "cd /work && sed -i 's/if(E<best_E){ best_E=E; memcpy(best_a,a,sizeof(a)); saveBest(); lastImp=iter; }/if(E<best_E){ best_E=E; memcpy(best_a,a,sizeof(a)); saveBest(); lastImp=iter; printf(\"  %.1f E=%ld", "t": 1797091224.8443823}
+{"ev": "end", "id": 6, "cpu_s": 20.939066944, "rc": 0, "killed": null, "wall_s": 28.372, "t": 1797091253.2175872}
+{"ev": "begin", "id": 7, "limit_s": 192.430039747, "what": "cd /work && ./ts2 21 5 - a.txt 5 12 200 1 178 | tail -1; ./ts2 22 5 - b.txt 20 50 200 1 178 | tail -1; ./ts2 23 5 - c.txt 40 90 200 1 178 | tail -1; ./ts2 24 5 - d.txt 10 25 50 1 178 | tail -1; ./sa 2", "t": 1797091283.910215}
+{"ev": "end", "id": 7, "cpu_s": 27.333730875, "rc": 0, "killed": null, "wall_s": 30.076, "t": 1797091313.9878204}
+{"ev": "begin", "id": 8, "limit_s": 165.096308872, "what": "cd /work && python3 -c \"import numpy; print(numpy.__version__)\" 2>&1 | head -2", "t": 1797091327.9467952}
+{"ev": "end", "id": 8, "cpu_s": 0.089066177, "rc": 0, "killed": null, "wall_s": 0.232, "t": 1797091328.1798072}
+{"ev": "begin", "id": 9, "limit_s": 165.007242695, "what": "cd /work && timeout 60 python3 leg.py", "t": 1797091335.3419347}
+{"ev": "end", "id": 9, "cpu_s": 1.022898296, "rc": 0, "killed": null, "wall_s": 1.161, "t": 1797091336.5038064}
+{"ev": "begin", "id": 10, "limit_s": 163.984344399, "what": "cd /work && ./ts2 31 15 seed_leg.txt g1.txt 20 50 300 1 178 | tail -2; ./ts2 32 15 seed_leg.txt g2.txt 10 25 300 0 178 | tail -2; ./sa 33 30 0.5 15 seed_leg.txt g3.txt 0.99 30 1 | tail -1", "t": 1797091366.4779744}
+{"ev": "end", "id": 10, "cpu_s": 44.577603786, "rc": 0, "killed": null, "wall_s": 45.057, "t": 1797091411.5358746}
+{"ev": "begin", "id": 11, "limit_s": 119.406740613, "what": "cd /work && python3 -c \"\nimport numpy as np\ndef E_of(a):\n    a=np.asarray(a,dtype=np.float64)\n    c=np.correlate(a,a,'full')[len(a):]\n    return int(np.rint((c**2).sum()))\nN=177\nrng=np.random.default_", "t": 1797091443.5435207}
+{"ev": "end", "id": 11, "cpu_s": 0.102143243, "rc": 0, "killed": null, "wall_s": 0.151, "t": 1797091443.6952326}
+{"ev": "begin", "id": 12, "limit_s": 119.30459737, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('skew.c').read()\nold=s[s.index('      if(E<best_E){\\n        long E2=polish(E);'):s.index('        lastImp=iter;')]\nnew='''      if(E<best_E){\n        in", "t": 1797091481.8015437}
+{"ev": "end", "id": 12, "cpu_s": 0.023403028, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1797091481.8710277}
+{"ev": "begin", "id": 13, "limit_s": 119.28119434199999, "what": "cd /work && gcc -O2 -march=native -o skew skew.c -lm && ./skew 5 10 - sk1.txt 5 15 100 1 3 | tail -12 && python3 -c \"\nimport numpy as np\na=np.array([1.0 if c=='+' else -1.0 for c in open('sk1.txt').re", "t": 1797091485.5272558}
+{"ev": "end", "id": 13, "cpu_s": 10.07846379, "rc": 0, "killed": null, "wall_s": 10.35, "t": 1797091495.8778863}
+{"ev": "begin", "id": 14, "limit_s": 109.20273055199999, "what": "cd /work && cp seed_leg.txt solution.txt && sed 's/#define N 178/#ifndef NN\\n#define NN 178\\n#endif\\n#define N NN/' ts2.c > tsg.c && for n in 40 60 89 120; do gcc -O2 -DNN=$n -o tsg$n tsg.c -lm && ./t", "t": 1797091509.6720092}
+{"ev": "end", "id": 14, "cpu_s": 12.33642634, "rc": 0, "killed": null, "wall_s": 12.806, "t": 1797091522.4803247}
+{"ev": "begin", "id": 15, "limit_s": 96.86630421199999, "what": "cd /work && python3 -c \"\nimport numpy as np\ndef E_of(a):\n    a=np.asarray(a,dtype=np.float64)\n    c=np.correlate(a,a,'full')[len(a):]\n    return int(np.rint((c**2).sum()))\nh=np.array([1.0 if c=='+' el", "t": 1797091538.094805}
+{"ev": "end", "id": 15, "cpu_s": 0.099033438, "rc": 0, "killed": null, "wall_s": 0.143, "t": 1797091538.2383978}
+{"ev": "begin", "id": 16, "limit_s": 96.767270774, "what": "cd /work && python3 -c \"\nimport numpy as np\ndef E_of(a):\n    a=np.asarray(a,dtype=np.float64)\n    c=np.correlate(a,a,'full')[len(a):]\n    return int(np.rint((c**2).sum()))\nh=np.array([1.0 if c=='+' el", "t": 1797091541.545479}
+{"ev": "end", "id": 16, "cpu_s": 0.096637696, "rc": 0, "killed": null, "wall_s": 0.141, "t": 1797091541.6872268}
+{"ev": "begin", "id": 17, "limit_s": 96.67063307800001, "what": "cd /work && python3 -c \"\nimport numpy as np\ndef ac(a):\n    a=np.asarray(a,dtype=np.float64); return np.correlate(a,a,'full')[len(a):]\ndef E_of(a): return int(np.rint((ac(a)**2).sum()))\nrng=np.random.d", "t": 1797091548.9082973}
+{"ev": "end", "id": 17, "cpu_s": 0.098651047, "rc": 1, "killed": null, "wall_s": 0.152, "t": 1797091549.061082}
+{"ev": "begin", "id": 18, "limit_s": 96.571982031, "what": "cd /work && python3 -c \"\nimport numpy as np\ndef ac(a):\n    a=np.asarray(a,dtype=np.float64); return np.correlate(a,a,'full')[len(a):]\nh=np.array([1.0 if c=='+' else -1.0 for c in open('z89.txt').read(", "t": 1797091555.413264}
+{"ev": "end", "id": 18, "cpu_s": 0.09693661, "rc": 0, "killed": null, "wall_s": 0.144, "t": 1797091555.5585387}
+{"ev": "begin", "id": 19, "limit_s": 96.475045421, "what": "cd /work && python3 -c \"\nimport numpy as np\ndef ac(a):\n    a=np.asarray(a,dtype=np.float64); return np.correlate(a,a,'full')[len(a):]\ndef E(a): return int(np.rint((ac(a)**2).sum()))\nrng=np.random.defa", "t": 1797091575.332334}
+{"ev": "end", "id": 19, "cpu_s": 0.12286972, "rc": 0, "killed": null, "wall_s": 0.205, "t": 1797091575.5380125}
+{"ev": "begin", "id": 20, "limit_s": 96.352175701, "what": "cd /work && gcc -O2 -march=native -o deep deep.c -lm && ./deep 1 10 seed_leg.txt dp1.txt 30000 4 1 | tail -6", "t": 1797091600.5316699}
+{"ev": "end", "id": 20, "cpu_s": 9.973606495, "rc": 0, "killed": null, "wall_s": 10.209, "t": 1797091610.741134}
+{"ev": "begin", "id": 21, "limit_s": 86.37856920599998, "what": "cd /work && gcc -O2 -march=native -o eo eo.c -lm && ./eo 1 8 - eo1.txt 1.4 1 3 | tail -3; ./eo 2 8 seed_leg.txt eo2.txt 1.4 1 3 | tail -3", "t": 1797091639.9087775}
+{"ev": "end", "id": 21, "cpu_s": 15.706716731, "rc": 0, "killed": null, "wall_s": 16.211, "t": 1797091656.1208985}
+{"ev": "begin", "id": 22, "limit_s": 70.67185247499998, "what": "cd /work && ./skew 101 35 - sk2.txt 5 15 100 1 3 | tail -2; ./skew 202 33 seed_leg.txt sk3.txt 8 20 150 1 4 | tail -2", "t": 1797091672.7343092}
+{"ev": "end", "id": 22, "cpu_s": 67.301843387, "rc": 0, "killed": null, "wall_s": 68.057, "t": 1797091740.7922919}
+{"ev": "begin", "id": 23, "limit_s": 3.3700090879999607, "what": "cd /work && cp sk2.txt solution.txt && wc -c solution.txt", "t": 1797091746.4494185}
+{"ev": "end", "id": 23, "cpu_s": 0.010524593, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1797091746.503621}

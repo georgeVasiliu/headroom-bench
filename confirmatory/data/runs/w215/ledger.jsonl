@@ -1,0 +1,60 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/method.md; echo ---; ls -la /work", "t": 1797104605.101596}
+{"ev": "end", "id": 0, "cpu_s": 0.009247697, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1797104605.160007}
+{"ev": "begin", "id": 1, "limit_s": 239.990752303, "what": "cat /work/verify.py; echo ---; cat /work/solution.txt; echo; python3 /work/verify.py /work/solution.txt", "t": 1797104606.0478673}
+{"ev": "end", "id": 1, "cpu_s": 0.029247956, "rc": 0, "killed": null, "wall_s": 0.074, "t": 1797104606.1239738}
+{"ev": "begin", "id": 2, "limit_s": 239.961504347, "what": "cd /work && python3 -c \"import numpy; print(numpy.__version__)\"; nproc; python3 -c \"print(1)\"", "t": 1797104627.5860634}
+{"ev": "end", "id": 2, "cpu_s": 0.113945639, "rc": 0, "killed": null, "wall_s": 0.166, "t": 1797104627.7533739}
+{"ev": "begin", "id": 3, "limit_s": 239.847558708, "what": "cd /work && cat > build.py <<'EOF'\nimport numpy as np, math\nN=650\n# W matrix\nW=np.zeros((N+1,N+1),dtype=np.int64)\nfor d in range(1,N+1):\n    L=N//d\n    for i in range(d,N+1,d):\n        for j in range(", "t": 1797104631.179196}
+{"ev": "end", "id": 3, "cpu_s": 0.244051548, "rc": 0, "killed": null, "wall_s": 0.298, "t": 1797104631.478259}
+{"ev": "begin", "id": 4, "limit_s": 239.60350716, "what": "cd /work && cat > ls.py <<'EOF'\nimport numpy as np, sys, time\nN=650\nW=np.load('W.npy')\nWd=np.diag(W).copy()\nWf=W.astype(np.float64)\ndef E(x): return int(x@W@x)\ndef descent(x,maxit=100000):\n    x=x.cop", "t": 1797104636.5561426}
+{"ev": "end", "id": 4, "cpu_s": 0.154166147, "rc": 0, "killed": null, "wall_s": 0.209, "t": 1797104636.766156}
+{"ev": "begin", "id": 5, "limit_s": 239.449341013, "what": "cd /work && cat > an.py <<'EOF'\nimport numpy as np, time\nN=650\nW=np.load('W.npy'); Wd=np.diag(W).copy()\ndef descent(x):\n    x=x.copy(); g=W@x-Wd*x\n    while True:\n        delta=-4*x*g\n        k=int(np", "t": 1797104643.7095544}
+{"ev": "end", "id": 5, "cpu_s": 1.259098354, "rc": 0, "killed": null, "wall_s": 1.305, "t": 1797104645.0153258}
+{"ev": "begin", "id": 6, "limit_s": 238.190242659, "what": "cd /work && cat > mult.py <<'EOF'\nimport numpy as np\nN=650\n# sieve\nlam=np.zeros(N+1,dtype=np.int64)\nspf=np.zeros(N+1,dtype=np.int64)\nfor i in range(2,N+1):\n    if spf[i]==0:\n        for j in range(i,N", "t": 1797104658.725822}
+{"ev": "end", "id": 6, "cpu_s": 0.884499316, "rc": 0, "killed": null, "wall_s": 0.922, "t": 1797104659.6490638}
+{"ev": "begin", "id": 7, "limit_s": 237.305743343, "what": "cd /work && cat > multopt.py <<'EOF'\nimport numpy as np, time\nN=650\nspf=np.zeros(N+1,dtype=np.int64)\nfor i in range(2,N+1):\n    if spf[i]==0:\n        for j in range(i,N+1,i):\n            if spf[j]==0:", "t": 1797104668.8839257}
+{"ev": "end", "id": 7, "cpu_s": 14.884487422, "rc": 0, "killed": null, "wall_s": 15.069, "t": 1797104683.9541776}
+{"ev": "begin", "id": 8, "limit_s": 222.421255921, "what": "cd /work && cat > d2.py <<'EOF'\nimport numpy as np\nN=650\nW=np.load('W.npy'); Wd=np.diag(W).copy()\ndef descent(x):\n    x=x.copy(); g=W@x-Wd*x\n    while True:\n        delta=-4*x*g\n        k=int(np.argmi", "t": 1797104687.1285532}
+{"ev": "end", "id": 8, "cpu_s": 0.102261475, "rc": 0, "killed": null, "wall_s": 0.332, "t": 1797104687.461339}
+{"ev": "begin", "id": 9, "limit_s": 222.318994446, "what": "cd /work && python3 -c \"\nimport numpy as np\nN=650\nf=np.load('best_mult.npy'); W=np.load('W.npy')\nspf=np.zeros(N+1,dtype=np.int64)\nfor i in range(2,N+1):\n    if spf[i]==0:\n        for j in range(i,N+1,", "t": 1797104695.134123}
+{"ev": "end", "id": 9, "cpu_s": 0.098239959, "rc": 0, "killed": null, "wall_s": 0.299, "t": 1797104695.4337635}
+{"ev": "begin", "id": 10, "limit_s": 222.220754487, "what": "cd /work && cat > multopt2.py <<'EOF'\nimport numpy as np, time, sys\nN=650\nspf=np.zeros(N+1,dtype=np.int64)\nfor i in range(2,N+1):\n    if spf[i]==0:\n        for j in range(i,N+1,i):\n            if spf[", "t": 1797104703.9773023}
+{"ev": "end", "id": 10, "cpu_s": 11.800155754, "rc": 0, "killed": null, "wall_s": 20.364, "t": 1797104724.342115}
+{"ev": "begin", "id": 11, "limit_s": 210.420598733, "what": "cd /work && cat > tabu.py <<'EOF'\nimport numpy as np, time, sys\nN=650\nW=np.load('W.npy'); Wd=np.diag(W).copy()\nWf=W.astype(np.float64)\ndef E(x): return int(round(x.astype(np.float64)@Wf@x.astype(np.fl", "t": 1797104732.1365488}
+{"ev": "end", "id": 11, "cpu_s": 15.139574831, "rc": 0, "killed": null, "wall_s": 20.373, "t": 1797104752.5108528}
+{"ev": "begin", "id": 12, "limit_s": 195.28102390200002, "what": "cd /work && cat > core.py <<'EOF'\nimport numpy as np\nN=650\nW=np.load('/work/W.npy'); Wd=np.diag(W).copy()\ndef E(x): return int(x@W@x)\ndef init_g(x): return W@x-Wd*x\ndef flip(x,g,k):\n    x[k]=-x[k]\n   ", "t": 1797104760.8010943}
+{"ev": "end", "id": 12, "cpu_s": 2.207317189, "rc": 0, "killed": null, "wall_s": 2.266, "t": 1797104763.0679915}
+{"ev": "begin", "id": 13, "limit_s": 193.073706713, "what": "cd /work && cat > tabu2.py <<'EOF'\nimport numpy as np, time, sys\nsys.path.insert(0,'/work')\nfrom core import N,W,Wd,E,init_g,flip,descent\ndef tabu(x0,iters,tenure,rng):\n    x=x0.copy(); g=init_g(x); c", "t": 1797104767.6342402}
+{"ev": "end", "id": 13, "cpu_s": 0.336080552, "rc": 0, "killed": null, "wall_s": 0.39, "t": 1797104768.025476}
+{"ev": "begin", "id": 14, "limit_s": 192.737626161, "what": "cd /work && cat > solve.py <<'EOF'\nimport numpy as np, time, sys, os\nsys.path.insert(0,'/work')\nfrom core import N,W,Wd,E,init_g,flip,descent\nfrom tabu2 import tabu\ntlim=float(sys.argv[1]); seed=int(s", "t": 1797104774.304441}
+{"ev": "end", "id": 14, "cpu_s": 25.367947028, "rc": 0, "killed": null, "wall_s": 30.627, "t": 1797104804.9318442}
+{"ev": "begin", "id": 15, "limit_s": 167.369679133, "what": "cd /work && python3 -c \"\nimport numpy as np\nx=np.load('best_full.npy')\nopen('solution.txt','w').write(''.join('+' if v>0 else '-' for v in x[1:])+'\\n')\n\" && python3 verify.py solution.txt && python3 -", "t": 1797104823.8817682}
+{"ev": "end", "id": 15, "cpu_s": 0.194329947, "rc": 0, "killed": null, "wall_s": 0.243, "t": 1797104824.1254969}
+{"ev": "begin", "id": 16, "limit_s": 167.175349186, "what": "cd /work && python3 -c \"\nimport numpy as np\nN=650\nspf=np.zeros(N+1,dtype=np.int64)\nfor i in range(2,N+1):\n    if spf[i]==0:\n        for j in range(i,N+1,i):\n            if spf[j]==0: spf[j]=i\nx=np.loa", "t": 1797104852.8233185}
+{"ev": "end", "id": 16, "cpu_s": 0.09566425, "rc": 0, "killed": null, "wall_s": 0.146, "t": 1797104852.970167}
+{"ev": "begin", "id": 17, "limit_s": 167.079684936, "what": "cd /work && cat > sa_mult.py <<'EOF'\nimport numpy as np, time, sys\nN=650\nspf=np.zeros(N+1,dtype=np.int64)\nfor i in range(2,N+1):\n    if spf[i]==0:\n        for j in range(i,N+1,i):\n            if spf[j", "t": 1797104867.679677}
+{"ev": "end", "id": 17, "cpu_s": 25.329592245, "rc": 0, "killed": null, "wall_s": 25.571, "t": 1797104893.251243}
+{"ev": "begin", "id": 18, "limit_s": 141.75009269100002, "what": "cd /work && python3 -c \"\nimport numpy as np\nf=np.load('best_mult3.npy'); W=np.load('W.npy')\nprint('quad E',int(f@W@f))\nopen('solution.txt','w').write(''.join('+' if v>0 else '-' for v in f[1:])+'\\n')\n", "t": 1797104902.8521767}
+{"ev": "end", "id": 18, "cpu_s": 0.105660249, "rc": 0, "killed": null, "wall_s": 0.15, "t": 1797104903.003681}
+{"ev": "begin", "id": 19, "limit_s": 141.644432442, "what": "cd /work && cat > mult_ils.py <<'EOF'\nimport numpy as np, time, sys\nN=650\nspf=np.zeros(N+1,dtype=np.int64)\nfor i in range(2,N+1):\n    if spf[i]==0:\n        for j in range(i,N+1,i):\n            if spf[", "t": 1797104918.778208}
+{"ev": "end", "id": 19, "cpu_s": 24.992958039, "rc": 0, "killed": null, "wall_s": 25.16, "t": 1797104943.9387605}
+{"ev": "begin", "id": 20, "limit_s": 116.65147440300001, "what": "cd /work && python3 -c \"\nimport numpy as np\nf=np.load('best_mult4.npy'); W=np.load('W.npy')\nprint('quad E',int(f@W@f))\nspf=np.zeros(651,dtype=np.int64)\nfor i in range(2,651):\n    if spf[i]==0:\n       ", "t": 1797104949.6630654}
+{"ev": "end", "id": 20, "cpu_s": 0.115812826, "rc": 0, "killed": null, "wall_s": 0.157, "t": 1797104949.8214319}
+{"ev": "begin", "id": 21, "limit_s": 116.53566157700001, "what": "cd /work && cat > mult_ils2.py <<'EOF'\nimport numpy as np, time, sys\nN=650\nspf=np.zeros(N+1,dtype=np.int64)\nfor i in range(2,N+1):\n    if spf[i]==0:\n        for j in range(i,N+1,i):\n            if spf", "t": 1797104958.5959475}
+{"ev": "end", "id": 21, "cpu_s": 24.048246851, "rc": 0, "killed": null, "wall_s": 25.15, "t": 1797104983.7467635}
+{"ev": "begin", "id": 22, "limit_s": 92.48741472600003, "what": "cd /work && cat > twoopt.py <<'EOF'\nimport numpy as np, time, sys\nN=650\nspf=np.zeros(N+1,dtype=np.int64)\nfor i in range(2,N+1):\n    if spf[i]==0:\n        for j in range(i,N+1,i):\n            if spf[j]", "t": 1797104993.1361792}
+{"ev": "end", "id": 22, "cpu_s": 0.195905476, "rc": 0, "killed": null, "wall_s": 0.248, "t": 1797104993.3853905}
+{"ev": "begin", "id": 23, "limit_s": 92.29150925000002, "what": "cd /work && cat > full2.py <<'EOF'\nimport numpy as np, time, sys, os\nsys.path.insert(0,'/work')\nfrom core import N,W,Wd,E,init_g,flip,descent\nfrom tabu2 import tabu\ntlim=float(sys.argv[1]); seed=int(s", "t": 1797104998.5076916}
+{"ev": "end", "id": 23, "cpu_s": 34.35689727, "rc": 0, "killed": null, "wall_s": 36.872, "t": 1797105035.381263}
+{"ev": "begin", "id": 24, "limit_s": 57.93461198000003, "what": "cd /work && python3 -c \"\nimport numpy as np\nN=650; W=np.load('W.npy')\nf=np.load('best_mult5.npy')\nP=np.cumsum(f[1:]); w=N//np.arange(1,N+1)\nprint('E mult',int(f@W@f))\nfloor_odd=sum(int(w[m-1]) for m i", "t": 1797105055.15627}
+{"ev": "end", "id": 24, "cpu_s": 0.104940484, "rc": 0, "killed": null, "wall_s": 0.339, "t": 1797105055.4958005}
+{"ev": "begin", "id": 25, "limit_s": 57.82967149600003, "what": "cd /work && cat > lb.py <<'EOF'\nimport numpy as np, time, sys\nsys.path.insert(0,'/work')\nN=650\n# build restricted W for set of d\ndef buildW(ds):\n    M=np.zeros((N+1,N+1),dtype=np.int64)\n    for d in d", "t": 1797105070.082547}
+{"ev": "end", "id": 25, "cpu_s": 20.880684044, "rc": 0, "killed": null, "wall_s": 29.191, "t": 1797105099.2743654}
+{"ev": "begin", "id": 26, "limit_s": 36.94898745200004, "what": "cd /work && python3 -c \"\nimport numpy as np\nx=np.load('best_full2.npy')\nopen('solution.txt','w').write(''.join('+' if v>0 else '-' for v in x[1:])+'\\n')\n\" && python3 verify.py solution.txt", "t": 1797105109.882143}
+{"ev": "end", "id": 26, "cpu_s": 0.124161921, "rc": 0, "killed": null, "wall_s": 0.173, "t": 1797105110.0561154}
+{"ev": "begin", "id": 27, "limit_s": 36.824825531000045, "what": "cd /work && cat > polish.py <<'EOF'\nimport numpy as np, time, sys\nN=650\nspf=np.zeros(N+1,dtype=np.int64)\nfor i in range(2,N+1):\n    if spf[i]==0:\n        for j in range(i,N+1,i):\n            if spf[j]", "t": 1797105116.3986378}
+{"ev": "end", "id": 27, "cpu_s": 0.117564645, "rc": 0, "killed": null, "wall_s": 0.172, "t": 1797105117.4788463}
+{"ev": "begin", "id": 28, "limit_s": 36.70726088600006, "what": "cd /work && sed -i 's/        p=primes\\[rng.integers(P_)\\]/        jj=int(rng.integers(P_))/; s/        ii=oddidx\\[rng.integers(P_)\\] if False else None//; s/        ii=oddidx\\[p\\]/        ii=oddidx[j", "t": 1797105119.0289586}
+{"ev": "end", "id": 28, "cpu_s": 17.806504335, "rc": 0, "killed": null, "wall_s": 21.88, "t": 1797105140.9104888}
+{"ev": "begin", "id": 29, "limit_s": 18.900756551000057, "what": "cd /work && cat > final.py <<'EOF'\nimport numpy as np, time, sys, os\nsys.path.insert(0,'/work')\nfrom core import N,W,Wd,E,init_g,flip,descent\nfrom tabu2 import tabu\nWf=W.astype(np.float64)\ndef twodesc", "t": 1797105151.681608}
+{"ev": "end", "id": 29, "cpu_s": 12.517245737, "rc": 0, "killed": null, "wall_s": 14.862, "t": 1797105166.5446436}

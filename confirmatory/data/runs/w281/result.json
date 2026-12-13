@@ -1,0 +1,24 @@
+{
+ "status": "finished",
+ "valid": true,
+ "score": "162892",
+ "verifier": "SCORE 162892",
+ "best_score": "162892",
+ "turns": 38,
+ "tokens_used": 61232,
+ "token_budget": 100000,
+ "completion_tokens": 54170,
+ "fresh_prompt_tokens": 7062,
+ "billed_prompt_tokens": 1209779,
+ "billed_tokens": 1263949,
+ "billed_cap": null,
+ "cpu_used_s": 236.89892322699998,
+ "cpu_budget_s": 240.0,
+ "served_models": [
+  "deepseek/deepseek-v4.1-flash-1017"
+ ],
+ "served_providers": [
+  "Cohere",
+  "DeepInfra"
+ ]
+}

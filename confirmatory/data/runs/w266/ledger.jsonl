@@ -1,0 +1,6 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ----; cat /work/method.md; echo ----; ls -la /work; echo ----; cat /work/solution.txt | head -50", "t": 1797082725.961513}
+{"ev": "end", "id": 0, "cpu_s": 0.018588609, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1797082726.022403}
+{"ev": "begin", "id": 1, "limit_s": 239.981411391, "what": "cd /work && cat verify.py && python3 verify.py solution.txt", "t": 1797082772.45279}
+{"ev": "end", "id": 1, "cpu_s": 0.028428849, "rc": 0, "killed": null, "wall_s": 0.109, "t": 1797082772.5623865}
+{"ev": "begin", "id": 2, "limit_s": 239.952982542, "what": "cd /work && gcc -O2 -o search search.c 2>&1 | head -20 && ./search 1 5 12345 /work/b1.txt 4 && ./search 2 5 999 /work/b2.txt 8 && for f in b1 b2; do python3 -c \"\ns=open('/work/$f.txt').read().strip();", "t": 1797082793.9049888}
+{"ev": "end", "id": 2, "cpu_s": 239.967550575, "rc": -9, "killed": "cpu", "wall_s": 258.621, "t": 1797083052.5278652}

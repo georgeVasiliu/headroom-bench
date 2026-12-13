@@ -1,0 +1,42 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; cat /work/method.md; echo \"-----\"; ls -la /work", "t": 1797101778.6408846}
+{"ev": "end", "id": 0, "cpu_s": 0.011731266, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1797101778.6988323}
+{"ev": "begin", "id": 1, "limit_s": 239.988268734, "what": "cat /work/verify.py; echo \"-----\"; cat /work/solution.txt", "t": 1797101779.496275}
+{"ev": "end", "id": 1, "cpu_s": 0.012552404, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1797101779.565609}
+{"ev": "begin", "id": 2, "limit_s": 239.97571633, "what": "cd /work && python3 -c \"\nimport numpy as np, time\nfrom lib import *\nt0=time.time()\nW = build_W()\nprint('build', time.time()-t0)\n# check symmetric\nprint('sym', np.array_equal(W, W.T))\ns = open('solutio", "t": 1797101823.2887828}
+{"ev": "end", "id": 2, "cpu_s": 0.125790137, "rc": 0, "killed": null, "wall_s": 0.166, "t": 1797101823.4560163}
+{"ev": "begin", "id": 3, "limit_s": 239.849926193, "what": "cd /work && python3 -c \"\nimport numpy as np, time\nfrom lib import *\nW = build_W()\nWc = np.asfortranarray(W)\ndiagW = np.diag(W).copy()\nrng=np.random.default_rng(1)\nx = rng.integers(0,2,N+1).astype(np.i", "t": 1797101826.7922215}
+{"ev": "end", "id": 3, "cpu_s": 0.187136841, "rc": 0, "killed": null, "wall_s": 0.228, "t": 1797101827.0211189}
+{"ev": "begin", "id": 4, "limit_s": 239.662789352, "what": "cd /work && python3 -c \"\nimport numpy as np, time\nfrom lib import *\nW = build_W()\nWc = np.asfortranarray(W)\ndiagW = np.diag(W).copy()\nrng=np.random.default_rng(1)\ndef E(x): return int(x@W@x)\ndef greed", "t": 1797101830.5390346}
+{"ev": "end", "id": 4, "cpu_s": 0.211982055, "rc": 0, "killed": null, "wall_s": 0.264, "t": 1797101830.8038547}
+{"ev": "begin", "id": 5, "limit_s": 239.450807297, "what": "cd /work && timeout 60 python3 opt.py 5 0", "t": 1797101844.5465932}
+{"ev": "end", "id": 5, "cpu_s": 5.081574764, "rc": 0, "killed": null, "wall_s": 5.187, "t": 1797101849.7344694}
+{"ev": "begin", "id": 6, "limit_s": 234.369232533, "what": "cd /work && timeout 70 python3 opt2.py 20 15 1", "t": 1797101858.9485343}
+{"ev": "end", "id": 6, "cpu_s": 34.819319139, "rc": 0, "killed": null, "wall_s": 35.201, "t": 1797101894.1500475}
+{"ev": "begin", "id": 7, "limit_s": 199.549913394, "what": "cd /work && python3 -c \"\nimport numpy as np\nx=np.load('best_x.npy')\ns=''.join('+' if v>0 else '-' for v in x[1:])\nopen('solution.txt','w').write(s+'\\n')\nprint(s)\n\" && python3 verify.py solution.txt", "t": 1797101896.5757077}
+{"ev": "end", "id": 7, "cpu_s": 0.124656568, "rc": 0, "killed": null, "wall_s": 0.166, "t": 1797101896.7429953}
+{"ev": "begin", "id": 8, "limit_s": 199.425256826, "what": "cd /work && cp best_x.npy best_x_7015.npy && timeout 90 python3 opt3.py 60 7 solution.txt 2>&1 | tail -30", "t": 1797101909.4957855}
+{"ev": "end", "id": 8, "cpu_s": 59.553074869, "rc": 0, "killed": null, "wall_s": 60.17, "t": 1797101969.6662364}
+{"ev": "begin", "id": 9, "limit_s": 139.872181957, "what": "cd /work && python3 -c \"\nimport numpy as np\nfrom lib import N\ns=open('solution.txt').read().replace('\\n','')\nx=[0]+[1 if c=='+' else -1 for c in s]\nC={}\nfor d in range(1,N+1):\n    t=0;c=0\n    for i in", "t": 1797101973.7746542}
+{"ev": "end", "id": 9, "cpu_s": 0.106763465, "rc": 0, "killed": null, "wall_s": 0.152, "t": 1797101973.9271202}
+{"ev": "begin", "id": 10, "limit_s": 139.765418492, "what": "cd /work && python3 -c \"\nimport numpy as np\nfrom lib import N\ns=open('solution.txt').read().replace('\\n','')\nx=np.array([0]+[1 if c=='+' else -1 for c in s])\nprint('first 80:', s[:80])\n# prefix sums f", "t": 1797101993.0774777}
+{"ev": "end", "id": 10, "cpu_s": 0.099063717, "rc": 0, "killed": null, "wall_s": 0.142, "t": 1797101993.220735}
+{"ev": "begin", "id": 11, "limit_s": 139.666354775, "what": "cd /work && python3 -c \"\nimport numpy as np, math, random, time\nN=650\nprimes=[]\nfor n in range(2,N+1):\n    if all(n%p for p in primes if p*p<=n): primes.append(n)\nprint('num primes',len(primes))\nw=np.", "t": 1797102015.0342479}
+{"ev": "end", "id": 11, "cpu_s": 2.162299267, "rc": 0, "killed": null, "wall_s": 2.251, "t": 1797102017.2858253}
+{"ev": "begin", "id": 12, "limit_s": 137.50405550800002, "what": "cd /work && timeout 40 python3 exp.py sa 12 1 solution.txt 40 2 && timeout 40 python3 exp.py ils 12 2 solution.txt 8 30 6", "t": 1797102035.90749}
+{"ev": "end", "id": 12, "cpu_s": 23.948966708, "rc": 0, "killed": null, "wall_s": 24.328, "t": 1797102060.2365627}
+{"ev": "begin", "id": 13, "limit_s": 113.55508880000001, "what": "cd /work && python3 -c \"\nimport numpy as np, itertools, math\ndef buildW(n):\n    W=np.zeros((n+1,n+1),dtype=np.int64)\n    for d in range(1,n+1):\n        L=n//d; idx=np.arange(d,n+1,d); a=np.arange(1,L+", "t": 1797102095.976963}
+{"ev": "end", "id": 13, "cpu_s": 0.119401576, "rc": 1, "killed": null, "wall_s": 0.167, "t": 1797102096.1451688}
+{"ev": "begin", "id": 14, "limit_s": 113.435687224, "what": "cd /work && python3 -c \"\nimport numpy as np, itertools\ndef buildW(n):\n    W=np.zeros((n+1,n+1),dtype=np.int64)\n    for d in range(1,n+1):\n        L=n//d; idx=np.arange(d,n+1,d); a=np.arange(1,L+1)\n   ", "t": 1797102099.2580078}
+{"ev": "end", "id": 14, "cpu_s": 2.050430782, "rc": 0, "killed": null, "wall_s": 2.155, "t": 1797102101.4134667}
+{"ev": "begin", "id": 15, "limit_s": 111.38525644200001, "what": "cd /work && python3 -c \"\nimport numpy as np, itertools\ndef buildW(n):\n    W=np.zeros((n+1,n+1),dtype=np.int64)\n    for d in range(1,n+1):\n        L=n//d; idx=np.arange(d,n+1,d); a=np.arange(1,L+1)\n   ", "t": 1797102106.3169122}
+{"ev": "end", "id": 15, "cpu_s": 2.134167984, "rc": 0, "killed": null, "wall_s": 2.248, "t": 1797102108.5663967}
+{"ev": "begin", "id": 16, "limit_s": 109.25108845800003, "what": "cd /work && python3 -c \"\nimport numpy as np\ndef buildW(n):\n    W=np.zeros((n+1,n+1),dtype=np.int64)\n    for d in range(1,n+1):\n        L=n//d; idx=np.arange(d,n+1,d); a=np.arange(1,L+1)\n        W[np.i", "t": 1797102124.8036153}
+{"ev": "end", "id": 16, "cpu_s": 0.125029741, "rc": 0, "killed": null, "wall_s": 0.176, "t": 1797102124.9810543}
+{"ev": "begin", "id": 17, "limit_s": 109.12605871700003, "what": "cd /work && timeout 60 python3 scal.py", "t": 1797102131.59178}
+{"ev": "end", "id": 17, "cpu_s": 16.948390848, "rc": 0, "killed": null, "wall_s": 17.266, "t": 1797102148.859271}
+{"ev": "begin", "id": 18, "limit_s": 92.17766786900003, "what": "cd /work && cp solution.txt sol_6983.txt && timeout 70 python3 final.py 60 6983 0 3 2>&1 | tail -25", "t": 1797102191.3172646}
+{"ev": "end", "id": 18, "cpu_s": 55.946703217, "rc": 0, "killed": null, "wall_s": 60.226, "t": 1797102251.5438657}
+{"ev": "begin", "id": 19, "limit_s": 36.23096465200004, "what": "cd /work && python3 verify.py solution.txt && timeout 45 python3 final.py 32 6915 3 7 2>&1 | tail -12 && python3 verify.py solution.txt", "t": 1797102254.9771729}
+{"ev": "end", "id": 19, "cpu_s": 30.553475896, "rc": 0, "killed": null, "wall_s": 32.278, "t": 1797102287.255813}
+{"ev": "begin", "id": 20, "limit_s": 5.677488756000031, "what": "cd /work && timeout 8 python3 final.py 4 6883 7 10 2>&1 | tail -6; python3 verify.py solution.txt", "t": 1797102289.2520711}
+{"ev": "end", "id": 20, "cpu_s": 4.136406124, "rc": 0, "killed": null, "wall_s": 4.432, "t": 1797102293.6854234}

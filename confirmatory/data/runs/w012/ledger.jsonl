@@ -1,0 +1,20 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo ---- && cat solution.txt && echo ---- && wc -l verify.py", "t": 1797109498.2509215}
+{"ev": "end", "id": 0, "cpu_s": 0.009255347, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1797109498.3091002}
+{"ev": "begin", "id": 1, "limit_s": 239.990744653, "what": "cd /work && cat verify.py", "t": 1797109545.2447488}
+{"ev": "end", "id": 1, "cpu_s": 0.007056657, "rc": 0, "killed": null, "wall_s": 0.05, "t": 1797109545.2956455}
+{"ev": "begin", "id": 2, "limit_s": 239.983687996, "what": "cd /work && cat > build.py <<'EOF'\n# H = F_2^5, points A = 16 points (H/<e4>), B = 4 points (H/K), K=<e1,e2,e3>\n# h=(du1,du2,du3,du4,dt)\ndef perm(h):\n    du1,du2,du3,du4,dt = h\n    p = [0]*20\n    for ", "t": 1797109549.2924325}
+{"ev": "end", "id": 2, "cpu_s": 0.032043343, "rc": 1, "killed": null, "wall_s": 0.069, "t": 1797109549.361864}
+{"ev": "begin", "id": 3, "limit_s": 239.951644653, "what": "cd /work && cat > lib.py <<'EOF'\ndef count(L,n=20):\n    cnt=0\n    for r1 in range(n):\n        a=L[r1]\n        for r2 in range(r1+1,n):\n            b=L[r2]\n            for c1 in range(n):\n             ", "t": 1797109749.533127}
+{"ev": "end", "id": 3, "cpu_s": 0.031668732, "rc": 0, "killed": null, "wall_s": 0.078, "t": 1797109749.6123767}
+{"ev": "begin", "id": 4, "limit_s": 239.919975921, "what": "cd /work && cat > t2.py <<'EOF'\nfrom lib import *\n# rows (u,w) in Z2^4 x Z2^2, action: A-part x^u, B-part x^w\ndef perm(u,w):\n    return [a^u for a in range(16)]+[16+(b^w) for b in range(4)]\ndef build(", "t": 1797109755.7196114}
+{"ev": "end", "id": 4, "cpu_s": 0.035404014, "rc": 0, "killed": null, "wall_s": 0.08, "t": 1797109755.800157}
+{"ev": "begin", "id": 5, "limit_s": 239.884571907, "what": "cd /work && gcc -O2 -o sa sa.c -lm 2>&1|head -5 && cp solution.txt start.txt && timeout 60 ./sa cyclic 999 3000000 2.0 2>&1|tail -3 && python3 verify.py solution.txt", "t": 1797109957.3551967}
+{"ev": "end", "id": 5, "cpu_s": 6.855723421, "rc": 0, "killed": null, "wall_s": 9.273, "t": 1797109966.628892}
+{"ev": "begin", "id": 6, "limit_s": 233.028848486, "what": "cd /work && head -3 solution.txt && python3 -c \"\nL=[list(map(int,l.split())) for l in open('solution.txt')]\nprint([len(set(L[r][c] for r in range(20))) for c in range(20)])\nprint([L[r][0] for r in ran", "t": 1797109977.5614452}
+{"ev": "end", "id": 6, "cpu_s": 0.026932489, "rc": 0, "killed": null, "wall_s": 0.102, "t": 1797109977.6644924}
+{"ev": "begin", "id": 7, "limit_s": 233.001915997, "what": "cd /work && for n in 1 50 500; do ./sa cyclic 7 $n 2.0 2>&1|grep init; python3 -c \"\nL=[list(map(int,l.split())) for l in open('solution.txt')]\nprint($n, all(sorted(r)==list(range(20)) for r in L) and ", "t": 1797109999.6056335}
+{"ev": "end", "id": 7, "cpu_s": 0.06429208, "rc": 0, "killed": null, "wall_s": 0.104, "t": 1797109999.7104616}
+{"ev": "begin", "id": 8, "limit_s": 232.937623917, "what": "cd /work && gcc -O2 -o s2 s2.c -lm && timeout 100 ./s2 1 8000000 1.5 2>&1|tail -2 && python3 verify.py solution.txt", "t": 1797110028.1256287}
+{"ev": "end", "id": 8, "cpu_s": 36.567250202, "rc": 0, "killed": null, "wall_s": 36.951, "t": 1797110065.0776758}
+{"ev": "begin", "id": 9, "limit_s": 196.370373715, "what": "cd /work && sed -e 's|int s=ri(k),d=1+ri(k-1);|int s=ri(k),d=1+ri(k-1);|' -e 's|  return 1;\\n}|X|' s2.c > s3.c && python3 - <<'EOF'\ns=open('s3.c').read()\ns=s.replace(\"\"\"  for(int m=0;m<k;m++){L[i][mv_", "t": 1797110087.9098005}
+{"ev": "end", "id": 9, "cpu_s": 0.149862542, "rc": 0, "killed": null, "wall_s": 0.191, "t": 1797110088.1014283}

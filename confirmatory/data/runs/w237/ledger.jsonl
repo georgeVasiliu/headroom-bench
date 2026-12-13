@@ -1,0 +1,40 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; cat /work/method.md; echo \"-----\"; ls -la /work", "t": 1797082798.725053}
+{"ev": "end", "id": 0, "cpu_s": 0.014197578, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1797082798.7859852}
+{"ev": "begin", "id": 1, "limit_s": 239.985802422, "what": "cat /work/verify.py; echo \"-----\"; cat /work/solution.txt", "t": 1797082799.5581188}
+{"ev": "end", "id": 1, "cpu_s": 0.009316285, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1797082799.6128473}
+{"ev": "begin", "id": 2, "limit_s": 239.976486137, "what": "cd /work && sed -i 's|if(m<save-2){ m=save; /\\* restart this ILS chain \\*/ break; }|(void)save;|' snake.c && gcc -O2 -o snake snake.c && echo compiled && ./snake 3 0 2>&1 | tail -2", "t": 1797082851.486054}
+{"ev": "end", "id": 2, "cpu_s": 2.468056196, "rc": 0, "killed": null, "wall_s": 3.436, "t": 1797082854.9236546}
+{"ev": "begin", "id": 3, "limit_s": 237.508429941, "what": "cd /work && python3 verify.py solution.txt && ./snake 5 1 20000 2>&1 | tail -2", "t": 1797082856.0476446}
+{"ev": "end", "id": 3, "cpu_s": 4.603983599, "rc": 0, "killed": null, "wall_s": 5.25, "t": 1797082861.3029885}
+{"ev": "begin", "id": 4, "limit_s": 232.904446342, "what": "cd /work && for b in 2000 5000 50000 200000; do ./snake 4 1 $b 7 2>&1 | tail -1; done", "t": 1797082864.2570648}
+{"ev": "end", "id": 4, "cpu_s": 14.208521503, "rc": 0, "killed": null, "wall_s": 16.101, "t": 1797082880.3589709}
+{"ev": "begin", "id": 5, "limit_s": 218.69592483899999, "what": "cd /work && python3 -c \"\nP=[tuple(map(int,l.split())) for l in open('solution.txt') if l.strip()]\nprint(len(P))\nfrom collections import Counter\nprint('z counts',sorted(Counter(p[2] for p in P).items()", "t": 1797082906.0737162}
+{"ev": "end", "id": 5, "cpu_s": 0.021477473, "rc": 0, "killed": null, "wall_s": 0.07, "t": 1797082906.1452918}
+{"ev": "begin", "id": 6, "limit_s": 218.674447366, "what": "cd /work && gcc -O2 -o snake snake.c && for m in 2 3; do for b in 2000 20000; do ./snake 5 $m $b 11 25 2>&1|tail -1; done; done; python3 verify.py solution.txt", "t": 1797082928.411998}
+{"ev": "end", "id": 6, "cpu_s": 18.655202325, "rc": 0, "killed": null, "wall_s": 20.494, "t": 1797082948.9126925}
+{"ev": "begin", "id": 7, "limit_s": 200.019245041, "what": "cd /work && for cfg in \"20000 50\" \"200000 50\" \"20000 120\" \"200000 120\"; do set -- $cfg; ./snake 5 2 $1 23 $2 2>&1|tail -1; done", "t": 1797082997.2408864}
+{"ev": "end", "id": 7, "cpu_s": 15.920698146, "rc": 0, "killed": null, "wall_s": 20.105, "t": 1797083017.3469856}
+{"ev": "begin", "id": 8, "limit_s": 184.098546895, "what": "cd /work && for cfg in \"20000 200\" \"200000 200\" \"1000000 200\" \"50000 60\"; do set -- $cfg; ./snake 6 2 $1 31 $2 2>&1|tail -1; done", "t": 1797083019.224777}
+{"ev": "end", "id": 8, "cpu_s": 18.536282892, "rc": 0, "killed": null, "wall_s": 24.158, "t": 1797083043.3838522}
+{"ev": "begin", "id": 9, "limit_s": 165.562264003, "what": "cd /work && gcc -O2 -o snake2 snake2.c -lm && for cfg in \"1 120 3\" \"2000 120 3\" \"20000 120 3\" \"2000 120 8\"; do set -- $cfg; ./snake2 6 $1 $2 $3 41 2>&1|tail -1; done", "t": 1797083067.0055583}
+{"ev": "end", "id": 9, "cpu_s": 0.042651761, "rc": 1, "killed": null, "wall_s": 0.102, "t": 1797083067.108332}
+{"ev": "begin", "id": 10, "limit_s": 165.519612242, "what": "cd /work && sed -i 's/\\bsetstate\\b/setst/g' snake2.c && gcc -O2 -o snake2 snake2.c -lm && for cfg in \"1 120 3\" \"2000 120 3\" \"20000 120 3\" \"2000 120 8\"; do set -- $cfg; ./snake2 6 $1 $2 $3 41 2>&1|tail", "t": 1797083068.2293575}
+{"ev": "end", "id": 10, "cpu_s": 23.894041454, "rc": 0, "killed": null, "wall_s": 24.216, "t": 1797083092.4463525}
+{"ev": "begin", "id": 11, "limit_s": 141.625570788, "what": "cd /work && for cfg in \"500 120 3\" \"2000 60 3\" \"2000 200 3\" \"2000 120 6\"; do set -- $cfg; ./snake2 5 $1 $2 $3 57 2>&1|tail -1; done", "t": 1797083098.285664}
+{"ev": "end", "id": 11, "cpu_s": 19.743057222, "rc": 0, "killed": null, "wall_s": 20.061, "t": 1797083118.3471751}
+{"ev": "begin", "id": 12, "limit_s": 121.88251356599999, "what": "cd /work && gcc -O2 -o pat pat.c && ./pat 12 5 2>&1|tail -5", "t": 1797083214.7403996}
+{"ev": "end", "id": 12, "cpu_s": 0.117584691, "rc": 0, "killed": null, "wall_s": 0.16, "t": 1797083214.9011483}
+{"ev": "begin", "id": 13, "limit_s": 121.76492887499998, "what": "cd /work && ./pat 25 8 2>&1|tail -6", "t": 1797083217.2565804}
+{"ev": "end", "id": 13, "cpu_s": 0.314754013, "rc": 0, "killed": null, "wall_s": 0.365, "t": 1797083217.6225333}
+{"ev": "begin", "id": 14, "limit_s": 121.45017486199998, "what": "cd /work && cp snake2.c snake3.c && python3 - <<'EOF'\nimport re\ns=open('snake3.c').read()\n# insert growhead after score()\nins='''\nstatic int growhead(int m){\n  for(;;){\n    int v=path[0];\n    int c[6]", "t": 1797083383.943855}
+{"ev": "end", "id": 14, "cpu_s": 0.22188432, "rc": 0, "killed": null, "wall_s": 0.288, "t": 1797083384.2323055}
+{"ev": "begin", "id": 15, "limit_s": 121.22829054199998, "what": "cd /work && for cfg in \"1 120 3\" \"2000 120 3\" \"20000 120 3\"; do set -- $cfg; ./snake3 5 $1 $2 $3 71 2>&1|tail -1; done; python3 verify.py solution.txt", "t": 1797083386.3563874}
+{"ev": "end", "id": 15, "cpu_s": 14.882547746, "rc": 0, "killed": null, "wall_s": 15.082, "t": 1797083401.4395006}
+{"ev": "begin", "id": 16, "limit_s": 106.34574279599997, "what": "cd /work && cp snake3.c snake4.c && python3 - <<'EOF'\ns=open('snake4.c').read()\ns=s.replace('static int growhead(int m){','static int sbias=0;\\nstatic int lastdir=0;\\nstatic int isstraight(int u,int v", "t": 1797083447.0552266}
+{"ev": "end", "id": 16, "cpu_s": 15.054837138, "rc": 0, "killed": null, "wall_s": 15.286, "t": 1797083462.3423452}
+{"ev": "begin", "id": 17, "limit_s": 91.29090565799996, "what": "cd /work && timeout 50 ./snake4 45 2000 150 3.0 12345 0 2>&1|tail -1; python3 verify.py solution.txt", "t": 1797083494.6884515}
+{"ev": "end", "id": 17, "cpu_s": 44.699249957, "rc": 0, "killed": null, "wall_s": 45.076, "t": 1797083539.7659004}
+{"ev": "begin", "id": 18, "limit_s": 46.59165570099995, "what": "cd /work && python3 - <<'EOF'\ns=open('snake4.c').read()\ns=s.replace(\"    int r = 1 + rnd()%kickmax;\",\"    if(rnd()&1){ int tmp[NV+8]; for(int i=0;i<curm;i++) tmp[i]=cur[curm-1-i]; setst(tmp,curm); }\\n", "t": 1797083559.8860009}
+{"ev": "end", "id": 18, "cpu_s": 8.110508441, "rc": 0, "killed": null, "wall_s": 8.243, "t": 1797083568.1302192}
+{"ev": "begin", "id": 19, "limit_s": 38.48114725999994, "what": "cd /work && timeout 40 ./snake5 34 3000 200 4.0 2024 0 2>&1|tail -1; python3 verify.py solution.txt; wc -l solution.txt", "t": 1797083569.6148026}
+{"ev": "end", "id": 19, "cpu_s": 33.735209931, "rc": 0, "killed": null, "wall_s": 34.074, "t": 1797083603.6901252}

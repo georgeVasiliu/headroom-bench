@@ -1,0 +1,28 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1797084225.192481}
+{"ev": "end", "id": 0, "cpu_s": 0.011641722, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1797084225.252471}
+{"ev": "begin", "id": 1, "limit_s": 239.988358278, "what": "cd /work && ls -la && python3 -c \"print(7*8*9)\" && nproc && gcc --version | head -1", "t": 1797084238.3536868}
+{"ev": "end", "id": 1, "cpu_s": 0.030214621, "rc": 0, "killed": null, "wall_s": 0.076, "t": 1797084238.4311028}
+{"ev": "begin", "id": 2, "limit_s": 239.958143657, "what": "cd /work && gcc -O2 -o snake snake.c && ./snake 10 3000000 1 | tail -20", "t": 1797084246.1440225}
+{"ev": "end", "id": 2, "cpu_s": 10.164020331, "rc": 0, "killed": null, "wall_s": 10.314, "t": 1797084256.4588819}
+{"ev": "begin", "id": 3, "limit_s": 229.794123326, "what": "cd /work && gcc -O2 -o snake2 snake2.c && ./snake2 20 1 | tail -12", "t": 1797084284.0209992}
+{"ev": "end", "id": 3, "cpu_s": 20.142274825, "rc": 0, "killed": null, "wall_s": 23.321, "t": 1797084307.342583}
+{"ev": "begin", "id": 4, "limit_s": 209.651848501, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('snake3.c').read()\ns=s.replace(\"\"\"static long long nodes = 0, nodeLimit = 0;\"\"\",\"\"\"static long long nodes = 0, nodeLimit = 0;\nstatic int res[N], reslen =", "t": 1797084336.8229187}
+{"ev": "end", "id": 4, "cpu_s": 20.167621187, "rc": 0, "killed": null, "wall_s": 27.223, "t": 1797084364.0471668}
+{"ev": "begin", "id": 5, "limit_s": 189.484227314, "what": "cd /work && python3 - <<'EOF'\ns=open('snake3.c').read()\ns=s.replace('''    int Rmax = 60;''','''    int Rmax = (argc>3)? atoi(argv[3]) : 60;\n    long long LO = (argc>4)? atoll(argv[4]) : 5000;\n    lon", "t": 1797084372.416476}
+{"ev": "end", "id": 5, "cpu_s": 48.154937025, "rc": 0, "killed": null, "wall_s": 61.794, "t": 1797084434.2118597}
+{"ev": "begin", "id": 6, "limit_s": 141.329290289, "what": "cd /work && ./snake3 8 3 20 2000 20000 0.35 >/dev/null 2>&1; python3 - <<'EOF'\nP=[tuple(map(int,l.split())) for l in open('best.txt')]\nprint(len(P))\n# per-layer counts\nfrom collections import Counter\n", "t": 1797084468.7343423}
+{"ev": "end", "id": 6, "cpu_s": 8.028987377, "rc": 0, "killed": null, "wall_s": 9.051, "t": 1797084477.7866433}
+{"ev": "begin", "id": 7, "limit_s": 133.300302912, "what": "cd /work && gcc -O2 -o snake4 snake4.c && ./snake4 20 5 40 3000 60000 0.35 | tail -4", "t": 1797084492.2916086}
+{"ev": "end", "id": 7, "cpu_s": 20.209548812, "rc": 0, "killed": null, "wall_s": 20.389, "t": 1797084512.6821303}
+{"ev": "begin", "id": 8, "limit_s": 113.0907541, "what": "cd /work && python3 - <<'EOF'\ns=open('snake4.c').read()\n# replace main loop with cur-based ILS\nold=s[s.index('int main('):]\nnew='''int main(int argc, char**argv){\n    double tlimit = (argc>1)? atof(ar", "t": 1797084540.006699}
+{"ev": "end", "id": 8, "cpu_s": 12.262050973, "rc": 0, "killed": null, "wall_s": 12.362, "t": 1797084552.369929}
+{"ev": "begin", "id": 9, "limit_s": 100.82870312700001, "what": "cd /work && python3 - <<'EOF'\ns=open('snake4.c').read()\n# add output filename global\ns=s.replace('static int res[N], reslen = 0;','static int res[N], reslen = 0;\\nstatic const char *outname = \"best.tx", "t": 1797084582.4544744}
+{"ev": "end", "id": 9, "cpu_s": 5.180599062, "rc": 0, "killed": null, "wall_s": 5.33, "t": 1797084587.785607}
+{"ev": "begin", "id": 10, "limit_s": 95.64810406500001, "what": "cd /work && ./snake6 22 101 20 150 2000 20000 0.35 2 A.txt | tail -1; ./snake6 22 202 40 200 3000 80000 0.35 1 B.txt | tail -1; ./snake6 22 303 60 250 5000 150000 0.30 0 C.txt | tail -1; for f in A B ", "t": 1797084591.1517959}
+{"ev": "end", "id": 10, "cpu_s": 66.030978453, "rc": 0, "killed": null, "wall_s": 68.358, "t": 1797084659.5106268}
+{"ev": "begin", "id": 11, "limit_s": 29.617125611999995, "what": "cd /work && cp A.txt solution.txt && python3 - <<'EOF'\ns=open('snake6.c').read()\ns=s.replace('''    static int cur[N]; int curlen=0;''','''    static int cur[N]; int curlen=0;\n    if(argc>10){\n       ", "t": 1797084670.6093206}
+{"ev": "end", "id": 11, "cpu_s": 2.281506685, "rc": 0, "killed": null, "wall_s": 2.841, "t": 1797084673.4518347}
+{"ev": "begin", "id": 12, "limit_s": 27.335618926999985, "what": "cd /work && ./snake6 23 424242 30 200 1500 25000 0.35 2 E.txt A.txt | tail -3; wc -l < E.txt", "t": 1797084679.4834673}
+{"ev": "end", "id": 12, "cpu_s": 23.021491865, "rc": 0, "killed": null, "wall_s": 26.501, "t": 1797084705.9851665}
+{"ev": "begin", "id": 13, "limit_s": 4.314127061999983, "what": "cd /work && ./snake6 3.5 98765 12 120 300 6000 0.45 2 F.txt A.txt | tail -2; L=$(wc -l < F.txt); echo \"F=$L\"; if [ \"$L\" -gt 205 ]; then cp F.txt solution.txt; fi; wc -l < solution.txt", "t": 1797084709.849019}
+{"ev": "end", "id": 13, "cpu_s": 3.525932643, "rc": 0, "killed": null, "wall_s": 3.572, "t": 1797084713.4214501}

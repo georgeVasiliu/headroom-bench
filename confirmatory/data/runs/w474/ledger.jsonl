@@ -1,0 +1,42 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; cat /work/method.md; echo \"-----\"; ls -la /work", "t": 1797085029.680667}
+{"ev": "end", "id": 0, "cpu_s": 0.012026093, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1797085029.7368424}
+{"ev": "begin", "id": 1, "limit_s": 239.987973907, "what": "cat /work/verify.py; echo \"-----\"; cat /work/solution.txt", "t": 1797085030.8238745}
+{"ev": "end", "id": 1, "cpu_s": 0.010768164, "rc": 0, "killed": null, "wall_s": 0.069, "t": 1797085030.8938859}
+{"ev": "begin", "id": 2, "limit_s": 239.977205743, "what": "cd /work && gcc -O2 -o search1 search1.c && time ./search1 5 90 1", "t": 1797085074.8761296}
+{"ev": "end", "id": 2, "cpu_s": 5.082865922, "rc": 0, "killed": null, "wall_s": 5.316, "t": 1797085080.1929147}
+{"ev": "begin", "id": 3, "limit_s": 234.894339821, "what": "cd /work && sed -i 's/^    double elapsed(void) { return (double)(clock()-t0)\\/CLOCKS_PER_SEC; }$//' search2.c && sed -i 's/    clock_t t0 = clock();/    clock_t t0 = clock();/' search2.c && sed -i 's", "t": 1797085115.485535}
+{"ev": "end", "id": 3, "cpu_s": 0.146777205, "rc": 0, "killed": null, "wall_s": 0.192, "t": 1797085115.6781435}
+{"ev": "begin", "id": 4, "limit_s": 234.747562616, "what": "cd /work && gcc -O2 -o search2 search2.c -lm && time ./search2 8 85 3.0 7 2>&1 | tail -5", "t": 1797085116.6887405}
+{"ev": "end", "id": 4, "cpu_s": 8.142493859, "rc": 0, "killed": null, "wall_s": 8.293, "t": 1797085124.982532}
+{"ev": "begin", "id": 5, "limit_s": 226.605068757, "what": "cd /work && gcc -O2 -o search3 search3.c && time ./search3 10 200000 2 3 2>&1 | tail -3", "t": 1797085145.4611404}
+{"ev": "end", "id": 5, "cpu_s": 10.117632464, "rc": 0, "killed": null, "wall_s": 10.35, "t": 1797085155.81241}
+{"ev": "begin", "id": 6, "limit_s": 216.487436293, "what": "cd /work && for cfg in \"2000000 2\" \"50000 2\" \"200000 0\" \"200000 6\"; do echo \"== $cfg\"; ./search3 8 $cfg 5 2>&1 | tail -2; done", "t": 1797085158.3338645}
+{"ev": "end", "id": 6, "cpu_s": 32.038720818, "rc": 0, "killed": null, "wall_s": 33.309, "t": 1797085191.6439917}
+{"ev": "begin", "id": 7, "limit_s": 184.448715475, "what": "cd /work && gcc -O2 -o search4 search4.c && time ./search4 12 300000 2 11 2>&1 | tail -3", "t": 1797085208.7096155}
+{"ev": "end", "id": 7, "cpu_s": 12.115271622, "rc": 0, "killed": null, "wall_s": 12.234, "t": 1797085220.9442086}
+{"ev": "begin", "id": 8, "limit_s": 172.333443853, "what": "cd /work && python3 -c \"\nimport sys\nP=[tuple(map(int,l.split())) for l in open('best.txt')]\nprint(len(P))\nfrom collections import Counter\nprint('per z',sorted(Counter(p[2] for p in P).items()))\nprint(", "t": 1797085224.8263917}
+{"ev": "end", "id": 8, "cpu_s": 0.024350367, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1797085224.885863}
+{"ev": "begin", "id": 9, "limit_s": 172.309093486, "what": "cd /work && gcc -O2 -o search5 search5.c && time ./search5 10 200 0 1 2>&1 | tail -3", "t": 1797085376.4903293}
+{"ev": "end", "id": 9, "cpu_s": 10.164997594, "rc": 0, "killed": null, "wall_s": 10.313, "t": 1797085386.8039503}
+{"ev": "begin", "id": 10, "limit_s": 162.144095892, "what": "cd /work && for cfg in \"1000 0\" \"200 2\" \"500 0\" \"200 1\"; do echo \"== $cfg\"; ./search5 8 $cfg 2 2>&1 | tail -2; done", "t": 1797085388.9301822}
+{"ev": "end", "id": 10, "cpu_s": 32.115497802, "rc": 0, "killed": null, "wall_s": 32.552, "t": 1797085421.4836788}
+{"ev": "begin", "id": 11, "limit_s": 130.02859809, "what": "cd /work && gcc -O2 -o search6 search6.c && time ./search6 10 200 2 80 1 2>&1 | tail -3", "t": 1797085446.0628417}
+{"ev": "end", "id": 11, "cpu_s": 0.20912271, "rc": 0, "killed": null, "wall_s": 0.264, "t": 1797085446.3275495}
+{"ev": "begin", "id": 12, "limit_s": 129.81947538, "what": "cd /work && ./search6 5 200 2 80 1; echo \"exit=$?\"", "t": 1797085448.2694108}
+{"ev": "end", "id": 12, "cpu_s": 0.035182803, "rc": 0, "killed": null, "wall_s": 0.082, "t": 1797085448.3526742}
+{"ev": "begin", "id": 13, "limit_s": 129.784292577, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('search6.c').read()\ns=s.replace(\"\"\"        if (res > bestLen) {\n            /* the longest path is inside pool[0]? all states have len res */\n           ", "t": 1797085457.3957129}
+{"ev": "end", "id": 13, "cpu_s": 5.226482467, "rc": 0, "killed": null, "wall_s": 5.332, "t": 1797085462.7286477}
+{"ev": "begin", "id": 14, "limit_s": 124.55781011, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && cat ledger.md | head -3", "t": 1797085464.7731678}
+{"ev": "end", "id": 14, "cpu_s": 0.037178331, "rc": 0, "killed": null, "wall_s": 0.08, "t": 1797085464.8548236}
+{"ev": "begin", "id": 15, "limit_s": 124.520631779, "what": "cd /work && for cfg in \"200 2 0\" \"200 3 80\" \"100 2 80\" \"400 2 60\"; do echo \"== $cfg\"; ./search6 7 $cfg 3 2>&1 | tail -2; done", "t": 1797085468.4619842}
+{"ev": "end", "id": 15, "cpu_s": 28.070301334, "rc": 0, "killed": null, "wall_s": 28.369, "t": 1797085496.832491}
+{"ev": "begin", "id": 16, "limit_s": 96.45033044499999, "what": "cd /work && python3 verify.py best.txt && cp best.txt solution.txt && for cfg in \"1200 2 60\" \"2400 2 60\"; do echo \"== $cfg\"; ./search6 9 $cfg 4 2>&1 | tail -2; done", "t": 1797085499.7613156}
+{"ev": "end", "id": 16, "cpu_s": 18.259012202, "rc": 0, "killed": null, "wall_s": 18.465, "t": 1797085518.2267492}
+{"ev": "begin", "id": 17, "limit_s": 78.19131824299998, "what": "cd /work && gcc -O2 -o search7 search7.c && for cfg in \"30 0 60 70\" \"60 0 200 70\"; do echo \"== $cfg\"; ./search7 8 $cfg 7 2>&1 | tail -2; done", "t": 1797085540.1595645}
+{"ev": "end", "id": 17, "cpu_s": 16.251905257, "rc": 0, "killed": null, "wall_s": 16.443, "t": 1797085556.603409}
+{"ev": "begin", "id": 18, "limit_s": 61.93941298599998, "what": "cd /work && python3 - <<'EOF'\ns=open('search6.c').read()\n# add loading of best.txt at startup + bidirectional finish\ns=s.replace('''int main(int argc, char **argv) {''','''static int loadBest(const ch", "t": 1797085576.2969236}
+{"ev": "end", "id": 18, "cpu_s": 6.213642506, "rc": 0, "killed": null, "wall_s": 6.341, "t": 1797085582.639555}
+{"ev": "begin", "id": 19, "limit_s": 55.725770479999966, "what": "cd /work && cp solution.txt best.txt && ./search6b 45 250 2 85 12345 2>&1 | tail -5; echo ---; python3 verify.py best.txt", "t": 1797085586.4684331}
+{"ev": "end", "id": 19, "cpu_s": 45.046737588, "rc": 0, "killed": null, "wall_s": 45.369, "t": 1797085631.8388426}
+{"ev": "begin", "id": 20, "limit_s": 10.679032891999952, "what": "cd /work && ./search6b 8 1500 0 85 777 2>&1 | tail -3; python3 verify.py best.txt", "t": 1797085635.6635644}
+{"ev": "end", "id": 20, "cpu_s": 8.0555053, "rc": 0, "killed": null, "wall_s": 8.19, "t": 1797085643.8546638}

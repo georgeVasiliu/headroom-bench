@@ -1,0 +1,18 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ----; cat /work/solution.txt; echo ----; cat /work/verify.py", "t": 1797103360.4206595}
+{"ev": "end", "id": 0, "cpu_s": 0.013437209, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1797103360.4747407}
+{"ev": "begin", "id": 1, "limit_s": 239.986562791, "what": "mkdir -p /work/x && cd /work/x && cat > gen.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 20\n\nvoid printL(int L[N][N], const char*name){\n  FILE*f=fopen(name,\"w\");\n  fo", "t": 1797103570.5335288}
+{"ev": "end", "id": 1, "cpu_s": 0.082360519, "rc": 0, "killed": null, "wall_s": 0.132, "t": 1797103570.6667259}
+{"ev": "begin", "id": 2, "limit_s": 239.904202272, "what": "cd /work/x && cat > sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define N 20\n\nint L[N][N];\nint pos[N][N];       // pos[r][s]=column of symbol s in row r\ni", "t": 1797103581.2064302}
+{"ev": "end", "id": 2, "cpu_s": 0.227682237, "rc": 0, "killed": null, "wall_s": 0.306, "t": 1797103581.513107}
+{"ev": "begin", "id": 3, "limit_s": 239.676520035, "what": "cd /work/x && python3 - <<'EOF'\nimport re\ns=open('sa.c').read()\nold=s[s.index('      if(accept){'):s.index('      } else {\\n        // undo')]\nnew='''      if(accept){\n        for(int s=0;s<N;s++){ if", "t": 1797103585.4421055}
+{"ev": "end", "id": 3, "cpu_s": 0.580800987, "rc": 0, "killed": null, "wall_s": 0.626, "t": 1797103586.0687127}
+{"ev": "begin", "id": 4, "limit_s": 239.095719048, "what": "cd /work/x && sed -i 's/int nv\\[N\\], nr\\[N\\];/int nv[64], nr[64];/' sa.c && gcc -O2 -o sa sa.c -lm && for T in 0.5 1.0 2.0 5.0; do echo \"T0=$T\"; ./sa seed_D10.txt out1.txt 20 20000 $T 0.02 12345 2>&1 ", "t": 1797103588.5577807}
+{"ev": "end", "id": 4, "cpu_s": 1.404247666, "rc": 0, "killed": null, "wall_s": 1.486, "t": 1797103590.0451276}
+{"ev": "begin", "id": 5, "limit_s": 237.691471382, "what": "cd /work/x && ./sa seed_cyc.txt out2.txt 20 20000 2.0 0.05 999 2>&1 | tail -8", "t": 1797103593.2812254}
+{"ev": "end", "id": 5, "cpu_s": 0.398980802, "rc": 0, "killed": null, "wall_s": 0.462, "t": 1797103593.744795}
+{"ev": "begin", "id": 6, "limit_s": 237.29249058, "what": "cd /work/x && nproc && cat > sa2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#ifndef N\n#define N 20\n#endif\n\nint L[N][N];\nint pos[N][N];\nint pc[N][N];\nint col", "t": 1797103811.0040784}
+{"ev": "end", "id": 6, "cpu_s": 0.511580596, "rc": 0, "killed": null, "wall_s": 0.556, "t": 1797103811.5609384}
+{"ev": "begin", "id": 7, "limit_s": 236.780909984, "what": "cd /work/x && timeout 20 ./sa20 seed_D10.txt outA.txt 3000000 3.0 0.2 1 2>&1 | tail -4", "t": 1797103815.6907444}
+{"ev": "end", "id": 7, "cpu_s": 19.49991199, "rc": 0, "killed": null, "wall_s": 19.651, "t": 1797103835.3427901}
+{"ev": "begin", "id": 8, "limit_s": 217.280997994, "what": "cd /work/x && sed -i 's|  save(outfn);\\n  fprintf(stderr,\"final best|XX|' sa2.c && sed -i 's|    for(long long it=0;it<iters;it++){|    fprintf(stderr,\"cycle %d T %.2f cur %lld best %lld\\\\n\",cyc,T,tot", "t": 1797103842.6558242}
+{"ev": "end", "id": 8, "cpu_s": 12.18781878, "rc": 0, "killed": null, "wall_s": 12.318, "t": 1797103854.9747648}

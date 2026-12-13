@@ -1,0 +1,8 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=====METHOD=====\"; cat /work/method.md; echo \"=====FILES=====\"; ls -la /work", "t": 1797102300.406584}
+{"ev": "end", "id": 0, "cpu_s": 0.010742386, "rc": 0, "killed": null, "wall_s": 0.05, "t": 1797102300.4580147}
+{"ev": "begin", "id": 1, "limit_s": 239.989257614, "what": "cd /work && cat verify.py && head -c 300 solution.txt", "t": 1797102498.7100518}
+{"ev": "end", "id": 1, "cpu_s": 0.008953336, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1797102498.7688951}
+{"ev": "begin", "id": 2, "limit_s": 239.980304278, "what": "cd /work && python3 tools.py && python3 verify.py solution.txt", "t": 1797102503.8336594}
+{"ev": "end", "id": 2, "cpu_s": 0.056081525, "rc": 0, "killed": null, "wall_s": 0.103, "t": 1797102503.937743}
+{"ev": "begin", "id": 3, "limit_s": 239.924222753, "what": "cd /work && python3 build2.py && python3 verify.py solution.txt", "t": 1797102684.1412063}
+{"ev": "end", "id": 3, "cpu_s": 0.04444984, "rc": 0, "killed": null, "wall_s": 0.092, "t": 1797102684.2347488}

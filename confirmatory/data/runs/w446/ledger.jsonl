@@ -1,0 +1,32 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1797102627.1540873}
+{"ev": "end", "id": 0, "cpu_s": 0.011372001, "rc": 0, "killed": null, "wall_s": 0.045, "t": 1797102627.2006567}
+{"ev": "begin", "id": 1, "limit_s": 239.988627999, "what": "cd /work && gcc -O2 -o snake snake.c 2>&1 | head -20 && for md in 0 1 2 3; do ./snake 4 $md 7 2>/dev/null; done", "t": 1797102717.1127787}
+{"ev": "end", "id": 1, "cpu_s": 15.191588187, "rc": 0, "killed": null, "wall_s": 16.314, "t": 1797102733.4278808}
+{"ev": "begin", "id": 2, "limit_s": 224.797039812, "what": "cd /work && python3 - <<'EOF'\ns=open('beam.c').read()\ns=s.replace(\"\"\"    if(*tend>tlimit) break;\"\"\",\"\"\"    { struct timespec tt; clock_gettime(CLOCK_MONOTONIC,&tt); *tend=tt.tv_sec+1e-9*tt.tv_nsec; }\n", "t": 1797102793.9142153}
+{"ev": "end", "id": 2, "cpu_s": 0.040398318, "rc": 127, "killed": null, "wall_s": 0.106, "t": 1797102794.0209768}
+{"ev": "begin", "id": 3, "limit_s": 224.756641494, "what": "cd /work && sed -i '4i #include <stdint.h>' beam.c && gcc -O2 -o beam beam.c 2>&1|head && for W in 50 200 1000; do ./beam 5 $W 1 0; done", "t": 1797102795.0711703}
+{"ev": "end", "id": 3, "cpu_s": 0.491683676, "rc": 0, "killed": null, "wall_s": 0.617, "t": 1797102795.6892185}
+{"ev": "begin", "id": 4, "limit_s": 224.264957818, "what": "cd /work && python3 - <<'EOF'\ns=open('beam.c').read()\ns=s.replace(\"\"\"          if(noiseLevel) h = h*16 + ri(noiseLevel);\"\"\",\n\"\"\"          if(noiseLevel==1) h = -h;\n          else if(noiseLevel==2) h =", "t": 1797102804.0097232}
+{"ev": "end", "id": 4, "cpu_s": 0.303916158, "rc": 0, "killed": null, "wall_s": 0.39, "t": 1797102804.4007092}
+{"ev": "begin", "id": 5, "limit_s": 223.96104166, "what": "cd /work && gcc -O2 -o solve solve.c 2>&1|head && for dp in 0 50 90 99; do echo dp=$dp; ./solve 5 1 $dp 2>/dev/null; done", "t": 1797102850.2669575}
+{"ev": "end", "id": 5, "cpu_s": 20.024755867, "rc": 0, "killed": null, "wall_s": 20.204, "t": 1797102870.4720252}
+{"ev": "begin", "id": 6, "limit_s": 203.936285793, "what": "cd /work && python3 - <<'EOF'\nP=[tuple(map(int,l.split())) for l in open('best.txt') if l.strip()]\nprint(len(P))\nfrom collections import Counter\nprint(\"per z:\",sorted(Counter(p[2] for p in P).items())", "t": 1797102904.4583058}
+{"ev": "end", "id": 6, "cpu_s": 0.024900596, "rc": 0, "killed": null, "wall_s": 0.067, "t": 1797102904.526159}
+{"ev": "begin", "id": 7, "limit_s": 203.911385197, "what": "cd /work && sed -e 's/solve\\.c/solve2.c/' /dev/null; cat > solve2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n\n#define NX 7\n#define NY 8\n", "t": 1797102931.8634763}
+{"ev": "end", "id": 7, "cpu_s": 12.155607877, "rc": 0, "killed": null, "wall_s": 12.278, "t": 1797102944.143037}
+{"ev": "begin", "id": 8, "limit_s": 191.75577732, "what": "cd /work && python3 verify.py best.txt", "t": 1797102950.5725973}
+{"ev": "end", "id": 8, "cpu_s": 0.024627504, "rc": 0, "killed": null, "wall_s": 0.07, "t": 1797102950.6434977}
+{"ev": "begin", "id": 9, "limit_s": 191.731149816, "what": "cd /work && python3 - <<'EOF'\ns=open('solve2.c').read()\ns=s.replace(\"static void kick(int mode){\", r'''static void checkstate(const char*where){\n  int seen[N]; memset(seen,0,sizeof(seen));\n  for(long ", "t": 1797102963.5765998}
+{"ev": "end", "id": 9, "cpu_s": 0.245781153, "rc": 0, "killed": null, "wall_s": 0.3, "t": 1797102963.8778462}
+{"ev": "begin", "id": 10, "limit_s": 191.48536866299997, "what": "cd /work && python3 - <<'EOF'\ns=open('solve2d.c').read()\ns=s.replace('''  for(long long i=q1+1;i<q2;i++){\n    int v=P(i); inS[v]=0; pos[v]=-1;''','''  fprintf(stderr,\"DET w=%d u1=%d u2=%d q1=%lld q2=%", "t": 1797102980.7419515}
+{"ev": "end", "id": 10, "cpu_s": 0.236156031, "rc": 0, "killed": null, "wall_s": 0.299, "t": 1797102981.0425394}
+{"ev": "begin", "id": 11, "limit_s": 191.249212632, "what": "cd /work && for f in solve2.c solve2d.c; do sed -i 's/long long shift=d-1;/long long shift=d-2;/' $f; done && gcc -O2 -o solve2 solve2.c && gcc -O2 -o solve2d solve2d.c && ./solve2d 3 1 90 2>&1|tail -", "t": 1797102985.2497246}
+{"ev": "end", "id": 11, "cpu_s": 12.459126269, "rc": 139, "killed": null, "wall_s": 12.622, "t": 1797102997.873188}
+{"ev": "begin", "id": 12, "limit_s": 178.790086363, "what": "cd /work && python3 - <<'EOF'\nold_start = '''  for(long long i=q1+1;i<q2;i++){'''\nnew = '''  for(long long i=q1+1;i<q2;i++){'''\nfor fn in ['solve2.c','solve2d.c']:\n    s=open(fn).read()\n    i=s.index(", "t": 1797103004.415958}
+{"ev": "end", "id": 12, "cpu_s": 22.324554316, "rc": 0, "killed": null, "wall_s": 22.564, "t": 1797103026.9813273}
+{"ev": "begin", "id": 13, "limit_s": 156.46553204699998, "what": "cd /work && cat > d2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#define NX 7\n#define NY 8\n#define N 56\n#define D 4\nstatic int adj[N][D];", "t": 1797103107.2231715}
+{"ev": "end", "id": 13, "cpu_s": 12.026316374, "rc": 0, "killed": null, "wall_s": 12.236, "t": 1797103119.4600067}
+{"ev": "begin", "id": 14, "limit_s": 144.43921567299998, "what": "cd /work && cat > layer.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#define NX 7\n#define NY 8\n#define N 56\nstatic int adj[N][4];\nstatic i", "t": 1797103166.5156658}
+{"ev": "end", "id": 14, "cpu_s": 0.009830396, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1797103166.572748}
+{"ev": "begin", "id": 15, "limit_s": 144.429385277, "what": "cd /work && python3 - <<'EOF'\ns=open('layer.c').read()\ns=s.replace(\"static int buildLayer(int startcol,int *out,double tlim,double *tnow){\\n  bestLen=0;\\n  while(*tnow<tlim){\\n    clock_gettime(CLOCK_", "t": 1797103172.0867634}
+{"ev": "end", "id": 15, "cpu_s": 144.440967252, "rc": -9, "killed": "cpu", "wall_s": 145.302, "t": 1797103317.389789}

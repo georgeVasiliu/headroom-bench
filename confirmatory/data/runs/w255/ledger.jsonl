@@ -1,0 +1,26 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/method.md; echo ---; ls -la /work", "t": 1797076134.156936}
+{"ev": "end", "id": 0, "cpu_s": 0.012839625, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1797076134.2197149}
+{"ev": "begin", "id": 1, "limit_s": 239.987160375, "what": "cat /work/verify.py; echo ---; cat /work/solution.txt; echo ---; python3 /work/verify.py /work/solution.txt", "t": 1797076135.0625956}
+{"ev": "end", "id": 1, "cpu_s": 0.027295309, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1797076135.1409862}
+{"ev": "begin", "id": 2, "limit_s": 239.959865066, "what": "cd /work && cat > t.py <<'EOF'\nimport itertools, random\ndef count(L,n):\n    I=0\n    for r1 in range(n):\n        a=L[r1]\n        for r2 in range(r1+1,n):\n            b=L[r2]\n            pos={v:c for c,", "t": 1797076343.9638681}
+{"ev": "end", "id": 2, "cpu_s": 0.354019947, "rc": 0, "killed": null, "wall_s": 0.41, "t": 1797076344.3743525}
+{"ev": "begin", "id": 3, "limit_s": 239.605845119, "what": "cd /work && cat > t2.py <<'EOF'\nimport sys\ndef count(L,n):\n    I=0\n    for r1 in range(n):\n        a=L[r1]\n        for r2 in range(r1+1,n):\n            b=L[r2]\n            pos=[0]*n\n            for c,", "t": 1797076348.7518175}
+{"ev": "end", "id": 3, "cpu_s": 0.037649364, "rc": 1, "killed": null, "wall_s": 0.093, "t": 1797076348.8466115}
+{"ev": "begin", "id": 4, "limit_s": 239.568195755, "what": "cd /work && sed -i 's/if v>best: best=v;bestL=\\[row\\[:\\] for row in L\\]/if v>best or bestL is None: best=v;bestL=[row[:] for row in L]/' t2.py && timeout 200 python3 t2.py", "t": 1797076350.3694918}
+{"ev": "end", "id": 4, "cpu_s": 2.366614386, "rc": 0, "killed": null, "wall_s": 2.436, "t": 1797076352.8070087}
+{"ev": "begin", "id": 5, "limit_s": 237.201581369, "what": "mkdir -p /work/s && cd /work/s && cat > sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define MAXN 32\nstatic int n;\nstatic int L[MAXN][MA", "t": 1797076397.840671}
+{"ev": "end", "id": 5, "cpu_s": 0.158422667, "rc": 0, "killed": null, "wall_s": 0.21, "t": 1797076398.0517235}
+{"ev": "begin", "id": 6, "limit_s": 237.043158702, "what": "cd /work/s && cat > gen.py <<'EOF'\nimport sys\ndef write(path,tab):\n    n=len(tab)\n    with open(path,'w') as f:\n        for r in tab: f.write(' '.join(map(str,r))+'\\n')\n# dihedral group of order 2m: e", "t": 1797076402.4619555}
+{"ev": "end", "id": 6, "cpu_s": 0.036742499, "rc": 0, "killed": null, "wall_s": 0.081, "t": 1797076402.543856}
+{"ev": "begin", "id": 7, "limit_s": 237.006416203, "what": "cd /work/s && (timeout 20 ./sa 6 s6.txt o6.txt 1.5 0.05 8 1 2>&1 | tail -3) ; (timeout 40 ./sa 10 s10.txt o10.txt 2.0 0.05 20 2 2>&1 | tail -3)", "t": 1797076404.9319928}
+{"ev": "end", "id": 7, "cpu_s": 28.020558166, "rc": 0, "killed": null, "wall_s": 28.29, "t": 1797076433.2231164}
+{"ev": "begin", "id": 8, "limit_s": 208.985858037, "what": "cd /work/s && cat > sa2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define MAXN 24\nstatic int n;\nstatic int L[MAXN][MAXN];\nstatic int pos", "t": 1797076570.7867544}
+{"ev": "end", "id": 8, "cpu_s": 0.211431573, "rc": 0, "killed": null, "wall_s": 0.261, "t": 1797076571.048776}
+{"ev": "begin", "id": 9, "limit_s": 208.774426464, "what": "cd /work/s && python3 - <<'EOF'\nimport re\nsrc=open('sa2.c').read()\nold_start=src.index('            int delta=0;\\n            for(int i=0;i<k;i++){int rr=cyc2[i];\\n                for(int r3=0;r3<n;r3", "t": 1797076577.140332}
+{"ev": "end", "id": 9, "cpu_s": 12.23830451, "rc": 0, "killed": null, "wall_s": 12.343, "t": 1797076589.484836}
+{"ev": "begin", "id": 10, "limit_s": 196.536121954, "what": "cd /work/s && timeout 60 ./sa2 20 s20.txt o20a.txt 1.2 0.05 50 11 0.4 2>&1 | tail -3", "t": 1797076615.827531}
+{"ev": "end", "id": 10, "cpu_s": 50.015672883, "rc": 0, "killed": null, "wall_s": 50.438, "t": 1797076666.2664804}
+{"ev": "begin", "id": 11, "limit_s": 146.520449071, "what": "cd /work/s && cat > twist.py <<'EOF'\nimport random, itertools\ndef count(L):\n    n=len(L);I=0\n    for r1 in range(n):\n        for r2 in range(r1+1,n):\n            pos=[0]*n\n            for c,v in enume", "t": 1797076760.2565417}
+{"ev": "end", "id": 11, "cpu_s": 0.043349316, "rc": 1, "killed": null, "wall_s": 0.086, "t": 1797076760.3440561}
+{"ev": "begin", "id": 12, "limit_s": 146.47709975499998, "what": "cd /work/s && sed -i 's/f(a,b)/(f[a][b])/; s/f(a,b)/(f[a][b])/' twist.py && sed -i 's/(i+j+f\\[a\\]\\[b\\])/(i+j+f[a][b])/' twist.py && sed -i 's/idx((i+j+f\\[a\\]\\[b\\])%m, a\\^b)/idx((i+j+f[a][b])%m, a^b)/'", "t": 1797076762.0369716}
+{"ev": "end", "id": 12, "cpu_s": 0.215418216, "rc": 0, "killed": null, "wall_s": 0.26, "t": 1797076762.2980714}

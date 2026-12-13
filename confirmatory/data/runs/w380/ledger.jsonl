@@ -1,0 +1,18 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/method.md; echo ===; ls -la /work", "t": 1797080927.532768}
+{"ev": "end", "id": 0, "cpu_s": 0.011790587, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1797080927.5956218}
+{"ev": "begin", "id": 1, "limit_s": 239.988209413, "what": "cat /work/verify.py; echo ===; cat /work/solution.txt; echo ===; python3 /work/verify.py /work/solution.txt", "t": 1797080928.4115436}
+{"ev": "end", "id": 1, "cpu_s": 0.040072904, "rc": 0, "killed": null, "wall_s": 0.098, "t": 1797080928.5114706}
+{"ev": "begin", "id": 2, "limit_s": 239.948136509, "what": "mkdir -p /work/w && cat > /work/w/grp.py <<'EOF'\nimport itertools\nN=20\ndef score(L):\n    cnt=0\n    for r1 in range(N):\n        a=L[r1]\n        for r2 in range(r1+1,N):\n            b=L[r2]\n            ", "t": 1797081155.4967139}
+{"ev": "end", "id": 2, "cpu_s": 0.052592578, "rc": 0, "killed": null, "wall_s": 0.209, "t": 1797081155.7062328}
+{"ev": "begin", "id": 3, "limit_s": 239.895543931, "what": "cat > /work/w/inv.py <<'EOF'\nN=20\ndef mul(u,v):\n    a,b=divmod(u,2); c,d=divmod(v,2)\n    return 2*((a + (c if b==0 else (-c)%10))%10) + (b+d)%2\ninv=[u for u in range(N) if mul(u,u)==0]\nprint(\"involuti", "t": 1797081160.2780924}
+{"ev": "end", "id": 3, "cpu_s": 0.025393715, "rc": 0, "killed": null, "wall_s": 0.146, "t": 1797081160.4251575}
+{"ev": "begin", "id": 4, "limit_s": 239.870150216, "what": "cat > /work/w/sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define N 20\ntypedef long long ll;\n\nstatic int L[N][N];\nstatic int pos[N][N];", "t": 1797081170.8722472}
+{"ev": "end", "id": 4, "cpu_s": 5.216847917, "rc": 0, "killed": null, "wall_s": 6.208, "t": 1797081177.082524}
+{"ev": "begin", "id": 5, "limit_s": 234.653302299, "what": "cat > /work/w/lahc.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define N 20\ntypedef long long ll;\nstatic int L[N][N], pos[N][N], colpos[N]", "t": 1797081219.6298525}
+{"ev": "end", "id": 5, "cpu_s": 60.231173444, "rc": 0, "killed": null, "wall_s": 60.993, "t": 1797081280.6239684}
+{"ev": "begin", "id": 6, "limit_s": 174.42212885499998, "what": "cat > /work/w/diag.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 20\ntypedef long long ll;\nstatic int L[N][N],pos[N][N],colpos[N][N]", "t": 1797081306.822555}
+{"ev": "end", "id": 6, "cpu_s": 10.143363421, "rc": 0, "killed": null, "wall_s": 10.281, "t": 1797081317.1052406}
+{"ev": "begin", "id": 7, "limit_s": 164.27876543399998, "what": "cat > /work/w/dbg.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\n#define N 20\nint L[N][N],pos[N][N];\nint cyc2(int a,int b){const int*pa=pos[a];const int*Lb=L[b];int cnt=0;\n  for(int x=0;x<N;x++){int", "t": 1797081329.364365}
+{"ev": "end", "id": 7, "cpu_s": 0.091569596, "rc": 0, "killed": null, "wall_s": 0.144, "t": 1797081329.5096176}
+{"ev": "begin", "id": 8, "limit_s": 164.18719583799998, "what": "cat > /work/w/diag2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 20\ntypedef long long ll;\nstatic int L[N][N],pos[N][N];\nstatic inline int cyc2(int a,int b){const int*", "t": 1797081517.9408362}
+{"ev": "end", "id": 8, "cpu_s": 0.120120114, "rc": 0, "killed": null, "wall_s": 0.166, "t": 1797081518.1079926}

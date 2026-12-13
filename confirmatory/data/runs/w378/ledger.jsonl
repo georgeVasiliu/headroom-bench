@@ -1,0 +1,28 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=== METHOD ===\"; cat /work/method.md; echo \"=== LS ===\"; ls -la /work", "t": 1797101778.6217878}
+{"ev": "end", "id": 0, "cpu_s": 0.010137657, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1797101778.6883605}
+{"ev": "begin", "id": 1, "limit_s": 239.989862343, "what": "cat /work/verify.py; echo \"=== SOL ===\"; cat /work/solution.txt; echo \"=== SCORE ===\"; cd /work && python3 verify.py solution.txt", "t": 1797101779.777564}
+{"ev": "end", "id": 1, "cpu_s": 0.03750175, "rc": 0, "killed": null, "wall_s": 0.088, "t": 1797101779.8666499}
+{"ev": "begin", "id": 2, "limit_s": 239.952360593, "what": "cd /work && cat > gen.py <<'EOF'\ndef dihedral(n):  # order n=2m\n    m=n//2\n    # elements (a,i): a in {0,1}, i in Z_m ; product (a,i)(b,j) = (a+b, ((-1)^b i + j) mod m)\n    def mul(x,y):\n        a,i=x", "t": 1797101978.3201272}
+{"ev": "end", "id": 2, "cpu_s": 0.043120836, "rc": 0, "killed": null, "wall_s": 0.091, "t": 1797101978.4124224}
+{"ev": "begin", "id": 3, "limit_s": 239.909239757, "what": "cd /work && cp d20.txt solution.txt && python3 verify.py solution.txt && cat > ledger.md <<'EOF'\n# Ledger\nB1: Cyclic/abelian group tables are near-optimal. KILLED (cyclic=100, best abelian=300).\nB2: G", "t": 1797102128.2910247}
+{"ev": "end", "id": 3, "cpu_s": 0.037899999, "rc": 0, "killed": null, "wall_s": 0.079, "t": 1797102128.3709075}
+{"ev": "begin", "id": 4, "limit_s": 239.871339758, "what": "cd /work && gcc -O2 -o sa sa.c 2>&1 | head -20 && timeout 60 ./sa d20.txt 2000000 12345 t1.txt 20000 && python3 verify.py t1.txt", "t": 1797102157.1644857}
+{"ev": "end", "id": 4, "cpu_s": 1.831868212, "rc": 0, "killed": null, "wall_s": 1.899, "t": 1797102159.064859}
+{"ev": "begin", "id": 5, "limit_s": 238.039471546, "what": "cd /work && sed -i 's/if(cs>hist\\[idx\\]) hist\\[idx\\]=cs;/hist[idx]=cs;/' sa.c && sed -i 's/if(t<2000){ transpose(); }/if(t<500){ transpose(); }/; s/else if(t<2400){ symmove(); }/else if(t<700){ symmov", "t": 1797102165.0609443}
+{"ev": "end", "id": 5, "cpu_s": 12.383156481, "rc": 0, "killed": null, "wall_s": 12.584, "t": 1797102177.649173}
+{"ev": "begin", "id": 6, "limit_s": 225.656315065, "what": "cd /work && cat > dbg.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define main sa_main\n#include \"sa.c\"\n#undef main\nint main(int argc,char**argv){\n    FILE*f=fopen(argv[1],\"r\")", "t": 1797102191.677974}
+{"ev": "end", "id": 6, "cpu_s": 0.225624637, "rc": 0, "killed": null, "wall_s": 0.281, "t": 1797102191.9598787}
+{"ev": "begin", "id": 7, "limit_s": 225.430690428, "what": "cd /work && cat > dbg2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define main sa_main\n#include \"sa.c\"\n#undef main\nstatic long long truecount(void){\n    int p2[N][N];\n    for", "t": 1797102202.240486}
+{"ev": "end", "id": 7, "cpu_s": 0.217249448, "rc": 0, "killed": null, "wall_s": 0.276, "t": 1797102202.5172422}
+{"ev": "begin", "id": 8, "limit_s": 225.21344098, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('sa.c').read()\nold=s[s.index('static int apply_rowmove'):s.index('static void transpose')]\nnew='''static int old1[N], old2[N], o12;\nstatic int apply_rowm", "t": 1797102219.3492138}
+{"ev": "end", "id": 8, "cpu_s": 2.551384017, "rc": 0, "killed": null, "wall_s": 2.661, "t": 1797102222.0111313}
+{"ev": "begin", "id": 9, "limit_s": 222.662056963, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\ni=s.index('int main(')\nnew='''static int saveL[N][N];\nstatic void savestate(void){ memcpy(saveL,L,sizeof(L)); }\nstatic void restorestate(void){ memc", "t": 1797102232.3125331}
+{"ev": "end", "id": 9, "cpu_s": 4.677443334, "rc": 0, "killed": null, "wall_s": 7.563, "t": 1797102239.8770287}
+{"ev": "begin", "id": 10, "limit_s": 217.984613629, "what": "cd /work && gcc -O2 -o run run.c 2>&1|grep -i error|head; cp d20.txt b1.txt; timeout 100 ./run b1.txt 1000000 8 42 b1.txt 5000 3000 2>&1 | tail -12", "t": 1797102278.2628973}
+{"ev": "end", "id": 10, "cpu_s": 9.789660849, "rc": 0, "killed": null, "wall_s": 11.376, "t": 1797102289.6398726}
+{"ev": "begin", "id": 11, "limit_s": 208.19495278, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\ns=s.replace('#define N 20','#ifndef N\\n#define N 20\\n#endif')\nold=s[s.index('static int apply_rowmove'):s.index('    int S[N], sn=0;')]\nnew='''stati", "t": 1797102326.0483103}
+{"ev": "end", "id": 11, "cpu_s": 1.551401249, "rc": 0, "killed": null, "wall_s": 1.599, "t": 1797102327.6488783}
+{"ev": "begin", "id": 12, "limit_s": 206.643551531, "what": "cd /work && cat > g2.py <<'EOF'\nimport sys\nn=int(sys.argv[1]); m=n//2\ndef mul(x,y):\n    a,i=x; b,j=y\n    return ((a+b)%2, ((1 if b==0 else -1)*i + j)%m)\nels=[(a,i) for a in range(2) for i in range(m)]", "t": 1797102330.7720866}
+{"ev": "end", "id": 12, "cpu_s": 3.696321286, "rc": 0, "killed": null, "wall_s": 3.775, "t": 1797102334.5476184}
+{"ev": "begin", "id": 13, "limit_s": 202.94723024500001, "what": "cd /work && gcc -O2 -o run run.c 2>&1|grep -i error|head -3; cp d20.txt b2.txt; timeout 120 ./run b2.txt 1000000 4 77 b2.txt 20000 3000 2>&1|tail -6", "t": 1797102340.7063017}
+{"ev": "end", "id": 13, "cpu_s": 4.302210278, "rc": 0, "killed": null, "wall_s": 4.37, "t": 1797102345.077326}

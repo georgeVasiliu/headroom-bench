@@ -1,0 +1,8 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1797100508.730194}
+{"ev": "end", "id": 0, "cpu_s": 0.013774504, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1797100508.7921681}
+{"ev": "begin", "id": 1, "limit_s": 239.986225496, "what": "cd /work && sed -i 's/  m=6; memset(cols,0,sizeof(cols)); bestI=-1; ncount=0; rec(0);\\n  printf(\"order6.*//' probe.c && python3 - <<'EOF'\nimport re\ns=open('/work/probe.c').read()\ns=s.replace('''  m=6;", "t": 1797100949.2858455}
+{"ev": "end", "id": 1, "cpu_s": 0.282301651, "rc": 0, "killed": null, "wall_s": 0.326, "t": 1797100949.61315}
+{"ev": "begin", "id": 2, "limit_s": 239.703923845, "what": "cd /work && gcc -O2 -o sa sa.c -lm && time ./sa cand_a2.txt 5 best1.txt 1.5 0.2 12345 && python3 verify.py best1.txt", "t": 1797100997.3735096}
+{"ev": "end", "id": 2, "cpu_s": 5.214443601, "rc": 0, "killed": null, "wall_s": 5.314, "t": 1797101002.6886804}
+{"ev": "begin", "id": 3, "limit_s": 234.489480244, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\ns=s.replace('    if(!make_move(Tr)) continue;','    if(!make_move(Tr)){ nmf++; continue; }')\ns=s.replace('  long iters=0, acc=0;','  long iters=0, a", "t": 1797101017.5850637}
+{"ev": "end", "id": 3, "cpu_s": 2.262134777, "rc": 0, "killed": null, "wall_s": 2.365, "t": 1797101019.9546938}

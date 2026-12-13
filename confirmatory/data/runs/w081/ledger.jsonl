@@ -1,0 +1,20 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/method.md; echo ===; cat /work/solution.txt; echo ===; ls -la /work", "t": 1797083622.196182}
+{"ev": "end", "id": 0, "cpu_s": 0.017845092, "rc": 0, "killed": null, "wall_s": 0.047, "t": 1797083622.2471497}
+{"ev": "begin", "id": 1, "limit_s": 239.982154908, "what": "cat /work/verify.py; python3 /work/verify.py /work/solution.txt", "t": 1797083676.1806393}
+{"ev": "end", "id": 1, "cpu_s": 0.030778942, "rc": 0, "killed": null, "wall_s": 0.082, "t": 1797083676.2636645}
+{"ev": "begin", "id": 2, "limit_s": 239.951375966, "what": "cd /work && gcc -O3 -march=native -o lab lab.c 2>&1 | head -20 && time ./lab 8 1 10 30 20000 2>&1 | tail -15", "t": 1797083692.139429}
+{"ev": "end", "id": 2, "cpu_s": 8.482979269, "rc": 0, "killed": null, "wall_s": 8.624, "t": 1797083700.7644427}
+{"ev": "begin", "id": 3, "limit_s": 231.468396697, "what": "cd /work && python3 - <<'EOF'\ns=open('lab.c').read()\ns=s.replace('static void save_solution(const int8_t *a, long long E) {\\n    FILE *f = fopen(\"/work/sol_tmp.txt\", \"w\");',\n 'static char PREFIX[64]=\"", "t": 1797083708.7988486}
+{"ev": "end", "id": 3, "cpu_s": 0.452867621, "rc": 0, "killed": null, "wall_s": 0.515, "t": 1797083709.315572}
+{"ev": "begin", "id": 4, "limit_s": 231.015529076, "what": "cd /work && for cfg in \"1 10 30 20000 A\" \"2 10 30 300000 B\" \"3 5 15 60000 C\" \"4 25 70 150000 D\"; do set -- $cfg; ( ./lab 10 $1 $2 $3 $4 0 0.0 $5 2>&1 | tail -1 | sed \"s/^/$5 /\" ) & done; wait", "t": 1797083712.5242977}
+{"ev": "end", "id": 4, "cpu_s": 43.240352693, "rc": 0, "killed": null, "wall_s": 14.708, "t": 1797083727.2336352}
+{"ev": "begin", "id": 5, "limit_s": 187.775176383, "what": "cd /work && cp solution.txt incumbent.txt && for p in E F G; do cp solution.txt ${p}incumbent.txt; done && ( ./lab 10 7 10 30 20000 0 0.0 E 2>&1|tail -1|sed 's/^/E-cold /' ) & ( cd /work && ./lab 10 7", "t": 1797083739.6339781}
+{"ev": "end", "id": 5, "cpu_s": 30.21205444, "rc": 0, "killed": null, "wall_s": 16.652, "t": 1797083756.2874017}
+{"ev": "begin", "id": 6, "limit_s": 157.563121943, "what": "cd /work && rm -f *incumbent.txt && for t in \"4 12\" \"10 30\" \"20 50\" \"40 80\" \"60 120\"; do set -- $t; for s in 11 12; do ( ./lab 3 $s $1 $2 300000 0 0.0 \"T$1_$2_s$s\" 2>&1|tail -1|sed \"s/^/tenure$1-$2 se", "t": 1797083784.189586}
+{"ev": "end", "id": 6, "cpu_s": 44.167148219, "rc": 0, "killed": null, "wall_s": 21.977, "t": 1797083806.1678414}
+{"ev": "begin", "id": 7, "limit_s": 113.395973724, "what": "cd /work && rm -f *incumbent.txt && for t in \"1 3\" \"2 6\" \"4 12\" \"6 20\" \"8 30\"; do set -- $t; for s in 21 22; do ( ./lab 2 $s $1 $2 300000 0 0.0 \"U$1_$2_s$s\" 2>&1|tail -1|sed \"s/^/ten$1-$2 seed$s /\" ) ", "t": 1797083809.7683997}
+{"ev": "end", "id": 7, "cpu_s": 36.933308032, "rc": 0, "killed": null, "wall_s": 35.353, "t": 1797083845.1224654}
+{"ev": "begin", "id": 8, "limit_s": 76.462665692, "what": "cd /work && rm -f *incumbent.txt && cp solution.txt P3incumbent.txt && cp solution.txt P1incumbent.txt && cp solution.txt P2incumbent.txt && ( ./lab 23 101 2 6 300000 0 0.0 P1 2>&1|tail -2|sed 's/^/P1", "t": 1797083857.6125903}
+{"ev": "end", "id": 8, "cpu_s": 72.405492395, "rc": 0, "killed": null, "wall_s": 30.558, "t": 1797083888.1724315}
+{"ev": "begin", "id": 9, "limit_s": 4.05717329700002, "what": "cd /work && cp solution.txt Qincumbent.txt && ./lab 2.6 777 2 6 60000 2 0.0 Q 2>&1 | tail -2 && python3 -c \"\nimport sys\ndef E(p):\n    a=[1 if c=='+' else -1 for c in open(p).read() if c in '+-']\n    r", "t": 1797083896.2374878}
+{"ev": "end", "id": 9, "cpu_s": 2.888033713, "rc": 0, "killed": null, "wall_s": 2.976, "t": 1797083899.214972}

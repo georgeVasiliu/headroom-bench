@@ -1,0 +1,16 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/method.md; echo ===; ls -la /work", "t": 1797099121.6400456}
+{"ev": "end", "id": 0, "cpu_s": 0.01368128, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1797099121.6950703}
+{"ev": "begin", "id": 1, "limit_s": 239.98631872, "what": "cat /work/verify.py; echo ===; cat /work/solution.txt", "t": 1797099125.2296438}
+{"ev": "end", "id": 1, "cpu_s": 0.011872923, "rc": 0, "killed": null, "wall_s": 0.042, "t": 1797099125.2731323}
+{"ev": "begin", "id": 2, "limit_s": 239.974445797, "what": "cd /work && cat > explore.py <<'EOF'\nimport itertools, sys\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y", "t": 1797099150.509627}
+{"ev": "end", "id": 2, "cpu_s": 3.225906635, "rc": 0, "killed": null, "wall_s": 3.276, "t": 1797099153.78636}
+{"ev": "begin", "id": 3, "limit_s": 236.748539162, "what": "cd /work && cat > rect.py <<'EOF'\nimport sys\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-my) for x,y i", "t": 1797099158.2255132}
+{"ev": "end", "id": 3, "cpu_s": 0.044394232, "rc": 0, "killed": null, "wall_s": 0.085, "t": 1797099158.311357}
+{"ev": "begin", "id": 4, "limit_s": 236.70414493, "what": "cd /work && python3 -c \"\nimport rect\nprint(rect.solve(7,7))\n\" 2>&1 | head -20", "t": 1797099163.4361053}
+{"ev": "end", "id": 4, "cpu_s": 0.064005036, "rc": 0, "killed": null, "wall_s": 0.125, "t": 1797099163.5623777}
+{"ev": "begin", "id": 5, "limit_s": 236.640139894, "what": "cd /work && python3 -c \"\nexec(open('rect.py').read().split('import time')[0])\nW,H=7,7\ncells=[(x,y) for y in range(H) for x in range(W)]\npls=[]\nfor o in O:\n    w=max(x for x,y in o); h=max(y for x,y in", "t": 1797099165.09121}
+{"ev": "end", "id": 5, "cpu_s": 0.021926537, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1797099165.1558378}
+{"ev": "begin", "id": 6, "limit_s": 236.618213357, "what": "cd /work && cat > rect2.py <<'EOF'\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-my) for x,y in c))\ndef ", "t": 1797099170.1954587}
+{"ev": "end", "id": 6, "cpu_s": 0.046675692, "rc": 0, "killed": null, "wall_s": 0.088, "t": 1797099170.2848206}
+{"ev": "begin", "id": 7, "limit_s": 236.571537665, "what": "cd /work && python3 -c \"\nfrom rect2 import *\nimport itertools\ndef pls(W,H):\n    r=[]\n    for o in O:\n        w=max(x for x,y in o); h=max(y for x,y in o)\n        for dx in range(W-w):\n            for ", "t": 1797099197.0339947}
+{"ev": "end", "id": 7, "cpu_s": 236.588214388, "rc": -9, "killed": "cpu", "wall_s": 242.135, "t": 1797099439.1704597}

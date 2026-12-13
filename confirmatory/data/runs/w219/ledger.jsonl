@@ -1,0 +1,38 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; ls -la /work; echo ---; cat /work/verify.py", "t": 1797091249.5109875}
+{"ev": "end", "id": 0, "cpu_s": 0.009209906, "rc": 0, "killed": null, "wall_s": 0.081, "t": 1797091249.5938985}
+{"ev": "begin", "id": 1, "limit_s": 239.990790094, "what": "cd /work && gcc -O2 -o sa sa.c -lm && time ./sa 0 5 12345 /work/b0.txt && time ./sa 1 5 999 /work/b1.txt", "t": 1797091308.950582}
+{"ev": "end", "id": 1, "cpu_s": 9.312584123, "rc": 0, "killed": null, "wall_s": 10.608, "t": 1797091319.5590014}
+{"ev": "begin", "id": 2, "limit_s": 230.678205971, "what": "cd /work && time ./sa 2 5 7 /work/b2.txt", "t": 1797091325.6789346}
+{"ev": "end", "id": 2, "cpu_s": 4.799760778, "rc": 0, "killed": null, "wall_s": 5.078, "t": 1797091330.7581048}
+{"ev": "begin", "id": 3, "limit_s": 225.878445193, "what": "cd /work && gcc -O3 -march=native -funroll-loops -o tabu tabu.c -lm && grep -o -m1 'avx2\\|avx512f' /proc/cpuinfo | head -2 && nproc && time ./tabu 0 10 12345 /work/t0.txt 10", "t": 1797091392.9685612}
+{"ev": "end", "id": 3, "cpu_s": 10.218678354, "rc": 0, "killed": null, "wall_s": 10.404, "t": 1797091403.3739355}
+{"ev": "begin", "id": 4, "limit_s": 215.65976683899999, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('tabu.c').read()\ns=s.replace('int tenure_base = (argc>5)?atoi(argv[5]):10;\\n        while(now_s()-t0<tlimit){\\n            random_seq();',\n            'i", "t": 1797091432.3692603}
+{"ev": "end", "id": 4, "cpu_s": 27.693701206, "rc": 0, "killed": null, "wall_s": 28.482, "t": 1797091460.8540947}
+{"ev": "begin", "id": 5, "limit_s": 187.966065633, "what": "cd /work && cat > chk.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#define N 178\n#define N3 (3*N-2)\n#define OFF (N-1)\nint pad[N3],Rv[N3],Cv[N],av[N],dEv[N];", "t": 1797091481.6113613}
+{"ev": "end", "id": 5, "cpu_s": 0.789763582, "rc": 0, "killed": null, "wall_s": 0.855, "t": 1797091482.467505}
+{"ev": "begin", "id": 6, "limit_s": 187.176302051, "what": "cd /work && gcc -O3 -march=native -funroll-loops -o labs labs.c -lm && time ./labs 3 20 1 /work/x.txt", "t": 1797091563.7265508}
+{"ev": "end", "id": 6, "cpu_s": 0.397914465, "rc": 0, "killed": null, "wall_s": 0.471, "t": 1797091564.1988547}
+{"ev": "begin", "id": 7, "limit_s": 186.778387586, "what": "cd /work && python3 - <<'EOF'\ns=open('labs.c').read()\nold=s[s.index('    } else if(mode==1){'):s.index('    } else if(mode==2){')]\nnew='''    } else if(mode==1){\n        int tenure=(argc>5)?atoi(argv[", "t": 1797091571.322224}
+{"ev": "end", "id": 7, "cpu_s": 0.05075284, "rc": 1, "killed": null, "wall_s": 0.136, "t": 1797091571.4595017}
+{"ev": "begin", "id": 8, "limit_s": 186.727634746, "what": "cd /work && gcc -O3 -march=native -funroll-loops -o labs labs.c -lm 2>&1 | head -5 && ./labs 1 12 4242 /work/t1.txt 10 179 8 && ./labs 2 12 4242 /work/t2.txt", "t": 1797091588.5079222}
+{"ev": "end", "id": 8, "cpu_s": 23.876126768, "rc": 0, "killed": null, "wall_s": 24.458, "t": 1797091612.967312}
+{"ev": "begin", "id": 9, "limit_s": 162.851507978, "what": "cd /work && python3 verify.py solution.txt && cat solution.txt", "t": 1797091651.730548}
+{"ev": "end", "id": 9, "cpu_s": 0.030512973, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1797091651.8085954}
+{"ev": "begin", "id": 10, "limit_s": 162.820995005, "what": "cd /work && gcc -O3 -march=native -funroll-loops -o labs2 labs2.c -lm 2>&1|head -3 && ./labs2 3 8 555 /work/s3.txt 30 0.1 2000000 && ./labs2 4 8 555 /work/s4.txt 20000 && ./labs2 5 8 555 /work/s5.txt ", "t": 1797091668.7442496}
+{"ev": "end", "id": 10, "cpu_s": 24.243871619, "rc": 0, "killed": null, "wall_s": 24.573, "t": 1797091693.318393}
+{"ev": "begin", "id": 11, "limit_s": 138.57712338599998, "what": "cd /work && python3 - <<'PYEOF'\ns=open('labs2.c').read()\nadd=r'''\nstatic void descend2(void){\n    for(;;){\n        int bi=-1,bj=-1; long long bd=0;\n        for(int i=0;i<N;i++){\n            long long ", "t": 1797091746.7167034}
+{"ev": "end", "id": 11, "cpu_s": 12.745185581, "rc": 0, "killed": null, "wall_s": 12.94, "t": 1797091759.6578038}
+{"ev": "begin", "id": 12, "limit_s": 125.831937805, "what": "cd /work && python3 - <<'PYEOF'\ns=open('labs2.c').read()\ni=s.index('} else if(mode==1){')\nj=s.index('} else if(mode==3){')\nnew='''} else if(mode==1){\n        int tenure=(int)(a5?a5:10);\n        long l", "t": 1797091787.9968965}
+{"ev": "end", "id": 12, "cpu_s": 101.708324985, "rc": 0, "killed": null, "wall_s": 105.031, "t": 1797091893.0292652}
+{"ev": "begin", "id": 13, "limit_s": 24.123612820000005, "what": "cd /work && python3 verify.py bA.txt && python3 verify.py bB.txt", "t": 1797091895.018575}
+{"ev": "end", "id": 13, "cpu_s": 0.059069574, "rc": 0, "killed": null, "wall_s": 0.125, "t": 1797091895.1445167}
+{"ev": "begin", "id": 14, "limit_s": 24.064543246, "what": "cd /work && cp bA.txt solution.txt && python3 - <<'PYEOF'\ns=open('labs2.c').read()\ns=s.replace('''    if(gbestE<(1LL<<60)){''','''    } else if(mode==8){\n        /* read seed from file given in a7? us", "t": 1797091904.284626}
+{"ev": "end", "id": 14, "cpu_s": 0.091249676, "rc": 0, "killed": null, "wall_s": 0.131, "t": 1797091904.416011}
+{"ev": "begin", "id": 15, "limit_s": 23.97329357000001, "what": "cd /work && python3 - <<'PYEOF'\ns=open('labs2.c').read()\ns=s.replace('''    } else if(mode==8){\n        /* read seed from file given in a7? use argv[5] path */\n        FILE *f=fopen(argv[5],\"r\"); int ", "t": 1797091908.1550746}
+{"ev": "end", "id": 15, "cpu_s": 0.693797136, "rc": 0, "killed": null, "wall_s": 0.732, "t": 1797091908.888364}
+{"ev": "begin", "id": 16, "limit_s": 23.27949643400001, "what": "cd /work && sed -i 's|FILE \\*f=fopen(argv\\[5\\],\"r\"); int k=0; int ch;|FILE *f=fopen(argv[7],\"r\"); if(!f) return 1; int k=0; int ch;|' labs2.c && gcc -O3 -march=native -funroll-loops -o labs2 labs2.c -", "t": 1797091913.6262755}
+{"ev": "end", "id": 16, "cpu_s": 13.758542253, "rc": 0, "killed": null, "wall_s": 13.865, "t": 1797091927.492724}
+{"ev": "begin", "id": 17, "limit_s": 9.520954181000008, "what": "cd /work && sed -i 's|fclose(f); rebuild();\\n        int tenure|XX|' labs2.c && python3 - <<'PYEOF'\ns=open('labs2.c').read()\ns=s.replace('''        fclose(f); rebuild();\n        int tenure=(int)(a6?a6", "t": 1797091957.352989}
+{"ev": "end", "id": 17, "cpu_s": 8.727678288, "rc": 0, "killed": null, "wall_s": 8.879, "t": 1797091966.2331364}
+{"ev": "begin", "id": 18, "limit_s": 0.7932758930000148, "what": "cd /work && ls -l solution.txt && python3 verify.py solution.txt", "t": 1797091969.2105181}
+{"ev": "end", "id": 18, "cpu_s": 0.030641611, "rc": 0, "killed": null, "wall_s": 0.076, "t": 1797091969.2880151}

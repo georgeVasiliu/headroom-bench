@@ -1,0 +1,36 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1797109621.3392925}
+{"ev": "end", "id": 0, "cpu_s": 0.010924161, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1797109621.400942}
+{"ev": "begin", "id": 1, "limit_s": 239.989075839, "what": "cd /work && cat > sa.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n\nstatic int n;\nstatic int L[32][32];\nstatic int pos[32][32];\nstatic int best_L[32][32];\nsta", "t": 1797109810.090956}
+{"ev": "end", "id": 1, "cpu_s": 0.261498352, "rc": 0, "killed": null, "wall_s": 0.298, "t": 1797109810.3900108}
+{"ev": "begin", "id": 2, "limit_s": 239.727577487, "what": "cd /work && for n in 4 6 8; do timeout 20 ./sa $n 1 /tmp/b$n.txt 3000000 2 2>/dev/null; done; echo done", "t": 1797109812.741511}
+{"ev": "end", "id": 2, "cpu_s": 7.403742474, "rc": 0, "killed": null, "wall_s": 7.684, "t": 1797109820.4279823}
+{"ev": "begin", "id": 3, "limit_s": 232.323835013, "what": "cd /work && cat /tmp/b4.txt && python3 verify.py /tmp/b4.txt", "t": 1797109827.3203213}
+{"ev": "end", "id": 3, "cpu_s": 0.007381008, "rc": 1, "killed": null, "wall_s": 0.067, "t": 1797109827.387807}
+{"ev": "begin", "id": 4, "limit_s": 232.316454005, "what": "cd /work && ./sa 4 1 /work/b4.txt 300000 2 2>&1 | tail -3; python3 verify.py /work/b4.txt", "t": 1797109829.4689634}
+{"ev": "end", "id": 4, "cpu_s": 0.327954776, "rc": 0, "killed": null, "wall_s": 1.991, "t": 1797109831.460487}
+{"ev": "begin", "id": 5, "limit_s": 231.988499229, "what": "cd /work && python3 - << 'EOF'\nimport re\ns=open('sa.c').read()\ns=s.replace('''    if(cur>best_cnt){ best_cnt=cur;''','''    if((it%50000)==0){ int t=total(); if(t!=cur){ printf(\"DRIFT it=%lld cur=%d t", "t": 1797109837.9735277}
+{"ev": "end", "id": 5, "cpu_s": 0.328383949, "rc": 0, "killed": null, "wall_s": 0.367, "t": 1797109838.3417182}
+{"ev": "begin", "id": 6, "limit_s": 231.66011528, "what": "cd /work && ./sa2 4 1 /work/b4.txt 300000 2 2>&1 | grep -c DRIFT; ./sa2 4 1 /work/b4.txt 300000 2 2>&1 | tail -3", "t": 1797109840.053231}
+{"ev": "end", "id": 6, "cpu_s": 0.276099565, "rc": 0, "killed": null, "wall_s": 0.517, "t": 1797109840.571551}
+{"ev": "begin", "id": 7, "limit_s": 231.384015715, "what": "cd /work && python3 - << 'EOF'\ns=open('sa.c').read()\ns=s.replace('''    if(cur>best_cnt){ best_cnt=cur;''','''    { int t=total(); if(t!=cur){ printf(\"MISMATCH mt=%d it=%lld cur=%d t=%d\\\\n\",mt,it,cur,", "t": 1797109843.4360116}
+{"ev": "end", "id": 7, "cpu_s": 0.341652547, "rc": 0, "killed": null, "wall_s": 0.39, "t": 1797109843.8268557}
+{"ev": "begin", "id": 8, "limit_s": 231.042363168, "what": "cd /work && cat > ls.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define MAXN 32\nstatic int n;\nstatic int L[MAXN][MAXN], pos[MAXN][MAXN];\nstatic int bestL[M", "t": 1797109974.1741538}
+{"ev": "end", "id": 8, "cpu_s": 0.378059782, "rc": 0, "killed": null, "wall_s": 0.441, "t": 1797109974.6158333}
+{"ev": "begin", "id": 9, "limit_s": 230.664303386, "what": "cd /work && cat > chk.py << 'EOF'\nimport sys\ndef load(p):\n    L=[[int(x) for x in l.split()] for l in open(p) if l.strip()]\n    return L\ndef chk(L):\n    n=len(L)\n    assert all(len(r)==n for r in L)\n ", "t": 1797109977.330161}
+{"ev": "end", "id": 9, "cpu_s": 2.896863414, "rc": 1, "killed": null, "wall_s": 8.314, "t": 1797109985.6448648}
+{"ev": "begin", "id": 10, "limit_s": 227.767439972, "what": "cd /work && for mm in 1 2 4; do echo \"mask $mm\"; ./ls 6 1 /work/m$mm.txt 300000 2 $mm 1.0 0.2 2>&1 | tail -1; python3 chk.py /work/m$mm.txt; done", "t": 1797109993.910384}
+{"ev": "end", "id": 10, "cpu_s": 0.179127112, "rc": 1, "killed": null, "wall_s": 0.224, "t": 1797109994.135092}
+{"ev": "begin", "id": 11, "limit_s": 227.58831286, "what": "cd /work && python3 - << 'EOF'\ns=open('ls.c').read()\nold='''      int cr=sr, cc=sc; int path[MAXN][2]; int len=0;\n      do{\n        path[len][0]=cr; path[len][1]=cc; len++;\n        vis[cr][cc]=1;\n    ", "t": 1797110001.0514314}
+{"ev": "end", "id": 11, "cpu_s": 1.250841487, "rc": 0, "killed": null, "wall_s": 3.398, "t": 1797110004.4501038}
+{"ev": "begin", "id": 12, "limit_s": 226.337471373, "what": "cd /work && python3 - << 'EOF'\ns=open('ls.c').read()\ns=s.replace('''    if(cur>bestc){''','''    if(DBG){ int t=total(); if(t!=cur){ printf(\"MISMATCH it=%lld mv=%d cur=%d t=%d latin=%d\\\\n\",it,mv,cur,t", "t": 1797110010.8364615}
+{"ev": "end", "id": 12, "cpu_s": 0.375954684, "rc": 0, "killed": null, "wall_s": 0.416, "t": 1797110011.2529583}
+{"ev": "begin", "id": 13, "limit_s": 225.961516689, "what": "cd /work && python3 - << 'EOF'\ns=open('lsd.c').read()\n# in move4 branch, print path and s,t on mismatch: simplest: dump L to files before and after each move4 accept\ns=s.replace('''      int oldsum=0;", "t": 1797110022.5944214}
+{"ev": "end", "id": 13, "cpu_s": 0.369216653, "rc": 0, "killed": null, "wall_s": 0.414, "t": 1797110023.0092266}
+{"ev": "begin", "id": 14, "limit_s": 225.592300036, "what": "cd /work && python3 - << 'EOF'\ns=open('ls.c').read()\ns=s.replace('''      for(int x=0;x<n;x++){ if(!changed[x])continue; for(int y=x+1;y<n;y++) oldsum+=pc(x,y);}''','''      for(int x=0;x<n;x++){ for(", "t": 1797110030.9873936}
+{"ev": "end", "id": 14, "cpu_s": 0.570406341, "rc": 0, "killed": null, "wall_s": 0.629, "t": 1797110031.6166565}
+{"ev": "begin", "id": 15, "limit_s": 225.021893695, "what": "cd /work && for n in 6 8 10; do for sd in 1 2 3; do ./ls $n $sd /work/r.txt 4000000 2 7 1.5 0.05 2>/dev/null|tail -1; done; done", "t": 1797110033.324867}
+{"ev": "end", "id": 15, "cpu_s": 16.511063054, "rc": 0, "killed": null, "wall_s": 16.64, "t": 1797110049.9652083}
+{"ev": "begin", "id": 16, "limit_s": 208.51083064099998, "what": "cd /work && ./ls 20 1 /work/t20.txt 2000000 0 7 1.5 0.05 2>&1 | head -5; echo ...; python3 chk.py /work/t20.txt", "t": 1797110054.480699}
+{"ev": "end", "id": 16, "cpu_s": 4.7646787, "rc": 0, "killed": null, "wall_s": 4.939, "t": 1797110059.4207098}
+{"ev": "begin", "id": 17, "limit_s": 203.746151941, "what": "cd /work && python3 - << 'EOF'\ns=open('ls.c').read()\ns=s.replace('''static void init_d20(){ for(int a=0;a<20;a++)for(int b=0;b<20;b++){int i1=a/2,j1=a%2,i2=b/2,j2=b%2; int i3=((i1+(j1?(10-i2)%10:i2))%", "t": 1797110188.484198}
+{"ev": "end", "id": 17, "cpu_s": 11.079328768, "rc": 0, "killed": null, "wall_s": 11.192, "t": 1797110199.6775002}

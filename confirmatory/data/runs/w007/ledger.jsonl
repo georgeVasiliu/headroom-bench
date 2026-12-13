@@ -1,0 +1,32 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo \"-----\" && cat verify.py && echo \"-----\" && cat solution.txt", "t": 1797078335.912505}
+{"ev": "end", "id": 0, "cpu_s": 0.015859719, "rc": 0, "killed": null, "wall_s": 0.072, "t": 1797078335.9868586}
+{"ev": "begin", "id": 1, "limit_s": 239.984140281, "what": "cd /work && gcc -O2 -o snake snake.c && ./snake 25 20000000 1 && head -3 best.txt && python3 verify.py best.txt", "t": 1797078366.4730597}
+{"ev": "end", "id": 1, "cpu_s": 25.143458325, "rc": 0, "killed": null, "wall_s": 25.807, "t": 1797078392.2812536}
+{"ev": "begin", "id": 2, "limit_s": 214.840681956, "what": "cd /work && cat > snake2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 504\n#define DX 7\n#define DY 8\n#define DZ 9\nstatic int nbr[N][6],cnt[N],path[N", "t": 1797078483.3863802}
+{"ev": "end", "id": 2, "cpu_s": 50.165508484, "rc": 0, "killed": null, "wall_s": 51.004, "t": 1797078534.3920622}
+{"ev": "begin", "id": 3, "limit_s": 164.67517347199998, "what": "cd /work && cat > sq.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\nint A,B,N;\nint nbr[400][4],cnt[400],path[400],best,bestpath[400];\nchar inpath[400];\nint ple", "t": 1797078593.4744372}
+{"ev": "end", "id": 3, "cpu_s": 8.090513098, "rc": 0, "killed": null, "wall_s": 8.25, "t": 1797078601.7251527}
+{"ev": "begin", "id": 4, "limit_s": 156.584660374, "what": "cd /work && cat > beam.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 504\n#define DX 7\n#define DY 8\n#define DZ 9\n#define MAXW 4000\nstatic int nbr[N][", "t": 1797078672.0617695}
+{"ev": "end", "id": 4, "cpu_s": 0.147302735, "rc": 139, "killed": null, "wall_s": 0.203, "t": 1797078672.265801}
+{"ev": "begin", "id": 5, "limit_s": 156.437357639, "what": "cd /work && python3 - << 'EOF'\ns=open('beam.c').read()\ns=s.replace(\"\"\"    if(nc>W){\n      /* partial select top W by score using qsort on indices */\n      qsort(sidx,nc,sizeof(int),cmp); /* cmp uses s", "t": 1797078677.616048}
+{"ev": "end", "id": 5, "cpu_s": 0.197643512, "rc": 139, "killed": null, "wall_s": 0.246, "t": 1797078677.8633006}
+{"ev": "begin", "id": 6, "limit_s": 156.239714127, "what": "cd /work && sed -i 's|cur=malloc(sizeof(State)\\*(size_t)W); nxt=malloc(sizeof(State)\\*(size_t)W\\*8);|int capW=W>N?W:N; cur=malloc(sizeof(State)*(size_t)capW); nxt=malloc(sizeof(State)*(size_t)capW*8);", "t": 1797078680.0432415}
+{"ev": "end", "id": 6, "cpu_s": 0.203187638, "rc": 0, "killed": null, "wall_s": 0.287, "t": 1797078680.3316786}
+{"ev": "begin", "id": 7, "limit_s": 156.03652648899998, "what": "cd /work && for cfg in \"1000 0\" \"1000 1\" \"3000 1\"; do set -- $cfg; cp /dev/null best.txt; ./beam $1 30 $2 5; done", "t": 1797078682.5506861}
+{"ev": "end", "id": 7, "cpu_s": 0.899158472, "rc": 0, "killed": null, "wall_s": 1.117, "t": 1797078683.6684709}
+{"ev": "begin", "id": 8, "limit_s": 155.137368017, "what": "cd /work && python3 - << 'EOF'\ns=open('layer.c').read()\ns=s.replace(\"\"\"static int startlayer(int z,int entry){\n  /* set up layer z with first vertex entry */\n  if(blocked[entry]) return 0;\"\"\",\"\"\"stati", "t": 1797078823.2245219}
+{"ev": "end", "id": 8, "cpu_s": 35.154147319, "rc": 0, "killed": null, "wall_s": 35.454, "t": 1797078858.67982}
+{"ev": "begin", "id": 9, "limit_s": 119.983220698, "what": "cd /work && ./sq 7 8 6 100000000 | head -2 && ./layer 26 8 50000000 5 && ./layer 24 8 50000000 6", "t": 1797078868.8410943}
+{"ev": "end", "id": 9, "cpu_s": 22.014607752, "rc": 0, "killed": null, "wall_s": 22.484, "t": 1797078891.326841}
+{"ev": "begin", "id": 10, "limit_s": 97.96861294600001, "what": "cd /work && python3 - << 'EOF'\ns=open('layer.c').read()\ns=s.replace(\"\"\"    int r=0;\n    if(!blocked[exit]){\n      /* also, for last layer handled by curz==LZ-1 branch; nothing else */\n      r=startlay", "t": 1797078897.902451}
+{"ev": "end", "id": 10, "cpu_s": 18.156399125, "rc": 0, "killed": null, "wall_s": 18.337, "t": 1797078916.2403781}
+{"ev": "begin", "id": 11, "limit_s": 79.812213821, "what": "cd /work && cp /dev/null best.txt && ./snake 20 20000000 1 && cp best.txt solution.txt && python3 verify.py solution.txt && ./layer 26 6 50000000 21 ; ./layer 24 6 50000000 22", "t": 1797078929.9638462}
+{"ev": "end", "id": 11, "cpu_s": 32.04675209, "rc": 0, "killed": null, "wall_s": 32.382, "t": 1797078962.3471918}
+{"ev": "begin", "id": 12, "limit_s": 47.765461731000016, "what": "cd /work && python3 - << 'EOF'\ns=open('layer.c').read()\ns=s.replace(\"\"\"static int startlayer(int z,int entry){\n  int added[LP],na=0;\"\"\",\"\"\"static int startlayer(int z,int entry){\n  int added[LP],na=0;", "t": 1797078969.8912182}
+{"ev": "end", "id": 12, "cpu_s": 0.186812582, "rc": 134, "killed": null, "wall_s": 0.251, "t": 1797078970.1428075}
+{"ev": "begin", "id": 13, "limit_s": 47.57864914900003, "what": "cd /work && sed -i 's/  int scnt\\[LP\\]; char sinp\\[LP\\];/  int scnt[LP], sinp[LP];/' layer.c && gcc -O2 -o layer layer.c && cp /dev/null best.txt && ./layer 28 9 50000000 31 ; ./layer 27 8 50000000 32", "t": 1797078972.4246745}
+{"ev": "end", "id": 13, "cpu_s": 17.146041131, "rc": 0, "killed": null, "wall_s": 17.341, "t": 1797078989.7668347}
+{"ev": "begin", "id": 14, "limit_s": 30.432608018000025, "what": "cd /work && cp /dev/null best.txt && ./layer 26 14 3000000 51 ; if [ -s best.txt ]; then python3 verify.py best.txt; cp best.txt solution.txt; fi; ./snake 11 20000000 2 ; cp best.txt solution.txt; pyt", "t": 1797079007.931967}
+{"ev": "end", "id": 14, "cpu_s": 25.03924744, "rc": 0, "killed": null, "wall_s": 25.235, "t": 1797079033.168398}
+{"ev": "begin", "id": 15, "limit_s": 5.393360578000028, "what": "cd /work && ./snake 4 20000000 7 ; cp best.txt solution.txt; python3 verify.py solution.txt", "t": 1797079038.4759731}
+{"ev": "end", "id": 15, "cpu_s": 4.034298394, "rc": 0, "killed": null, "wall_s": 4.12, "t": 1797079042.5980763}

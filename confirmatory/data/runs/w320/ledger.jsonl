@@ -1,0 +1,22 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo \"=== SOLUTION ===\" && cat solution.txt && echo \"=== FILES ===\" && ls -la", "t": 1797092457.2032}
+{"ev": "end", "id": 0, "cpu_s": 0.011890134, "rc": 0, "killed": null, "wall_s": 0.069, "t": 1797092457.2729814}
+{"ev": "begin", "id": 1, "limit_s": 239.988109866, "what": "cd /work && cat verify.py", "t": 1797092457.2733827}
+{"ev": "end", "id": 1, "cpu_s": 0.008515687, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1797092457.3378258}
+{"ev": "begin", "id": 2, "limit_s": 239.979594179, "what": "cd /work && cat > g1.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#define XD 7\n#define YD 8\n#define ZD 9\n#define N (XD*YD*ZD)\nstatic int nbr[N][6];\nstatic i", "t": 1797092568.2746818}
+{"ev": "end", "id": 2, "cpu_s": 1.342952593, "rc": 0, "killed": null, "wall_s": 1.394, "t": 1797092569.6699288}
+{"ev": "begin", "id": 3, "limit_s": 238.636641586, "what": "cd /work && cat > beam.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#define XD 7\n#define YD 8\n#define ZD 9\n#define N (XD*YD*ZD)\nstatic int nbr[N][6];\nstatic", "t": 1797092592.5656662}
+{"ev": "end", "id": 3, "cpu_s": 0.00888898, "rc": 0, "killed": null, "wall_s": 0.048, "t": 1797092592.614603}
+{"ev": "begin", "id": 4, "limit_s": 238.627752606, "what": "cd /work && cat > beam.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#define XD 7\n#define YD 8\n#define ZD 9\n#define N (XD*YD*ZD)\nstatic int", "t": 1797092602.1039834}
+{"ev": "end", "id": 4, "cpu_s": 3.185824448, "rc": 0, "killed": null, "wall_s": 3.278, "t": 1797092605.3833826}
+{"ev": "begin", "id": 5, "limit_s": 235.441928158, "what": "cd /work && cat > lns.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#define XD 7\n#define YD 8\n#define ZD 9\n#define N (XD*YD*ZD)\nstatic int ", "t": 1797092715.4574475}
+{"ev": "end", "id": 5, "cpu_s": 11.759204395, "rc": 0, "killed": null, "wall_s": 11.968, "t": 1797092727.425773}
+{"ev": "begin", "id": 6, "limit_s": 223.682723763, "what": "cd /work && cat > s2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#define XD 7\n#define YD 8\n#define ZD 9\n#define N (XD*YD*ZD)\nstatic int n", "t": 1797092890.9288046}
+{"ev": "end", "id": 6, "cpu_s": 1.158558369, "rc": 0, "killed": null, "wall_s": 1.216, "t": 1797092892.1457555}
+{"ev": "begin", "id": 7, "limit_s": 222.524165394, "what": "cd /work && cat > lns2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#define XD 7\n#define YD 8\n#define ZD 9\n#define N (XD*YD*ZD)\nstatic int", "t": 1797093017.2498932}
+{"ev": "end", "id": 7, "cpu_s": 25.117062582, "rc": 0, "killed": null, "wall_s": 25.422, "t": 1797093042.6726933}
+{"ev": "begin", "id": 8, "limit_s": 197.407102812, "what": "cd /work && cp best_l2.txt solution.txt && python3 verify.py solution.txt && sed -i 's/\"best_l2.txt\"/outfn/' lns2.c && sed -i 's/^int main(int argc,char\\*\\*argv){/static const char*outfn;\\nint main(in", "t": 1797093086.1326327}
+{"ev": "end", "id": 8, "cpu_s": 0.051708412, "rc": 1, "killed": null, "wall_s": 0.115, "t": 1797093086.24871}
+{"ev": "begin", "id": 9, "limit_s": 197.3553944, "what": "cd /work && sed -i '0,/^static int nbr\\[N\\]\\[6\\];/s//static int nbr[N][6];\\nstatic const char*outfn=\"o.txt\";/' lns2.c && gcc -O3 -o lns3 lns2.c && echo ok && (./lns3 58 4000 15 60 101 o1.txt & ./lns3 ", "t": 1797093090.2185018}
+{"ev": "end", "id": 9, "cpu_s": 175.116907145, "rc": 0, "killed": null, "wall_s": 137.528, "t": 1797093227.747212}
+{"ev": "begin", "id": 10, "limit_s": 22.238487254999995, "what": "cd /work && cp o2.txt solution.txt && python3 verify.py solution.txt && wc -l solution.txt", "t": 1797093237.1266043}
+{"ev": "end", "id": 10, "cpu_s": 0.032388823, "rc": 0, "killed": null, "wall_s": 0.184, "t": 1797093237.3118033}

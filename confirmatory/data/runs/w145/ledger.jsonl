@@ -1,0 +1,36 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; cat /work/method.md; echo \"-----\"; ls -la /work", "t": 1797096966.411296}
+{"ev": "end", "id": 0, "cpu_s": 0.012158735, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1797096966.4688494}
+{"ev": "begin", "id": 1, "limit_s": 239.987841265, "what": "cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1797096967.2933047}
+{"ev": "end", "id": 1, "cpu_s": 0.009588991, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1797096967.3549805}
+{"ev": "begin", "id": 2, "limit_s": 239.978252274, "what": "cd /work && python3 -c \"\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cs):\n    mx=min(c[0] for c in cs); my=min(c[1] for c in cs)\n    return tuple(sorted((c[0]-mx,c[1]-my) for c in cs))\nshap", "t": 1797097011.2112193}
+{"ev": "end", "id": 2, "cpu_s": 0.02148695, "rc": 0, "killed": null, "wall_s": 0.075, "t": 1797097011.287042}
+{"ev": "begin", "id": 3, "limit_s": 239.956765324, "what": "cd /work && python3 -c \"import scipy; print(scipy.__version__)\" 2>&1 | tail -1; gcc --version | head -1; nproc", "t": 1797097051.2230692}
+{"ev": "end", "id": 3, "cpu_s": 0.139594114, "rc": 0, "killed": null, "wall_s": 0.179, "t": 1797097051.4032261}
+{"ev": "begin", "id": 4, "limit_s": 239.81717121, "what": "cd /work && cat > enum.py <<'EOF'\nN=47\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cs):\n    mx=min(c[0] for c in cs); my=min(c[1] for c in cs)\n    return tuple(sorted((c[0]-mx,c[1]-my) for ", "t": 1797097055.6679976}
+{"ev": "end", "id": 4, "cpu_s": 0.089709162, "rc": 1, "killed": null, "wall_s": 0.136, "t": 1797097055.8051343}
+{"ev": "begin", "id": 5, "limit_s": 239.727462048, "what": "cd /work && python3 -c \"import highspy; print('highspy ok')\" 2>&1 | tail -1", "t": 1797097058.6179821}
+{"ev": "end", "id": 5, "cpu_s": 0.043011124, "rc": 0, "killed": null, "wall_s": 0.153, "t": 1797097058.7725046}
+{"ev": "begin", "id": 6, "limit_s": 239.684450924, "what": "cd /work && cat > milp1.py <<'EOF'\nimport numpy as np, highspy, sys, time\nN=47\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cs):\n    mx=min(c[0] for c in cs); my=min(c[1] for c in cs)\n    re", "t": 1797097064.7472472}
+{"ev": "end", "id": 6, "cpu_s": 0.070807956, "rc": 0, "killed": null, "wall_s": 0.111, "t": 1797097064.8591685}
+{"ev": "begin", "id": 7, "limit_s": 239.613642968, "what": "cd /work && rm -f enum.py pl.pkl && ls && timeout 200 python3 milp1.py 90 2>&1 | tail -30", "t": 1797097066.0168176}
+{"ev": "end", "id": 7, "cpu_s": 0.098641757, "rc": 0, "killed": null, "wall_s": 0.153, "t": 1797097066.170387}
+{"ev": "begin", "id": 8, "limit_s": 239.515001211, "what": "cd /work && cat > milp2.py <<'EOF'\nimport numpy as np, sys, time\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nfrom scipy.sparse import csr_matrix\nN=47\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,", "t": 1797097069.9536653}
+{"ev": "end", "id": 8, "cpu_s": 81.155445891, "rc": 0, "killed": null, "wall_s": 100.829, "t": 1797097170.783157}
+{"ev": "begin", "id": 9, "limit_s": 158.35955532, "what": "cd /work && cat > torus.py <<'EOF'\nimport sys\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cs):\n    mx=min(c[0] for c in cs); my=min(c[1] for c in cs)\n    return tuple(sorted((c[0]-mx,c[1]-m", "t": 1797097271.0325038}
+{"ev": "end", "id": 9, "cpu_s": 103.538493965, "rc": 0, "killed": null, "wall_s": 120.089, "t": 1797097391.1222665}
+{"ev": "begin", "id": 10, "limit_s": 54.82106135499998, "what": "cd /work && sed -i 's/used\\[pl\\[p\\]\\[x\\]\\])=0;/used[pl[p][x]]=0;/' pack.c && gcc -O2 -o pack pack.c -lm 2>&1 | head -20 && echo COMPILED", "t": 1797097438.5508065}
+{"ev": "end", "id": 10, "cpu_s": 0.168639912, "rc": 0, "killed": null, "wall_s": 0.213, "t": 1797097438.7650008}
+{"ev": "begin", "id": 11, "limit_s": 54.65242144299998, "what": "cd /work && timeout 40 ./pack 18 0 2>&1 | tail -6; python3 verify.py best.txt", "t": 1797097439.7102237}
+{"ev": "end", "id": 11, "cpu_s": 18.052464143, "rc": 0, "killed": null, "wall_s": 18.568, "t": 1797097458.279627}
+{"ev": "begin", "id": 12, "limit_s": 36.59995729999997, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && python3 -c \"\nlines=[l.split() for l in open('best.txt') if l.strip()]\nprint('pieces',len(lines))\nfrom collections import Count", "t": 1797097476.0368466}
+{"ev": "end", "id": 12, "cpu_s": 0.060712157, "rc": 0, "killed": null, "wall_s": 0.1, "t": 1797097476.1391947}
+{"ev": "begin", "id": 13, "limit_s": 36.53924514299996, "what": "cd /work && cat > rect.py <<'EOF'\nimport sys,time\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cs):\n    mx=min(c[0] for c in cs); my=min(c[1] for c in cs)\n    return tuple(sorted((c[0]-mx,c[", "t": 1797097524.9155903}
+{"ev": "end", "id": 13, "cpu_s": 0.033274696, "rc": 0, "killed": null, "wall_s": 0.074, "t": 1797097524.9902496}
+{"ev": "begin", "id": 14, "limit_s": 36.50597044699995, "what": "cd /work && gcc -O2 -o pack3 pack3.c -lm && cp best.txt sol276.txt && timeout 30 ./pack3 16 2>&1 | tail -5; python3 verify.py best.txt", "t": 1797097548.997658}
+{"ev": "end", "id": 14, "cpu_s": 16.205404315, "rc": 0, "killed": null, "wall_s": 16.548, "t": 1797097565.5483153}
+{"ev": "begin", "id": 15, "limit_s": 20.300566131999943, "what": "cd /work && cp best.txt solution.txt && cp best.txt sol283.txt && wc -l solution.txt", "t": 1797097569.5084553}
+{"ev": "end", "id": 15, "cpu_s": 0.013642942, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1797097569.568901}
+{"ev": "begin", "id": 16, "limit_s": 20.286923189999953, "what": "cd /work && sed 's/^    for(int t=0;t<30;t++){/    if(argc>2) load_sol(argv[2]);\\n    for(int t=0;t<6;t++){/' pack3.c | sed 's/^int main(int argc,char\\*\\*argv){/static void load_sol(const char*fn);\\ni", "t": 1797097585.3064976}
+{"ev": "end", "id": 16, "cpu_s": 13.25690736, "rc": 0, "killed": null, "wall_s": 14.128, "t": 1797097599.4356892}
+{"ev": "begin", "id": 17, "limit_s": 7.030015829999968, "what": "cd /work && cp best.txt solution.txt && cp best.txt sol284.txt && (timeout 6 ./pack4 4 sol284.txt 2>&1 | tail -2); cp best.txt solution.txt; python3 verify.py solution.txt", "t": 1797097603.1794152}
+{"ev": "end", "id": 17, "cpu_s": 4.054644574, "rc": 0, "killed": null, "wall_s": 4.224, "t": 1797097607.4041114}

@@ -1,0 +1,50 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/method.md; echo ---; cat /work/solution.txt | head -50; echo ---; cat /work/verify.py", "t": 1797094583.2321649}
+{"ev": "end", "id": 0, "cpu_s": 0.017355024, "rc": 0, "killed": null, "wall_s": 0.049, "t": 1797094583.2852407}
+{"ev": "begin", "id": 1, "limit_s": 239.982644976, "what": "cd /work && ls -la && cat solution.txt | tr -d '\\n' | wc -c && python3 verify.py solution.txt", "t": 1797094633.7667656}
+{"ev": "end", "id": 1, "cpu_s": 0.037507422, "rc": 0, "killed": null, "wall_s": 0.086, "t": 1797094633.8537178}
+{"ev": "begin", "id": 2, "limit_s": 239.945137554, "what": "cd /work && gcc -O2 -o labs labs.c && python3 - <<'EOF'\nimport itertools\ndef E(a):\n    n=len(a); s=0\n    for k in range(1,n):\n        s+=sum(a[i]*a[i+k] for i in range(n-k))**2\n    return s\nn=12\nbest=", "t": 1797094643.6934512}
+{"ev": "end", "id": 2, "cpu_s": 2.583797088, "rc": 0, "killed": null, "wall_s": 3.374, "t": 1797094647.0682673}
+{"ev": "begin", "id": 3, "limit_s": 237.361340466, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('labs.c').read()\ns=s.replace(\"\"\"static void fillRandom(void){\n  for(int i=0;i<np;i++) a[i]= (xr()&1)?1:-1;\n  if(np==2) for(int i=0;i<n/2;i++) a[n-1-i]= (", "t": 1797094650.6699502}
+{"ev": "end", "id": 3, "cpu_s": 5.972327731, "rc": 0, "killed": null, "wall_s": 6.452, "t": 1797094657.122707}
+{"ev": "begin", "id": 4, "limit_s": 231.389012735, "what": "cd /work && timeout 40 ./labs 178 0 8 1 10 10 0.5 /tmp/f178.txt 2>&1 | tail -5; echo \"full:\"; cat /tmp/f178.txt; echo \"skew:\"; timeout 40 ./labs 178 1 8 2 10 10 0.5 /tmp/s178.txt 2>&1 | tail -5; cat /", "t": 1797094659.3627112}
+{"ev": "end", "id": 4, "cpu_s": 13.823909284, "rc": 0, "killed": null, "wall_s": 16.075, "t": 1797094675.438567}
+{"ev": "begin", "id": 5, "limit_s": 217.565103451, "what": "cd /work && gcc -O3 -march=native -o labs2 labs2.c && ./labs2 12 0 2 1 5 10 500 /tmp/t.txt 2>&1 | tail -2 && cat /tmp/t.txt && ./labs2 12 1 2 1 5 10 500 /tmp/t2.txt 2>&1|tail -2 && cat /tmp/t2.txt && ", "t": 1797094725.1036468}
+{"ev": "end", "id": 5, "cpu_s": 9.517897759, "rc": 0, "killed": null, "wall_s": 10.303, "t": 1797094735.4078045}
+{"ev": "begin", "id": 6, "limit_s": 208.047205692, "what": "cd /work && cat > chk.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#define N 20\nint a[N],C[N],T[N],D[N];\nint main(){\n  srand(5);\n  for(int i=0;i<N;i++) a[i]=(rand()&1)?1:-1;\n  long long E=0;\n  for", "t": 1797094749.4122236}
+{"ev": "end", "id": 6, "cpu_s": 0.075720313, "rc": 0, "killed": null, "wall_s": 0.307, "t": 1797094749.7238038}
+{"ev": "begin", "id": 7, "limit_s": 207.971485379, "what": "cd /work && python3 - <<'EOF'\ns=open('labs2.c').read()\ns=s.replace(\"\"\"      int dk=-2*(ap*s1+aq*s2);\n      if(dk) d += 2*(long long)C[k]*dk + (long long)dk*dk;\n    }\n    Dsk[m]=d;\"\"\",\"\"\"      int dk=-", "t": 1797094761.9304783}
+{"ev": "end", "id": 7, "cpu_s": 4.747364456, "rc": 0, "killed": null, "wall_s": 8.662, "t": 1797094770.5929472}
+{"ev": "begin", "id": 8, "limit_s": 203.224120923, "what": "cd /work && for cfg in \"10 10 200000 4\" \"20 20 200000 4\" \"5 5 200000 4\" \"10 10 5000 8\"; do set -- $cfg; ./labs2 178 0 10 7 $1 $2 $3 /tmp/sw_$1_$2_$3_$4.txt $4 2>/dev/null | sed \"s/^/tenure=$1+$2 stall", "t": 1797094773.1594877}
+{"ev": "end", "id": 8, "cpu_s": 37.239930378, "rc": 0, "killed": null, "wall_s": 40.092, "t": 1797094813.2528172}
+{"ev": "begin", "id": 9, "limit_s": 165.984190545, "what": "cd /work && python3 - <<'EOF'\ndef E(a):\n    n=len(a);s=0\n    for k in range(1,n):\n        s+=sum(a[i]*a[i+k] for i in range(n-k))**2\n    return s\np=179\nchi=[0]*p\nfor i in range(1,p):\n    chi[i]=1 if p", "t": 1797094824.861156}
+{"ev": "end", "id": 9, "cpu_s": 0.177193836, "rc": 0, "killed": null, "wall_s": 0.492, "t": 1797094825.353823}
+{"ev": "begin", "id": 10, "limit_s": 165.806996709, "what": "cd /work && python3 - <<'EOF'\nimport itertools\ndef E(a):\n    n=len(a);s=0\n    for k in range(1,n):\n        s+=sum(a[i]*a[i+k] for i in range(n-k))**2\n    return s\nfor n in (16,18,20):\n    best=10**9\n ", "t": 1797094830.6522508}
+{"ev": "end", "id": 10, "cpu_s": 10.120826948, "rc": 0, "killed": null, "wall_s": 14.231, "t": 1797094844.88384}
+{"ev": "begin", "id": 11, "limit_s": 155.686169761, "what": "cd /work && sed -i 's/pop\\[worst\\].e=e; )/pop[worst].e=e; }/' labs3.c && gcc -O3 -march=native -o labs3 labs3.c 2>&1 | head -20 && echo OK && ./labs3 178 15 42 12 20000 5 5 /tmp/m1.txt 10000 2>&1 | ta", "t": 1797094872.1821578}
+{"ev": "end", "id": 11, "cpu_s": 0.822626922, "rc": 0, "killed": null, "wall_s": 0.898, "t": 1797094873.080771}
+{"ev": "begin", "id": 12, "limit_s": 154.863542839, "what": "cd /work && sed -i 's/while(now()<timelimit){/while(now()<t0+timelimit){/' labs3.c && gcc -O3 -march=native -o labs3 labs3.c && ./labs3 178 20 42 12 20000 5 5 /tmp/m1.txt 10000 0.05 2>&1 | tail -6 && ", "t": 1797094875.9668267}
+{"ev": "end", "id": 12, "cpu_s": 20.264828356, "rc": 0, "killed": null, "wall_s": 20.469, "t": 1797094896.4370134}
+{"ev": "begin", "id": 13, "limit_s": 134.598714483, "what": "cd /work && for t in \"5 5\" \"15 15\" \"30 30\"; do set -- $t; ./labs2 100 0 4 11 $1 $2 100000 /tmp/n100_$1.txt 4 2>/dev/null | sed \"s/^/tenure=$1 best=/\"; done; echo; ./labs2 60 0 3 5 5 5 100000 /tmp/n60.", "t": 1797094911.7927623}
+{"ev": "end", "id": 13, "cpu_s": 14.570201099, "rc": 0, "killed": null, "wall_s": 15.08, "t": 1797094926.8739252}
+{"ev": "begin", "id": 14, "limit_s": 120.02851338400001, "what": "cd /work && python3 - <<'EOF'\ns=open('labs4.c').read()\ns=s.replace(\"\"\"static long long curE(void);\"\"\",\"\")\ns=s.replace(\"\"\"static void saveBest(\"\"\",\"\"\"static long long deltaOne(int p){\n  int ap=a[p]; lo", "t": 1797094958.1304133}
+{"ev": "end", "id": 14, "cpu_s": 12.563450752, "rc": 0, "killed": null, "wall_s": 12.697, "t": 1797094970.828467}
+{"ev": "begin", "id": 15, "limit_s": 107.46506263200001, "what": "cd /work && gcc -O3 -march=native -o labs5 labs5.c && ./labs5 100 5 5 0 1 100000 /tmp/w100.txt 4 1 2>/dev/null | sed 's/^/SAW100 /' && ./labs5 178 15 5 0 1 200000 /tmp/w178.txt 4 1 2>/dev/null | sed '", "t": 1797095005.1646798}
+{"ev": "end", "id": 15, "cpu_s": 30.727393586, "rc": 0, "killed": null, "wall_s": 35.342, "t": 1797095040.5078263}
+{"ev": "begin", "id": 16, "limit_s": 76.73766904600001, "what": "cd /work && cat > chk2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#define N 40\nint a[N],C[N],T[N],D[N];\nstatic unsigned long long rs=12345;\nstatic inline unsigned long long xr(void){rs^=rs<<13;r", "t": 1797095055.633426}
+{"ev": "end", "id": 16, "cpu_s": 0.076901054, "rc": 0, "killed": null, "wall_s": 0.122, "t": 1797095055.756897}
+{"ev": "begin", "id": 17, "limit_s": 76.66076799200002, "what": "cd /work && cat > chk3.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#define N 30\nint a[N],C[N],T[N],D[N];\nstatic unsigned long long rs=12345;\nstatic inline unsigned long long xr(void){rs^=rs<<13;r", "t": 1797095060.6456952}
+{"ev": "end", "id": 17, "cpu_s": 0.104424239, "rc": 0, "killed": null, "wall_s": 0.147, "t": 1797095060.7937024}
+{"ev": "begin", "id": 18, "limit_s": 76.55634375300002, "what": "cd /work && cp /tmp/m1.txt solution.txt && python3 verify.py solution.txt && cat > chk4.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#define N 20\nint a[N],C", "t": 1797095117.7312438}
+{"ev": "end", "id": 18, "cpu_s": 0.015451486, "rc": 1, "killed": null, "wall_s": 0.067, "t": 1797095117.7990885}
+{"ev": "begin", "id": 19, "limit_s": 76.54089226700003, "what": "cd /work && cat > chk4.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <limits.h>\n#define N 20\nint a[N],C[N],T[N],D[N];\nsigned char DI[N][N];\nvoid computeC(void){for(int k=1;k<N;k++){int c=0", "t": 1797095128.8409643}
+{"ev": "end", "id": 19, "cpu_s": 27.946991009, "rc": 0, "killed": null, "wall_s": 30.628, "t": 1797095159.4699652}
+{"ev": "begin", "id": 20, "limit_s": 48.59390125800002, "what": "cd /work && python3 - <<'EOF'\ns=open('labs6.c').read()\ns=s.replace(\"\"\"    tabuRun(20000,5,5,stallA,out);\n    for(int r=0;r<maxRounds;r++){\n      long long d;int i,j;\n      if(!twoFlipBest(&d,&i,&j))br", "t": 1797095180.4888687}
+{"ev": "end", "id": 20, "cpu_s": 19.661112539, "rc": 0, "killed": null, "wall_s": 20.398, "t": 1797095200.887706}
+{"ev": "begin", "id": 21, "limit_s": 28.93278871900003, "what": "cd /work && ./labs3 178 15 777 16 20000 5 5 /work/bestMA.txt 15000 0.05 2>&1|tail -2 && python3 verify.py /work/bestMA.txt && ./labs5 178 9 31 3 6 3000 /work/bestS.txt 3 0 /work/bestMA.txt 2>&1|tail -", "t": 1797095208.2921863}
+{"ev": "end", "id": 21, "cpu_s": 23.542751158, "rc": 0, "killed": null, "wall_s": 24.11, "t": 1797095232.4027784}
+{"ev": "begin", "id": 22, "limit_s": 5.390037561000042, "what": "cd /work && cp best6.txt solution.txt && python3 verify.py solution.txt && wc -c solution.txt", "t": 1797095238.264721}
+{"ev": "end", "id": 22, "cpu_s": 0.02644125, "rc": 0, "killed": null, "wall_s": 0.092, "t": 1797095238.3580203}
+{"ev": "begin", "id": 23, "limit_s": 5.3635963110000375, "what": "cd /work && timeout 4.5 ./labs2 178 0 4 2024 5 5 20000 /work/last.txt 4 2>/dev/null; v=$(cat last.txt); echo \"got=$v cur=2777\"; if [ -n \"$v\" ] && [ \"$v\" -lt 2777 ]; then cp last.txt solution.txt; echo", "t": 1797095243.0142493}
+{"ev": "end", "id": 23, "cpu_s": 3.417337983, "rc": 0, "killed": null, "wall_s": 4.105, "t": 1797095247.1198828}
+{"ev": "begin", "id": 24, "limit_s": 1.9462583280000274, "what": "cd /work && cp last.txt solution.txt && head -c 200 solution.txt", "t": 1797095252.2535248}
+{"ev": "end", "id": 24, "cpu_s": 0.009448154, "rc": 0, "killed": null, "wall_s": 0.096, "t": 1797095252.3497589}

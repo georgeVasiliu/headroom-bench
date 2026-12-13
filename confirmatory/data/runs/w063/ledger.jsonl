@@ -1,0 +1,38 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/method.md; echo ---; cat /work/solution.txt; echo ---; ls /work", "t": 1797094562.9366553}
+{"ev": "end", "id": 0, "cpu_s": 0.014095889, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1797094562.9991813}
+{"ev": "begin", "id": 1, "limit_s": 239.985904111, "what": "cd /work && cat verify.py | head -40 && nproc", "t": 1797094573.081997}
+{"ev": "end", "id": 1, "cpu_s": 0.012962541, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1797094573.1494026}
+{"ev": "begin", "id": 2, "limit_s": 239.97294157, "what": "cd /work && gcc -O2 -o sa sa.c -lm && time ./sa 15 1 /work/b1.txt 2>&1 | tail -3 && python3 -c \"\ns=open('/work/b1.txt').read().strip(); a=[1 if c=='+' else -1 for c in s]\nprint(len(a), sum(sum(a[i]*a[", "t": 1797094587.5274034}
+{"ev": "end", "id": 2, "cpu_s": 15.159263682, "rc": 0, "killed": null, "wall_s": 15.347, "t": 1797094602.8755324}
+{"ev": "begin", "id": 3, "limit_s": 224.813677888, "what": "cd /work && python3 -c \"\nimport random,statistics\nn=178\ndef C(a):\n    return [sum(a[i]*a[i+k] for i in range(n-k)) for k in range(1,n)]\nfor trial in range(3):\n    a=[random.choice([1,-1]) for _ in ran", "t": 1797094613.9075665}
+{"ev": "end", "id": 3, "cpu_s": 0.061686599, "rc": 0, "killed": null, "wall_s": 0.113, "t": 1797094614.0217938}
+{"ev": "begin", "id": 4, "limit_s": 224.751991289, "what": "cd /work && python3 -c \"\nimport statistics\nn=178\ns=open('/work/b1.txt').read().strip(); a=[1 if c=='+' else -1 for c in s]\nc=[sum(a[i]*a[i+k] for i in range(n-k)) for k in range(1,n)]\nprint('E',sum(x*", "t": 1797094616.3834684}
+{"ev": "end", "id": 4, "cpu_s": 0.039949709, "rc": 0, "killed": null, "wall_s": 0.08, "t": 1797094616.4651206}
+{"ev": "begin", "id": 5, "limit_s": 224.71204158, "what": "cd /work && python3 - <<'EOF'\ns=open('sa2.c').read()\ns=s.replace(\"\"\"        double f0 = pow(a1/a0, 1.0/S);\n        double T;\"\"\",\"\"\"        double f0 = pow(a1/a0, 1.0/S);\n        double T, Tf = a0;\"\"\")", "t": 1797094629.60832}
+{"ev": "end", "id": 5, "cpu_s": 24.156733925, "rc": 0, "killed": null, "wall_s": 26.246, "t": 1797094655.8558335}
+{"ev": "begin", "id": 6, "limit_s": 200.555307655, "what": "cd /work && sed -i 's|C\\[k\\]+= -2\\*ai\\*s;|C[k]+= 2*ai*s;|' tabu.c && gcc -O3 -march=native -o tabu tabu.c -lm && ./tabu 10 3 /work/t3.txt 6 16 2>&1|tail -1", "t": 1797094696.8035135}
+{"ev": "end", "id": 6, "cpu_s": 10.145275455, "rc": 0, "killed": null, "wall_s": 10.491, "t": 1797094707.295503}
+{"ev": "begin", "id": 7, "limit_s": 190.4100322, "what": "cd /work && sed -i 's/int maxIter = 200000;/int maxIter = argc>6? atoi(argv[6]) : 200000;\\n        int stag = argc>7? atoi(argv[7]) : 20000;/; s/if(it-lastImp>20000) break;/if(it-lastImp>stag) break;/", "t": 1797094726.1959383}
+{"ev": "end", "id": 7, "cpu_s": 24.181625945, "rc": 0, "killed": null, "wall_s": 26.041, "t": 1797094752.2382438}
+{"ev": "begin", "id": 8, "limit_s": 166.228406255, "what": "cd /work && python3 -c \"\np=179\ndef leg(i):\n    i%=p\n    if i==0: return 0\n    return 1 if pow(i,(p-1)//2,p)==1 else -1\nbase=[leg(i) for i in range(p)]\nprint(base[:10], sum(1 for x in base if x==1))\nbe", "t": 1797094755.4170475}
+{"ev": "end", "id": 8, "cpu_s": 20.98362653, "rc": 0, "killed": null, "wall_s": 27.873, "t": 1797094783.2907772}
+{"ev": "begin", "id": 9, "limit_s": 145.244779725, "what": "cd /work && python3 -c \"\nimport numpy as np\np=179\nL=np.zeros(p,dtype=np.int64)\nfor i in range(1,p): L[i]=1 if pow(i,(p-1)//2,p)==1 else -1\nn=178\nbestE=10**9;bests=None\nfor s0 in (1,-1):\n    base=L.cop", "t": 1797094814.1154249}
+{"ev": "end", "id": 9, "cpu_s": 0.174164433, "rc": 0, "killed": null, "wall_s": 0.22, "t": 1797094814.3363874}
+{"ev": "begin", "id": 10, "limit_s": 145.070615292, "what": "cd /work && gcc -O3 -march=native -o ta ta.c -lm 2>&1|head -5; for th in 100 250 500; do cp legendre.txt L$th.txt; ./ta 5 1 /work/L$th.txt $th 0 2000000 2>&1|tail -1; done", "t": 1797094817.1936116}
+{"ev": "end", "id": 10, "cpu_s": 15.173652493, "rc": 0, "killed": null, "wall_s": 18.166, "t": 1797094835.3607895}
+{"ev": "begin", "id": 11, "limit_s": 129.896962799, "what": "cd /work && cp legendre.txt A1.txt && ./ta 12 2 /work/A1.txt 300 0 150000000 2>&1|tail -1; cp legendre.txt A2.txt; ./ta 12 3 /work/A2.txt 800 0 150000000 2>&1|tail -1", "t": 1797094841.8970811}
+{"ev": "end", "id": 11, "cpu_s": 24.017909291, "rc": 0, "killed": null, "wall_s": 25.694, "t": 1797094867.5920663}
+{"ev": "begin", "id": 12, "limit_s": 105.879053508, "what": "cd /work && python3 - <<'EOF'\ns=open('ta.c').read()\ns=s.replace('''done:\n    fprintf(stderr,\"bestE''','''done:\n    { int Cs[NK+1]; long Ec=0; for(int k=1;k<=NK;k++){int t=0;for(int i=0;i+k<N;i++) t+=a", "t": 1797094890.672526}
+{"ev": "end", "id": 12, "cpu_s": 16.193128548, "rc": 0, "killed": null, "wall_s": 16.55, "t": 1797094907.2237775}
+{"ev": "begin", "id": 13, "limit_s": 89.68592496, "what": "cd /work && cp legendre.txt solution.txt && python3 - <<'EOF'\ns=open('ta.c').read()\ns=s.replace('''    int S = argc>6? atoi(argv[6]) : 3000000;''','''    int S = argc>6? atoi(argv[6]) : 3000000;\n    i", "t": 1797094936.5107071}
+{"ev": "end", "id": 13, "cpu_s": 15.210050233, "rc": 0, "killed": null, "wall_s": 15.31, "t": 1797094951.821748}
+{"ev": "begin", "id": 14, "limit_s": 74.47587472699999, "what": "cd /work && python3 - <<'EOF'\ns=open('tabu.c').read()\ns=s.replace('''            allDelta();\n            int bi=-1,bv=1<<30;\n            for(int i=0;i<N;i++){\n                if(tabu[i]>it && !(Ecur+d", "t": 1797094974.007123}
+{"ev": "end", "id": 14, "cpu_s": 0.27176508, "rc": 1, "killed": null, "wall_s": 0.321, "t": 1797094974.329557}
+{"ev": "begin", "id": 15, "limit_s": 74.204109647, "what": "cd /work && sed -i 's|static inline int rnd(int m){ return (int)(xr()%(unsigned long long)m); }|static inline int rnd(int m){ return (int)(xr()%(unsigned long long)m); }\\nstatic inline double rndd(voi", "t": 1797094976.1535816}
+{"ev": "end", "id": 15, "cpu_s": 12.213197346, "rc": 0, "killed": null, "wall_s": 12.318, "t": 1797094988.4721498}
+{"ev": "begin", "id": 16, "limit_s": 61.99091230100001, "what": "cd /work && gcc -O3 -march=native -o hybrid hybrid.c -lm && cp legendre.txt H1.txt && ./hybrid 40 5 /work/H1.txt 2>&1|tail -12", "t": 1797095024.9105966}
+{"ev": "end", "id": 16, "cpu_s": 40.15541951, "rc": 0, "killed": null, "wall_s": 48.51, "t": 1797095073.4218388}
+{"ev": "begin", "id": 17, "limit_s": 21.835492791000007, "what": "cd /work && gcc -O3 -march=native -o two two.c -lm && cp legendre.txt T1.txt && ./two 18 9 /work/T1.txt 2>&1|tail -6", "t": 1797095095.1759384}
+{"ev": "end", "id": 17, "cpu_s": 18.298331558, "rc": 0, "killed": null, "wall_s": 19.005, "t": 1797095114.1823592}
+{"ev": "begin", "id": 18, "limit_s": 3.537161233000006, "what": "cd /work && head -c 200 solution.txt; echo; wc -c solution.txt", "t": 1797095116.782939}
+{"ev": "end", "id": 18, "cpu_s": 0.007336576, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1797095116.8366349}

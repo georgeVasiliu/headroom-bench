@@ -1,0 +1,36 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/method.md; echo ===; ls -la /work", "t": 1797084696.1169875}
+{"ev": "end", "id": 0, "cpu_s": 0.014833885, "rc": 0, "killed": null, "wall_s": 0.124, "t": 1797084696.2421436}
+{"ev": "begin", "id": 1, "limit_s": 239.985166115, "what": "cat /work/verify.py; echo ===; cat /work/solution.txt", "t": 1797084697.6164386}
+{"ev": "end", "id": 1, "cpu_s": 0.011552132, "rc": 0, "killed": null, "wall_s": 0.083, "t": 1797084697.7018788}
+{"ev": "begin", "id": 2, "limit_s": 239.973613983, "what": "mkdir -p /work/c && cd /work/c && cat > base.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define NX 7\n#define NY 8\n#define NZ 9\n#define N (NX*NY*NZ)\nint nbr[N][6];\nint gx[N],g", "t": 1797084766.7084987}
+{"ev": "end", "id": 2, "cpu_s": 0.793013741, "rc": 0, "killed": null, "wall_s": 0.848, "t": 1797084767.5570955}
+{"ev": "begin", "id": 3, "limit_s": 239.180600242, "what": "cd /work/c && cat > ils.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define NX 7\n#define NY 8\n#define NZ 9\n#define N (NX*NY*NZ)\nint nbr[N][6];\nint gx[N],gy[N],gz[N];\nstatic in", "t": 1797084786.1004353}
+{"ev": "end", "id": 3, "cpu_s": 2.763651821, "rc": 0, "killed": null, "wall_s": 2.851, "t": 1797084788.9526973}
+{"ev": "begin", "id": 4, "limit_s": 236.416948421, "what": "cd /work/c && cat > ils2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define NX 7\n#define NY 8\n#define NZ 9\n#define N (NX*NY*NZ)\nint nbr[N][6];\nint gx[N],gy[N],gz[N];\nstatic i", "t": 1797084823.1769543}
+{"ev": "end", "id": 4, "cpu_s": 0.673441766, "rc": 0, "killed": null, "wall_s": 0.806, "t": 1797084823.986757}
+{"ev": "begin", "id": 5, "limit_s": 235.743506655, "what": "cd /work/c && cat > sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define NX 7\n#define NY 8\n#define NZ 9\n#define NC 56\n#define NCELL 504\nint cidx[NX][NY];\nint cx[NC],cy[NC];\n", "t": 1797085077.5677779}
+{"ev": "end", "id": 5, "cpu_s": 15.330568447, "rc": 0, "killed": null, "wall_s": 15.975, "t": 1797085093.5431774}
+{"ev": "begin", "id": 6, "limit_s": 220.412938208, "what": "cd /work/c && sed -i 's/#include <string.h>/#include <string.h>\\n#include <math.h>/' sa.c && gcc -O2 -o sa sa.c -lm && ./sa 20000 3.0 0 | tail -5; echo \"---- file:\"; head -3 /work/c/sa_best.txt 2>/dev", "t": 1797085102.3353467}
+{"ev": "end", "id": 6, "cpu_s": 0.33303768, "rc": 0, "killed": null, "wall_s": 0.384, "t": 1797085102.7209468}
+{"ev": "begin", "id": 7, "limit_s": 220.079900528, "what": "cd /work/c && cat > sa2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define NX 7\n#define NY 8\n#define NZ 9\n#define NC 56\n#define NCELL 504\nint cidx[NX][NY];\n", "t": 1797085140.11507}
+{"ev": "end", "id": 7, "cpu_s": 0.316759032, "rc": 0, "killed": null, "wall_s": 0.357, "t": 1797085140.4731193}
+{"ev": "begin", "id": 8, "limit_s": 219.763141496, "what": "cd /work/c && for lam in 0.5 1.0 1.5 2.0; do ./sa2 5000000 $lam 0 7 | tail -1; done", "t": 1797085150.880207}
+{"ev": "end", "id": 8, "cpu_s": 6.605067217, "rc": 0, "killed": null, "wall_s": 6.848, "t": 1797085157.729211}
+{"ev": "begin", "id": 9, "limit_s": 213.158074279, "what": "cd /work/c && python3 - <<'EOF'\nimport re\ns=open('sa2.c').read()\ns=s.replace(\"\"\"    int newf=nm-(int)(LAM*(nP1+abs(nE-(nm-1))));\"\"\",\"\"\"    if(it%500000==0&&it>0){int fm,fp,fe;full(&fm,&fp,&fe); if(fm!", "t": 1797085162.0603924}
+{"ev": "end", "id": 9, "cpu_s": 1.296860287, "rc": 0, "killed": null, "wall_s": 1.78, "t": 1797085163.8414166}
+{"ev": "begin", "id": 10, "limit_s": 211.861213992, "what": "cd /work/c && python3 - <<'EOF'\ns=open('sa2.c').read()\ns=s.replace(\"\"\"      int oldd=deg[c*9+z];\n      if(oldd>2)dP1-=oldd-2;\"\"\",\"\"\"      int oldd=deg[c*9+z];\n      if(o&&oldd>2)dP1-=oldd-2;\"\"\")\ns=s.r", "t": 1797085168.3867857}
+{"ev": "end", "id": 10, "cpu_s": 5.993517781, "rc": 0, "killed": null, "wall_s": 6.201, "t": 1797085174.5889535}
+{"ev": "begin", "id": 11, "limit_s": 205.867696211, "what": "cd /work/c && cat > sa3.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define NX 7\n#define NY 8\n#define NZ 9\n#define NC 56\n#define NCELL 504\nint cidx[NX][NY],c", "t": 1797085197.1619768}
+{"ev": "end", "id": 11, "cpu_s": 5.908350963, "rc": 0, "killed": null, "wall_s": 6.016, "t": 1797085203.1788423}
+{"ev": "begin", "id": 12, "limit_s": 199.95934524799998, "what": "cd /work/c && python3 - <<'EOF'\ns=open('sa3.c').read()\ns=s.replace(\"\"\"      if(P1==0&&E==m-1&&m>bestm){\n        int n=walk(path);\n        if(n==m){bestm=m;save(\"/work/c/sa3_best.txt\",path,n);}\n      }", "t": 1797085209.0971756}
+{"ev": "end", "id": 12, "cpu_s": 0.293193954, "rc": 0, "killed": null, "wall_s": 0.338, "t": 1797085209.435962}
+{"ev": "begin", "id": 13, "limit_s": 199.66615129399997, "what": "cd /work/c && cat > sa4.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define NX 7\n#define NY 8\n#define NZ 9\n#define NC 56\n#define NCELL 504\nint cidx[NX][NY],c", "t": 1797085295.8369718}
+{"ev": "end", "id": 13, "cpu_s": 8.762502236, "rc": 0, "killed": null, "wall_s": 10.374, "t": 1797085306.2114673}
+{"ev": "begin", "id": 14, "limit_s": 190.90364905799998, "what": "cd /work/c && python3 - <<'EOF'\ns=open('sa4.c').read()\ns=s.replace(\"\"\"      if(P1==0&&E==m-1&&m>bestm){\n        int n=walk(path);\n        if(n==m&&chkpath(path,n)){\"\"\",\"\"\"      if(P1==0&&E==m-1){ nval", "t": 1797085313.4199634}
+{"ev": "end", "id": 14, "cpu_s": 1.560155282, "rc": 0, "killed": null, "wall_s": 1.815, "t": 1797085315.2370293}
+{"ev": "begin", "id": 15, "limit_s": 189.343493776, "what": "cd /work/c && python3 - <<'EOF'\ns=open('sa4.c').read()\ns=s.replace(\"\"\"    stamp++; int nC=ncomp();\"\"\",\"\"\"    stamp++; int nC=ncomp();\n    if(it%50000==0){int fm,fp,fe;int sm=m,sp=P1,se=E;full();if(fm=", "t": 1797085319.0791736}
+{"ev": "end", "id": 15, "cpu_s": 1.179604503, "rc": 0, "killed": null, "wall_s": 1.348, "t": 1797085320.4277868}
+{"ev": "begin", "id": 16, "limit_s": 188.163889273, "what": "cd /work/c && cat > ils3.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define NX 7\n#define NY 8\n#define NZ 9\n#define N (NX*NY*NZ)\nint nbr[N][6];\nint gx[N],gy[", "t": 1797085364.6071634}
+{"ev": "end", "id": 16, "cpu_s": 5.234025956, "rc": 0, "killed": null, "wall_s": 5.314, "t": 1797085369.922157}
+{"ev": "begin", "id": 17, "limit_s": 182.92986331699998, "what": "cd /work && cp c/ils3_best.txt solution.txt && python3 verify.py solution.txt", "t": 1797085372.760517}
+{"ev": "end", "id": 17, "cpu_s": 0.031761267, "rc": 0, "killed": null, "wall_s": 0.076, "t": 1797085372.8374825}

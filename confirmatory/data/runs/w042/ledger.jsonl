@@ -1,0 +1,32 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo \"=====\" && cat verify.py && echo \"=====\" && cat solution.txt", "t": 1797070334.1082027}
+{"ev": "end", "id": 0, "cpu_s": 0.01257029, "rc": 0, "killed": null, "wall_s": 0.052, "t": 1797070334.1617143}
+{"ev": "begin", "id": 1, "limit_s": 239.98742971, "what": "cd /work && ls -la && python3 -c \"import sys; print(sys.version)\" && gcc --version | head -1 && nproc", "t": 1797070360.287904}
+{"ev": "end", "id": 1, "cpu_s": 0.0269622, "rc": 0, "killed": null, "wall_s": 0.075, "t": 1797070360.3644042}
+{"ev": "begin", "id": 2, "limit_s": 239.96046751, "what": "cd /work && gcc -O2 -o snake snake.c && ./snake 1 0 3000 && ./snake 1 1 3000 && ./snake 7 0 3000 && ./snake 7 1 3000", "t": 1797070371.8871257}
+{"ev": "end", "id": 2, "cpu_s": 0.261363569, "rc": 0, "killed": null, "wall_s": 0.331, "t": 1797070372.2194765}
+{"ev": "begin", "id": 3, "limit_s": 239.699103941, "what": "cd /work && gcc -O2 -o snake2 snake2.c && time ./snake2 3 200000 10 2>&1 | tail -12", "t": 1797070386.4970183}
+{"ev": "end", "id": 3, "cpu_s": 0.1940685, "rc": 0, "killed": null, "wall_s": 0.31, "t": 1797070386.807338}
+{"ev": "begin", "id": 4, "limit_s": 239.505035441, "what": "cd /work && gcc -O2 -o snake3 snake3.c -lm && for s in 1 2 3; do timeout 20 ./snake3 $s 3000000 1.0 0.002; done", "t": 1797070415.6385016}
+{"ev": "end", "id": 4, "cpu_s": 0.413609558, "rc": 0, "killed": null, "wall_s": 0.579, "t": 1797070416.2194195}
+{"ev": "begin", "id": 5, "limit_s": 239.091425883, "what": "cd /work && gcc -O2 -o gen gen.c && ./gen 2 7 8 1 5000000 0.002 b2.txt && ./gen 2 7 8 2 5000000 0.002 b2.txt && ./gen 2 7 8 3 5000000 0.002 b2.txt && ./gen 2 8 9 1 5000000 0.002 b2b.txt && ./gen 2 7 9", "t": 1797070615.9749188}
+{"ev": "end", "id": 5, "cpu_s": 0.714830975, "rc": 0, "killed": null, "wall_s": 0.793, "t": 1797070616.7688038}
+{"ev": "begin", "id": 6, "limit_s": 238.376594908, "what": "cd /work && gcc -O2 -o lay lay.c && time ./lay 1 3000 100 2>&1 | tail -8", "t": 1797070825.1619654}
+{"ev": "end", "id": 6, "cpu_s": 0.12170843, "rc": 0, "killed": null, "wall_s": 0.167, "t": 1797070825.3297899}
+{"ev": "begin", "id": 7, "limit_s": 238.254886478, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('lay.c').read()\ns=s.replace(\"static unsigned char forb[NP];   /* blocked (forbidden or visited) */\",\n \"static unsigned char forb[NP];   /* positions unav", "t": 1797070836.3242137}
+{"ev": "end", "id": 7, "cpu_s": 0.137397159, "rc": 0, "killed": null, "wall_s": 0.18, "t": 1797070836.505316}
+{"ev": "begin", "id": 8, "limit_s": 238.117489319, "what": "cd /work && python3 - <<'EOF'\ns=open('gen.c').read()\ns=s.replace('''        int v=bestPath[i];\n        for(int k=D-1;k>=0;k--){ int c=v%dim[k]; v/=dim[k]; fprintf(f,\"%d%c\",c,k?' ':'\\\\n'); }''',\n'''   ", "t": 1797070855.1048305}
+{"ev": "end", "id": 8, "cpu_s": 0.673332863, "rc": 0, "killed": null, "wall_s": 0.765, "t": 1797070855.8704906}
+{"ev": "begin", "id": 9, "limit_s": 237.444156456, "what": "cd /work && gcc -O2 -o lay2 lay2.c && ./lay2 1 20000 5 && ./lay2 2 20000 20", "t": 1797070879.171575}
+{"ev": "end", "id": 9, "cpu_s": 0.10449079, "rc": 0, "killed": null, "wall_s": 0.148, "t": 1797070879.320427}
+{"ev": "begin", "id": 10, "limit_s": 237.339665666, "what": "cd /work && gcc -O2 -o ils ils.c && time ./ils 1 3000 3000 40 2>&1 | tail -6", "t": 1797070905.6275258}
+{"ev": "end", "id": 10, "cpu_s": 1.158493596, "rc": 0, "killed": null, "wall_s": 1.215, "t": 1797070906.8438673}
+{"ev": "begin", "id": 11, "limit_s": 236.18117207, "what": "cd /work && cp ils_best.txt s181.txt && python3 verify.py s181.txt && ./ils 2 20000 10000 60 2>&1 | tail -3 && cp ils_best.txt s_b2.txt && python3 verify.py s_b2.txt", "t": 1797070908.949075}
+{"ev": "end", "id": 11, "cpu_s": 2.911315794, "rc": 0, "killed": null, "wall_s": 2.983, "t": 1797070911.9333842}
+{"ev": "begin", "id": 12, "limit_s": 233.269856276, "what": "cd /work && cp s_b2.txt solution.txt && python3 verify.py solution.txt", "t": 1797070928.0322852}
+{"ev": "end", "id": 12, "cpu_s": 0.041023245, "rc": 0, "killed": null, "wall_s": 0.081, "t": 1797070928.1143765}
+{"ev": "begin", "id": 13, "limit_s": 233.228833031, "what": "cd /work && for s in 3 4 5 6 7; do ./ils $s 25000 15000 80 >/dev/null 2>&1; sc=$(python3 verify.py ils_best.txt | awk '{print $2}'); cur=$(python3 verify.py solution.txt | awk '{print $2}'); if [ \"$sc", "t": 1797070934.9849646}
+{"ev": "end", "id": 13, "cpu_s": 52.430412173, "rc": 0, "killed": null, "wall_s": 54.865, "t": 1797070989.851306}
+{"ev": "begin", "id": 14, "limit_s": 180.798420858, "what": "cd /work && for s in 8 9 10 11; do ./ils $s 12000 40000 120 >/dev/null 2>&1; sc=$(python3 verify.py ils_best.txt | awk '{print $2}'); cur=$(python3 verify.py solution.txt | awk '{print $2}'); if [ \"$s", "t": 1797070993.7663844}
+{"ev": "end", "id": 14, "cpu_s": 63.668825064, "rc": 0, "killed": null, "wall_s": 65.753, "t": 1797071059.5199134}
+{"ev": "begin", "id": 15, "limit_s": 117.129595794, "what": "cd /work && python3 - <<'EOF'\ns=open('ils3.c').read()\ns=s.replace(\"static int TJ, TJN, SL;\",\"static int TJ, TJN, SL; static int sufArr[NV];\")\ns=s.replace(\"for(int i=0;i<SL;i++)resPath[depth+i]=bestPat", "t": 1797071083.2110558}
+{"ev": "end", "id": 15, "cpu_s": 5.288696133, "rc": 0, "killed": null, "wall_s": 8.229, "t": 1797071091.4410377}

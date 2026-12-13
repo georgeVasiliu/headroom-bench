@@ -1,0 +1,28 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/method.md; echo ===; cat /work/solution.txt; echo ===; ls -la /work", "t": 1797083622.2122092}
+{"ev": "end", "id": 0, "cpu_s": 0.012369183, "rc": 0, "killed": null, "wall_s": 0.044, "t": 1797083622.257276}
+{"ev": "begin", "id": 1, "limit_s": 239.987630817, "what": "cat /work/verify.py", "t": 1797083667.6781483}
+{"ev": "end", "id": 1, "cpu_s": 0.009681719, "rc": 0, "killed": null, "wall_s": 0.067, "t": 1797083667.7465441}
+{"ev": "begin", "id": 2, "limit_s": 239.977949098, "what": "cd /work && gcc -O2 -o snake snake.c && for m in 0 1; do for L in 5 20 60; do echo -n \"mode $m L $L: \"; ./snake 1 2 $m $L; done; done", "t": 1797083678.1049273}
+{"ev": "end", "id": 2, "cpu_s": 11.994378755, "rc": 0, "killed": null, "wall_s": 12.187, "t": 1797083690.293295}
+{"ev": "begin", "id": 3, "limit_s": 227.983570343, "what": "cd /work && for L in 100 150 250 400; do echo -n \"mode0 L $L: \"; ./snake 7 3 0 $L; done", "t": 1797083692.486415}
+{"ev": "end", "id": 3, "cpu_s": 11.92616547, "rc": 0, "killed": null, "wall_s": 12.081, "t": 1797083704.568668}
+{"ev": "begin", "id": 4, "limit_s": 216.057404873, "what": "cd /work && gcc -O2 -o snake2 snake2.c && ./snake2 8 9 1 3 3 40 20000 && ./snake2 7 9 1 3 3 40 20000 && ./snake2 7 8 1 3 3 40 20000 && ./snake2 7 8 9 3 5 40 20000", "t": 1797083744.7686553}
+{"ev": "end", "id": 4, "cpu_s": 13.601648864, "rc": 0, "killed": null, "wall_s": 14.265, "t": 1797083759.0341487}
+{"ev": "begin", "id": 5, "limit_s": 202.455756009, "what": "cd /work && cat out_7_8_1.txt | tr '\\n' ' ' ; echo; cat out_8_9_1.txt | tr '\\n' ' '", "t": 1797083847.655225}
+{"ev": "end", "id": 5, "cpu_s": 0.014994016, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1797083847.7099864}
+{"ev": "begin", "id": 6, "limit_s": 202.440761993, "what": "cd /work && python3 - <<'EOF'\ns=open('snake3.c').read()\ns=s.replace(\"static int dfscount, dfsbudget;\",\"static int dfscount, dfsbudget;\\nstatic int orig[MAXN]; static int origlen;\")\nold=s[s.index(\"    ", "t": 1797084013.7885354}
+{"ev": "end", "id": 6, "cpu_s": 4.962795682, "rc": 0, "killed": null, "wall_s": 5.196, "t": 1797084018.9860637}
+{"ev": "begin", "id": 7, "limit_s": 197.477966311, "what": "cd /work && gcc -O2 -o layers layers.c && ./layers 1 8 31 3000 2>&1 | tail -5", "t": 1797084234.0829163}
+{"ev": "end", "id": 7, "cpu_s": 8.087555229, "rc": 0, "killed": null, "wall_s": 8.212, "t": 1797084242.2959378}
+{"ev": "begin", "id": 8, "limit_s": 189.390411082, "what": "cd /work && cat > dbg.c <<'EOF'\n#include <stdio.h>\nint main(){return 0;}\nEOF\nsed -i 's/if(l<2){ ok=0; break; }/if(l<2){ ok=0; fprintf(stderr,\"fail y=%d l=%d entry=%d\\\\n\",y,l,entry); break; }/' layers.", "t": 1797084251.597889}
+{"ev": "end", "id": 8, "cpu_s": 0.176279744, "rc": 0, "killed": null, "wall_s": 0.242, "t": 1797084251.8409975}
+{"ev": "begin", "id": 9, "limit_s": 189.21413133800002, "what": "cd /work && python3 - <<'PY'\ns=open('layers.c').read()\ns=s.replace(\"static int dfscount, dfsbudget, depthcap;\",\"static int dfscount, dfsbudget, depthcap, needfree=1;\")\na=s.index(\"static void pdfs(void", "t": 1797084272.832075}
+{"ev": "end", "id": 9, "cpu_s": 35.623514191, "rc": 0, "killed": null, "wall_s": 40.516, "t": 1797084313.348685}
+{"ev": "begin", "id": 10, "limit_s": 153.590617147, "what": "cd /work && python3 - <<'PY'\ns=open('layers.c').read()\ns=s.replace(\"if(y>0){ for(int p=0;p<P;p++) if(used[p]) pallowed[p]=0; pallowed[entry]=1; }\",\n\"if(y>0){ for(int p=0;p<P;p++) if(S[y-1][p]) pallowe", "t": 1797084327.2713165}
+{"ev": "end", "id": 10, "cpu_s": 29.246881562, "rc": 0, "killed": null, "wall_s": 35.44, "t": 1797084362.7118738}
+{"ev": "begin", "id": 11, "limit_s": 124.343735585, "what": "cd /work && python3 - <<'PY'\ns=open('layers.c').read()\ns=s.replace(\"static int dfscount, dfsbudget, depthcap, needfree=1;\",\"static int dfscount, dfsbudget, depthcap, needfree=1;\\nstatic int endmask[P]", "t": 1797084380.330951}
+{"ev": "end", "id": 11, "cpu_s": 73.49403945, "rc": 0, "killed": null, "wall_s": 87.706, "t": 1797084468.0375962}
+{"ev": "begin", "id": 12, "limit_s": 50.84969613499999, "what": "cd /work && (./layers 3 14 31 20000 2>&1|tail -1; cp cand.txt c3.txt; ./layers 4 14 32 20000 2>&1|tail -1; cp cand.txt c4.txt; ./layers 5 14 30 6000 2>&1|tail -1; cp cand.txt c5.txt) ; python3 -c \"\nim", "t": 1797084472.4410923}
+{"ev": "end", "id": 12, "cpu_s": 40.826303081, "rc": 0, "killed": null, "wall_s": 42.213, "t": 1797084514.655364}
+{"ev": "begin", "id": 13, "limit_s": 10.023393053999996, "what": "cd /work && python3 verify.py solution.txt && wc -l solution.txt", "t": 1797084518.5947378}
+{"ev": "end", "id": 13, "cpu_s": 0.034884893, "rc": 0, "killed": null, "wall_s": 0.081, "t": 1797084518.6770499}

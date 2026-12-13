@@ -1,0 +1,72 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1797090088.0775535}
+{"ev": "end", "id": 0, "cpu_s": 0.012155354, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1797090088.1338186}
+{"ev": "begin", "id": 1, "limit_s": 239.987844646, "what": "cd /work && python3 -c \"\nN=650\n# lower bound: for each d, min sum of squares of partial sums of any +-1 seq of length K\ndef K(d): return N//d\nlb=sum((K(d)+1)//2 for d in range(1,N+1))\nprint('LB1',lb, ", "t": 1797090109.4028366}
+{"ev": "end", "id": 1, "cpu_s": 0.021410349, "rc": 0, "killed": null, "wall_s": 0.107, "t": 1797090109.5108914}
+{"ev": "begin", "id": 2, "limit_s": 239.966434297, "what": "cd /work && python3 -c \"\nN=650\n# sieve lambda and mu\nlam=[0]*(N+1); lam[1]=1\nspf=list(range(N+1))\nfor p in range(2,N+1):\n    if spf[p]==p:\n        for q in range(p*p,N+1,p):\n            if spf[q]==q: ", "t": 1797090111.893749}
+{"ev": "end", "id": 2, "cpu_s": 0.025123512, "rc": 0, "killed": null, "wall_s": 0.078, "t": 1797090111.973017}
+{"ev": "begin", "id": 3, "limit_s": 239.941310785, "what": "cd /work && python3 -c \"\nN=650\nimport random\nrandom.seed(1)\nx=[0]+[random.choice([1,-1]) for _ in range(N)]\ntot=0\nfor d in [1,2,3,5,10,100,325]:\n    t=0;s=0\n    for i in range(d,N+1,d):\n        t+=x[i", "t": 1797090117.00752}
+{"ev": "end", "id": 3, "cpu_s": 0.021920725, "rc": 0, "killed": null, "wall_s": 0.076, "t": 1797090117.0849798}
+{"ev": "begin", "id": 4, "limit_s": 239.91939006, "what": "cd /work && python3 -c \"import numpy; print(numpy.__version__)\"; gcc --version | head -1; nproc", "t": 1797090146.163566}
+{"ev": "end", "id": 4, "cpu_s": 0.107617684, "rc": 0, "killed": null, "wall_s": 0.325, "t": 1797090146.4892054}
+{"ev": "begin", "id": 5, "limit_s": 239.811772376, "what": "cd /work && python3 -c \"\nimport numpy as np\nN=650\nK=[0]*(N+1)\nfor d in range(1,N+1): K[d]=N//d\nM=np.zeros((N+1,N+1))\nfor d in range(1,N+1):\n    mult=list(range(d,N+1,d))\n    for a,j in enumerate(mult)", "t": 1797090148.6314607}
+{"ev": "end", "id": 5, "cpu_s": 0.305010482, "rc": 1, "killed": null, "wall_s": 0.495, "t": 1797090149.1278071}
+{"ev": "begin", "id": 6, "limit_s": 239.506761894, "what": "cd /work && python3 -c \"\nimport numpy as np\nN=650\nrows=[]\nfor d in range(1,N+1):\n    for m in range(1,N//d+1):\n        r=np.zeros(N)\n        r[d-1:m*d:d]=1\n        rows.append(r)\nA=np.array(rows)\nprin", "t": 1797090152.472867}
+{"ev": "end", "id": 6, "cpu_s": 0.167096038, "rc": 1, "killed": null, "wall_s": 0.414, "t": 1797090152.8878043}
+{"ev": "begin", "id": 7, "limit_s": 239.339665856, "what": "cd /work && python3 -c \"\nimport numpy as np\nN=650\nrows=[]\nfor d in range(1,N+1):\n    for m in range(1,N//d+1):\n        r=np.zeros(N)\n        r[d-1:m*d:d]=1\n        rows.append(r)\nA=np.array(rows)\nM=A.", "t": 1797090155.1010044}
+{"ev": "end", "id": 7, "cpu_s": 0.232844628, "rc": 0, "killed": null, "wall_s": 0.606, "t": 1797090155.7078063}
+{"ev": "begin", "id": 8, "limit_s": 239.106821228, "what": "mkdir -p /work/c && cd /work/c && cat > sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 650\nint K[N+1];\nint off[N+1];\nint Sarr[440", "t": 1797090178.8728354}
+{"ev": "end", "id": 8, "cpu_s": 1.543350097, "rc": 0, "killed": null, "wall_s": 1.599, "t": 1797090180.472999}
+{"ev": "begin", "id": 9, "limit_s": 237.563471131, "what": "cd /work/c && for T0 in 30 100 300; do for T1 in 0.2 0.5; do echo -n \"T0=$T0 T1=$T1 \"; ./sa 7 10000000 $T0 $T1 2>/dev/null; done; done", "t": 1797090183.3775482}
+{"ev": "end", "id": 9, "cpu_s": 53.482811461, "rc": 0, "killed": null, "wall_s": 54.861, "t": 1797090238.239513}
+{"ev": "begin", "id": 10, "limit_s": 184.08065967, "what": "cd /work/c && for T0 in 1000 3000; do for T1 in 0.5 2.0; do echo -n \"T0=$T0 T1=$T1 \"; ./sa 7 10000000 $T0 $T1 2>/dev/null; done; done", "t": 1797090241.1294584}
+{"ev": "end", "id": 10, "cpu_s": 32.275275227, "rc": 0, "killed": null, "wall_s": 37.468, "t": 1797090278.5978477}
+{"ev": "begin", "id": 11, "limit_s": 151.805384443, "what": "cd /work/c && cat > tabu.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define N 650\nint K[N+1],off[N+1];\nint Qarr[4400]; int *Q[N+1];\nint x[N+1]; int g[N+1]; ", "t": 1797090299.9042556}
+{"ev": "end", "id": 11, "cpu_s": 0.558861938, "rc": 0, "killed": null, "wall_s": 1.141, "t": 1797090301.0456007}
+{"ev": "begin", "id": 12, "limit_s": 151.246522505, "what": "cd /work/c && cat > dbg.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 650\nint K[N+1],off[N+1];\nint Qarr[4400]; int *Q[N+1];\nint x[N+1]; int g[N+1]; int cst[N+1];\nint d", "t": 1797090310.3323917}
+{"ev": "end", "id": 12, "cpu_s": 0.106103701, "rc": 0, "killed": null, "wall_s": 0.334, "t": 1797090310.6678412}
+{"ev": "begin", "id": 13, "limit_s": 151.140418804, "what": "cd /work/c && cat > dbg2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 650\nint K[N+1],off[N+1];\nint Qarr[4400]; int *Q[N+1];\nint x[N+1]; int g[N+1]; int cst[N+1];\nint ", "t": 1797090319.3924286}
+{"ev": "end", "id": 13, "cpu_s": 0.117198905, "rc": 0, "killed": null, "wall_s": 0.351, "t": 1797090319.7447376}
+{"ev": "begin", "id": 14, "limit_s": 151.02321989900003, "what": "cd /work/c && sed -i 's|for(int d=1;d<=N;d++){int t=0,s=0;for(int m=K\\[d\\];m>=1;m--){t+=x\\[m\\*d\\];s+=t;Qc\\[off\\[d\\]+m\\]=s;}}|for(int d=1;d<=N;d++){int t=0;for(int m=1;m<=K[d];m++){t+=x[m*d];Qc[off[d]+", "t": 1797090322.7707393}
+{"ev": "end", "id": 14, "cpu_s": 0.134206947, "rc": 0, "killed": null, "wall_s": 0.382, "t": 1797090323.1532536}
+{"ev": "begin", "id": 15, "limit_s": 150.88901295200003, "what": "cd /work/c && cat > dbg3.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#define N 650\nint K[N+1],off[N+1];\nint Q[4400], g[N+1], cst[N+1], x[N+1];\nint divs[N+1][24], ndiv[N+1];\nlong long E;\nvoid buil", "t": 1797090333.7954106}
+{"ev": "end", "id": 15, "cpu_s": 0.024977768, "rc": 127, "killed": null, "wall_s": 0.155, "t": 1797090333.9515624}
+{"ev": "begin", "id": 16, "limit_s": 150.86403518400002, "what": "cd /work/c && sed -i 's/#define N 650/#define N 650\\n#include <string.h>/' dbg3.c && sed -i 's/\\[4400\\]/[5200]/g' dbg3.c && gcc -O2 -o dbg3 dbg3.c && ./dbg3", "t": 1797090335.9835598}
+{"ev": "end", "id": 16, "cpu_s": 0.098784163, "rc": 0, "killed": null, "wall_s": 0.15, "t": 1797090336.1348026}
+{"ev": "begin", "id": 17, "limit_s": 150.765251021, "what": "cd /work/c && cat > dbg4.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 650\nint K[N+1],off[N+1];\nint Q[5200], g[N+1], cst[N+1], x[N+1];\nint divs[N+1][24], ndiv[N+1];\nlo", "t": 1797090345.036206}
+{"ev": "end", "id": 17, "cpu_s": 0.096004901, "rc": 0, "killed": null, "wall_s": 0.351, "t": 1797090345.3876138}
+{"ev": "begin", "id": 18, "limit_s": 150.66924612000003, "what": "cd /work/c && cat > ts.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define N 650\n#define SZ 5200\nint K[N+1],off[N+1];\nint Q[SZ], g[N+1], cst[N+1], x[N+1];\nin", "t": 1797090355.0044887}
+{"ev": "end", "id": 18, "cpu_s": 5.14382496, "rc": 0, "killed": null, "wall_s": 8.996, "t": 1797090364.0015652}
+{"ev": "begin", "id": 19, "limit_s": 145.52542116, "what": "cd /work/c && cat > greedy.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 650\n#define SZ 5200\nint K[N+1],off[N+1];\nint x[N+1];\nint divs[N+1][24], ndiv[N+1];\nstatic unsi", "t": 1797090392.9087493}
+{"ev": "end", "id": 19, "cpu_s": 0.070429167, "rc": 0, "killed": null, "wall_s": 0.098, "t": 1797090393.007632}
+{"ev": "begin", "id": 20, "limit_s": 145.45499199300002, "what": "cd /work/c && cat > gr2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 650\n#define SZ 5200\nint K[N+1],off[N+1];\nint x[N+1],bx[N+1];\nint divs[N+1][24], ndiv[N+1];\nstatic", "t": 1797090403.3546512}
+{"ev": "end", "id": 20, "cpu_s": 0.099627835, "rc": 0, "killed": null, "wall_s": 0.143, "t": 1797090403.4984705}
+{"ev": "begin", "id": 21, "limit_s": 145.355364158, "what": "cd /work/c && cat > gr3.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define N 650\n#define SZ 5200\nint K[N+1],off[N+1];\nint x[N+1],bx[N+1];\nint divs[N+1][24],", "t": 1797090412.8044052}
+{"ev": "end", "id": 21, "cpu_s": 3.735677391, "rc": 0, "killed": null, "wall_s": 3.799, "t": 1797090416.6048923}
+{"ev": "begin", "id": 22, "limit_s": 141.61968676700002, "what": "cd /work/c && for b in -0.02 -0.05 -0.1 -0.3; do ./gr3 20000 $b 0; done; for p in 0.005 0.02 0.05 0.1 0.2; do ./gr3 20000 0 $p; done", "t": 1797090418.8959093}
+{"ev": "end", "id": 22, "cpu_s": 5.044772415, "rc": 0, "killed": null, "wall_s": 5.15, "t": 1797090424.04727}
+{"ev": "begin", "id": 23, "limit_s": 136.574914352, "what": "cd /work/c && ./gr3 40000 0 0.01 g1.txt && cat > sa2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define N 650\n#define SZ 5200\nint K[N+1],off[N+1];\nint Q[SZ]", "t": 1797090434.2845964}
+{"ev": "end", "id": 23, "cpu_s": 1.502989164, "rc": 0, "killed": null, "wall_s": 1.568, "t": 1797090435.8530784}
+{"ev": "begin", "id": 24, "limit_s": 135.07192518800002, "what": "cd /work/c && python3 -c \"\ns=open('o1.txt').read().strip()\nx=[0]+[1 if c=='+' else -1 for c in s]\nN=650\ntot=0; per=[]\nfor d in range(1,N+1):\n    t=0;e=0\n    for m in range(1,N//d+1):\n        t+=x[m*d]", "t": 1797090441.1925464}
+{"ev": "end", "id": 24, "cpu_s": 0.026482314, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1797090441.2617242}
+{"ev": "begin", "id": 25, "limit_s": 135.045442874, "what": "cd /work/c && python3 -c \"\ns=open('o1.txt').read().strip()\nx=[0]+[1 if c=='+' else -1 for c in s]\nN=650\nprint(s[:120])\n# check relations\ndef frac(pred,tot):\n    return sum(1 for j in tot if pred(j))\np", "t": 1797090444.8390694}
+{"ev": "end", "id": 25, "cpu_s": 0.024343896, "rc": 0, "killed": null, "wall_s": 0.075, "t": 1797090444.9153206}
+{"ev": "begin", "id": 26, "limit_s": 135.021098978, "what": "cd /work/c && cat > lns.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define N 650\n#define SZ 5200\nint K[N+1],off[N+1];\nint S[SZ], x[N+1], bestx[N+1];\nint div", "t": 1797090460.5535574}
+{"ev": "end", "id": 26, "cpu_s": 35.90376694, "rc": 0, "killed": null, "wall_s": 42.395, "t": 1797090502.949818}
+{"ev": "begin", "id": 27, "limit_s": 99.117332038, "what": "cd /work/c && python3 -c \"\ns=open('L1.txt').read().strip()\nx=[0]+[1 if c=='+' else -1 for c in s]\nN=650\nfrom collections import Counter\nc=Counter(); tot=0\nper={}\nfor d in range(1,N+1):\n    t=0;e=0;mx=", "t": 1797090522.3635757}
+{"ev": "end", "id": 27, "cpu_s": 0.036416469, "rc": 1, "killed": null, "wall_s": 0.082, "t": 1797090522.4470406}
+{"ev": "begin", "id": 28, "limit_s": 99.08091556900001, "what": "cd /work/c && cat > opt.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 650\n#define SZ 5200\nint K[N+1],off[N+1];\nint S[SZ], x[N+1], bestx[N+1], savex[N+1];\nint divs[N+1]", "t": 1797090565.94219}
+{"ev": "end", "id": 28, "cpu_s": 4.730887581, "rc": 0, "killed": null, "wall_s": 4.825, "t": 1797090570.7679083}
+{"ev": "begin", "id": 29, "limit_s": 94.35002798800002, "what": "cd /work/c && time ./opt 7 20000 3000000 0 O1.txt O2.txt", "t": 1797090573.4985552}
+{"ev": "end", "id": 29, "cpu_s": 43.863731233, "rc": 0, "killed": null, "wall_s": 53.388, "t": 1797090626.8885236}
+{"ev": "begin", "id": 30, "limit_s": 50.48629675500001, "what": "cd /work/c && for t in 4 8 16; do echo -n \"tenure $t: \"; ./ts 5 2000000 $t O1.txt 2>/dev/null; done", "t": 1797090644.6327527}
+{"ev": "end", "id": 30, "cpu_s": 11.843635386, "rc": 0, "killed": null, "wall_s": 12.182, "t": 1797090656.8156424}
+{"ev": "begin", "id": 31, "limit_s": 38.642661369000024, "what": "cd /work && cp c/O1.txt solution.txt && python3 verify.py solution.txt && cat > c/opt2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define N 650\n#define SZ 5", "t": 1797090667.0832107}
+{"ev": "end", "id": 31, "cpu_s": 0.147165564, "rc": 0, "killed": null, "wall_s": 0.454, "t": 1797090667.538179}
+{"ev": "begin", "id": 32, "limit_s": 38.49549580500002, "what": "cd /work/c && time ./opt2 3 1000000 10 40 0.5 O1.txt P1.txt", "t": 1797090670.1371107}
+{"ev": "end", "id": 32, "cpu_s": 15.197460841, "rc": 0, "killed": null, "wall_s": 26.934, "t": 1797090697.071821}
+{"ev": "begin", "id": 33, "limit_s": 23.29803496400001, "what": "cd /work && cp c/P1.txt solution.txt && cd c && time ./opt2 11 900000 20 30 0.4 P1.txt P2.txt", "t": 1797090699.8194184}
+{"ev": "end", "id": 33, "cpu_s": 13.236307053, "rc": 0, "killed": null, "wall_s": 22.701, "t": 1797090722.5211182}
+{"ev": "begin", "id": 34, "limit_s": 10.06172791100002, "what": "cd /work/c && time ./opt2 21 450000 5 10 0.25 P1.txt P3.txt", "t": 1797090724.927302}
+{"ev": "end", "id": 34, "cpu_s": 6.928061508, "rc": 0, "killed": null, "wall_s": 13.023, "t": 1797090737.951843}
+{"ev": "begin", "id": 35, "limit_s": 3.1336664030000065, "what": "cd /work && cp c/P3.txt solution.txt && python3 verify.py solution.txt", "t": 1797090740.10481}
+{"ev": "end", "id": 35, "cpu_s": 0.03258963, "rc": 0, "killed": null, "wall_s": 0.174, "t": 1797090740.2822149}

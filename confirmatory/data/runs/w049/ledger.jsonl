@@ -1,0 +1,26 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1797084072.8420367}
+{"ev": "end", "id": 0, "cpu_s": 0.01270999, "rc": 0, "killed": null, "wall_s": 0.063, "t": 1797084072.9060936}
+{"ev": "begin", "id": 1, "limit_s": 239.98729001, "what": "mkdir -p /work/labs && cat > /work/labs/labs.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <limits.h>\n\n#define N 178\n#define PAD 200\n#define OFF 400\n\n", "t": 1797084159.865753}
+{"ev": "end", "id": 1, "cpu_s": 0.176361336, "rc": 0, "killed": null, "wall_s": 0.238, "t": 1797084160.1047878}
+{"ev": "begin", "id": 2, "limit_s": 239.810928674, "what": "cd /work/labs && timeout 20 ./labs 1 5 70 /work/labs/best.txt && cat best.txt && python3 /work/verify.py best.txt", "t": 1797084162.0179145}
+{"ev": "end", "id": 2, "cpu_s": 5.041494352, "rc": 0, "killed": null, "wall_s": 5.512, "t": 1797084167.531508}
+{"ev": "begin", "id": 3, "limit_s": 234.769434322, "what": "cat > /work/labs/labs2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <limits.h>\n\n#define N 178\n#define PAD 200\n#define OFF 400\n\nstatic int a[PAD+2];\ns", "t": 1797084202.0789046}
+{"ev": "end", "id": 3, "cpu_s": 20.148718705, "rc": 0, "killed": null, "wall_s": 20.32, "t": 1797084222.4036272}
+{"ev": "begin", "id": 4, "limit_s": 214.620715617, "what": "cd /work/labs && for cfg in \"30 1000000000 8\" \"60 1000000000 8\" \"100 1000000000 8\" \"60 20000 8\" \"60 5000 8\" \"150 1000000000 8\"; do set -- $cfg; ./labs2 11 5 $1 /work/labs/t.txt \"\" $2 $3 | tail -1 | se", "t": 1797084251.6233783}
+{"ev": "end", "id": 4, "cpu_s": 30.057802428, "rc": 0, "killed": null, "wall_s": 30.347, "t": 1797084281.9716303}
+{"ev": "begin", "id": 5, "limit_s": 184.562913189, "what": "cat > /work/labs/labs3.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <limits.h>\n\n#define N 178\n#define PAD 200\n#define OFF 400\n#define MAXL 200000\n\nst", "t": 1797084295.2749205}
+{"ev": "end", "id": 5, "cpu_s": 15.182482773, "rc": 0, "killed": null, "wall_s": 19.962, "t": 1797084315.2377841}
+{"ev": "begin", "id": 6, "limit_s": 169.380430416, "what": "cd /work/labs && ./labs2 21 20 25 /work/labs/tb1.txt \"\" 1000000000 8 | tail -2 | sed 's/^/TABU25: /'; ./labs3 22 20 20000 /work/labs/tb2.txt \"\" 1000000000 8 | tail -2 | sed 's/^/LAHC20k: /'", "t": 1797084338.0183227}
+{"ev": "end", "id": 6, "cpu_s": 40.02287602, "rc": 0, "killed": null, "wall_s": 46.391, "t": 1797084384.4105337}
+{"ev": "begin", "id": 7, "limit_s": 129.357554396, "what": "cat > /work/labs/labs4.c <<'EOF'\n/* search inside the 89-dim family: a_i=x_i (i<=89), a_{179-i}=(-1)^{i+1}x_i, a_90=a_89\n   -> all even-shift aperiodic correlations are exactly 0 */\n#include <stdio.h>", "t": 1797084477.7425873}
+{"ev": "end", "id": 7, "cpu_s": 0.321044915, "rc": 0, "killed": null, "wall_s": 0.414, "t": 1797084478.1572602}
+{"ev": "begin", "id": 8, "limit_s": 129.036509481, "what": "cd /work/labs && sed -i 's/int kickmax = argc>7?atoi(argv\\[7\\]):8;/int kickmax = argc>7?atoi(argv[7]):8;\\n    int tjit = argc>8?atoi(argv[8]):0;/' labs2.c && sed -i 's/if(iter-tabu\\[j\\] < tenure) cont", "t": 1797084526.0918424}
+{"ev": "end", "id": 8, "cpu_s": 18.26333956, "rc": 0, "killed": null, "wall_s": 18.459, "t": 1797084544.5517726}
+{"ev": "begin", "id": 9, "limit_s": 110.773169921, "what": "cat > /work/labs/labs5.c <<'EOF'\n/* memetic: population + uniform crossover + tabu refinement */\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <limits.h>\n\n#defi", "t": 1797084566.5715668}
+{"ev": "end", "id": 9, "cpu_s": 15.185719534, "rc": 0, "killed": null, "wall_s": 15.385, "t": 1797084581.9609144}
+{"ev": "begin", "id": 10, "limit_s": 95.58745038699999, "what": "cd /work/labs && cp b5.txt b5save.txt && python3 - <<'EOF'\nsrc=open('labs5.c').read()\nsrc=src.replace(\"\"\"    static int pool[POP][N+2]; static long long poolE[POP];\n    for(int p=0;p<POP;p++){\"\"\",\"\"\" ", "t": 1797084589.6990576}
+{"ev": "end", "id": 10, "cpu_s": 75.237291696, "rc": 0, "killed": null, "wall_s": 77.222, "t": 1797084666.9225523}
+{"ev": "begin", "id": 11, "limit_s": 20.35015869099999, "what": "cd /work/labs && ./labs5 999 16 15 /work/labs/b7.txt 4000 25 8 /work/labs/b5save.txt | tail -2; for f in b5save.txt b6.txt b7.txt; do echo -n \"$f: \"; python3 /work/verify.py $f; done", "t": 1797084670.999174}
+{"ev": "end", "id": 11, "cpu_s": 16.063489497, "rc": 0, "killed": null, "wall_s": 17.969, "t": 1797084688.9686267}
+{"ev": "begin", "id": 12, "limit_s": 4.286669193999984, "what": "cd /work/labs && cat b5save.txt && cp b5save.txt /work/solution.txt && python3 /work/verify.py /work/solution.txt", "t": 1797084690.5568986}
+{"ev": "end", "id": 12, "cpu_s": 0.03148854, "rc": 0, "killed": null, "wall_s": 0.096, "t": 1797084690.6540103}

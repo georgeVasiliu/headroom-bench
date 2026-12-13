@@ -1,0 +1,30 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1797082336.0743666}
+{"ev": "end", "id": 0, "cpu_s": 0.012474581, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1797082336.129398}
+{"ev": "begin", "id": 1, "limit_s": 239.987525419, "what": "mkdir -p /work/s && cd /work && cat > base.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define N 650\nint x[N+1];\nlong long computeE(void){\n  long long E=0;\n", "t": 1797082407.9380085}
+{"ev": "end", "id": 1, "cpu_s": 0.098670171, "rc": 0, "killed": null, "wall_s": 0.15, "t": 1797082408.088852}
+{"ev": "begin", "id": 2, "limit_s": 239.888855248, "what": "cd /work && cat > search.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 650\nstatic int x[N+1], best[N+1];\nstatic int delta[N+1];\nstatic long long cur", "t": 1797082415.0688004}
+{"ev": "end", "id": 2, "cpu_s": 2.344850223, "rc": 0, "killed": null, "wall_s": 2.441, "t": 1797082417.5104387}
+{"ev": "begin", "id": 3, "limit_s": 237.544005025, "what": "cd /work && cat > an.c << 'EOF'\n#include <stdio.h>\n#include <string.h>\n#include <stdlib.h>\n#define N 650\nint x[N+1];\nint main(int argc,char**argv){\n  FILE*f=fopen(argv[1],\"r\"); char buf[4000]; \n  int ", "t": 1797082431.6949892}
+{"ev": "end", "id": 3, "cpu_s": 0.091744861, "rc": 0, "killed": null, "wall_s": 0.15, "t": 1797082431.8466527}
+{"ev": "begin", "id": 4, "limit_s": 237.452260164, "what": "cd /work && cat > s2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 650\nstatic int x[N+1], best[N+1];\nstatic int delta[N+1];\nstatic long long curE, b", "t": 1797082466.3478973}
+{"ev": "end", "id": 4, "cpu_s": 32.15145255, "rc": 0, "killed": null, "wall_s": 13.559, "t": 1797082479.908459}
+{"ev": "begin", "id": 5, "limit_s": 205.300807614, "what": "cd /work && cp best.txt cur_best.txt && ./an cur_best.txt | head -3 && cat > s3.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 650\nstatic int x[N+1],", "t": 1797082491.2270844}
+{"ev": "end", "id": 5, "cpu_s": 40.273774553, "rc": 0, "killed": null, "wall_s": 16.378, "t": 1797082507.6057374}
+{"ev": "begin", "id": 6, "limit_s": 165.027033061, "what": "cd /work && for s in 11 12 13 14; do ./s3 20 $s b4.txt /work/c$s.txt 30 300 & done; wait; for s in 11 12 13 14; do echo -n \"c$s \"; ./an c$s.txt | sed -n 2p; done", "t": 1797082515.4296749}
+{"ev": "end", "id": 6, "cpu_s": 80.12266018, "rc": 0, "killed": null, "wall_s": 24.344, "t": 1797082539.7748115}
+{"ev": "begin", "id": 7, "limit_s": 84.904372881, "what": "cd /work && python3 -c \"\nN=650\n# lower bound: S(d,m) = m mod 2, so S^2>=1 for odd m, 0 for even m (else >=4)\nLB=sum(( (N//d)+1)//2 for d in range(1,N+1))\nprint('lower bound E >=',LB,'score',10**9//LB)", "t": 1797082565.738623}
+{"ev": "end", "id": 7, "cpu_s": 0.053262932, "rc": 0, "killed": null, "wall_s": 0.098, "t": 1797082565.837617}
+{"ev": "begin", "id": 8, "limit_s": 84.851109949, "what": "cd /work && cat > an2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#define N 650\nint x[N+1];\nint main(int argc,char**argv){\n  FILE*f=fopen(argv[1],\"r\"); int c,n=0;\n  while((c=fgetc(f))!=EOF){ if(", "t": 1797082610.7920914}
+{"ev": "end", "id": 8, "cpu_s": 0.062802311, "rc": 0, "killed": null, "wall_s": 0.121, "t": 1797082610.9138088}
+{"ev": "begin", "id": 9, "limit_s": 84.78830763799999, "what": "cd /work && cat > lns.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 650\nstatic int x[N+1], best[N+1];\nstatic int C[N+1][N+1];\nstatic long long E;\nst", "t": 1797082651.519025}
+{"ev": "end", "id": 9, "cpu_s": 0.03147658, "rc": 1, "killed": null, "wall_s": 0.076, "t": 1797082651.5965266}
+{"ev": "begin", "id": 10, "limit_s": 84.75683105799999, "what": "cd /work && sed -i '/V0cur/d' lns.c && sed -n 55,75p lns.c && gcc -O2 -o lns lns.c && ./lns 2 1 c14.txt /work/t1.txt 16 0", "t": 1797082653.3509398}
+{"ev": "end", "id": 10, "cpu_s": 2.231881742, "rc": 0, "killed": null, "wall_s": 2.31, "t": 1797082655.6618402}
+{"ev": "begin", "id": 11, "limit_s": 82.52494931599998, "what": "cd /work && cp c14.txt solution.txt && python3 verify.py solution.txt && cat > s4.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 650\nstatic int x[N+1", "t": 1797082693.2559545}
+{"ev": "end", "id": 11, "cpu_s": 2.172912764, "rc": 0, "killed": null, "wall_s": 2.464, "t": 1797082695.7209566}
+{"ev": "begin", "id": 12, "limit_s": 80.35203655199999, "what": "cd /work && (./s4 14 101 c14.txt /work/d101.txt 15 300 3 & ./s4 14 102 c14.txt /work/d102.txt 60 200 5 & ./s4 14 103 c14.txt /work/d103.txt 200 100 10 & ./s4 14 104 c14.txt /work/d104.txt 35 250 4 & w", "t": 1797082702.0225139}
+{"ev": "end", "id": 12, "cpu_s": 56.107137677, "rc": 0, "killed": null, "wall_s": 19.267, "t": 1797082721.2915003}
+{"ev": "begin", "id": 13, "limit_s": 24.24489887499999, "what": "cd /work && cat > ils.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 650\nstatic int x[N+1], best[N+1], cur[N+1];\nstatic int C[N+1][N+1];\nstatic long ", "t": 1797082742.5834024}
+{"ev": "end", "id": 13, "cpu_s": 3.373940537, "rc": 0, "killed": null, "wall_s": 3.47, "t": 1797082746.0548713}
+{"ev": "begin", "id": 14, "limit_s": 20.87095833799998, "what": "cd /work && (./ils 6 301 d101.txt /work/e1.txt 20 25 15 2 & ./ils 6 302 d101.txt /work/e2.txt 16 8 30 1 & ./s4 6 303 d101.txt /work/e3.txt 100 120 10 & wait); for f in e1 e2 e3; do echo -n \"$f \"; ./an", "t": 1797082770.6749835}
+{"ev": "end", "id": 14, "cpu_s": 20.882119321, "rc": -9, "killed": "cpu", "wall_s": 8.979, "t": 1797082779.6553798}

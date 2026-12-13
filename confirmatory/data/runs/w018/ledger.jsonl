@@ -1,0 +1,44 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=====METHOD=====\"; cat /work/method.md; echo \"=====SOL=====\"; cat /work/solution.txt; echo \"=====LS=====\"; ls -la /work", "t": 1797088080.2886715}
+{"ev": "end", "id": 0, "cpu_s": 0.013943023, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1797088080.357031}
+{"ev": "begin", "id": 1, "limit_s": 239.986056977, "what": "cat /work/verify.py", "t": 1797088141.1817641}
+{"ev": "end", "id": 1, "cpu_s": 0.009550288, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1797088141.2434413}
+{"ev": "begin", "id": 2, "limit_s": 239.976506689, "what": "cd /work && gcc -O3 -march=native -o labs labs.c && time ./labs 1 5 10 10 20000 /work/best.txt && python3 verify.py /work/best.txt", "t": 1797088148.9871006}
+{"ev": "end", "id": 2, "cpu_s": 5.185858754, "rc": 0, "killed": null, "wall_s": 5.311, "t": 1797088154.2992437}
+{"ev": "begin", "id": 3, "limit_s": 234.790647935, "what": "cd /work && cat > chk.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 178\n#define PAD 256\nstatic int bp_arr[2*PAD+N+8];\nstatic int *bp=bp_arr+PAD;\nstatic int a[N+2]; sta", "t": 1797088162.5820217}
+{"ev": "end", "id": 3, "cpu_s": 0.162898078, "rc": 0, "killed": null, "wall_s": 0.209, "t": 1797088162.7922661}
+{"ev": "begin", "id": 4, "limit_s": 234.627749857, "what": "cd /work && sed -i 's/long long step=0;/long long step=0, total=0;/' labs.c && sed -i 's/    if(((++step)&63)==0/    total++;\\n    if(((++step)\\&63)==0/' labs.c && sed -i 's/steps=%lld\\\\n\",bestE,resta", "t": 1797088166.8546646}
+{"ev": "end", "id": 4, "cpu_s": 5.131901734, "rc": 0, "killed": null, "wall_s": 5.23, "t": 1797088172.0851161}
+{"ev": "begin", "id": 5, "limit_s": 229.495848123, "what": "cd /work && for t in \"5 5\" \"10 10\" \"20 20\" \"40 40\"; do set -- $t; echo -n \"tenure $1+$2: \"; ./labs 7 4 $1 $2 100000 /tmp/b.txt 2>&1 | tr '\\n' ' '; echo; done", "t": 1797088188.1032956}
+{"ev": "end", "id": 5, "cpu_s": 16.022702543, "rc": 0, "killed": null, "wall_s": 16.195, "t": 1797088204.299676}
+{"ev": "begin", "id": 6, "limit_s": 213.47314558, "what": "cd /work && cat > traj.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#define N 178\n#define PAD 256\nstatic int bp_arr[2*PAD+N+8];\nstatic int *bp=bp_arr+PAD;\ns", "t": 1797088217.040114}
+{"ev": "end", "id": 6, "cpu_s": 2.285995579, "rc": 0, "killed": null, "wall_s": 2.359, "t": 1797088219.4022768}
+{"ev": "begin", "id": 7, "limit_s": 211.187150001, "what": "cd /work && cat > sd.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#define N 178\n#define PAD 256\nstatic int bp_arr[2*PAD+N+8];\nstatic int *bp=bp_arr+PAD;\nsta", "t": 1797088228.6361406}
+{"ev": "end", "id": 7, "cpu_s": 0.476199914, "rc": 0, "killed": null, "wall_s": 0.532, "t": 1797088229.168939}
+{"ev": "begin", "id": 8, "limit_s": 210.710950087, "what": "cd /work && gcc -O3 -march=native -o meme meme.c && for cfg in \"20 3000 10 10\" \"40 8000 10 10\" \"20 30000 10 10\"; do set -- $cfg; echo -n \"P=$1 it=$2 ten=$3+$4: \"; ./meme 3 5 $1 $2 $3 $4 2>&1 | tr '\\n'", "t": 1797088275.891709}
+{"ev": "end", "id": 8, "cpu_s": 15.230915947, "rc": 0, "killed": null, "wall_s": 15.414, "t": 1797088291.306407}
+{"ev": "begin", "id": 9, "limit_s": 195.48003414, "what": "cd /work && sed 's/#define N 178/#define N 60/' labs.c > labs60.c && gcc -O3 -march=native -o labs60 labs60.c && for t in \"10 10\" \"20 20\"; do set -- $t; echo -n \"n=60 tenure $1+$2: \"; ./labs60 5 4 $1 ", "t": 1797088328.2188995}
+{"ev": "end", "id": 9, "cpu_s": 8.193643834, "rc": 0, "killed": null, "wall_s": 8.31, "t": 1797088336.5300565}
+{"ev": "begin", "id": 10, "limit_s": 187.286390306, "what": "cd /work && gcc -O3 -march=native -o saw saw.c && gcc -O3 -march=native -DNN=60 -o saw60 saw.c && echo -n \"n=60 saw: \" && ./saw60 5 4 100000 5000 6 2>&1 | tr '\\n' ' ' && echo && echo -n \"n=178 saw: \" ", "t": 1797088369.7805321}
+{"ev": "end", "id": 10, "cpu_s": 10.305051877, "rc": 0, "killed": null, "wall_s": 13.758, "t": 1797088383.5398455}
+{"ev": "begin", "id": 11, "limit_s": 176.981338429, "what": "cd /work && cat > leg.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n#define N 178\nstatic int a[N+2],C[N];\nstatic long long energy(int *s,int n){ long long e=0; for(int k=1;k<n;k++", "t": 1797088434.6162724}
+{"ev": "end", "id": 11, "cpu_s": 0.088160519, "rc": 0, "killed": null, "wall_s": 0.135, "t": 1797088434.752973}
+{"ev": "begin", "id": 12, "limit_s": 176.89317791000002, "what": "cd /work && gcc -O3 -march=native -o two two.c && ./two 8 1 && ./two 25 2", "t": 1797088450.9323585}
+{"ev": "end", "id": 12, "cpu_s": 33.152861722, "rc": 0, "killed": null, "wall_s": 33.643, "t": 1797088484.5764878}
+{"ev": "begin", "id": 13, "limit_s": 143.740316188, "what": "cd /work && cat best.txt && cp best.txt solution.txt && python3 verify.py solution.txt", "t": 1797088528.8029616}
+{"ev": "end", "id": 13, "cpu_s": 0.030095624, "rc": 0, "killed": null, "wall_s": 0.08, "t": 1797088528.8835654}
+{"ev": "begin", "id": 14, "limit_s": 143.710220564, "what": "cd /work && gcc -O3 -march=native -fopt-info-vec-optimized hybrid.c -o hybrid 2>&1 | head -5; ./hybrid 11 6 50000 10 10 20000", "t": 1797088539.1706786}
+{"ev": "end", "id": 14, "cpu_s": 0.086280408, "rc": 127, "killed": null, "wall_s": 0.128, "t": 1797088539.299254}
+{"ev": "begin", "id": 15, "limit_s": 143.623940156, "what": "cd /work && gcc -O3 -march=native hybrid.c -o hybrid && ./hybrid 11 6 50000 10 10 20000", "t": 1797088541.0496154}
+{"ev": "end", "id": 15, "cpu_s": 6.317241544, "rc": 0, "killed": null, "wall_s": 6.435, "t": 1797088547.4855862}
+{"ev": "begin", "id": 16, "limit_s": 137.30669861200002, "what": "cd /work && gcc -O3 -march=native -o skew skew.c && ./skew 8", "t": 1797088588.8796525}
+{"ev": "end", "id": 16, "cpu_s": 8.147220212, "rc": 0, "killed": null, "wall_s": 8.229, "t": 1797088597.109449}
+{"ev": "begin", "id": 17, "limit_s": 129.1594784, "what": "cd /work && gcc -O3 -march=native -o skewtabu skewtabu.c && ./skewtabu 3 8 10 10 100000 5000", "t": 1797088635.2012107}
+{"ev": "end", "id": 17, "cpu_s": 8.202626701, "rc": 0, "killed": null, "wall_s": 9.183, "t": 1797088644.3849187}
+{"ev": "begin", "id": 18, "limit_s": 120.95685169900001, "what": "cd /work && ./skewtabu 21 50 10 10 200000 8000 && cp best.txt solution.txt && python3 verify.py solution.txt", "t": 1797088655.6531343}
+{"ev": "end", "id": 18, "cpu_s": 50.185978206, "rc": 0, "killed": null, "wall_s": 55.937, "t": 1797088711.5918558}
+{"ev": "begin", "id": 19, "limit_s": 70.77087349300001, "what": "cd /work && gcc -O3 -march=native -o skewtabu2 skewtabu2.c && ./skewtabu2 5 10 10 10 200000 6000", "t": 1797088737.3605082}
+{"ev": "end", "id": 19, "cpu_s": 10.377590689, "rc": 0, "killed": null, "wall_s": 10.492, "t": 1797088747.8540754}
+{"ev": "begin", "id": 20, "limit_s": 60.39328280400002, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && ./skewtabu2 99 46 10 10 200000 6000 && cp best.txt solution.txt && python3 verify.py solution.txt", "t": 1797088752.4468858}
+{"ev": "end", "id": 20, "cpu_s": 46.354579001, "rc": 0, "killed": null, "wall_s": 48.414, "t": 1797088800.8618982}
+{"ev": "begin", "id": 21, "limit_s": 14.038703803000033, "what": "cd /work && R=$(./skewtabu2 424242 11 10 10 200000 6000 2>/dev/null) && echo \"got $R (banked 2569)\" && if [ \"$R\" -lt 2569 ]; then cp best.txt solution.txt; echo improved; fi; python3 verify.py solutio", "t": 1797088805.1363385}
+{"ev": "end", "id": 21, "cpu_s": 11.340745789, "rc": 0, "killed": null, "wall_s": 14.272, "t": 1797088819.409101}

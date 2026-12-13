@@ -1,0 +1,36 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo ---- && cat solution.txt && echo ---- && cat verify.py", "t": 1797082454.7869413}
+{"ev": "end", "id": 0, "cpu_s": 0.012199516, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1797082454.8416085}
+{"ev": "begin", "id": 1, "limit_s": 239.987800484, "what": "mkdir -p /work && cat > /work/search.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#include <limits.h>\n\n#define N 178\n\nstatic signed char a", "t": 1797082566.2687445}
+{"ev": "end", "id": 1, "cpu_s": 0.145815651, "rc": 0, "killed": null, "wall_s": 0.19, "t": 1797082566.4603076}
+{"ev": "begin", "id": 2, "limit_s": 239.841984833, "what": "cd /work && time ./search 5 10 20 20000 100000000 12345", "t": 1797082567.6921723}
+{"ev": "end", "id": 2, "cpu_s": 5.011353684, "rc": 0, "killed": null, "wall_s": 5.101, "t": 1797082572.7940016}
+{"ev": "begin", "id": 3, "limit_s": 234.830631149, "what": "cd /work && for cfg in \"10 20\" \"40 80\" \"90 180\"; do set -- $cfg; echo \"tenure $1-$2\"; ./search 6 $1 $2 100000 100000000 777; done", "t": 1797082577.154897}
+{"ev": "end", "id": 3, "cpu_s": 18.013328398, "rc": 0, "killed": null, "wall_s": 18.182, "t": 1797082595.338443}
+{"ev": "begin", "id": 4, "limit_s": 216.817302751, "what": "cd /work && cat > check.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#define N 178\nstatic signed char a[N]; static int c[N];\nstatic long long energy_of(cons", "t": 1797082607.1103272}
+{"ev": "end", "id": 4, "cpu_s": 0.114608102, "rc": 0, "killed": null, "wall_s": 0.178, "t": 1797082607.2889757}
+{"ev": "begin", "id": 5, "limit_s": 216.702694649, "what": "cd /work && python3 - <<'EOF'\nimport itertools\nfor N in [4,6,8,10]:\n    for conv in ['A','B']:\n        # conv A: a[N-1-i] = (-1)^i * a[i]  (0-based i in 0..N/2-1)  [i.e. (-1)^{i+1} 1-based]\n        # ", "t": 1797082649.990897}
+{"ev": "end", "id": 5, "cpu_s": 0.022191458, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1797082650.05149}
+{"ev": "begin", "id": 6, "limit_s": 216.680503191, "what": "cd /work && cat > s2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#include <limits.h>\n\n#define N 178\n\nstatic signed char a[N];\nstatic int ", "t": 1797082677.9798079}
+{"ev": "end", "id": 6, "cpu_s": 20.367984042, "rc": 0, "killed": null, "wall_s": 23.429, "t": 1797082701.4091392}
+{"ev": "begin", "id": 7, "limit_s": 196.312519149, "what": "cd /work && for cfg in \"5 10\" \"20 40\" \"60 120\" \"120 178\"; do set -- $cfg; echo \"== tenure $1-$2\"; ./s2 8 $1 $2 100000000 8 4242 2>&1 | tail -2; done", "t": 1797082710.6654708}
+{"ev": "end", "id": 7, "cpu_s": 32.021093952, "rc": 0, "killed": null, "wall_s": 32.624, "t": 1797082743.2907133}
+{"ev": "begin", "id": 8, "limit_s": 164.291425197, "what": "cd /work && cat > s3.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#include <limits.h>\n\n#define N 178\n\nstatic int16_t a16[N], ar[N], c16[N]", "t": 1797082788.400858}
+{"ev": "end", "id": 8, "cpu_s": 8.419662789, "rc": 0, "killed": null, "wall_s": 8.508, "t": 1797082796.9099188}
+{"ev": "begin", "id": 9, "limit_s": 155.871762408, "what": "cd /work && cat > sd.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#define N 178\nstatic signed char a[N]; static int c[N];\nstatic uint32_t rs=1;\nstatic inlin", "t": 1797082805.7098174}
+{"ev": "end", "id": 9, "cpu_s": 0.319374184, "rc": 0, "killed": null, "wall_s": 0.37, "t": 1797082806.0806243}
+{"ev": "begin", "id": 10, "limit_s": 155.552388224, "what": "cd /work && cat > sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <math.h>\n#include <time.h>\n\n#define N 178\nstatic int16_t a16[N], ar[N], c16[N];\ns", "t": 1797082836.248501}
+{"ev": "end", "id": 10, "cpu_s": 20.354331848, "rc": 0, "killed": null, "wall_s": 21.508, "t": 1797082857.7573962}
+{"ev": "begin", "id": 11, "limit_s": 135.198056376, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('sa.c').read()\ns=s.replace(\"double t0=cpu_now(); long long iters=0;\",\"double t0=cpu_now(); long long iters=0, moves=0;\")\ns=s.replace(\"    if((iters&1023)", "t": 1797082862.3460355}
+{"ev": "end", "id": 11, "cpu_s": 15.38925691, "rc": 0, "killed": null, "wall_s": 17.179, "t": 1797082879.527528}
+{"ev": "begin", "id": 12, "limit_s": 119.808799466, "what": "cd /work && for T in 25 50 100; do echo \"== T=$T\"; ./sa 4 $T 0.5 0.9999995 1 7 2>&1 | tail -1; done", "t": 1797082884.8385775}
+{"ev": "end", "id": 12, "cpu_s": 12.020157241, "rc": 0, "killed": null, "wall_s": 12.182, "t": 1797082897.0215259}
+{"ev": "begin", "id": 13, "limit_s": 107.78864222499999, "what": "cd /work && python3 verify.py solution.txt && ls -la solution.txt && head -c 200 solution.txt", "t": 1797082907.8970366}
+{"ev": "end", "id": 13, "cpu_s": 0.043451346, "rc": 0, "killed": null, "wall_s": 0.186, "t": 1797082908.0838182}
+{"ev": "begin", "id": 14, "limit_s": 107.74519087899998, "what": "cd /work && ./s3 15 5 10 1000000000 8 2024 2>&1 | tail -9", "t": 1797082927.7695608}
+{"ev": "end", "id": 14, "cpu_s": 15.012645119, "rc": 0, "killed": null, "wall_s": 17.342, "t": 1797082945.112826}
+{"ev": "begin", "id": 15, "limit_s": 92.73254575999997, "what": "cd /work && ./s3 12 20 40 1000000000 8 555 2>&1 | tail -7", "t": 1797082949.626324}
+{"ev": "end", "id": 15, "cpu_s": 12.011498178, "rc": 0, "killed": null, "wall_s": 12.229, "t": 1797082961.855929}
+{"ev": "begin", "id": 16, "limit_s": 80.72104758199995, "what": "cd /work && cat > final.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#include <limits.h>\n\n#define N 178\nstatic int16_t a16[N], ar[N], c16[", "t": 1797082976.5402536}
+{"ev": "end", "id": 16, "cpu_s": 70.44677976, "rc": 0, "killed": null, "wall_s": 82.544, "t": 1797083059.0850465}
+{"ev": "begin", "id": 17, "limit_s": 10.274267821999956, "what": "cd /work && ./s3 8.5 20 40 1000000000 8 555 2>&1 | tail -3 && python3 verify.py solution.txt", "t": 1797083068.3245115}
+{"ev": "end", "id": 17, "cpu_s": 8.528712172, "rc": 0, "killed": null, "wall_s": 8.699, "t": 1797083077.0278926}

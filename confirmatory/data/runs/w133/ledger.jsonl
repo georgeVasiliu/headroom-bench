@@ -1,0 +1,38 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=== METHOD ===\"; cat /work/method.md; echo \"=== SOLUTION ===\"; cat /work/solution.txt", "t": 1797082490.106016}
+{"ev": "end", "id": 0, "cpu_s": 0.013070083, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1797082490.1665363}
+{"ev": "begin", "id": 1, "limit_s": 239.986929917, "what": "cd /work && cat verify.py && python3 -c \"\nimport random, itertools\nn=178\ndef energy(a):\n    return sum(sum(a[i]*a[i+k] for i in range(n-k))**2 for k in range(1,n))\n# test skew-symmetric structure for ", "t": 1797082543.4898574}
+{"ev": "end", "id": 1, "cpu_s": 0.304080429, "rc": 0, "killed": null, "wall_s": 0.387, "t": 1797082543.8776724}
+{"ev": "begin", "id": 2, "limit_s": 239.682849488, "what": "cd /work && gcc -O3 -march=native -o labs labs.c 2>&1 | head -20 && time ./labs 6 best_try.txt 12345 2>&1 | tail -12", "t": 1797082569.3155413}
+{"ev": "end", "id": 2, "cpu_s": 6.208932526, "rc": 0, "killed": null, "wall_s": 6.31, "t": 1797082575.6262627}
+{"ev": "begin", "id": 3, "limit_s": 233.473916962, "what": "cd /work && gcc -O3 -march=native -o labs2 labs2.c && for cfg in \"5 15 100 1 3 12\" \"10 30 50 1 3 12\" \"1 8 200 2 3 12\" \"5 15 300 1 5 25\"; do set -- $cfg; ./labs2 8 c_$1_$2_$3.txt 777 $1 $2 $3 $4 $5 $6 ", "t": 1797082599.83959}
+{"ev": "end", "id": 3, "cpu_s": 31.99245992, "rc": 0, "killed": null, "wall_s": 32.343, "t": 1797082632.183909}
+{"ev": "begin", "id": 4, "limit_s": 201.481457042, "what": "cd /work && cat > test.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#define N 178\nstatic int a[N], C[N], S[N], delta[N];\nstatic long E;\nstatic unsigned long long rs=12345;\nstatic inline unsigned l", "t": 1797082658.9043264}
+{"ev": "end", "id": 4, "cpu_s": 0.514572347, "rc": 0, "killed": null, "wall_s": 0.564, "t": 1797082659.4693635}
+{"ev": "begin", "id": 5, "limit_s": 200.966884695, "what": "cd /work && for cfg in \"1 5 5000 0\" \"5 15 5000 0\" \"20 40 5000 0\"; do set -- $cfg; echo \"=== $cfg\"; ./labs2 10 L_$1.txt 777 $1 $2 $3 $4 3 12 2>&1 | tail -3; done", "t": 1797082669.5197768}
+{"ev": "end", "id": 5, "cpu_s": 27.300315273, "rc": 0, "killed": null, "wall_s": 30.066, "t": 1797082699.5866692}
+{"ev": "begin", "id": 6, "limit_s": 173.666569422, "what": "cd /work && python3 -c \"\ndef energy(a):\n    n=len(a); return sum(sum(a[i]*a[i+k] for i in range(n-k))**2 for k in range(1,n))\ndef legendre(p,c=0):\n    a=[]\n    for i in range(p):\n        j=(i+c)%p\n   ", "t": 1797082722.7754753}
+{"ev": "end", "id": 6, "cpu_s": 1.529816866, "rc": 0, "killed": null, "wall_s": 1.593, "t": 1797082724.3695064}
+{"ev": "begin", "id": 7, "limit_s": 172.136752556, "what": "cd /work && python3 -c \"\nimport random\nrandom.seed(5)\ndef energy(a):\n    n=len(a); return sum(sum(a[i]*a[i+k] for i in range(n-k))**2 for k in range(1,n))\ndef C(a,k):\n    n=len(a); return sum(a[i]*a[i", "t": 1797082739.8053}
+{"ev": "end", "id": 7, "cpu_s": 0.670477875, "rc": 0, "killed": null, "wall_s": 0.73, "t": 1797082740.5362601}
+{"ev": "begin", "id": 8, "limit_s": 171.46627468100002, "what": "cd /work && python3 -c \"\nimport random\nrandom.seed(7)\ndef energy(a):\n    n=len(a); return sum(sum(a[i]*a[i+k] for i in range(n-k))**2 for k in range(1,n))\ndef Ck(a,k):\n    n=len(a); return sum(a[i]*a[", "t": 1797082743.6458604}
+{"ev": "end", "id": 8, "cpu_s": 0.422967377, "rc": 0, "killed": null, "wall_s": 0.467, "t": 1797082744.1137333}
+{"ev": "begin", "id": 9, "limit_s": 171.043307304, "what": "cd /work && python3 -c \"\nimport random\nrandom.seed(9)\ndef Ck(a,k):\n    n=len(a); return sum(a[i]*a[i+k] for i in range(n-k))\ndef energy(a):\n    n=len(a); return sum(Ck(a,k)**2 for k in range(1,n))\nn=1", "t": 1797082751.7628145}
+{"ev": "end", "id": 9, "cpu_s": 0.023436825, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1797082751.8242912}
+{"ev": "begin", "id": 10, "limit_s": 171.019870479, "what": "cd /work && gcc -O3 -march=native -o labs3 labs3.c && ./labs3 6 s1.txt 777 5 15 200 2>&1 | tail -6 && python3 -c \"\na=[1 if c=='+' else -1 for c in open('s1.txt').read().strip()]\nn=len(a); print('n',n)", "t": 1797082794.2975934}
+{"ev": "end", "id": 10, "cpu_s": 6.800542438, "rc": 0, "killed": null, "wall_s": 6.931, "t": 1797082801.2301018}
+{"ev": "begin", "id": 11, "limit_s": 164.21932804099998, "what": "cd /work && cp c_5_15_100.txt solution.txt && python3 verify.py solution.txt && ./labs3 20 s2.txt 424242 5 15 200 2>&1 | tail -3 && python3 verify.py s2.txt", "t": 1797082850.9791865}
+{"ev": "end", "id": 11, "cpu_s": 17.229751589, "rc": 0, "killed": null, "wall_s": 20.172, "t": 1797082871.1518028}
+{"ev": "begin", "id": 12, "limit_s": 146.989576452, "what": "cd /work && gcc -O3 -march=native -o labs4 labs4.c -lm && python3 -c \"\ndef legendre(p,c=0):\n    a=[]\n    for i in range(p):\n        j=(i+c)%p\n        a.append(1 if (j==0 or pow(j,(p-1)//2,p)==1) else ", "t": 1797082906.7500126}
+{"ev": "end", "id": 12, "cpu_s": 23.5424862, "rc": 0, "killed": null, "wall_s": 26.333, "t": 1797082933.0838473}
+{"ev": "begin", "id": 13, "limit_s": 123.447090252, "what": "cd /work && gcc -O3 -march=native -o labs5 labs5.c && ./labs5 50 mem.txt 2024 24 2000 600 2>&1 | tail -4 && python3 verify.py mem.txt", "t": 1797082968.3769374}
+{"ev": "end", "id": 13, "cpu_s": 45.426253201, "rc": 0, "killed": null, "wall_s": 50.707, "t": 1797083019.0853937}
+{"ev": "begin", "id": 14, "limit_s": 78.020837051, "what": "cd /work && cp legts.txt solution.txt && python3 verify.py solution.txt && (./labs4 22 t1.txt 5150 178 0 0 1 6 100000 leg.txt 2>&1 | tail -2) && (./labs4 22 t2.txt 5150 178 0 0 20 50 100000 leg.txt 2>", "t": 1797083035.2121813}
+{"ev": "end", "id": 14, "cpu_s": 41.907444383, "rc": 0, "killed": null, "wall_s": 44.229, "t": 1797083079.4415512}
+{"ev": "begin", "id": 15, "limit_s": 36.11339266800002, "what": "cd /work && sed -e 's|if(P>MAXP)P=MAXP;|if(P>MAXP)P=MAXP; const char*ifile=(argc>7)?argv[7]:NULL; int seedbits[64]; for(int q=0;q<64;q++)seedbits[q]=0;|' -e 's|for(int i=0;i<N;i++) a\\[i\\]=(xr()\\&1)?1:", "t": 1797083091.044003}
+{"ev": "end", "id": 15, "cpu_s": 20.235148656, "rc": 0, "killed": null, "wall_s": 20.485, "t": 1797083111.5302324}
+{"ev": "begin", "id": 16, "limit_s": 15.87824401200001, "what": "cd /work && python3 verify.py solution.txt && head -c 200 solution.txt && echo && python3 -c \"\na=[1 if c=='+' else -1 for c in open('solution.txt').read().strip()]\nn=len(a);E=sum(sum(a[i]*a[i+k] for i", "t": 1797083121.898376}
+{"ev": "end", "id": 16, "cpu_s": 0.042599096, "rc": 0, "killed": null, "wall_s": 0.095, "t": 1797083121.9949076}
+{"ev": "begin", "id": 17, "limit_s": 15.835644916000007, "what": "cd /work && ./labs4 10 t3.txt 8675309 178 0 0 2 8 40 legts.txt 2>&1 | tail -2 && python3 -c \"\ndef E(p):\n    a=[1 if c=='+' else -1 for c in open(p).read().strip()]\n    return sum(sum(a[i]*a[i+k] for i", "t": 1797083126.138741}
+{"ev": "end", "id": 17, "cpu_s": 9.944536781, "rc": 0, "killed": null, "wall_s": 10.09, "t": 1797083136.2291927}
+{"ev": "begin", "id": 18, "limit_s": 5.891108134999996, "what": "cd /work && ./labs4 3 t4.txt 11223344 178 0 0 1 6 30 solution.txt 2>&1 | tail -2 && python3 -c \"\ndef E(p):\n    a=[1 if c=='+' else -1 for c in open(p).read().strip()]\n    return sum(sum(a[i]*a[i+k] fo", "t": 1797083139.0759938}
+{"ev": "end", "id": 18, "cpu_s": 3.034484552, "rc": 0, "killed": null, "wall_s": 3.097, "t": 1797083142.1736796}

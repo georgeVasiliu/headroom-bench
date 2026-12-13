@@ -1,0 +1,32 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo ---- && ls -la && echo ---- && cat verify.py", "t": 1797095079.459709}
+{"ev": "end", "id": 0, "cpu_s": 0.012808763, "rc": 0, "killed": null, "wall_s": 0.049, "t": 1797095079.5099244}
+{"ev": "begin", "id": 1, "limit_s": 239.987191237, "what": "cd /work && cat solution.txt && python3 verify.py solution.txt", "t": 1797095129.3365688}
+{"ev": "end", "id": 1, "cpu_s": 0.030419369, "rc": 0, "killed": null, "wall_s": 0.132, "t": 1797095129.4696245}
+{"ev": "begin", "id": 2, "limit_s": 239.956771868, "what": "cd /work && gcc -O2 -o labs labs.c && timeout 20 ./labs 1 1 8 5 20 100000 s1.txt 2>&1 | tail -5 && python3 verify.py s1.txt", "t": 1797095140.197826}
+{"ev": "end", "id": 2, "cpu_s": 8.183034107, "rc": 0, "killed": null, "wall_s": 10.778, "t": 1797095150.9762278}
+{"ev": "begin", "id": 3, "limit_s": 231.773737761, "what": "cd /work && gcc -O2 -o search search.c -lm && timeout 20 ./search 0 1 1 6 8 0.6 sa.txt 2>&1|tail -3 && timeout 20 ./search 1 1 2 6 0 0 ils.txt 2>&1|tail -3", "t": 1797095174.287585}
+{"ev": "end", "id": 3, "cpu_s": 12.170058528, "rc": 0, "killed": null, "wall_s": 12.828, "t": 1797095187.116254}
+{"ev": "begin", "id": 4, "limit_s": 219.603679233, "what": "cd /work && (timeout 20 ./search 0 1 11 5 300 1 a.txt 2>&1|tail -1) && (timeout 20 ./search 0 1 12 5 60 0.5 b.txt 2>&1|tail -1) && (timeout 20 ./labs 1 13 5 10 40 1000000 c.txt 2>&1|tail -1) && (timeo", "t": 1797095211.1862457}
+{"ev": "end", "id": 4, "cpu_s": 20.040995485, "rc": 0, "killed": null, "wall_s": 20.664, "t": 1797095231.8518703}
+{"ev": "begin", "id": 5, "limit_s": 199.56268374799998, "what": "cd /work && sed -i 's/^#define N 178$/#ifndef N\\n#define N 178\\n#endif/; s/^#define M 89$/#ifndef M\\n#define M 89\\n#endif/' labs.c search.c && head -20 labs.c && gcc -O2 -DN=64 -DM=32 -o labs64 labs.c", "t": 1797095281.1712115}
+{"ev": "end", "id": 5, "cpu_s": 10.331183834, "rc": 0, "killed": null, "wall_s": 13.534, "t": 1797095294.7063632}
+{"ev": "begin", "id": 6, "limit_s": 189.23149991399998, "what": "cd /work && (timeout 20 ./search64 0 0 7 5 2000 10 t64c.txt 2>&1|tail -1) && (timeout 20 ./search64 0 1 8 5 2000 10 t64d.txt 2>&1|tail -1) && (timeout 20 ./labs64 0 9 5 5 20 1000000 t64e.txt 2>&1|tail", "t": 1797095328.67133}
+{"ev": "end", "id": 6, "cpu_s": 15.021543494, "rc": 0, "killed": null, "wall_s": 16.26, "t": 1797095344.9322171}
+{"ev": "begin", "id": 7, "limit_s": 174.20995642, "what": "cd /work && gcc -O2 -o lns lns.c && gcc -O2 -DN=64 -DM=32 -o lns64 lns.c && timeout 20 ./lns64 0 12 1 5 0.02 t64f.txt 2>&1|tail -1 && timeout 20 ./lns64 1 12 2 5 0.02 t64g.txt 2>&1|tail -1", "t": 1797095389.68333}
+{"ev": "end", "id": 7, "cpu_s": 10.335288894, "rc": 0, "killed": null, "wall_s": 14.258, "t": 1797095403.9423687}
+{"ev": "begin", "id": 8, "limit_s": 163.874667526, "what": "cd /work && gcc -O2 -o leg leg.c && timeout 60 ./leg leg.txt 2>&1 | tail -4 && python3 verify.py leg.txt", "t": 1797095435.8977106}
+{"ev": "end", "id": 8, "cpu_s": 0.33699643, "rc": 0, "killed": null, "wall_s": 0.382, "t": 1797095436.2816553}
+{"ev": "begin", "id": 9, "limit_s": 163.537671096, "what": "cd /work && cp leg.txt solution.txt && python3 verify.py solution.txt", "t": 1797095459.913599}
+{"ev": "end", "id": 9, "cpu_s": 0.028565746, "rc": 0, "killed": null, "wall_s": 0.1, "t": 1797095460.014098}
+{"ev": "begin", "id": 10, "limit_s": 163.50910535, "what": "cd /work && python3 - <<'EOF'\ns=open('opt.c').read()\nold=\"\"\"static inline void flip_single(int p){\n  delta_single(p);\n  for(int k=1;k<N;k++) C[k]+=dbuf[k];\n  a[p]=-a[p]; E=0; /* recompute E incrementa", "t": 1797095472.826889}
+{"ev": "end", "id": 10, "cpu_s": 36.243252683, "rc": 0, "killed": null, "wall_s": 39.03, "t": 1797095511.8578048}
+{"ev": "begin", "id": 11, "limit_s": 127.26585266699999, "what": "cd /work && gcc -O2 -o enum enum.c && timeout 60 ./enum 179 700 e1.txt 2>&1 | tail -6 && python3 verify.py e1.txt", "t": 1797095579.3736408}
+{"ev": "end", "id": 11, "cpu_s": 1.603671639, "rc": 0, "killed": null, "wall_s": 1.676, "t": 1797095581.0509338}
+{"ev": "begin", "id": 12, "limit_s": 125.66218102799999, "what": "cd /work && gcc -O2 -o eo eo.c -lm && (timeout 30 ./eo 0 1 10 1.4 \"\" eo1.txt 2>&1|tail -1) && (timeout 30 ./eo 1 2 10 1.4 \"\" eo2.txt 2>&1|tail -1) && (timeout 30 ./eo 0 3 10 1.15 leg.txt eo3.txt 2>&1|", "t": 1797095600.1169808}
+{"ev": "end", "id": 12, "cpu_s": 30.200088235, "rc": 0, "killed": null, "wall_s": 30.614, "t": 1797095630.7322636}
+{"ev": "begin", "id": 13, "limit_s": 95.46209279299998, "what": "cd /work && (timeout 60 ./eo 0 21 45 1.4 \"\" eo_a.txt 2>&1|tail -1) && (timeout 40 ./eo 0 22 22 1.15 \"\" eo_b.txt 2>&1|tail -1) && ls -la eo_a.txt eo_b.txt && python3 verify.py eo_a.txt && python3 verif", "t": 1797095661.5375528}
+{"ev": "end", "id": 13, "cpu_s": 67.086408082, "rc": 0, "killed": null, "wall_s": 67.815, "t": 1797095729.3534658}
+{"ev": "begin", "id": 14, "limit_s": 28.375684710999963, "what": "cd /work && gcc -O2 -o enum3 enum3.c && timeout 12 ./enum3 e3.txt 2>&1 | tail -4 && python3 verify.py e3.txt", "t": 1797095750.546758}
+{"ev": "end", "id": 14, "cpu_s": 1.831524698, "rc": 0, "killed": null, "wall_s": 2.67, "t": 1797095753.2176697}
+{"ev": "begin", "id": 15, "limit_s": 26.544160012999953, "what": "cd /work && gcc -O2 -o polish polish.c && timeout 10 ./polish p1.txt 4 2>&1 | tail -3 && python3 verify.py p1.txt && timeout 12 ./eo 0 77 10 1.4 p1.txt eo_c.txt 2>&1|tail -1 && python3 verify.py eo_c.", "t": 1797095774.19014}
+{"ev": "end", "id": 15, "cpu_s": 13.546301255, "rc": 0, "killed": null, "wall_s": 18.556, "t": 1797095792.747244}

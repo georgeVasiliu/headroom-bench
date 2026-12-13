@@ -1,0 +1,50 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/method.md; echo ---; ls -la /work", "t": 1797109535.5189536}
+{"ev": "end", "id": 0, "cpu_s": 0.010513813, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1797109535.575312}
+{"ev": "begin", "id": 1, "limit_s": 239.989486187, "what": "cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1797109736.0338848}
+{"ev": "end", "id": 1, "cpu_s": 0.008843109, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1797109736.089465}
+{"ev": "begin", "id": 2, "limit_s": 239.980643078, "what": "cd /work && cat > d20.py <<'EOF'\ndef mul(x,y):\n    e,k=x; e2,k2=y\n    return ((e+e2)%2, (k + (k2 if e==0 else -k2))%10)\nL=[[0]*20 for _ in range(20)]\nfor a in range(20):\n    for b in range(20):\n      ", "t": 1797109739.4721994}
+{"ev": "end", "id": 2, "cpu_s": 0.050431112, "rc": 0, "killed": null, "wall_s": 0.105, "t": 1797109739.5779896}
+{"ev": "begin", "id": 3, "limit_s": 239.930211966, "what": "cd /work && cp sol_d20.txt solution.txt && python3 verify.py solution.txt", "t": 1797109754.8199806}
+{"ev": "end", "id": 3, "cpu_s": 0.041049028, "rc": 0, "killed": null, "wall_s": 0.086, "t": 1797109754.9065406}
+{"ev": "begin", "id": 4, "limit_s": 239.889162938, "what": "cd /work && gcc -O2 -o sa20 sa.c -lm 2>&1 | head -20 && gcc -O2 -DNN=12 -o sa12 sa.c -lm && ./sa12 20000 1.0 0.05 1 7 && cp out.txt s12.txt && python3 -c \"\nimport sys\nL=[list(map(int,l.split())) for l", "t": 1797109779.0122585}
+{"ev": "end", "id": 4, "cpu_s": 0.510236509, "rc": 0, "killed": null, "wall_s": 0.553, "t": 1797109779.5664706}
+{"ev": "begin", "id": 5, "limit_s": 239.378926429, "what": "cd /work && for T in 2 5; do timeout 60 ./sa12 3000000 $T 0.05 2 99; done", "t": 1797109782.5342815}
+{"ev": "end", "id": 5, "cpu_s": 0.013063174, "rc": 139, "killed": null, "wall_s": 0.055, "t": 1797109782.5903456}
+{"ev": "begin", "id": 6, "limit_s": 239.365863255, "what": "cd /work && gcc -O1 -g -fsanitize=address -DNN=12 -o sa12d sa.c -lm && ./sa12d 2000 2 0.05 2 99 2>&1 | head -30", "t": 1797109788.1377256}
+{"ev": "end", "id": 6, "cpu_s": 0.460147837, "rc": 0, "killed": null, "wall_s": 0.522, "t": 1797109788.6603303}
+{"ev": "begin", "id": 7, "limit_s": 238.905715418, "what": "cd /work && ./sa12d 300000 2 0.05 2 99 2>&1 | tail -15", "t": 1797109790.5132158}
+{"ev": "end", "id": 7, "cpu_s": 2.445939132, "rc": 0, "killed": null, "wall_s": 2.51, "t": 1797109793.0234063}
+{"ev": "begin", "id": 8, "limit_s": 236.459776286, "what": "cd /work && ulimit -c 0; ./sa12 300000 2 0.05 2 99; echo \"exit $?\"", "t": 1797109801.544084}
+{"ev": "end", "id": 8, "cpu_s": 0.009006599, "rc": 0, "killed": null, "wall_s": 0.048, "t": 1797109801.5934513}
+{"ev": "begin", "id": 9, "limit_s": 236.450769687, "what": "cd /work && gcc -O2 -g -DNN=12 -o sa12g sa.c -lm && (which gdb || echo nogdb)", "t": 1797109804.6614597}
+{"ev": "end", "id": 9, "cpu_s": 0.297243996, "rc": 0, "killed": null, "wall_s": 0.341, "t": 1797109805.0030675}
+{"ev": "begin", "id": 10, "limit_s": 236.153525691, "what": "cd /work && gdb -batch -ex run -ex bt --args ./sa12g 300000 2 0.05 2 99 2>&1 | tail -25", "t": 1797109805.9670146}
+{"ev": "end", "id": 10, "cpu_s": 0.243446112, "rc": 0, "killed": null, "wall_s": 0.279, "t": 1797109806.2472837}
+{"ev": "begin", "id": 11, "limit_s": 235.910079579, "what": "cd /work && python3 - <<'EOF'\nsrc=open('sa.c').read()\nold=\"\"\"        for(int t=0;t<200*N;t++){\n            int r1=ri(N),r2=ri(N); if(r1==r2) continue;\n            int pos[N],perm[N],vis[N];\n          ", "t": 1797109812.3576827}
+{"ev": "end", "id": 11, "cpu_s": 2.884003796, "rc": 0, "killed": null, "wall_s": 3.222, "t": 1797109815.5809424}
+{"ev": "begin", "id": 12, "limit_s": 233.026075783, "what": "cd /work && python3 -c \"\nL=[list(map(int,l.split())) for l in open('s12.txt')]\nn=12\nfrom collections import Counter\nc=Counter()\nfor r1 in range(n):\n for r2 in range(r1+1,n):\n  pos={L[r2][c]:c for c in", "t": 1797109819.8512533}
+{"ev": "end", "id": 12, "cpu_s": 0.033158051, "rc": 1, "killed": null, "wall_s": 0.078, "t": 1797109819.9296007}
+{"ev": "begin", "id": 13, "limit_s": 232.992917732, "what": "cd /work && python3 -c \"\nL=[list(map(int,l.split())) for l in open('s12.txt')]\nn=12\nfrom collections import Counter\ncc=Counter()\nfor r1 in range(n):\n for r2 in range(r1+1,n):\n  pos={L[r2][q]:q for q i", "t": 1797109821.5747085}
+{"ev": "end", "id": 13, "cpu_s": 0.019118751, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1797109821.633167}
+{"ev": "begin", "id": 14, "limit_s": 232.973798981, "what": "cd /work && python3 -c \"\nL=[list(map(int,l.split())) for l in open('s12.txt')]\nn=12\ndef pc(r1,r2):\n  pos={L[r2][q]:q for q in range(n)}\n  perm=[pos[L[r1][q]] for q in range(n)]\n  vis=[0]*n;k=0\n  for q", "t": 1797109830.8485043}
+{"ev": "end", "id": 14, "cpu_s": 0.021674425, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1797109830.906279}
+{"ev": "begin", "id": 15, "limit_s": 232.952124556, "what": "cd /work && time ./sa20 1000000 2 0.05 1 7 2>&1 | tail -3", "t": 1797109889.084803}
+{"ev": "end", "id": 15, "cpu_s": 8.551994796, "rc": 0, "killed": null, "wall_s": 8.665, "t": 1797109897.7508912}
+{"ev": "begin", "id": 16, "limit_s": 224.40012976, "what": "cd /work && python3 -c \"\nL=[list(map(int,l.split())) for l in open('s12.txt')]\nn=12\n# rows as permutations columns->symbols\nP=[L[r][:] for r in range(n)]\ndef cyc(p):\n  vis=[0]*n; out=[]\n  for i in ran", "t": 1797109924.7531414}
+{"ev": "end", "id": 16, "cpu_s": 0.020081044, "rc": 0, "killed": null, "wall_s": 0.07, "t": 1797109924.8237975}
+{"ev": "begin", "id": 17, "limit_s": 224.380048716, "what": "cd /work && python3 - <<'EOF'\ns=open('sa2.c').read()\nold=\"\"\"            for(int r=0;r<N;r++) perm[r]=inv[L[r][c1]][c2]; /* row r: symbol at (r,c1) is at column perm[r] in row r */\"\"\"\nnew=\"\"\"          ", "t": 1797110001.151189}
+{"ev": "end", "id": 17, "cpu_s": 4.570470425, "rc": 0, "killed": null, "wall_s": 4.66, "t": 1797110005.8115346}
+{"ev": "begin", "id": 18, "limit_s": 219.809578291, "what": "cd /work && cp out.txt o12.txt && python3 -c \"\nL=[list(map(int,l.split())) for l in open('o12.txt')]\nn=12\nprint('latin rows',all(sorted(r)==list(range(n)) for r in L))\nprint('latin cols',all(sorted(L[", "t": 1797110008.6690817}
+{"ev": "end", "id": 18, "cpu_s": 0.021096222, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1797110008.7334747}
+{"ev": "begin", "id": 19, "limit_s": 219.788482069, "what": "cd /work && sed 's/rndd()<0.8)/rndd()<1.0)/' sa2.c > t_row.c && sed 's/rndd()<0.8)/rndd()<0.0)/' sa2.c > t_col.c && gcc -O3 -DNN=12 -o t_row t_row.c -lm && gcc -O3 -DNN=12 -o t_col t_col.c -lm && ./t_", "t": 1797110017.2009223}
+{"ev": "end", "id": 19, "cpu_s": 3.219720481, "rc": 0, "killed": null, "wall_s": 7.426, "t": 1797110024.6273065}
+{"ev": "begin", "id": 20, "limit_s": 216.568761588, "what": "cd /work && python3 - <<'EOF'\ns=open('sa2.c').read()\nold=\"\"\"            for(int q=0;q<nc2;q++) if(rndd()<0.5){int u=cs[q];for(int s=0;s<cl[q];s++){signed char t2=L[r1][u];L[r1][u]=L[r2][u];L[r2][u]=t2", "t": 1797110029.9560108}
+{"ev": "end", "id": 20, "cpu_s": 3.535414948, "rc": 0, "killed": null, "wall_s": 3.728, "t": 1797110033.6849008}
+{"ev": "begin", "id": 21, "limit_s": 213.03334664, "what": "cd /work && python3 -c \"\nL=[list(map(int,l.split())) for l in open('s12.txt')]\nn=12\n# parts from earlier analysis\nparts=[{0,6,10},{1,8,9},{2,5,7},{3,4,11}]\nP=[L[r][:] for r in range(n)]   # permutatio", "t": 1797110061.3552005}
+{"ev": "end", "id": 21, "cpu_s": 0.02570034, "rc": 0, "killed": null, "wall_s": 0.07, "t": 1797110061.4263744}
+{"ev": "begin", "id": 22, "limit_s": 213.0076463, "what": "cd /work && (time ./sa2_12 4000000 6 0.1 2 11 4 2>&1|tail -1) 2>&1 | tail -4; echo ===; (time ./sa2_20 300000 3 0.1 1 3 3 2>&1|tail -1) 2>&1|tail -4", "t": 1797110122.3366072}
+{"ev": "end", "id": 22, "cpu_s": 6.810275262, "rc": 0, "killed": null, "wall_s": 6.916, "t": 1797110129.253136}
+{"ev": "begin", "id": 23, "limit_s": 206.197371038, "what": "cd /work && for cfg in \"12000000 3 0.1 2 7 3\" \"12000000 6 0.15 2 21 3\" \"12000000 2 0.1 3 33 2\"; do timeout 55 ./sa2_20 $cfg >/dev/null 2>&1; s=$(python3 -c \"\nL=[list(map(int,l.split())) for l in open(", "t": 1797110137.0386834}
+{"ev": "end", "id": 23, "cpu_s": 164.215001936, "rc": 0, "killed": null, "wall_s": 165.236, "t": 1797110302.2749786}
+{"ev": "begin", "id": 24, "limit_s": 41.98236910200001, "what": "cd /work && timeout 36 ./sa2_20 8000000 8 0.2 1 5 3 >/dev/null 2>&1; python3 -c \"\nL=[list(map(int,l.split())) for l in open('best_20.txt')]\nn=20\nassert all(sorted(r)==list(range(n)) for r in L) and al", "t": 1797110306.7591214}
+{"ev": "end", "id": 24, "cpu_s": 35.863616537, "rc": 0, "killed": null, "wall_s": 36.078, "t": 1797110342.838561}

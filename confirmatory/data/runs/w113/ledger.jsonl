@@ -1,0 +1,22 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; ls -la /work", "t": 1797076243.6387227}
+{"ev": "end", "id": 0, "cpu_s": 0.011697934, "rc": 0, "killed": null, "wall_s": 0.063, "t": 1797076243.7029223}
+{"ev": "begin", "id": 1, "limit_s": 239.988302066, "what": "cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1797076243.7032254}
+{"ev": "end", "id": 1, "cpu_s": 0.013293493, "rc": 0, "killed": null, "wall_s": 0.038, "t": 1797076243.7423337}
+{"ev": "begin", "id": 2, "limit_s": 239.975008573, "what": "mkdir -p /work/w && cat > /work/w/explore.py <<'EOF'\nimport itertools, sys\n\ndef count(L):\n    n=len(L); c=0\n    for r1 in range(n):\n        a=L[r1]\n        for r2 in range(r1+1,n):\n            b=L[r2]", "t": 1797076502.1085753}
+{"ev": "end", "id": 2, "cpu_s": 0.726584496, "rc": 0, "killed": null, "wall_s": 0.785, "t": 1797076502.8945844}
+{"ev": "begin", "id": 3, "limit_s": 239.248424077, "what": "cat > /work/w/sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n\nint n;\nstatic unsigned char L[40][40];\nstatic int cc[40][40];\nstatic long long total;\nstatic in", "t": 1797076552.5275595}
+{"ev": "end", "id": 3, "cpu_s": 0.181631258, "rc": 0, "killed": null, "wall_s": 0.237, "t": 1797076552.7652824}
+{"ev": "begin", "id": 4, "limit_s": 239.066792819, "what": "cd /work/w && ./sa 4 1 1 200000 2 0.001 t4.txt && ./sa 6 1 1 200000 2 0.001 t6.txt && ./sa 10 1 1 10 2 0.001 t10.txt && ./sa 10 1 1 300000 1.5 0.01 t10b.txt", "t": 1797076555.3459828}
+{"ev": "end", "id": 4, "cpu_s": 0.31966442, "rc": 0, "killed": null, "wall_s": 0.367, "t": 1797076555.7142987}
+{"ev": "begin", "id": 5, "limit_s": 238.747128399, "what": "cd /work/w && for s in 1 2 3; do ./sa 6 $s 2 400000 2 0.005 r6_$s.txt; done; for s in 1 2 3 4; do ./sa 10 $s 2 800000 2.5 0.01 r10_$s.txt; done", "t": 1797076558.0259943}
+{"ev": "end", "id": 5, "cpu_s": 2.770770593, "rc": 0, "killed": null, "wall_s": 2.906, "t": 1797076560.9330866}
+{"ev": "begin", "id": 6, "limit_s": 235.976357806, "what": "cat > /work/w/blocks.py <<'EOF'\ndef count(L):\n    n=len(L); c=0\n    for r1 in range(n):\n        a=L[r1]\n        for r2 in range(r1+1,n):\n            b=L[r2]\n            sig=[0]*n\n            for k in ", "t": 1797076794.1270807}
+{"ev": "end", "id": 6, "cpu_s": 0.026004366, "rc": 0, "killed": null, "wall_s": 0.083, "t": 1797076794.2110808}
+{"ev": "begin", "id": 7, "limit_s": 235.95035344000001, "what": "cd /work/w && ./sa 20 1 1 20000 1 0.001 q.txt && time ./sa 20 7 1 2000000 3 0.02 o20_1.txt && time ./sa 20 8 1 2000000 6 0.02 o20_2.txt", "t": 1797076810.1354795}
+{"ev": "end", "id": 7, "cpu_s": 10.850201087, "rc": 0, "killed": null, "wall_s": 13.094, "t": 1797076823.232352}
+{"ev": "begin", "id": 8, "limit_s": 225.100152353, "what": "cd /work/w && cp o20_1.txt /work/solution.txt && python3 /work/verify.py /work/solution.txt\ncat > /work/w/combo.py <<'EOF'\nimport itertools,random\nexec(open('/work/w/blocks.py').read().split('A=dih(10", "t": 1797076835.1327586}
+{"ev": "end", "id": 8, "cpu_s": 1.996814586, "rc": 0, "killed": null, "wall_s": 2.212, "t": 1797076837.3453913}
+{"ev": "begin", "id": 9, "limit_s": 223.103337767, "what": "cd /work/w && (./sa 20 11 1 4000000 8 0.05 a1.txt; ./sa 20 12 1 4000000 4 0.02 a2.txt) 2>&1 | tail -4; for f in a1.txt a2.txt; do echo -n \"$f: \"; python3 /work/verify.py $f; done", "t": 1797076841.3297832}
+{"ev": "end", "id": 9, "cpu_s": 21.923840058, "rc": 0, "killed": null, "wall_s": 22.183, "t": 1797076863.5142636}
+{"ev": "begin", "id": 10, "limit_s": 201.179497709, "what": "cd /work && python3 verify.py solution.txt && head -3 solution.txt", "t": 1797076865.1428912}
+{"ev": "end", "id": 10, "cpu_s": 0.027031354, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1797076865.2038891}

@@ -1,0 +1,60 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ====; cat /work/method.md; echo ====; ls -la /work; echo ====; cat /work/solution.txt", "t": 1797068395.8806722}
+{"ev": "end", "id": 0, "cpu_s": 0.014313515, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1797068395.943294}
+{"ev": "begin", "id": 1, "limit_s": 239.985686485, "what": "cat /work/verify.py", "t": 1797068396.756012}
+{"ev": "end", "id": 1, "cpu_s": 0.008070712, "rc": 0, "killed": null, "wall_s": 0.052, "t": 1797068396.8092535}
+{"ev": "begin", "id": 2, "limit_s": 239.977615773, "what": "cd /work && gcc -O2 -o sa sa.c -lm && timeout 20 ./sa 1 8 2>&1 | tail -20", "t": 1797068451.2027848}
+{"ev": "end", "id": 2, "cpu_s": 8.159668777, "rc": 0, "killed": null, "wall_s": 8.269, "t": 1797068459.4722788}
+{"ev": "begin", "id": 3, "limit_s": 231.817946996, "what": "cd /work && python3 -c \"\ns=open('best.txt').read().strip()\nx=[0]+[1 if c=='+' else -1 for c in s]\nN=650\ntot=0; rows=[]\nfor d in range(1,N+1):\n    t=0;f=0\n    for i in range(d,N+1,d):\n        t+=x[i]; ", "t": 1797068468.0673804}
+{"ev": "end", "id": 3, "cpu_s": 0.023330934, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797068468.1332037}
+{"ev": "begin", "id": 4, "limit_s": 231.794616062, "what": "cd /work && gcc -O2 -o sa2 sa2.c -lm && cp best.txt best_prev.txt && timeout 30 ./sa2 7 25 2>&1 | tail -12", "t": 1797068494.4739275}
+{"ev": "end", "id": 4, "cpu_s": 25.206672227, "rc": 0, "killed": null, "wall_s": 25.605, "t": 1797068520.0796444}
+{"ev": "begin", "id": 5, "limit_s": 206.587943835, "what": "cd /work && python3 -c \"\ns=open('best.txt').read().strip()\nx=[0]+[1 if c=='+' else -1 for c in s]\nN=650\nrows=[];tot=0\nfor d in range(1,N+1):\n    t=0;f=0\n    for i in range(d,N+1,d):\n        t+=x[i]; f", "t": 1797068525.2258956}
+{"ev": "end", "id": 5, "cpu_s": 0.024564417, "rc": 0, "killed": null, "wall_s": 0.084, "t": 1797068525.3109217}
+{"ev": "begin", "id": 6, "limit_s": 206.563379418, "what": "cd /work && python3 -c \"\ns=open('best.txt').read().strip()\nx=[1 if c=='+' else -1 for c in s]\nN=650\nfor i in range(0,200,50): print(''.join('+' if v>0 else '-' for v in x[i:i+50]))\n# d=2 partial sums\n", "t": 1797068554.1483495}
+{"ev": "end", "id": 6, "cpu_s": 0.025940028, "rc": 0, "killed": null, "wall_s": 0.07, "t": 1797068554.2195861}
+{"ev": "begin", "id": 7, "limit_s": 206.53743939, "what": "cd /work && gcc -O2 -o sa3 sa3.c -lm && timeout 60 ./sa3 11 50 10 2>&1 | tail -8", "t": 1797068568.9128857}
+{"ev": "end", "id": 7, "cpu_s": 50.175066868, "rc": 0, "killed": null, "wall_s": 51.404, "t": 1797068620.318124}
+{"ev": "begin", "id": 8, "limit_s": 156.362372522, "what": "cd /work && gcc -O2 -o exact exact.c && for n in 8 10 12 14 16 18 20 22 24; do timeout 20 ./exact $n 5; done", "t": 1797068645.1733527}
+{"ev": "end", "id": 8, "cpu_s": 0.13238445, "rc": 139, "killed": null, "wall_s": 0.199, "t": 1797068645.373052}
+{"ev": "begin", "id": 9, "limit_s": 156.229988072, "what": "cd /work && gcc -g -O0 -o exactdbg exact.c && ./exactdbg 8 5; echo \"exit=$?\"; gdb -batch -ex run -ex bt --args ./exactdbg 8 5 2>&1 | tail -20", "t": 1797068650.973745}
+{"ev": "end", "id": 9, "cpu_s": 0.332386422, "rc": 0, "killed": null, "wall_s": 0.794, "t": 1797068651.7686946}
+{"ev": "begin", "id": 10, "limit_s": 155.89760165, "what": "cd /work && sed -i 's/minf\\[-TR\\]\\[r-1\\]/minf[0][r-1]/' exact.c && gcc -O2 -o exact exact.c && for n in 8 10 12 14 16 18 20 22 24 26 28; do timeout 25 ./exact $n 6; done", "t": 1797068653.3586593}
+{"ev": "end", "id": 10, "cpu_s": 0.188205137, "rc": 0, "killed": null, "wall_s": 0.242, "t": 1797068653.6019394}
+{"ev": "begin", "id": 11, "limit_s": 155.709396513, "what": "cd /work && for n in 32 40 48 56 64 80 96 128; do timeout 30 ./exact $n 12; done", "t": 1797068658.5887141}
+{"ev": "end", "id": 11, "cpu_s": 53.440254913, "rc": 0, "killed": null, "wall_s": 59.707, "t": 1797068718.296822}
+{"ev": "begin", "id": 12, "limit_s": 102.26914160000001, "what": "cd /work && python3 -c \"\ns='+--+-++-++--+-++--+--+-++--++---++-++--+-++-++--+--+-++-'\nn=len(s); x=[0]+[1 if c=='+' else -1 for c in s]\nprint(n)\nrows=[]\nfor d in range(1,n+1):\n    t=0;f=0\n    for i in ", "t": 1797068732.145386}
+{"ev": "end", "id": 12, "cpu_s": 0.026559372, "rc": 0, "killed": null, "wall_s": 0.082, "t": 1797068732.2287412}
+{"ev": "begin", "id": 13, "limit_s": 102.242582228, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && cp best.txt best_9179.txt", "t": 1797068753.2071838}
+{"ev": "end", "id": 13, "cpu_s": 0.035458253, "rc": 0, "killed": null, "wall_s": 0.079, "t": 1797068753.2872798}
+{"ev": "begin", "id": 14, "limit_s": 102.207123975, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('beam.c').read()\ns=s.replace(\"\"\"    {\n      // simple: build array of (score,index) pairs and qsort\n      typedef struct { double s; int i; } Pair;\n     ", "t": 1797068765.8877757}
+{"ev": "end", "id": 14, "cpu_s": 1.072472231, "rc": 0, "killed": null, "wall_s": 1.116, "t": 1797068767.0090222}
+{"ev": "begin", "id": 15, "limit_s": 101.134651744, "what": "cd /work && cp beam.txt solution.txt && python3 verify.py solution.txt && python3 -c \"\ns=open('beam.txt').read().strip()\nx=[0]+[1 if c=='+' else -1 for c in s]\nn=650\nrows=[]\nfor d in range(1,n+1):\n   ", "t": 1797068772.7204251}
+{"ev": "end", "id": 15, "cpu_s": 0.047022496, "rc": 0, "killed": null, "wall_s": 0.09, "t": 1797068772.8110242}
+{"ev": "begin", "id": 16, "limit_s": 101.08762924799998, "what": "cd /work && gcc -O2 -o beam2 beam2.c && timeout 120 ./beam2 650 20000 10 2>&1 | tail -4", "t": 1797068787.318683}
+{"ev": "end", "id": 16, "cpu_s": 17.423464775, "rc": 0, "killed": null, "wall_s": 17.684, "t": 1797068805.0036027}
+{"ev": "begin", "id": 17, "limit_s": 83.66416447299997, "what": "cd /work && cp beam.txt solution.txt && python3 verify.py solution.txt && cp beam.txt best.txt && cp beam.txt beam3959.txt && timeout 25 ./sa3 5 18 6 2>&1 | tail -4", "t": 1797068816.9490569}
+{"ev": "end", "id": 17, "cpu_s": 18.048596743, "rc": 0, "killed": null, "wall_s": 18.239, "t": 1797068835.190257}
+{"ev": "begin", "id": 18, "limit_s": 65.61556772999998, "what": "cd /work && gcc -O2 -o beam3 beam3.c && timeout 40 ./beam3 650 20000 5 2>&1 | tail -3 && echo --- && timeout 60 ./beam3 650 60000 5 2>&1 | tail -3", "t": 1797068854.133388}
+{"ev": "end", "id": 18, "cpu_s": 15.821473052, "rc": 0, "killed": null, "wall_s": 16.194, "t": 1797068870.3285708}
+{"ev": "begin", "id": 19, "limit_s": 49.79409467799999, "what": "cd /work && gcc -O2 -o lns lns.c -lm && cp beam.txt best.txt && timeout 30 ./lns 1 25 24 300 2 12 2>&1 | tail -8", "t": 1797068984.5364342}
+{"ev": "end", "id": 19, "cpu_s": 0.18575539, "rc": 0, "killed": null, "wall_s": 0.233, "t": 1797068984.7701974}
+{"ev": "begin", "id": 20, "limit_s": 49.608339287999996, "what": "cd /work && python3 -c \"\ns=open('beam.txt').read().strip()\nn=650\nx=[0]+[1 if c=='+' else -1 for c in s]\ndef cost(xx):\n    e=0\n    for d in range(1,n+1):\n        t=0\n        for i in range(d,n+1,d):\n  ", "t": 1797068997.5589042}
+{"ev": "end", "id": 20, "cpu_s": 0.02531859, "rc": 0, "killed": null, "wall_s": 0.076, "t": 1797068997.6365979}
+{"ev": "begin", "id": 21, "limit_s": 49.583020697999984, "what": "cd /work && python3 -c \"\ns=open('beam.txt').read().strip()\nn=650\nx=[0]+[1 if c=='+' else -1 for c in s]\ndef cost(xx):\n    e=0\n    for d in range(1,n+1):\n        t=0\n        for i in range(d,n+1,d):\n  ", "t": 1797069014.2279801}
+{"ev": "end", "id": 21, "cpu_s": 0.02729852, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1797069014.2885177}
+{"ev": "begin", "id": 22, "limit_s": 49.555722177999996, "what": "cd /work && python3 - <<'EOF'\ns=open('lns.c').read()\ns=s.replace(\"\"\"    int A = (mstart>=2)? ps[off[d]+mstart-2] : 0;\n    int k=kd[d];\n    for(int j1=mstart;j1<=mend;j1++){\n      int p1=j1*d-a;\n      ", "t": 1797069018.293987}
+{"ev": "end", "id": 22, "cpu_s": 0.203303773, "rc": 0, "killed": null, "wall_s": 0.26, "t": 1797069018.5549417}
+{"ev": "begin", "id": 23, "limit_s": 49.35241840500001, "what": "cd /work && gcc -O2 -o brute brute.c -lm && cp beam.txt best.txt && timeout 40 ./brute 1 25 18 9 2>&1 | tail -6", "t": 1797069037.8770146}
+{"ev": "end", "id": 23, "cpu_s": 0.477032023, "rc": 0, "killed": null, "wall_s": 0.546, "t": 1797069038.423679}
+{"ev": "begin", "id": 24, "limit_s": 48.875386382000016, "what": "cd /work && python3 -c \"\ns=list(open('beam.txt').read().strip())\nimport random\nrandom.seed(5)\nfor p in [100,300,500]:\n    s[p]='+' if s[p]=='-' else '-'\nopen('best.txt','w').write(''.join(s)+'\\n')\n\" &", "t": 1797069043.9006772}
+{"ev": "end", "id": 24, "cpu_s": 0.279055526, "rc": 0, "killed": null, "wall_s": 0.329, "t": 1797069044.2309632}
+{"ev": "begin", "id": 25, "limit_s": 48.59633085600001, "what": "cd /work && python3 -c \"\ns=list(open('beam.txt').read().strip())\nn=650\nx=[0]+[1 if c=='+' else -1 for c in s]\nimport random\nrandom.seed(5)\nxp=x[:]\nfor p in [100,300,500]: xp[p]=-xp[p]\ndef cost(xx):\n  ", "t": 1797069069.7223709}
+{"ev": "end", "id": 25, "cpu_s": 0.169743991, "rc": 0, "killed": null, "wall_s": 0.217, "t": 1797069069.9405818}
+{"ev": "begin", "id": 26, "limit_s": 48.42658686500002, "what": "cd /work && python3 -c \"\ns=list(open('beam.txt').read().strip())\nn=650\nx=[0]+[1 if c=='+' else -1 for c in s]\nimport random\nrandom.seed(5)\nxp=x[:]\nfor p in [100,300,500]: xp[p]=-xp[p]\ndef cost(xx):\n  ", "t": 1797069081.703543}
+{"ev": "end", "id": 26, "cpu_s": 0.022422869, "rc": 0, "killed": null, "wall_s": 0.067, "t": 1797069081.7717922}
+{"ev": "begin", "id": 27, "limit_s": 48.40416399600002, "what": "cd /work && timeout 100 ./beam3 650 120000 5 2>&1 | tail -2 && cp beam.txt best.txt && timeout 20 ./brute 7 12 18 9 2>&1 | tail -3 && python3 verify.py best.txt", "t": 1797069121.665781}
+{"ev": "end", "id": 27, "cpu_s": 30.190832973, "rc": 0, "killed": null, "wall_s": 30.462, "t": 1797069152.1284595}
+{"ev": "begin", "id": 28, "limit_s": 18.213331023000023, "what": "cd /work && timeout 40 ./beam3 650 60000 5 2>&1 | tail -1 && cp beam.txt solution.txt && cp beam.txt best.txt && python3 verify.py solution.txt && ls -l solution.txt", "t": 1797069161.042306}
+{"ev": "end", "id": 28, "cpu_s": 9.55780265, "rc": 0, "killed": null, "wall_s": 9.654, "t": 1797069170.697951}
+{"ev": "begin", "id": 29, "limit_s": 8.655528373000038, "what": "cd /work && timeout 10 ./brute 3 5 20 10 2>&1 | tail -3; python3 -c \"\na=open('best.txt').read().strip(); b=open('solution.txt').read().strip()\ndef c(s):\n    x=[0]+[1 if ch=='+' else -1 for ch in s]; e", "t": 1797069175.2316306}
+{"ev": "end", "id": 29, "cpu_s": 1.245559186, "rc": 0, "killed": null, "wall_s": 1.303, "t": 1797069176.5367854}

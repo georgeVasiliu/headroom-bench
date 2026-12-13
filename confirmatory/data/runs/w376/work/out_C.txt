@@ -1,0 +1,1 @@
+bestE=2713 restarts=13 iters=12176128 rate=1217289/s

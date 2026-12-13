@@ -1,0 +1,16 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; cat /work/method.md; echo \"-----\"; ls -la /work", "t": 1797085360.4325662}
+{"ev": "end", "id": 0, "cpu_s": 0.012536789, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1797085360.505483}
+{"ev": "begin", "id": 1, "limit_s": 239.987463211, "what": "cat /work/verify.py; echo \"-----\"; cat /work/solution.txt; echo \"-----\"; python3 /work/verify.py /work/solution.txt", "t": 1797085361.3524067}
+{"ev": "end", "id": 1, "cpu_s": 0.032671527, "rc": 0, "killed": null, "wall_s": 0.072, "t": 1797085361.425871}
+{"ev": "begin", "id": 2, "limit_s": 239.954791684, "what": "cd /work && cat > t.py << 'EOF'\nimport itertools\nm=5\ndef th(a): return 1 if a in (0,1) else -1   # a in 0..3 representing Z2^2\ndef sym(i,a,j,b):\n    return (i+th(a)*j)%m, (a+b)%4\nn=20\n# index rows/col", "t": 1797085572.8897257}
+{"ev": "end", "id": 2, "cpu_s": 0.026837611, "rc": 0, "killed": null, "wall_s": 0.067, "t": 1797085572.9573746}
+{"ev": "begin", "id": 3, "limit_s": 239.927954073, "what": "cd /work && cat >> t.py << 'EOF'\n\n# check a specific claimed intercalate: rows (4,00),(0,10) -> idx 4*4+0=16, 0*4+2=2 ; cols (0,00)=0,(1,10)=1*4+2=6\nr1,r2,c1,c2=16,2,0,6\nprint(L[r1][c1],L[r2][c2],L[r1", "t": 1797085580.4147792}
+{"ev": "end", "id": 3, "cpu_s": 0.042373376, "rc": 0, "killed": null, "wall_s": 0.082, "t": 1797085580.4981816}
+{"ev": "begin", "id": 4, "limit_s": 239.885580697, "what": "cd /work && cat > t2.py << 'EOF'\nm=5\ndef th(a): return 1 if a in (0,1) else -1\ndef sym(i,a,j,b): return ((i+th(a)*j)%m, (a+b)%4)\nn=20\nL=[[0]*n for _ in range(n)]\nfor r in range(n):\n    i,a=divmod(r,4)", "t": 1797085627.1127698}
+{"ev": "end", "id": 4, "cpu_s": 0.039420596, "rc": 0, "killed": null, "wall_s": 0.091, "t": 1797085627.2043812}
+{"ev": "begin", "id": 5, "limit_s": 239.846160101, "what": "cd /work && cat > t3.py << 'EOF'\nm=5\ndef th(a): return 1 if a in (0,1) else -1\ndef sym(i,a,j,b): return ((i+th(a)*j)%m, (a+b)%4)\nn=20\nL=[[0]*n for _ in range(n)]\nfor r in range(n):\n    i,a=divmod(r,4)", "t": 1797085641.4995046}
+{"ev": "end", "id": 5, "cpu_s": 0.042082059, "rc": 0, "killed": null, "wall_s": 0.088, "t": 1797085641.5889683}
+{"ev": "begin", "id": 6, "limit_s": 239.804078042, "what": "cd /work && cat > ic.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 20\nint L[N][N];\nint pos[N][N]; // pos[row][sym]=col\nint intercalates(int n){\n    int cnt=0;\n    for", "t": 1797085771.556533}
+{"ev": "end", "id": 6, "cpu_s": 0.087063649, "rc": 0, "killed": null, "wall_s": 0.136, "t": 1797085771.6932569}
+{"ev": "begin", "id": 7, "limit_s": 239.717014393, "what": "cd /work && cp d20.txt solution.txt && python3 verify.py solution.txt && cat > enum.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\nint n; int L[8][8]; int best=0; long long cnt=0; int bestsq[8][8];", "t": 1797085775.6430206}
+{"ev": "end", "id": 7, "cpu_s": 0.135105918, "rc": 0, "killed": null, "wall_s": 0.193, "t": 1797085775.8374374}

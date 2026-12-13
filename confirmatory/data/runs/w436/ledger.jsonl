@@ -1,0 +1,34 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; cat /work/method.md; echo \"-----\"; ls -la /work", "t": 1797100655.238795}
+{"ev": "end", "id": 0, "cpu_s": 0.01274214, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1797100655.3021946}
+{"ev": "begin", "id": 1, "limit_s": 239.98725786, "what": "cat /work/verify.py; echo ----; head -c 700 /work/solution.txt; echo; python3 /work/verify.py /work/solution.txt", "t": 1797100656.174649}
+{"ev": "end", "id": 1, "cpu_s": 0.03275703, "rc": 0, "killed": null, "wall_s": 0.079, "t": 1797100656.2550528}
+{"ev": "begin", "id": 2, "limit_s": 239.95450083, "what": "cd /work && python3 -c \"\nimport random\nN=650\ndef E(x):\n    e=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d,N+1,d):\n            t+=x[i]; e+=t*t\n    return e\nprint('alt', E([0]+[1 if", "t": 1797100716.7388}
+{"ev": "end", "id": 2, "cpu_s": 0.023701246, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797100716.8051622}
+{"ev": "begin", "id": 3, "limit_s": 239.930799584, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('opt.c').read()\ns=s.replace('#include <time.h>','#include <time.h>\\n#include <limits.h>')\ns=s.replace('for(long long it=0; it<iters && (it&1023)!=1023; i", "t": 1797100735.5309317}
+{"ev": "end", "id": 3, "cpu_s": 3.246096017, "rc": 0, "killed": null, "wall_s": 3.323, "t": 1797100738.8545647}
+{"ev": "begin", "id": 4, "limit_s": 236.68470356699999, "what": "cd /work && head -c 700 best.txt && echo && python3 -c \"\ns=open('best.txt').read().replace('\\n','')\nx=[0]+[1 if c=='+' else -1 for c in s]\nprint(len(x)-1)\n# show runs\nimport itertools\nprint(s[:200])\n#", "t": 1797100753.3502507}
+{"ev": "end", "id": 4, "cpu_s": 0.021318735, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1797100753.4108293}
+{"ev": "begin", "id": 5, "limit_s": 236.663384832, "what": "cd /work && gcc -O2 -o opt2 opt2.c -lm && for nn in 60 120 240 480; do ./opt2 $nn 7 3 100 0.3 0 /tmp/b$nn.txt 2>&1 | tail -1; done", "t": 1797100769.2870846}
+{"ev": "end", "id": 5, "cpu_s": 12.014320862, "rc": 0, "killed": null, "wall_s": 12.226, "t": 1797100781.5136695}
+{"ev": "begin", "id": 6, "limit_s": 224.64906397, "what": "cd /work && for dm in 1 2 3 5 10 20; do fr=$(python3 -c \"print($dm/650)\"); ./opt2 650 11 3 100 0.3 $fr /tmp/lb$dm.txt 2>&1 | tail -1; done", "t": 1797100788.507859}
+{"ev": "end", "id": 6, "cpu_s": 17.865371137, "rc": 0, "killed": null, "wall_s": 18.152, "t": 1797100806.6608038}
+{"ev": "begin", "id": 7, "limit_s": 206.783692833, "what": "cd /work && nproc && free -g | head -2", "t": 1797100827.891858}
+{"ev": "end", "id": 7, "cpu_s": 0.012415508, "rc": 0, "killed": null, "wall_s": 0.052, "t": 1797100827.944805}
+{"ev": "begin", "id": 8, "limit_s": 206.771277325, "what": "cd /work && sed -i 's|long long iters=(long long)(20\\*n);|long long iters=(long long)(itersMul*n);|' opt2.c && sed -i 's|double frac = argc>6?atof(argv\\[6\\]):0.0;|double frac = argc>6?atof(argv[6]):0.", "t": 1797100858.3153334}
+{"ev": "end", "id": 8, "cpu_s": 24.865458181, "rc": 0, "killed": null, "wall_s": 25.216, "t": 1797100883.532117}
+{"ev": "begin", "id": 9, "limit_s": 181.90581914400002, "what": "cd /work && gcc -O2 -o opt3 opt3.c -lm && for cfg in \"300 0.5 0.3 3000\" \"1000 1 0.3 3000\" \"100 0.2 0.7 8000\"; do set -- $cfg; echo \"cfg $cfg\"; ./opt3 650 21 8 $1 $2 $3 $4 best_10695.txt /tmp/o_$1.txt ", "t": 1797100899.2578435}
+{"ev": "end", "id": 9, "cpu_s": 24.328060613, "rc": 0, "killed": null, "wall_s": 24.566, "t": 1797100923.8248115}
+{"ev": "begin", "id": 10, "limit_s": 157.577758531, "what": "cd /work && python3 -c \"\nimport numpy as np\nn=650\nA=np.zeros((n,n))\nfor d in range(1,n+1):\n    m=n//d\n    idx=np.arange(d,n+1,d)  # positions 1-based d,2d,..\n    ii=np.arange(1,m+1)\n    W=(m-np.maximu", "t": 1797100934.5871024}
+{"ev": "end", "id": 10, "cpu_s": 0.146835981, "rc": 0, "killed": null, "wall_s": 0.2, "t": 1797100934.787921}
+{"ev": "begin", "id": 11, "limit_s": 157.43092255, "what": "cd /work && python3 -c \"\nimport numpy as np\nA=np.load('/tmp/A.npy'); n=650\ndiag=np.diag(A).copy()\nw,V=np.linalg.eigh(A)\nfor k in range(4):\n    v=V[:,k]; s=np.sign(v); s[s==0]=1\n    print('eig',k,w[k],", "t": 1797100943.5332186}
+{"ev": "end", "id": 11, "cpu_s": 0.102707623, "rc": 1, "killed": null, "wall_s": 0.158, "t": 1797100943.6921332}
+{"ev": "begin", "id": 12, "limit_s": 157.328214927, "what": "cd /work && python3 -c \"\nimport numpy as np\nn=650\nA=np.zeros((n,n))\nfor d in range(1,n+1):\n    m=n//d\n    idx=np.arange(d,n+1,d)\n    ii=np.arange(1,m+1)\n    W=(m-np.maximum(ii[:,None],ii[None,:])+1).a", "t": 1797100946.5820189}
+{"ev": "end", "id": 12, "cpu_s": 0.782862082, "rc": 0, "killed": null, "wall_s": 0.833, "t": 1797100947.4165366}
+{"ev": "begin", "id": 13, "limit_s": 156.54535284500002, "what": "cd /work && gcc -O3 -o opt4 opt4.c -lm && ./opt4 650 31 12 300 0.5 0.5 1000 1 best_10695.txt p1.txt 2>&1 | tail -2", "t": 1797100986.543673}
+{"ev": "end", "id": 13, "cpu_s": 12.170143181, "rc": 0, "killed": null, "wall_s": 12.366, "t": 1797100998.9112096}
+{"ev": "begin", "id": 14, "limit_s": 144.375209664, "what": "cd /work && python3 - <<'EOF'\ns=open('opt4.c').read()\ns=s.replace(\"    if(usePair){ pairdescend(8); descend(); }\",\n\"\"\"    if(usePair){ pairdescend(8); descend(); }\n    if(usePair>=2){ for(int q=0;q<3;", "t": 1797101002.6522665}
+{"ev": "end", "id": 14, "cpu_s": 25.121399526, "rc": 0, "killed": null, "wall_s": 25.409, "t": 1797101028.0620537}
+{"ev": "begin", "id": 15, "limit_s": 119.253810138, "what": "cd /work && python3 - <<'EOF'\ns=open('opt4.c').read()\nlns = r'''\nstatic inline int ctz_(unsigned m){ return __builtin_ctz(m); }\n/* exhaustive best-improvement over a random k-subset, via Gray code */\n", "t": 1797101050.272503}
+{"ev": "end", "id": 15, "cpu_s": 0.050080062, "rc": 1, "killed": null, "wall_s": 0.099, "t": 1797101050.3722486}
+{"ev": "begin", "id": 16, "limit_s": 119.203730076, "what": "cd /work && sed -i 's|  unsigned g=m\\^(m>>1);\\n||' opt5.c && python3 - <<'EOF'\ns=open('opt5.c').read()\ns=s.replace(\"  unsigned g=m^(m>>1);\\n  (void)g;\\n\",\"\")\nopen('opt5.c','w').write(s)\nEOF\ngcc -O3 -o", "t": 1797101052.5563674}
+{"ev": "end", "id": 16, "cpu_s": 119.224766041, "rc": -9, "killed": "cpu", "wall_s": 120.282, "t": 1797101172.8398728}

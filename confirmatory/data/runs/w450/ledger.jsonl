@@ -1,0 +1,58 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; cat /work/method.md; echo \"-----\"; ls -la /work", "t": 1797072568.8920608}
+{"ev": "end", "id": 0, "cpu_s": 0.011243978, "rc": 0, "killed": null, "wall_s": 0.051, "t": 1797072568.9445632}
+{"ev": "begin", "id": 1, "limit_s": 239.988756022, "what": "cat /work/verify.py; echo \"-----\"; cat /work/solution.txt", "t": 1797072569.829393}
+{"ev": "end", "id": 1, "cpu_s": 0.010515876, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1797072569.887785}
+{"ev": "begin", "id": 2, "limit_s": 239.978240146, "what": "mkdir -p /work && cat > /work/ledger.md <<'EOF'\n# Ledger \u2014 snake (longest induced path, 7x8x9 torus)\n\nB1: Degree-count bound |S| <= 302 (4|S|+2 <= 6(504-|S|)); attainable-ish. status: open\nB2: Randomi", "t": 1797072603.5582933}
+{"ev": "end", "id": 2, "cpu_s": 0.010627006, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1797072603.6195474}
+{"ev": "begin", "id": 3, "limit_s": 239.96761314, "what": "cat > /work/snake.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\n#include <string.h>\n#include <time.h>\n\n#define N 504\n#define W 8\nstatic const int D[3]={7,8,9};\nstatic int IDX[7]", "t": 1797072615.3875566}
+{"ev": "end", "id": 3, "cpu_s": 0.151562956, "rc": 0, "killed": null, "wall_s": 0.21, "t": 1797072615.5982013}
+{"ev": "begin", "id": 4, "limit_s": 239.816050184, "what": "cd /work && timeout 20 ./snake 8 0 0 1 2>/dev/null; echo \"---\"; timeout 20 ./snake 8 1 0 2 2>/dev/null", "t": 1797072617.7473383}
+{"ev": "end", "id": 4, "cpu_s": 0.020451233, "rc": 139, "killed": null, "wall_s": 0.069, "t": 1797072617.8174336}
+{"ev": "begin", "id": 5, "limit_s": 239.795598951, "what": "cd /work && gcc -g -fsanitize=address -o /work/snake_dbg /work/snake.c 2>&1 | head -5 && timeout 30 ./snake_dbg 2 0 0 1 2>&1 | head -30", "t": 1797072620.3362694}
+{"ev": "end", "id": 5, "cpu_s": 0.183650442, "rc": 0, "killed": null, "wall_s": 0.225, "t": 1797072620.562611}
+{"ev": "begin", "id": 6, "limit_s": 239.611948509, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('snake.c').read()\ns=s.replace(\"\"\"static int grow(int*path,int len,uint64_t*S,int lookahead){\n  int buf[6];\"\"\",\"\"\"static int grow(int*path,int len,uint64_", "t": 1797072623.1266007}
+{"ev": "end", "id": 6, "cpu_s": 19.987982119, "rc": 0, "killed": null, "wall_s": 20.231, "t": 1797072643.3609617}
+{"ev": "begin", "id": 7, "limit_s": 219.62396639, "what": "cat > /work/snake2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\n#include <string.h>\n#include <time.h>\n\n#define N 504\n#define W 8\nstatic int IDX[7][8][9];\nstatic int CX[N],CY[N]", "t": 1797072674.2207837}
+{"ev": "end", "id": 7, "cpu_s": 7.940482737, "rc": 0, "killed": null, "wall_s": 10.373, "t": 1797072684.5945377}
+{"ev": "begin", "id": 8, "limit_s": 211.683483653, "what": "cat > /work/dfs.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\n#include <string.h>\n#include <time.h>\n#define N 504\n#define W 8\nstatic int IDX[7][8][9]; static int CX[N],CY[N],CZ[", "t": 1797072703.9329422}
+{"ev": "end", "id": 8, "cpu_s": 9.850745648, "rc": 0, "killed": null, "wall_s": 15.431, "t": 1797072719.3648183}
+{"ev": "begin", "id": 9, "limit_s": 201.832738005, "what": "cat > /work/beam.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\n#include <string.h>\n#include <time.h>\n#define N 504\n#define W 8\nstatic int IDX[7][8][9]; static int CX[N],CY[N],CZ", "t": 1797072757.3886602}
+{"ev": "end", "id": 9, "cpu_s": 14.948134734, "rc": 0, "killed": null, "wall_s": 15.246, "t": 1797072772.6360068}
+{"ev": "begin", "id": 10, "limit_s": 186.884603271, "what": "cat > /work/beam2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\n#include <string.h>\n#include <time.h>\n#define N 504\n#define W 8\nstatic int IDX[7][8][9]; static int CX[N],CY[N],C", "t": 1797072802.6427624}
+{"ev": "end", "id": 10, "cpu_s": 19.990576511, "rc": 0, "killed": null, "wall_s": 20.254, "t": 1797072822.8975513}
+{"ev": "begin", "id": 11, "limit_s": 166.89402676, "what": "cd /work && for B in 2000 4000 6000; do echo \"B=$B\"; timeout 20 /work/beam2 6 $B 1 0 0 0 2>/dev/null; done", "t": 1797072825.438816}
+{"ev": "end", "id": 11, "cpu_s": 17.630983856, "rc": 0, "killed": null, "wall_s": 18.068, "t": 1797072843.5074348}
+{"ev": "begin", "id": 12, "limit_s": 149.263042904, "what": "cat > /work/final.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\n#include <string.h>\n#include <time.h>\n#define N 504\n#define W 8\nstatic int IDX[7][8][9]; static int CX[N],CY[N],C", "t": 1797072869.635706}
+{"ev": "end", "id": 12, "cpu_s": 10.936502525, "rc": 0, "killed": null, "wall_s": 12.298, "t": 1797072881.9358058}
+{"ev": "begin", "id": 13, "limit_s": 138.326540379, "what": "cd /work && sed 's/int sc=nf\\*16+wc\\*c/int sc=wn*nf+wc*c/; s/static int wc=0, noise=0;/static int wc=0, noise=0, wn=16;/' final.c > final2.c && sed -i 's/wc=argc>3?atoi(argv\\[3\\]):0; noise=argc>4?atoi", "t": 1797072904.0406902}
+{"ev": "end", "id": 13, "cpu_s": 15.019321254, "rc": 0, "killed": null, "wall_s": 15.534, "t": 1797072919.5749986}
+{"ev": "begin", "id": 14, "limit_s": 123.307219125, "what": "cd /work && python3 - <<'EOF'\ns=open('final.c').read()\ns=s.replace('''static void save(void){FILE*f=fopen(\"/work/best.txt\",\"w\");for(int i=0;i<bestlen;i++)fprintf(f,\"%d %d %d\\\\n\",CX[bestpath[i]],CY[bes", "t": 1797072935.3232465}
+{"ev": "end", "id": 14, "cpu_s": 12.273879851, "rc": 0, "killed": null, "wall_s": 12.444, "t": 1797072947.767861}
+{"ev": "begin", "id": 15, "limit_s": 111.03333927400001, "what": "cd /work && echo \"ILS wide regrow:\"; timeout 20 ./final3 10 1000 0 0 1 1000 11 16 2>/dev/null; echo \"ILS medium:\"; timeout 20 ./final3 10 1000 0 0 1 400 12 16 2>/dev/null", "t": 1797072950.7090914}
+{"ev": "end", "id": 15, "cpu_s": 19.851030864, "rc": 0, "killed": null, "wall_s": 20.069, "t": 1797072970.778762}
+{"ev": "begin", "id": 16, "limit_s": 91.18230841000002, "what": "cd /work && python3 - <<'EOF'\ns=open('final3.c').read()\ns=s.replace('static int IDX[7][8][9];','static int IDX[64][64][64]; static int DA=7,DB=8,DC=9;')\ns=s.replace('''  int n=0;\n  for(int x=0;x<7;x++", "t": 1797073006.4087615}
+{"ev": "end", "id": 16, "cpu_s": 0.066263848, "rc": 127, "killed": null, "wall_s": 0.103, "t": 1797073006.5127223}
+{"ev": "begin", "id": 17, "limit_s": 91.11604456200001, "what": "cd /work && sed -i 's/^static int DA=7,DB=8,DC=9;/static int DA=7,DB=8,DC=9; static int GN=504;/' gen.c && sed -i 's/for(int v=0;v<n;v++) if(!isin(s,v))/for(int v=0;v<GN;v++) if(!isin(s,v))/; s/for(in", "t": 1797073010.5330424}
+{"ev": "end", "id": 17, "cpu_s": 0.058353319, "rc": 127, "killed": null, "wall_s": 0.102, "t": 1797073010.6354895}
+{"ev": "begin", "id": 18, "limit_s": 91.05769124300002, "what": "cd /work && grep -n \"DA=7\" gen.c | head -2; sed -i 's/static int DA=7,DB=8,DC=9;/static int DA=7,DB=8,DC=9; static int GN=504;/' gen.c; grep -n \"GN=504\" gen.c; gcc -O2 -o gen gen.c 2>&1|grep -E \"error", "t": 1797073012.7664852}
+{"ev": "end", "id": 18, "cpu_s": 10.131927008, "rc": 0, "killed": null, "wall_s": 10.302, "t": 1797073023.0689814}
+{"ev": "begin", "id": 19, "limit_s": 80.92576423500003, "what": "cd /work && python3 - <<'EOF'\ns=open('gen.c').read()\ns=s.replace('static int DA=7,DB=8,DC=9; static int GN=504;','static int DA=7,DB=8,DC=9; static int GN=504; static int NDIR=6;')\ns=s.replace('''    ", "t": 1797073093.737529}
+{"ev": "end", "id": 19, "cpu_s": 0.225960149, "rc": 1, "killed": null, "wall_s": 0.289, "t": 1797073094.0271354}
+{"ev": "begin", "id": 20, "limit_s": 80.69980408600003, "what": "cd /work && sed -i 's/;j<6;/;j<NDIR;/g; s/;k2<6;/;k2<NDIR;/g; s/;i<6;/;i<NDIR;/g' gen2.c && gcc -O2 -o gen2 gen2.c 2>&1|grep -E \"error\"; for d in \"10 10\" \"16 16\" \"20 20\" \"8 9\"; do set -- $d; n=$(( $1*", "t": 1797073097.3506117}
+{"ev": "end", "id": 20, "cpu_s": 8.095728929, "rc": 0, "killed": null, "wall_s": 8.243, "t": 1797073105.5949717}
+{"ev": "begin", "id": 21, "limit_s": 72.60407515700004, "what": "cd /work && python3 - <<'EOF'\ns=open('gen2.c').read()\ns=s.replace('for(int i=0;i<NDIR;i++){int u=IDX[nb[i][0]][nb[i][1]][nb[i][2]];NBL[v][k++]=u;NM[v][u>>6]|=1ULL<<(u&63);}',\n            'for(int i=0;", "t": 1797073109.7737296}
+{"ev": "end", "id": 21, "cpu_s": 8.201044891, "rc": 0, "killed": null, "wall_s": 8.319, "t": 1797073118.093732}
+{"ev": "begin", "id": 22, "limit_s": 64.40303026600003, "what": "cat > /work/sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\n#include <string.h>\n#include <time.h>\n#define N 504\n#define W 8\nstatic int IDX[64][64][64]; static int CX[N],CY[N],C", "t": 1797073202.0210564}
+{"ev": "end", "id": 22, "cpu_s": 8.111692996, "rc": 0, "killed": null, "wall_s": 8.219, "t": 1797073210.240834}
+{"ev": "begin", "id": 23, "limit_s": 56.29133727000004, "what": "cd /work && ls sol_*.txt 2>/dev/null | sed 's/sol_//;s/.txt//' | sort -n | tail -3; best=$(ls sol_*.txt | sed 's/sol_//;s/.txt//' | sort -n | tail -1); echo \"best file: sol_$best.txt\"; cp sol_$best.tx", "t": 1797073222.2392993}
+{"ev": "end", "id": 23, "cpu_s": 0.043728748, "rc": 0, "killed": null, "wall_s": 0.074, "t": 1797073222.3148537}
+{"ev": "begin", "id": 24, "limit_s": 56.247608522000036, "what": "cd /work && rm -f sol_244.txt sol_213.txt; for f in $(ls sol_*.txt | sed 's/sol_//;s/.txt//' | sort -rn); do r=$(python3 verify.py sol_$f.txt); echo \"sol_$f: $r\"; done", "t": 1797073224.566132}
+{"ev": "end", "id": 24, "cpu_s": 0.54848014, "rc": 0, "killed": null, "wall_s": 0.608, "t": 1797073225.175017}
+{"ev": "begin", "id": 25, "limit_s": 55.699128382000026, "what": "cd /work && cp sol_217.txt solution.txt && python3 verify.py solution.txt && rm -f sol_1[0-9][0-9].txt sol_9[0-9].txt sol_[1-9].txt sol_42.txt sol_55.txt sol_58.txt sol_59.txt sol_94.txt sol_91.txt so", "t": 1797073226.9431882}
+{"ev": "end", "id": 25, "cpu_s": 0.03288019, "rc": 0, "killed": null, "wall_s": 0.076, "t": 1797073227.020169}
+{"ev": "begin", "id": 26, "limit_s": 55.66624819200004, "what": "cd /work && rm -f sol_15.txt sol_19.txt; (timeout 25 ./final3 12 500 0 0 0 100 101 16 2>/dev/null; timeout 25 ./final3 12 1500 0 0 0 100 202 16 2>/dev/null; timeout 25 ./final3 11 4000 0 0 0 100 303 1", "t": 1797073231.198839}
+{"ev": "end", "id": 26, "cpu_s": 32.649982931, "rc": 0, "killed": null, "wall_s": 35.157, "t": 1797073266.3571913}
+{"ev": "begin", "id": 27, "limit_s": 23.016265261000058, "what": "cd /work && timeout 40 ./final3 19 6000 0 0 0 100 404 16 2>/dev/null; ls sol_*.txt | sed 's/sol_//;s/.txt//' | sort -rn | head -2", "t": 1797073272.2289543}
+{"ev": "end", "id": 27, "cpu_s": 18.398991539, "rc": 0, "killed": null, "wall_s": 19.226, "t": 1797073291.455486}
+{"ev": "begin", "id": 28, "limit_s": 4.61727372200005, "what": "cd /work && cp sol_218.txt solution.txt && wc -l solution.txt && head -2 solution.txt", "t": 1797073293.5949867}
+{"ev": "end", "id": 28, "cpu_s": 0.011763523, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1797073293.6491246}

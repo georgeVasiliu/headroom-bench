@@ -1,0 +1,22 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/method.md; echo ---; ls -la /work", "t": 1797080824.7464838}
+{"ev": "end", "id": 0, "cpu_s": 0.015391246, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1797080824.8099265}
+{"ev": "begin", "id": 1, "limit_s": 239.984608754, "what": "cat /work/verify.py; echo ---; cat /work/solution.txt; echo ---; wc -c /work/method.md; cat -A /work/method.md | head -5", "t": 1797080826.647173}
+{"ev": "end", "id": 1, "cpu_s": 0.016493671, "rc": 0, "killed": null, "wall_s": 0.074, "t": 1797080826.7228363}
+{"ev": "begin", "id": 2, "limit_s": 239.968115083, "what": "cd /work && gcc -O2 -o ls ls.c -lm && python3 verify.py solution.txt && timeout 40 ./ls /work/best.txt 1 25 1 | tail -5", "t": 1797081092.6257553}
+{"ev": "end", "id": 2, "cpu_s": 24.96846601, "rc": 0, "killed": null, "wall_s": 25.23, "t": 1797081117.8571906}
+{"ev": "begin", "id": 3, "limit_s": 214.999649073, "what": "cd /work && cp best.txt init.txt && python3 verify.py best.txt", "t": 1797081124.402717}
+{"ev": "end", "id": 3, "cpu_s": 0.033103696, "rc": 0, "killed": null, "wall_s": 0.078, "t": 1797081124.4818187}
+{"ev": "begin", "id": 4, "limit_s": 214.966545377, "what": "cd /work && gcc -O2 -o ls2 ls2.c -lm && timeout 60 ./ls2 /work/best2.txt 7 50 1.5 0.05 /work/init.txt | tail -6", "t": 1797081136.2601974}
+{"ev": "end", "id": 4, "cpu_s": 48.405640431, "rc": 0, "killed": null, "wall_s": 50.2, "t": 1797081186.4610636}
+{"ev": "begin", "id": 5, "limit_s": 166.560904946, "what": "cd /work && cat > an.py <<'EOF'\nimport sys,collections\nL=[list(map(int,l.split())) for l in open(sys.argv[1]) if l.strip()]\nn=20\nks=collections.Counter()\ntot=0\nfor i in range(n):\n    pos={L[i][c]:c fo", "t": 1797081190.2345634}
+{"ev": "end", "id": 5, "cpu_s": 0.035806753, "rc": 0, "killed": null, "wall_s": 0.1, "t": 1797081190.33585}
+{"ev": "begin", "id": 6, "limit_s": 166.525098193, "what": "cd /work && cat > an2.py <<'EOF'\nimport sys,collections,itertools\nL=[list(map(int,l.split())) for l in open('best2.txt') if l.strip()]\nn=20\nE=[[0]*n for _ in range(n)]\nfor i in range(n):\n    pos={L[i]", "t": 1797081273.2525163}
+{"ev": "end", "id": 6, "cpu_s": 0.027950468, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1797081273.321664}
+{"ev": "begin", "id": 7, "limit_s": 166.497147725, "what": "cd /work && gcc -O2 -o gen gen.c -lm && timeout 30 ./gen /work/b10.txt 11 20 2.0 0.05 \"\" 10 | tail -4", "t": 1797081349.8153672}
+{"ev": "end", "id": 7, "cpu_s": 19.858100096, "rc": 0, "killed": null, "wall_s": 20.184, "t": 1797081370.000834}
+{"ev": "begin", "id": 8, "limit_s": 146.639047629, "what": "cd /work && python3 - <<'EOF'\n# dihedral group of order 20: elements (a,i) a in Z10, i in Z2 ; (a,i)*(b,j)=(a+(-1)^j b, i+j)\nn=20\ndef elt(a,i): return a*2+i\ndef mul(x,y):\n    a,i=x//2,x%2; b,j=y//2,y%", "t": 1797081488.1868532}
+{"ev": "end", "id": 8, "cpu_s": 0.047923381, "rc": 0, "killed": null, "wall_s": 0.089, "t": 1797081488.2771292}
+{"ev": "begin", "id": 9, "limit_s": 146.59112424799997, "what": "cd /work && python3 - <<'EOF'\nimport collections\nL=[list(map(int,l.split())) for l in open('d20.txt') if l.strip()]\nn=20\nks=collections.Counter(); tot=0\nfor i in range(n):\n    pos={L[i][c]:c for c in ", "t": 1797081512.452001}
+{"ev": "end", "id": 9, "cpu_s": 0.026509169, "rc": 0, "killed": null, "wall_s": 0.075, "t": 1797081512.5281951}
+{"ev": "begin", "id": 10, "limit_s": 146.564615079, "what": "cd /work && python3 - <<'EOF'\nL=[list(map(int,l.split())) for l in open('d20.txt') if l.strip()]\nn=20\ndef cnt(i,j):\n    pos={L[i][c]:c for c in range(n)}\n    t=0\n    for c in range(n):\n        a,b=L[i", "t": 1797081530.9937155}
+{"ev": "end", "id": 10, "cpu_s": 0.026430801, "rc": 0, "killed": null, "wall_s": 0.072, "t": 1797081531.0666528}

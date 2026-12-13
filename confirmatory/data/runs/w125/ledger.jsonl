@@ -1,0 +1,6 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; ls -la /work; echo ---; cat /work/solution.txt | head -50", "t": 1797068460.6546643}
+{"ev": "end", "id": 0, "cpu_s": 0.014582075, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1797068460.7140424}
+{"ev": "begin", "id": 1, "limit_s": 239.985417925, "what": "cat /work/verify.py; python3 -c \"print(2209/7, 2209%7)\"; nproc; gcc --version | head -1", "t": 1797068500.2616842}
+{"ev": "end", "id": 1, "cpu_s": 0.02798216, "rc": 0, "killed": null, "wall_s": 0.073, "t": 1797068500.3359225}
+{"ev": "begin", "id": 2, "limit_s": 239.957435765, "what": "mkdir -p /work/c && cat > /work/c/solve.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define W 47\n#define H 47\n#define N (W*H)\n#define MAXP 8\n#define MAXPIEC", "t": 1797068526.3190053}
+{"ev": "end", "id": 2, "cpu_s": 239.96325576, "rc": -9, "killed": "cpu", "wall_s": 247.36, "t": 1797068773.6796074}

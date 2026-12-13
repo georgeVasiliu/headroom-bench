@@ -1,0 +1,18 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1797100426.7006667}
+{"ev": "end", "id": 0, "cpu_s": 0.01086094, "rc": 0, "killed": null, "wall_s": 0.049, "t": 1797100426.7519314}
+{"ev": "begin", "id": 1, "limit_s": 239.98913906, "what": "cd /work && cat > gen.py << 'EOF'\nimport itertools, sys\n\nN=20\ndef count(L):\n    n=len(L); cnt=0\n    for r1 in range(n):\n        a=L[r1]\n        for r2 in range(r1+1,n):\n            b=L[r2]\n           ", "t": 1797100623.9006217}
+{"ev": "end", "id": 1, "cpu_s": 0.029577729, "rc": 0, "killed": null, "wall_s": 0.069, "t": 1797100623.9707181}
+{"ev": "begin", "id": 2, "limit_s": 239.959561331, "what": "cd /work && cat > ls.h << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\nstatic int N;\nstatic int L[24][24];\nstatic int inv[24][24]; // inv[r][s]=col of symbol s i", "t": 1797100848.2035418}
+{"ev": "end", "id": 2, "cpu_s": 0.175437941, "rc": 0, "killed": null, "wall_s": 0.213, "t": 1797100848.4178255}
+{"ev": "begin", "id": 3, "limit_s": 239.78412339, "what": "cd /work && python3 -c \"\nel=[(i,s) for s in (0,1) for i in range(10)]\nidx={e:k for k,e in enumerate(el)}\nL=[[idx[((i+(-1)**s*j)%10,s^t)] for (j,t) in el] for (i,s) in el]\nopen('d20.txt','w').write('\\n", "t": 1797100851.215978}
+{"ev": "end", "id": 3, "cpu_s": 1.234720935, "rc": 0, "killed": null, "wall_s": 1.298, "t": 1797100852.5154505}
+{"ev": "begin", "id": 4, "limit_s": 238.549402455, "what": "cd /work && timeout 60 ./search 20 12345 30000000 b20.txt d20.txt; python3 verify.py b20.txt", "t": 1797100854.385822}
+{"ev": "end", "id": 4, "cpu_s": 59.455147364, "rc": 0, "killed": null, "wall_s": 60.077, "t": 1797100914.4637158}
+{"ev": "begin", "id": 5, "limit_s": 179.094255091, "what": "cd /work && sed -i 's/double T=3.0, Tmin=0.02;/double T=0.8, Tmin=0.05;/; s/T=Tmin+(3.0-Tmin)/T=Tmin+(0.8-Tmin)/' search.c && gcc -O2 -o search search.c -lm && time ./search 20 777 5000000 b20.txt d20", "t": 1797100918.5329254}
+{"ev": "end", "id": 5, "cpu_s": 21.365900742, "rc": 0, "killed": null, "wall_s": 21.632, "t": 1797100940.1653094}
+{"ev": "begin", "id": 6, "limit_s": 157.728354349, "what": "cd /work && cat > ex6.c << 'EOF'\n#include <stdio.h>\n#include <string.h>\nint n; int L[8][8]; long long best=0; int bestL[8][8];\nlong long cnt(void){long long t=0;for(int a=0;a<n;a++)for(int b=a+1;b<n;b", "t": 1797100945.7409883}
+{"ev": "end", "id": 6, "cpu_s": 5.39797192, "rc": 0, "killed": null, "wall_s": 5.507, "t": 1797100951.2490847}
+{"ev": "begin", "id": 7, "limit_s": 152.330382429, "what": "cd /work && sed -i 's/int main(int argc,char\\*\\*argv){ n=atoi(argv\\[1\\]);/int main(int argc,char**argv){ n=atoi(argv[1]); long long NS=0;/; s/memset(L,0,sizeof(L)); rec(0,0); printf(\"n=%d M=%lld\\\\n\",n", "t": 1797100964.5555894}
+{"ev": "end", "id": 7, "cpu_s": 0.029313105, "rc": 0, "killed": null, "wall_s": 0.078, "t": 1797100964.6347895}
+{"ev": "begin", "id": 8, "limit_s": 152.301069324, "what": "cd /work && cat > ex.c << 'EOF'\n#include <stdio.h>\n#include <string.h>\nint n; int L[10][10]; long long best=0;\nlong long cnt(void){long long t=0;for(int a=0;a<n;a++)for(int b=a+1;b<n;b++)for(int c=0;c", "t": 1797101101.9526255}
+{"ev": "end", "id": 8, "cpu_s": 2.518048782, "rc": 0, "killed": null, "wall_s": 2.602, "t": 1797101104.5559464}

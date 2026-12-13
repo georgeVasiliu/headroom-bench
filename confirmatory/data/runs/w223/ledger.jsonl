@@ -1,0 +1,16 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo \"-----\" && cat solution.txt && echo \"-----\" && cat verify.py", "t": 1797105399.6412308}
+{"ev": "end", "id": 0, "cpu_s": 0.011021497, "rc": 0, "killed": null, "wall_s": 0.049, "t": 1797105399.691764}
+{"ev": "begin", "id": 1, "limit_s": 239.988978503, "what": "mkdir -p /work/s && cat > /work/sa.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\nstatic int n;\nstatic int L[24][24];\nstatic int colof[24][2", "t": 1797105614.6844118}
+{"ev": "end", "id": 1, "cpu_s": 0.010015001, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1797105614.739968}
+{"ev": "begin", "id": 2, "limit_s": 239.978963502, "what": "cat > /work/sa.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\nstatic int n;\nstatic int L[24][24];\nstatic int colof[24][24];\nstatic int bestL", "t": 1797105620.3128226}
+{"ev": "end", "id": 2, "cpu_s": 3.303193038, "rc": 0, "killed": null, "wall_s": 3.364, "t": 1797105623.6779587}
+{"ev": "begin", "id": 3, "limit_s": 236.675770464, "what": "cd /work && ./sa 16 999 8 /work/s/b16.txt 3.0 0.05 && ./sa 20 999 12 /work/s/b20.txt 3.0 0.05", "t": 1797105625.9189684}
+{"ev": "end", "id": 3, "cpu_s": 24.186637869, "rc": 0, "killed": null, "wall_s": 24.455, "t": 1797105650.3748314}
+{"ev": "begin", "id": 4, "limit_s": 212.489132595, "what": "cat > /work/sa.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\nstatic int n;\nstatic int L[24][24];\nstatic int colof[24][24];\nstatic int bestL", "t": 1797105730.8560925}
+{"ev": "end", "id": 4, "cpu_s": 21.766265928, "rc": 0, "killed": null, "wall_s": 21.99, "t": 1797105752.847239}
+{"ev": "begin", "id": 5, "limit_s": 190.722866667, "what": "cd /work && cat > chk.py << 'EOF'\nimport sys\ndef load(p):\n    L=[[int(x) for x in ln.split()] for ln in open(p) if ln.strip()]\n    return L\ndef check(L):\n    n=len(L)\n    ok=all(sorted(r)==list(range(", "t": 1797105771.3341947}
+{"ev": "end", "id": 5, "cpu_s": 0.023365482, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1797105771.400544}
+{"ev": "begin", "id": 6, "limit_s": 190.699501185, "what": "cd /work && cat > tri.py << 'EOF'\nimport itertools\nL=[[int(x) for x in ln.split()] for ln in open('s/b6.txt') if ln.strip()]\nn=6\nprint(L)\ndef pi(r1,r2):\n    pos=[0]*n\n    for c in range(n): pos[L[r2][", "t": 1797105781.0801876}
+{"ev": "end", "id": 6, "cpu_s": 0.022855414, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1797105781.147938}
+{"ev": "begin", "id": 7, "limit_s": 190.676645771, "what": "cd /work && cat > gen1.py << 'EOF'\n# L[(i,u)][(a,v)] = (i-a, u + eps(i,a)*v + h(i,a))\ndef build(eps=lambda i,a:1, h=lambda i,a:0):\n    L=[[0]*20 for _ in range(20)]\n    for i in range(4):\n        for ", "t": 1797105981.0950577}
+{"ev": "end", "id": 7, "cpu_s": 0.028979229, "rc": 0, "killed": null, "wall_s": 0.082, "t": 1797105981.1780808}

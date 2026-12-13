@@ -1,0 +1,44 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ----; cat /work/verify.py; echo ----; cat /work/solution.txt", "t": 1797072668.9052308}
+{"ev": "end", "id": 0, "cpu_s": 0.017029376, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1797072668.9706504}
+{"ev": "begin", "id": 1, "limit_s": 239.982970624, "what": "cd /work && nproc && gcc --version | head -1 && python3 -c \"print(1)\"", "t": 1797072695.1421492}
+{"ev": "end", "id": 1, "cpu_s": 0.021833211, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1797072695.214831}
+{"ev": "begin", "id": 2, "limit_s": 239.961137413, "what": "cd /work && gcc -O2 -o snake snake.c && ./snake 8 2000 0 1 && ./snake 8 2000 1 2", "t": 1797072702.1668398}
+{"ev": "end", "id": 2, "cpu_s": 16.13686473, "rc": 0, "killed": null, "wall_s": 20.42, "t": 1797072722.5877898}
+{"ev": "begin", "id": 3, "limit_s": 223.824272683, "what": "cd /work && cat > dbg.c <<'EOF'\n#include <stdio.h>\nint bestlen=0; int plen=3;\nint main(){ if(plen>bestlen){bestlen=plen;} printf(\"%d\\n\",bestlen); return 0;}\nEOF\ngcc -O2 -o dbg dbg.c && ./dbg; gcc -O2 ", "t": 1797072728.7661176}
+{"ev": "end", "id": 3, "cpu_s": 0.153093522, "rc": 0, "killed": null, "wall_s": 0.479, "t": 1797072729.2455556}
+{"ev": "begin", "id": 4, "limit_s": 223.671179161, "what": "cd /work && sed -i 's/^  bestlen=0;/  bestlen=0; budget=B;/' snake.c && gcc -O2 -o snake snake.c && ./snake 8 2000 0 1 && ./snake 8 2000 1 2", "t": 1797072730.7665298}
+{"ev": "end", "id": 4, "cpu_s": 16.115523016, "rc": 0, "killed": null, "wall_s": 16.455, "t": 1797072747.2224874}
+{"ev": "begin", "id": 5, "limit_s": 207.555656145, "what": "cd /work && grep -n \"budget=B\" snake.c; grep -n \"bestlen=0\" snake.c", "t": 1797072748.7041125}
+{"ev": "end", "id": 5, "cpu_s": 0.009942625, "rc": 0, "killed": null, "wall_s": 0.05, "t": 1797072748.7549863}
+{"ev": "begin", "id": 6, "limit_s": 207.54571352, "what": "cd /work && sed -i 's/if(!inpath\\[w\\]&&cnt\\[w\\]==0){cand\\[k\\]=w; sc\\[k\\]=0; k++;}/if(!inpath[w]\\&\\&cnt[w]==1){cand[k]=w; sc[k]=0; k++;}/' snake.c && grep -n \"cand\\[k\\]=w\" snake.c && gcc -O2 -o snake s", "t": 1797072753.916827}
+{"ev": "end", "id": 6, "cpu_s": 16.11887008, "rc": 0, "killed": null, "wall_s": 16.351, "t": 1797072770.268376}
+{"ev": "begin", "id": 7, "limit_s": 191.42684344, "what": "cd /work && for b in 20000 200000; do ./snake 10 $b 1 7; done", "t": 1797072772.4949636}
+{"ev": "end", "id": 7, "cpu_s": 20.012281372, "rc": 0, "killed": null, "wall_s": 20.407, "t": 1797072792.9035347}
+{"ev": "begin", "id": 8, "limit_s": 171.414562068, "what": "cd /work && python3 - <<'EOF'\ns=open('snake2.c').read()\ns=s.replace(\"    nodes=0;\\n    if(plen>0) dfs(path[plen-1]);\",\"    if(plen==0){ int st=(int)(rnd()%(unsigned)NV); addv(st); }\\n    nodes=0;\\n   ", "t": 1797072815.9045928}
+{"ev": "end", "id": 8, "cpu_s": 15.14019466, "rc": 0, "killed": null, "wall_s": 15.583, "t": 1797072831.4886456}
+{"ev": "begin", "id": 9, "limit_s": 156.274367408, "what": "cd /work && python3 - <<'EOF'\ns=open('snake.c').read()\ns=s.replace(\"      for(int i=0;i<k;i++) sc[i]=fcount(cand[i]);\",\n\"      for(int i=0;i<k;i++) sc[i]=fcount(cand[i]);\\n      if(mode==2) for(int i=", "t": 1797072864.802395}
+{"ev": "end", "id": 9, "cpu_s": 24.171281552, "rc": 0, "killed": null, "wall_s": 27.967, "t": 1797072892.7697453}
+{"ev": "begin", "id": 10, "limit_s": 132.103085856, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && cp solution.txt sol200.txt", "t": 1797072922.7971866}
+{"ev": "end", "id": 10, "cpu_s": 0.026539601, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797072922.8629968}
+{"ev": "begin", "id": 11, "limit_s": 132.07654625499998, "what": "cd /work && gcc -O2 -o snake3 snake3.c && ./snake3 7 30000 0 15 1.0 21 && ./snake3 7 30000 100 15 1.0 22 && ./snake3 7 30000 150 15 1.0 23", "t": 1797072937.8862438}
+{"ev": "end", "id": 11, "cpu_s": 7.187264126, "rc": 134, "killed": null, "wall_s": 7.33, "t": 1797072945.2171998}
+{"ev": "begin", "id": 12, "limit_s": 124.889282129, "what": "cd /work && sed -i 's/int seeds\\[6\\], ns=0, any=0;/int seeds[40], ns=0, any=0;/' snake3.c && gcc -O2 -o snake3 snake3.c && ./snake3 7 30000 100 15 1.0 22 && ./snake3 7 30000 150 15 1.0 23", "t": 1797072946.9620223}
+{"ev": "end", "id": 12, "cpu_s": 14.195736229, "rc": 0, "killed": null, "wall_s": 14.759, "t": 1797072961.7217042}
+{"ev": "begin", "id": 13, "limit_s": 110.6935459, "what": "cd /work && gcc -O2 -o period period.c && ./period 2>&1 | tail -20", "t": 1797073016.1978633}
+{"ev": "end", "id": 13, "cpu_s": 0.138795803, "rc": 0, "killed": null, "wall_s": 0.211, "t": 1797073016.410243}
+{"ev": "begin", "id": 14, "limit_s": 110.55475009700001, "what": "cd /work && python3 - <<'EOF'\ns=open('snakeG.c').read()\ns=s.replace(\"for(int i=0;i<6;i++){int u=nb[v*6+i]; if(cnt[u]==0) freeCount--; cnt[u]++;}\",\n            \"for(int i=0;i<6;i++){int u=nb[v*6+i]; if", "t": 1797073067.3993738}
+{"ev": "end", "id": 14, "cpu_s": 5.150749782, "rc": 0, "killed": null, "wall_s": 5.269, "t": 1797073072.669379}
+{"ev": "begin", "id": 15, "limit_s": 105.40400031500002, "what": "cd /work && gcc -O2 -o beam beam.c && ./beam 8 200 0 5 /work/bb.txt && ./beam 8 50 8 6 /work/bb.txt", "t": 1797073116.291684}
+{"ev": "end", "id": 15, "cpu_s": 16.151089613, "rc": 0, "killed": null, "wall_s": 16.379, "t": 1797073132.6715572}
+{"ev": "begin", "id": 16, "limit_s": 89.25291070200001, "what": "cd /work && python3 - <<'EOF'\nP=[tuple(map(int,l.split())) for l in open('sol200.txt')]\nprint(len(P))\n# per z layer: grid x rows, y cols, show visit index mod 100 or '.'\nfor z in range(9):\n    print(\"", "t": 1797073139.4125288}
+{"ev": "end", "id": 16, "cpu_s": 0.023648441, "rc": 0, "killed": null, "wall_s": 0.07, "t": 1797073139.4835298}
+{"ev": "begin", "id": 17, "limit_s": 89.229262261, "what": "cd /work && gcc -O2 -o roll roll.c && ./roll 10 1000 3 /work/rb.txt && ./roll 6 25 4 /work/rb2.txt", "t": 1797073154.1075575}
+{"ev": "end", "id": 17, "cpu_s": 16.129705769, "rc": 0, "killed": null, "wall_s": 16.354, "t": 1797073170.4622877}
+{"ev": "begin", "id": 18, "limit_s": 73.099556492, "what": "cd /work && python3 - <<'EOF'\ns=open('snakeG.c').read()\ns=s.replace(\"\"\"  (void)kk;\"\"\",\"\"\"  (void)kk;\n  { /* load initial best from file if exists */\n    FILE*fi=fopen(argv[10],\"r\");\n    if(fi){int x,y", "t": 1797073183.3569431}
+{"ev": "end", "id": 18, "cpu_s": 3.15968125, "rc": 1, "killed": null, "wall_s": 3.233, "t": 1797073186.5911222}
+{"ev": "begin", "id": 19, "limit_s": 69.939875242, "what": "cd /work && gcc -O2 -o de de.c && ./de 6 7 /work/db.txt && ./de 6 8 /work/db2.txt", "t": 1797073202.1426091}
+{"ev": "end", "id": 19, "cpu_s": 12.096592113, "rc": 0, "killed": null, "wall_s": 12.277, "t": 1797073214.4204676}
+{"ev": "begin", "id": 20, "limit_s": 57.843283128999985, "what": "cd /work && cp sol200.txt b3.txt && ./snakeG 15 7 8 9 20000 25 0.85 101 /work/b3.txt /work/b3.txt && ./snakeG 15 7 8 9 60000 40 0.70 102 /work/b3.txt /work/b3.txt && ./snakeG 15 7 8 9 8000 15 0.90 103", "t": 1797073221.7978573}
+{"ev": "end", "id": 20, "cpu_s": 45.017393465, "rc": 0, "killed": null, "wall_s": 47.663, "t": 1797073269.4622128}
+{"ev": "begin", "id": 21, "limit_s": 12.825889663999988, "what": "cd /work && ./snakeG 9 7 8 9 30000 60 0.60 104 /work/b3.txt /work/b3.txt && cp b3.txt solution.txt && python3 verify.py solution.txt", "t": 1797073272.7543778}
+{"ev": "end", "id": 21, "cpu_s": 9.033045378, "rc": 0, "killed": null, "wall_s": 10.076, "t": 1797073282.8318248}

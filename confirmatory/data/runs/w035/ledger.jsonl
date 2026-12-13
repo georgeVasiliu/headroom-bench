@@ -1,0 +1,14 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo ==== && cat method.md && echo ==== && ls -la", "t": 1797105605.9649062}
+{"ev": "end", "id": 0, "cpu_s": 0.011092275, "rc": 0, "killed": null, "wall_s": 0.112, "t": 1797105606.0778122}
+{"ev": "begin", "id": 1, "limit_s": 239.988907725, "what": "cd /work && cat verify.py && echo ==== && head -3 solution.txt && python3 verify.py solution.txt", "t": 1797105606.8363636}
+{"ev": "end", "id": 1, "cpu_s": 0.030650663, "rc": 0, "killed": null, "wall_s": 0.175, "t": 1797105607.0119522}
+{"ev": "begin", "id": 2, "limit_s": 239.958257062, "what": "cd /work && cat > t.py <<'EOF'\nimport itertools, random\ndef count(L,n):\n    c=0\n    for r1 in range(n):\n        a=L[r1]\n        for r2 in range(r1+1,n):\n            b=L[r2]\n            # rel perm: map", "t": 1797106021.4113786}
+{"ev": "end", "id": 2, "cpu_s": 0.02440916, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797106021.4769256}
+{"ev": "begin", "id": 3, "limit_s": 239.933847902, "what": "cd /work && cat > t2.py <<'EOF'\ndef count(L,n):\n    c=0\n    for r1 in range(n):\n        a=L[r1]\n        for r2 in range(r1+1,n):\n            b=L[r2]\n            p=[0]*n\n            for c in range(n): ", "t": 1797106027.9740162}
+{"ev": "end", "id": 3, "cpu_s": 0.022245877, "rc": 0, "killed": null, "wall_s": 0.067, "t": 1797106028.041726}
+{"ev": "begin", "id": 4, "limit_s": 239.911602025, "what": "cd /work && cat > t2.py <<'EOF'\ndef count(L,n):\n    tot=0\n    for r1 in range(n):\n        a=L[r1]\n        for r2 in range(r1+1,n):\n            b=L[r2]\n            p=[0]*n\n            for cc in range(n", "t": 1797106034.8912644}
+{"ev": "end", "id": 4, "cpu_s": 0.024567611, "rc": 0, "killed": null, "wall_s": 0.067, "t": 1797106034.9591372}
+{"ev": "begin", "id": 5, "limit_s": 239.887034414, "what": "cd /work && cat > c1.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\n#include <stdlib.h>\n#define N 20\ntypedef unsigned long long u64;\nstatic u64 rs=88172645463325252ULL;\nstatic inline u64 xr(){ rs^=r", "t": 1797106152.5695565}
+{"ev": "end", "id": 5, "cpu_s": 0.087265985, "rc": 0, "killed": null, "wall_s": 0.31, "t": 1797106152.8814402}
+{"ev": "begin", "id": 6, "limit_s": 239.799768429, "what": "cd /work && gcc -O2 -o sa sa.c -lm && python3 verify.py solution.txt && timeout 100 ./sa 60", "t": 1797106178.3129523}
+{"ev": "end", "id": 6, "cpu_s": 60.20689995, "rc": 0, "killed": null, "wall_s": 63.715, "t": 1797106242.0281878}

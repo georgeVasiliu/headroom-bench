@@ -1,0 +1,44 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; cat /work/method.md; echo \"-----\"; ls -la /work", "t": 1797076140.621523}
+{"ev": "end", "id": 0, "cpu_s": 0.012581539, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1797076140.6866145}
+{"ev": "begin", "id": 1, "limit_s": 239.987418461, "what": "cat /work/verify.py; echo \"-----\"; cat /work/solution.txt; echo \"-----\"; python3 /work/verify.py /work/solution.txt", "t": 1797076141.4811358}
+{"ev": "end", "id": 1, "cpu_s": 0.034969708, "rc": 0, "killed": null, "wall_s": 0.075, "t": 1797076141.5571253}
+{"ev": "begin", "id": 2, "limit_s": 239.952448753, "what": "mkdir -p /work/s && cat > /work/s/gen.py <<'EOF'\ndef mul(a,b):\n    k,t=a; m,u=b\n    if t==0: return ((k+m)%10, u)\n    else: return ((k-m)%10, 1-u if u==1 else 1)\nE=[(k,t) for t in (0,1) for k in range", "t": 1797076354.9141183}
+{"ev": "end", "id": 2, "cpu_s": 0.047998625, "rc": 0, "killed": null, "wall_s": 0.087, "t": 1797076355.0024946}
+{"ev": "begin", "id": 3, "limit_s": 239.904450128, "what": "cp /work/s/d20.txt /work/solution.txt && python3 /work/verify.py /work/solution.txt", "t": 1797076356.0058024}
+{"ev": "end", "id": 3, "cpu_s": 0.033574609, "rc": 0, "killed": null, "wall_s": 0.076, "t": 1797076356.083292}
+{"ev": "begin", "id": 4, "limit_s": 239.870875519, "what": "cat > /work/s/ls.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define N 20\nstatic int L[N][N], pos[N][N], colpos[N][N];\nstatic int total;\n\n", "t": 1797076446.2457836}
+{"ev": "end", "id": 4, "cpu_s": 0.12214219, "rc": 0, "killed": null, "wall_s": 0.165, "t": 1797076446.4113445}
+{"ev": "begin", "id": 5, "limit_s": 239.748733329, "what": "cd /work/s && cat > chk.py <<'EOF'\nimport subprocess,sys\n# quick sanity: run ls with 2000 iters, verify output file score matches printed best\nEOF\ntimeout 60 ./ls 1 2000 2.0 0.2 /work/s/d20.txt /work/", "t": 1797076451.0021088}
+{"ev": "end", "id": 5, "cpu_s": 0.040590751, "rc": 0, "killed": null, "wall_s": 0.107, "t": 1797076451.1106577}
+{"ev": "begin", "id": 6, "limit_s": 239.708142578, "what": "cd /work/s && sed -i 's|fprintf(stderr,\"best %d\\\\n\",best);|fprintf(stderr,\"best %d final_total %d fullscore %d\\\\n\",best,total,fullscore());|' ls.c && gcc -O2 -o ls ls.c -lm && timeout 60 ./ls 7 200000", "t": 1797076453.1561213}
+{"ev": "end", "id": 6, "cpu_s": 1.636456863, "rc": 0, "killed": null, "wall_s": 1.694, "t": 1797076454.8513832}
+{"ev": "begin", "id": 7, "limit_s": 238.071685715, "what": "cd /work/s && cat > enum5.py <<'EOF'\nimport itertools\nN=5\ndef score(L):\n    c=0\n    for r1 in range(N):\n        for r2 in range(r1+1,N):\n            pos=[0]*N\n            for c2 in range(N): pos[L[r2]", "t": 1797076503.270138}
+{"ev": "end", "id": 7, "cpu_s": 0.031693924, "rc": 1, "killed": null, "wall_s": 0.074, "t": 1797076503.344858}
+{"ev": "begin", "id": 8, "limit_s": 238.039991791, "what": "cd /work/s && cat > enum5.py <<'EOF'\nimport itertools,sys\nN=int(sys.argv[1])\ndef score(L):\n    c=0\n    for r1 in range(N):\n        for r2 in range(r1+1,N):\n            pos=[0]*N\n            for c2 in ", "t": 1797076506.1034794}
+{"ev": "end", "id": 8, "cpu_s": 70.721211719, "rc": 0, "killed": null, "wall_s": 71.294, "t": 1797076577.3978662}
+{"ev": "begin", "id": 9, "limit_s": 167.318780072, "what": "cd /work/s && cat > ls2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define MX 20\nstatic int n;\nstatic int L[MX][MX], pos[MX][MX], colpos[MX][MX];\nstatic int", "t": 1797076606.7592154}
+{"ev": "end", "id": 9, "cpu_s": 0.230435033, "rc": 0, "killed": null, "wall_s": 0.274, "t": 1797076607.0348682}
+{"ev": "begin", "id": 10, "limit_s": 167.088345039, "what": "cd /work/s && python3 - <<'EOF'\nimport re\nsrc=open('ls2.c').read()\nstart=src.index('    FILE*f=fopen(inp,\"r\");')\nend=src.index('    fclose(f);')+len('    fclose(f);')\nnew='''    FILE*f=fopen(inp,\"r\");", "t": 1797076610.5064638}
+{"ev": "end", "id": 10, "cpu_s": 0.350262029, "rc": 0, "killed": null, "wall_s": 0.404, "t": 1797076610.9123142}
+{"ev": "begin", "id": 11, "limit_s": 166.73808301, "what": "cd /work/s && cat > gen2.py <<'EOF'\ndef dih(m):\n    E=[(k,t) for t in (0,1) for k in range(m)]\n    idx={e:i for i,e in enumerate(E)}\n    def mul(a,b):\n        k,t=a; p,u=b\n        return ((k+p)%m,u) i", "t": 1797076614.6587722}
+{"ev": "end", "id": 11, "cpu_s": 0.024051976, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1797076614.7225654}
+{"ev": "begin", "id": 12, "limit_s": 166.71403103400002, "what": "cd /work/s && python3 - <<'EOF'\nL=[[int(x) for x in l.split()] for l in open('p2x10.txt')]\nn=20\nfrom collections import Counter\ncat=Counter()\nfor r1 in range(n):\n    for r2 in range(r1+1,n):\n        f", "t": 1797076633.103292}
+{"ev": "end", "id": 12, "cpu_s": 0.028224459, "rc": 0, "killed": null, "wall_s": 0.073, "t": 1797076633.177609}
+{"ev": "begin", "id": 13, "limit_s": 166.68580657500002, "what": "cd /work/s && python3 - <<'EOF'\nf=[[int(x) for x in l.split()] for l in open('d10.txt')]\nq=10\nquad=0; details={}\nfor a in range(q):\n  for ap in range(q):\n    for b in range(q):\n      for bp in range(q", "t": 1797076653.887065}
+{"ev": "end", "id": 13, "cpu_s": 0.023647006, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1797076653.9533327}
+{"ev": "begin", "id": 14, "limit_s": 166.66215956899998, "what": "cd /work/s && python3 - <<'EOF'\nL=[[int(x) for x in l.split()] for l in open('p2x10.txt')]\nf=[[int(x) for x in l.split()] for l in open('d10.txt')]\ndef cell(i,a,j,b): return L[i*10+a][j*10+b]\n# pick a", "t": 1797076660.649772}
+{"ev": "end", "id": 14, "cpu_s": 0.022766311, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1797076660.7142625}
+{"ev": "begin", "id": 15, "limit_s": 166.63939325799998, "what": "cd /work/s && python3 - <<'EOF'\nL=[[int(x) for x in l.split()] for l in open('p2x10.txt')]\nn=20\nfrom collections import Counter\nc2=Counter()\nfor r1 in range(n):\n    for r2 in range(r1+1,n):\n        fo", "t": 1797076669.9781463}
+{"ev": "end", "id": 15, "cpu_s": 0.032934391, "rc": 0, "killed": null, "wall_s": 0.075, "t": 1797076670.0537865}
+{"ev": "begin", "id": 16, "limit_s": 166.60645886700001, "what": "cd /work/s && for s in 1 2 3 4; do ./ls2 $s 1500000 2.5 0.15 d10.txt o10_$s.txt 0 2>&1 | tail -1; done", "t": 1797076685.6869955}
+{"ev": "end", "id": 16, "cpu_s": 10.738531185, "rc": 0, "killed": null, "wall_s": 10.851, "t": 1797076696.539868}
+{"ev": "begin", "id": 17, "limit_s": 155.86792768200002, "what": "cd /work/s && python3 -c \"\ndef cyc(n):\n    return [[(i+j)%n for j in range(n)] for i in range(n)]\ndef w(name,L): open(name,'w').write('\\n'.join(' '.join(map(str,r)) for r in L)+'\\n')\nw('z5.txt',cyc(5)", "t": 1797076742.2067897}
+{"ev": "end", "id": 17, "cpu_s": 0.925972721, "rc": 0, "killed": null, "wall_s": 0.992, "t": 1797076743.2006652}
+{"ev": "begin", "id": 18, "limit_s": 154.94195496100002, "what": "cd /work/s && python3 - <<'EOF'\nsrc=open('ls2.c').read()\n# extend mode selection to 4 modes\nsrc=src.replace('int mode = domode?domode:(1+rnd()%3);','int mode = domode?domode:(1+rnd()%4);')\n# insert mo", "t": 1797076752.3916962}
+{"ev": "end", "id": 18, "cpu_s": 0.353051845, "rc": 0, "killed": null, "wall_s": 0.396, "t": 1797076752.7890992}
+{"ev": "begin", "id": 19, "limit_s": 154.588903116, "what": "cd /work/s && python3 - <<'EOF'\nsrc=open('ls2.c').read()\nold='''            int sym[3][3]; int ok=1;\n            for(int i=0;i<3&&ok;i++)for(int j=0;j<3&&ok;j++){ sym[i][j]=L[rr[i]][cc[j]];\n          ", "t": 1797076763.1806378}
+{"ev": "end", "id": 19, "cpu_s": 0.399835981, "rc": 0, "killed": null, "wall_s": 0.45, "t": 1797076763.6316538}
+{"ev": "begin", "id": 20, "limit_s": 154.18906713500002, "what": "cd /work/s && python3 - <<'EOF'\nsrc=open('ls2.c').read()\nold_row=src[src.index('static int cntrow'):src.index('static int cntsym')]\nnew_row='''static int cntrow(int r1,int r2){\n    int nx[MX],c,cnt=0;", "t": 1797076797.2849765}
+{"ev": "end", "id": 20, "cpu_s": 4.456782057, "rc": 0, "killed": null, "wall_s": 4.589, "t": 1797076801.8754911}
+{"ev": "begin", "id": 21, "limit_s": 149.73228507800002, "what": "cd /work/s && for t in \"11 10000000 2.0 0.1\" \"12 10000000 8.0 0.3\" \"13 10000000 25.0 0.5\"; do ./ls2 $t d20.txt r_$(echo $t|cut -d' ' -f1).txt 0 2>&1|tail -1; done", "t": 1797076806.5637171}
+{"ev": "end", "id": 21, "cpu_s": 149.750288257, "rc": -9, "killed": "cpu", "wall_s": 153.144, "t": 1797076959.708656}

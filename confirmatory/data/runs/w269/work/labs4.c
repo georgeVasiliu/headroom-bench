@@ -1,0 +1,136 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+
+#define MAXN 512
+static int n=178;
+static int a[MAXN],C[MAXN],B[2*MAXN],R[MAXN],T[MAXN];
+static long long E;
+static int besta[MAXN];
+static long long bestE;
+static int tabu[MAXN];
+
+static unsigned long long rs=88172645463325252ULL;
+static inline unsigned long long xr(void){rs^=rs<<13;rs^=rs>>7;rs^=rs<<17;return rs;}
+static inline int rnd(int m){return (int)(xr()%(unsigned)m);}
+
+static void recompute(void){
+    E=0;
+    for(int k=1;k<n;k++){int c=0;for(int i=0;i+k<n;i++)c+=a[i]*a[i+k];C[k]=c;E+=(long long)c*c;}
+    C[0]=n;
+    for(int p=0;p<=2*n-2;p++){int s=0;for(int u=0;u<n;u++){int v=p-u;if(v>=0&&v<n)s+=a[u]*a[v];}B[p]=s;}
+    for(int j=0;j<n;j++){int s=0;for(int k=1;k<n;k++){if(j-k>=0&&j+k<n)s+=a[j-k]*a[j+k];}R[j]=s;}
+    for(int j=0;j<n;j++){int s=0;for(int i=0;i<n;i++)if(i!=j){int d=i-j;if(d<0)d=-d;s+=C[d]*a[i];}T[j]=s;}
+}
+
+static inline void flipf(int f){
+    const int af=a[f];
+    int v[MAXN];
+    for(int k=1;k<n;k++){
+        int t=0; if(f-k>=0)t+=a[f-k]; if(f+k<n)t+=a[f+k];
+        v[k]=-2*af*t;
+    }
+    int Df = -4*af*T[f] + 4*(n-1) + 8*R[f];
+    int newT[MAXN];
+    for(int j=0;j<n;j++){
+        int d=j-f; int ad=d<0?-d:d;
+        int X=C[ad];
+        int idx=2*f-j; if(idx>=0&&idx<n) X -= 2*af*a[idx];
+        int Y=B[j+f]-2*af*a[j];
+        int anew=(j==f)?-af:a[j];
+        int W=-2*af*(X+Y)+4*anew;
+        int t=T[j];
+        if(j!=f) t -= 2*af*C[ad];
+        newT[j]=t+W;
+    }
+    for(int j=0;j<n;j++) if(j!=f){int idx=2*j-f; if(idx>=0&&idx<n) R[j]-=2*af*a[idx];}
+    for(int k=1;k<n;k++) C[k]+=v[k];
+    for(int p=0;p<=2*n-2;p++){ if(p!=2*f){int idx=p-f; if(idx>=0&&idx<n) B[p]-=4*af*a[idx];} }
+    for(int j=0;j<n;j++) T[j]=newT[j];
+    a[f]=-af;
+    E+=Df;
+}
+
+static void save_best(const char *fn){
+    FILE *f=fopen(fn,"w");
+    if(!f) return;
+    for(int i=0;i<n;i++) fputc(besta[i]>0?'+':'-',f);
+    fputc('\n',f); fclose(f);
+}
+static int load(const char *fn,int *dst){
+    FILE *f=fopen(fn,"r"); if(!f) return 0;
+    int i=0,ch;
+    while((ch=fgetc(f))!=EOF){ if(ch=='+'){ if(i<n) dst[i++]=1; } else if(ch=='-'){ if(i<n) dst[i++]=-1; } }
+    fclose(f);
+    return i==n;
+}
+
+int main(int argc,char**argv){
+    double tlimit = argc>1? atof(argv[1]) : 60.0;
+    const char *outfn = argc>2? argv[2] : "best.txt";
+    int seed = argc>3? atoi(argv[3]) : 1;
+    int tenLo = argc>4? atoi(argv[4]) : 5;
+    int tenHi = argc>5? atoi(argv[5]) : 20;
+    long long maxstall = argc>6? atoll(argv[6]) : 300000;
+    int kickmax = argc>7? atoi(argv[7]) : 15;
+    rs ^= (unsigned long long)seed*0x9E3779B97F4A7C15ULL;
+    if(!rs) rs=123456789ULL;
+    n = argc>8? atoi(argv[8]) : 178;
+    clock_t t0=clock();
+    bestE=1LL<<60;
+    if(load(outfn,besta)){
+        /* evaluate it */
+        int save[MAXN]; memcpy(save,a,sizeof(a));
+        memcpy(a,besta,sizeof(a)); recompute();
+        bestE=E;
+        fprintf(stderr,"loaded best E=%lld\n",bestE);
+        memcpy(a,save,sizeof(a));
+    }
+    long long totiter=0;
+    int run=0;
+    while(1){
+        run++;
+        if(bestE<(1LL<<60) && rnd(100)<60){
+            memcpy(a,besta,sizeof(a));
+            int k=1+rnd(kickmax);
+            for(int t=0;t<k;t++){int p=rnd(n); a[p]=-a[p];}
+            recompute();
+        } else {
+            for(int i=0;i<n;i++) a[i]= rnd(2)?1:-1;
+            recompute();
+        }
+        if(E<bestE){bestE=E;memcpy(besta,a,sizeof(a));save_best(outfn);}
+        for(int i=0;i<n;i++) tabu[i]=0;
+        long long iter=0, lastimp=0;
+        while(1){
+            iter++;
+            if((iter&4095)==0){
+                if((double)(clock()-t0)/CLOCKS_PER_SEC > tlimit){
+                    if(E<bestE){bestE=E;memcpy(besta,a,sizeof(a));save_best(outfn);}
+                    goto done;
+                }
+            }
+            int bestd = 1<<30, bidx=-1, ties=0;
+            for(int j=0;j<n;j++){
+                int dl = -4*a[j]*T[j] + 4*(n-1) + 8*R[j];
+                if(tabu[j]>(int)iter && !(E+dl<bestE)) continue;
+                if(dl<bestd){bestd=dl;bidx=j;ties=1;}
+                else if(dl==bestd){ties++; if(rnd(ties)==0) bidx=j;}
+            }
+            if(bidx<0){ bidx=rnd(n); }
+            flipf(bidx);
+            tabu[bidx]=(int)(iter + tenLo + rnd(tenHi-tenLo+1));
+            if(E<bestE){bestE=E;memcpy(besta,a,sizeof(a));save_best(outfn);lastimp=iter;
+                fprintf(stderr,"t=%.2f run=%d iter=%lld E=%lld\n",(double)(clock()-t0)/CLOCKS_PER_SEC,run,totiter+iter,E);
+            }
+            if(iter-lastimp>maxstall) break;
+        }
+        totiter+=iter;
+        if((double)(clock()-t0)/CLOCKS_PER_SEC > tlimit) break;
+    }
+done:
+    fprintf(stderr,"FINAL bestE=%lld iters=%lld\n",bestE,totiter);
+    printf("BEST %lld\n",bestE);
+    return 0;
+}

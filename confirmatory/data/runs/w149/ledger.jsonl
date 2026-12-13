@@ -1,0 +1,18 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; ls /work", "t": 1797069166.4494917}
+{"ev": "end", "id": 0, "cpu_s": 0.013592883, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1797069166.507278}
+{"ev": "begin", "id": 1, "limit_s": 239.986407117, "what": "cd /work && cat verify.py | head -50", "t": 1797069391.238227}
+{"ev": "end", "id": 1, "cpu_s": 0.01045514, "rc": 0, "killed": null, "wall_s": 0.051, "t": 1797069391.2903214}
+{"ev": "begin", "id": 2, "limit_s": 239.975951977, "what": "cd /work && python3 tools.py && python3 verify.py solution.txt", "t": 1797069396.3643155}
+{"ev": "end", "id": 2, "cpu_s": 0.042366659, "rc": 0, "killed": null, "wall_s": 0.091, "t": 1797069396.4563227}
+{"ev": "begin", "id": 3, "limit_s": 239.933585318, "what": "cd /work && gcc -O2 -o sa sa.c -lm && time ./sa solution.txt d20_best.txt 20 0.6 0.02 && python3 verify.py d20_best.txt", "t": 1797069498.4321303}
+{"ev": "end", "id": 3, "cpu_s": 19.994771379, "rc": 0, "killed": null, "wall_s": 20.189, "t": 1797069518.6219227}
+{"ev": "begin", "id": 4, "limit_s": 219.938813939, "what": "cd /work && cat > hist.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 20\nstatic int L[N][N],pos[N][N],rs[N],stamp[N],curstamp=0;\nstatic inline int twocyc(int r,int s){c", "t": 1797069526.3750105}
+{"ev": "end", "id": 4, "cpu_s": 0.129672449, "rc": 0, "killed": null, "wall_s": 0.174, "t": 1797069526.5501132}
+{"ev": "begin", "id": 5, "limit_s": 219.80914149, "what": "cd /work && cat > enum.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 20\nstatic int L[N][N],pos[N][N],rs[N],stamp[N],curstamp=0;\nstatic inline int twocyc(int r,int s){c", "t": 1797069684.1764169}
+{"ev": "end", "id": 5, "cpu_s": 0.105420356, "rc": 0, "killed": null, "wall_s": 0.257, "t": 1797069684.4376726}
+{"ev": "begin", "id": 6, "limit_s": 219.703721134, "what": "cd /work && gcc -O2 -o sa2 sa2.c -lm && ./sa2 solution.txt t1.txt 40 2.0 8 1 2>&1 | tail -5 && python3 verify.py t1.txt", "t": 1797069791.4176552}
+{"ev": "end", "id": 6, "cpu_s": 39.812614523, "rc": 0, "killed": null, "wall_s": 40.193, "t": 1797069831.611928}
+{"ev": "begin", "id": 7, "limit_s": 179.891106611, "what": "cd /work && (./sa2 solution.txt t2.txt 45 1.0 5 7 2>&1|tail -2; ./sa2 solution.txt t3.txt 45 4.0 12 99 2>&1|tail -2; ./sa2 solution.txt t4.txt 40 0.8 20 12345 2>&1|tail -2) ; for f in t2 t3 t4; do pyt", "t": 1797069836.3985958}
+{"ev": "end", "id": 7, "cpu_s": 128.581702482, "rc": 0, "killed": null, "wall_s": 130.134, "t": 1797069966.533188}
+{"ev": "begin", "id": 8, "limit_s": 51.309404129, "what": "cd /work && ./sa2 solution.txt t5.txt 45 6.0 25 555 2>&1|tail -2; python3 verify.py t5.txt; python3 verify.py solution.txt", "t": 1797069969.5844023}
+{"ev": "end", "id": 8, "cpu_s": 44.683923915, "rc": 0, "killed": null, "wall_s": 45.117, "t": 1797070014.7030072}

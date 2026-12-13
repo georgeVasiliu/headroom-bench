@@ -1,0 +1,44 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; cat /work/solution.txt; echo \"-----\"; cat /work/verify.py", "t": 1797076840.6819272}
+{"ev": "end", "id": 0, "cpu_s": 0.012252544, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1797076840.7521448}
+{"ev": "begin", "id": 1, "limit_s": 239.987747456, "what": "cd /work && gcc -O2 -o sa sa.c -lm 2>&1 | head -20 && ./sa 1 1.0 0.1 2000 5 && head -2 best.txt && python3 verify.py best.txt", "t": 1797077090.0705729}
+{"ev": "end", "id": 1, "cpu_s": 0.266463585, "rc": 0, "killed": null, "wall_s": 0.35, "t": 1797077090.4221697}
+{"ev": "begin", "id": 2, "limit_s": 239.721283871, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\nold=\"\"\"long contrib_rows(int *rows,int k){\n  long t=0; int i,j;\n  for(i=0;i<k;i++) for(j=0;j<N;j++){\n    int a=rows[i], b=j; if(a==b) continue;\n    ", "t": 1797077097.5940795}
+{"ev": "end", "id": 2, "cpu_s": 0.465442169, "rc": 0, "killed": null, "wall_s": 0.883, "t": 1797077098.4781835}
+{"ev": "begin", "id": 3, "limit_s": 239.255841702, "what": "cd /work && sed -i 's|if((it&1023)==0){ if((double)(clock()-t0)/CLOCKS_PER_SEC>timelimit) break; }|if((it\\&1023)==0){ long chk=sum_all(); if(chk!=total){printf(\"MISMATCH it=%ld total=%d chk=%ld\\\\n\",it", "t": 1797077108.8151085}
+{"ev": "end", "id": 3, "cpu_s": 0.225656625, "rc": 0, "killed": null, "wall_s": 0.309, "t": 1797077109.1257749}
+{"ev": "begin", "id": 4, "limit_s": 239.030185077, "what": "cd /work && cat > t.c <<'EOF'\n#include <stdio.h>\n#define N 20\nint L[N][N];\nint main(){ int r,c; for(r=0;r<N;r++) for(c=0;c<N;c++) scanf(\"%d\",&L[r][c]);\n int inv[N][N]; for(r=0;r<N;r++) for(c=0;c<N;c++", "t": 1797077115.5863242}
+{"ev": "end", "id": 4, "cpu_s": 0.072493244, "rc": 0, "killed": null, "wall_s": 0.114, "t": 1797077115.70149}
+{"ev": "begin", "id": 5, "limit_s": 238.957691833, "what": "cd /work && sed -i 's|long chk=sum_all(); if(chk!=total){printf(\"MISMATCH it=%ld total=%d chk=%ld\\\\n\",it,total,chk); recompute_all();}|{int sv=total; recompute_all(); if(sv!=total){printf(\"MISMATCH it", "t": 1797077126.199977}
+{"ev": "end", "id": 5, "cpu_s": 0.271477127, "rc": 0, "killed": null, "wall_s": 0.364, "t": 1797077126.564718}
+{"ev": "begin", "id": 6, "limit_s": 238.686214706, "what": "cd /work && cat > dbg.py <<'EOF'\nimport re\ns=open('sa.c').read()\ns=s.replace('''    if(total>best){''','''    { int bad=0; int rr,cc; for(rr=0;rr<N;rr++){int seen[N]={0}; for(cc=0;cc<N;cc++){ if(seen[", "t": 1797077137.3646057}
+{"ev": "end", "id": 6, "cpu_s": 0.281393017, "rc": 0, "killed": null, "wall_s": 0.329, "t": 1797077137.6946685}
+{"ev": "begin", "id": 7, "limit_s": 238.404821689, "what": "cd /work && cat > dbg2.py <<'EOF'\ns=open('sa.c').read()\n# add fresh-total check inside both branches\ns=s.replace('''      long newc=contrib_rows(rows,2);\n      long d=newc-oldc;''','''      long newc=", "t": 1797077150.3130376}
+{"ev": "end", "id": 7, "cpu_s": 0.235137181, "rc": 0, "killed": null, "wall_s": 0.276, "t": 1797077150.5901406}
+{"ev": "begin", "id": 8, "limit_s": 238.169684508, "what": "cd /work && cat > dbg3.py <<'EOF'\ns=open('sa.c').read()\ns=s.replace('if((it&1023)==0){','if(1){ build_inv(); {int sv=total; recompute_all(); if(sv!=total) printf(\"BAD it=%ld type=%d sv=%d fresh=%d\\\\n\"", "t": 1797077170.072663}
+{"ev": "end", "id": 8, "cpu_s": 0.287138108, "rc": 0, "killed": null, "wall_s": 0.332, "t": 1797077170.4062235}
+{"ev": "begin", "id": 9, "limit_s": 237.8825464, "what": "cd /work && cat > dbg4.py <<'EOF'\ns=open('sa.c').read()\ns=s.replace('''      int rows[2]={r,s};\n      long oldc=contrib_rows(rows,2);''','''      int rows[2]={r,s};\n      if(it==1){ int q; printf(\"MOV", "t": 1797077181.1936443}
+{"ev": "end", "id": 9, "cpu_s": 0.250507368, "rc": 0, "killed": null, "wall_s": 0.308, "t": 1797077181.5026064}
+{"ev": "begin", "id": 10, "limit_s": 237.632039032, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\nold=\"\"\"void fix_counts(int *rows,int k){\n  int i,j;\n  for(i=0;i<k;i++){ int a=rows[i];\n    for(j=0;j<N;j++){ int b=j; if(a==b) continue; if(a<b){ in", "t": 1797077185.372042}
+{"ev": "end", "id": 10, "cpu_s": 0.319161651, "rc": 0, "killed": null, "wall_s": 0.385, "t": 1797077185.7583983}
+{"ev": "begin", "id": 11, "limit_s": 237.312877381, "what": "cd /work && for T in 0.5 1.5 3.0; do for T1 in 0.05 0.3; do (./sa 7 $T $T1 3000000 5 | tail -1 | sed \"s/^/T=$T T1=$T1 /\") & done; done; wait", "t": 1797077188.9697301}
+{"ev": "end", "id": 11, "cpu_s": 30.067070093, "rc": 0, "killed": null, "wall_s": 11.011, "t": 1797077199.9818025}
+{"ev": "begin", "id": 12, "limit_s": 207.24580728799998, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\ns=s.replace(\"\"\"    int r1=rndi(N),r2=rndi(N),r3=rndi(N);\n    if(r1==r2||r1==r3||r2==r3) continue;\"\"\",\"\"\"    int r1=rndi(N),r2=rndi(N),r3=rndi(N),r4=", "t": 1797077217.830039}
+{"ev": "end", "id": 12, "cpu_s": 52.306182411, "rc": 0, "killed": null, "wall_s": 22.949, "t": 1797077240.7800636}
+{"ev": "begin", "id": 13, "limit_s": 154.939624877, "what": "cd /work && sed -i 's/^#define N 20$/#ifndef N\\n#define N 20\\n#endif/' sa.c && for n in 6 7 8 9 10; do gcc -O2 -DN=$n -o sa$n sa.c -lm; done && for n in 6 7 8 9 10; do (./sa$n /work/s$n.txt 1 0.3 0.05", "t": 1797077264.39806}
+{"ev": "end", "id": 13, "cpu_s": 6.233927787, "rc": 0, "killed": null, "wall_s": 8.271, "t": 1797077272.6701393}
+{"ev": "begin", "id": 14, "limit_s": 148.70569709, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\ns=s.replace(\"\"\"    int r1=rndi(N),r2=rndi(N),r3=rndi(N),r4=rndi(N);\"\"\",\"\"\"    if(rndi(300)==0){ int pr[N],pc[N],ps[N],T2[N][N],t;\n      for(i=0;i<N;", "t": 1797077355.7727628}
+{"ev": "end", "id": 14, "cpu_s": 0.301550602, "rc": 0, "killed": null, "wall_s": 0.352, "t": 1797077356.1256192}
+{"ev": "begin", "id": 15, "limit_s": 148.40414648799998, "what": "cd /work && gcc -O2 -DN=4 -o enum4 enum6.c 2>&1|head -3; sed -i 's/#define N 6/#ifndef N\\n#define N 6\\n#endif/' enum6.c && gcc -O2 -o enum6 enum6.c && ./enum6|head -1 && gcc -O2 -DN=4 -o enum4 enum6.c", "t": 1797077362.9906056}
+{"ev": "end", "id": 15, "cpu_s": 0.220858037, "rc": 0, "killed": null, "wall_s": 0.27, "t": 1797077363.2618482}
+{"ev": "begin", "id": 16, "limit_s": 148.183288451, "what": "cd /work && cat > e4.c <<'EOF'\n#include <stdio.h>\n#define N 4\nint L[N][N]; int colmask[N]; int best=0; long cntsq=0;\nvoid rec(int r,int c){\n  if(r==N){ cntsq++; return; }\n  if(c==N){ rec(r+1,1); retur", "t": 1797077368.6835508}
+{"ev": "end", "id": 16, "cpu_s": 0.058624008, "rc": 0, "killed": null, "wall_s": 0.124, "t": 1797077368.8082929}
+{"ev": "begin", "id": 17, "limit_s": 148.124664443, "what": "cd /work && python3 - <<'EOF'\ns=open('enum6.c').read()\ns=s.replace(\"  if(c==N){ rec(r+1,1); return; }\",\"  if(c==N){ L[r+1][0]=r+1; colmask[0]|=1<<(r+1); rec(r+1,1); colmask[0]&=~(1<<(r+1)); return; }\"", "t": 1797077372.3782957}
+{"ev": "end", "id": 17, "cpu_s": 0.125726392, "rc": 0, "killed": null, "wall_s": 0.173, "t": 1797077372.552741}
+{"ev": "begin", "id": 18, "limit_s": 147.99893805099998, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\ns=s.replace(\"\"\"  else if(init==1){ /* Z2xZ2 x Z5 product */\"\"\",\"\"\"  else if(init==1){ /* dihedral group table of order N=2m */\n    int m=N/2;\n    fo", "t": 1797077496.5853078}
+{"ev": "end", "id": 18, "cpu_s": 0.93802705, "rc": 0, "killed": null, "wall_s": 0.997, "t": 1797077497.5841594}
+{"ev": "begin", "id": 19, "limit_s": 147.060911001, "what": "cd /work && cp d20.txt solution.txt && python3 verify.py solution.txt", "t": 1797077501.7390406}
+{"ev": "end", "id": 19, "cpu_s": 0.037601429, "rc": 0, "killed": null, "wall_s": 0.092, "t": 1797077501.831935}
+{"ev": "begin", "id": 20, "limit_s": 147.023309572, "what": "cd /work && for s in 1 2 3 4 5 6; do (./sa /work/r$s.txt $s 0.4 0.1 90000000 11 100 1 >/dev/null 2>&1) & done; wait; for s in 1 2 3 4 5 6; do echo -n \"$s \"; python3 verify.py r$s.txt; done", "t": 1797077505.4402118}
+{"ev": "end", "id": 20, "cpu_s": 66.161766813, "rc": 0, "killed": null, "wall_s": 37.461, "t": 1797077542.9052594}
+{"ev": "begin", "id": 21, "limit_s": 80.86154275899997, "what": "cd /work && python3 verify.py solution.txt", "t": 1797077545.500939}
+{"ev": "end", "id": 21, "cpu_s": 0.024436094, "rc": 0, "killed": null, "wall_s": 0.087, "t": 1797077545.5892994}

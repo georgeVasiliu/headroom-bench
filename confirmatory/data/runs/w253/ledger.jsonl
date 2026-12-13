@@ -1,0 +1,34 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=====METHOD=====\"; cat /work/method.md; echo \"=====SOLUTION=====\"; cat /work/solution.txt; echo \"=====LS=====\"; ls -la /work", "t": 1797088825.4633763}
+{"ev": "end", "id": 0, "cpu_s": 0.013419714, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1797088825.518608}
+{"ev": "begin", "id": 1, "limit_s": 239.986580286, "what": "cat /work/verify.py", "t": 1797088904.6435554}
+{"ev": "end", "id": 1, "cpu_s": 0.007167992, "rc": 0, "killed": null, "wall_s": 0.049, "t": 1797088904.6932685}
+{"ev": "begin", "id": 2, "limit_s": 239.979412294, "what": "cd /work && gcc -O2 -march=native -o ts ts.c 2>&1 | head -20 && time ./ts 1 12 5 12 20000 best1.txt 0.3 8 2>&1 | tail -15", "t": 1797088916.5156035}
+{"ev": "end", "id": 2, "cpu_s": 12.173479896, "rc": 0, "killed": null, "wall_s": 12.374, "t": 1797088928.891134}
+{"ev": "begin", "id": 3, "limit_s": 227.805932398, "what": "cd /work && for cfg in \"3 8\" \"5 12\" \"10 20\" \"20 40\" \"60 120\"; do set -- $cfg; (./ts 7 8 $1 $2 1000000000 b_$1_$2.txt 0.0 8 2>/dev/null | true; ) & done; for cfg in \"3 8\" \"5 12\" \"10 20\" \"20 40\" \"60 120", "t": 1797088964.484062}
+{"ev": "end", "id": 3, "cpu_s": 80.189610541, "rc": 0, "killed": null, "wall_s": 35.211, "t": 1797088999.6956975}
+{"ev": "begin", "id": 4, "limit_s": 147.616321857, "what": "cd /work && python3 verify.py best1.txt && sed -i 's/^static int n = 178;/static int n = 178;\\nstatic void setn(int v){ n = v; }/' ts.c && sed -i 's/  rs = 88172645463325252ULL/  if (argc > 9) n = ato", "t": 1797089045.357766}
+{"ev": "end", "id": 4, "cpu_s": 6.16627977, "rc": 0, "killed": null, "wall_s": 6.279, "t": 1797089051.6375823}
+{"ev": "begin", "id": 5, "limit_s": 141.45004208699999, "what": "cd /work && for cfg in \"1 3 1000000000 0.0 10\" \"3 8 1000000000 0.0 10\" \"10 20 1000000000 0.0 10\" \"25 50 1000000000 0.0 10\" \"10 20 30000 0.2 10\" \"40 80 1000000000 0.0 10\"; do set -- $cfg; ./ts 11 4 $1 ", "t": 1797089062.091803}
+{"ev": "end", "id": 5, "cpu_s": 24.072261234, "rc": 0, "killed": null, "wall_s": 9.958, "t": 1797089072.0506997}
+{"ev": "begin", "id": 6, "limit_s": 117.377780853, "what": "cd /work && gcc -O2 -march=native -o s s.c && (./s 0 5 4 10 20 20000 /tmp/a1.txt 0.3 10 100 0.98 500 2>&1|tail -1|sed 's/^/TS10-20: /' &) ; (./s 1 5 4 40 0 0 /tmp/a2.txt 0.3 10 100 0.999 1000 2>&1|tai", "t": 1797089129.8794942}
+{"ev": "end", "id": 6, "cpu_s": 7.929439251, "rc": 0, "killed": null, "wall_s": 6.393, "t": 1797089136.2741165}
+{"ev": "begin", "id": 7, "limit_s": 109.448341602, "what": "cd /work && nproc && ./s 0 5 3 10 20 20000 /tmp/b1.txt 0.3 10 100 0.98 500 2>&1|tail -1 && ./s 1 5 3 40 0 0 /tmp/b2.txt 0.3 10 100 0.999 1000 2>&1|tail -1", "t": 1797089141.9655104}
+{"ev": "end", "id": 7, "cpu_s": 6.016997077, "rc": 0, "killed": null, "wall_s": 6.423, "t": 1797089148.3892598}
+{"ev": "begin", "id": 8, "limit_s": 103.43134452499999, "what": "cd /work && python3 - <<'EOF'\nimport re\nsrc = open('s.c').read()\nold = \"\"\"    compute_deltas();\n    int bj = -1; int bd = 1 << 30;\n    for (int j = 0; j < n; j++){\n      if (tabu[j] > iter && Ecur + d", "t": 1797089160.1390698}
+{"ev": "end", "id": 8, "cpu_s": 3.182513888, "rc": 0, "killed": null, "wall_s": 4.63, "t": 1797089164.7707362}
+{"ev": "begin", "id": 9, "limit_s": 100.248830637, "what": "cd /work && gcc -O2 -o seed seed.c && ./seed 2>&1 | tail -12", "t": 1797089198.6727629}
+{"ev": "end", "id": 9, "cpu_s": 2.120201635, "rc": 0, "killed": null, "wall_s": 2.389, "t": 1797089201.0629876}
+{"ev": "begin", "id": 10, "limit_s": 98.128629002, "what": "cd /work && python3 verify.py seed_leg.txt && gcc -O2 -march=native -o f f.c && cp seed_leg.txt solution.txt && python3 verify.py solution.txt", "t": 1797089240.0344644}
+{"ev": "end", "id": 10, "cpu_s": 0.072726943, "rc": 1, "killed": null, "wall_s": 0.407, "t": 1797089240.4424584}
+{"ev": "begin", "id": 11, "limit_s": 98.055902059, "what": "cd /work && sed -i 's/^static void record(void){/static double t0g;\\nstatic void record(void){/' f.c && sed -i '0,/^static double t0g;$/{/^static double t0g;$/{x;/./d;x;h}}' f.c && grep -n \"t0g\" f.c |", "t": 1797089241.9257433}
+{"ev": "end", "id": 11, "cpu_s": 0.015528836, "rc": 0, "killed": null, "wall_s": 0.138, "t": 1797089242.064468}
+{"ev": "begin", "id": 12, "limit_s": 98.04037322300002, "what": "cd /work && sed -i '71d' f.c && gcc -O2 -march=native -o f f.c && echo OK && ./f 1 50 best_ils.txt 0.15 12 30 seed_leg.txt 5 40 2>&1 | tail -8", "t": 1797089243.3353667}
+{"ev": "end", "id": 12, "cpu_s": 50.207128581, "rc": 0, "killed": null, "wall_s": 53.468, "t": 1797089296.8077953}
+{"ev": "begin", "id": 13, "limit_s": 47.83324464200001, "what": "cd /work && gcc -O2 -march=native -o sk sk.c && ./sk 1 10 /tmp/sk1.txt 0.15 12 40 5 30 1 2>&1 | tail -6 && python3 verify.py /tmp/sk1.txt", "t": 1797089379.7307389}
+{"ev": "end", "id": 13, "cpu_s": 10.21672895, "rc": 0, "killed": null, "wall_s": 10.301, "t": 1797089390.0329902}
+{"ev": "begin", "id": 14, "limit_s": 37.61651569200001, "what": "cd /work && ./sk 7 11 /tmp/A.txt 0.15 12 40 5 30 2>&1|tail -1 && ./sk 8 11 /tmp/B.txt 0.10 20 200 5 30 2>&1|tail -1 && ./sk 9 9 /tmp/C.txt 0.30 6 15 3 20 2>&1|tail -1 && for x in A B C; do echo -n \"$x", "t": 1797089409.4534988}
+{"ev": "end", "id": 14, "cpu_s": 31.080525741, "rc": 0, "killed": null, "wall_s": 32.725, "t": 1797089442.1792276}
+{"ev": "begin", "id": 15, "limit_s": 6.535989951000005, "what": "cd /work && cp /tmp/B.txt solution.txt && python3 verify.py solution.txt", "t": 1797089444.5779111}
+{"ev": "end", "id": 15, "cpu_s": 0.00873454, "rc": 1, "killed": null, "wall_s": 0.09, "t": 1797089444.669001}
+{"ev": "begin", "id": 16, "limit_s": 6.527255410999999, "what": "cd /work && ./sk 8 4 /work/cand.txt 0.10 20 200 5 30 2>&1|tail -1 && cp /work/cand.txt /work/solution.txt && python3 verify.py /work/solution.txt", "t": 1797089450.4159677}
+{"ev": "end", "id": 16, "cpu_s": 4.037941081, "rc": 0, "killed": null, "wall_s": 4.098, "t": 1797089454.514598}

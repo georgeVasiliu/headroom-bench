@@ -1,0 +1,38 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/solution.txt; echo ===; cat /work/verify.py", "t": 1797097534.1151958}
+{"ev": "end", "id": 0, "cpu_s": 0.012560693, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1797097534.1694827}
+{"ev": "begin", "id": 1, "limit_s": 239.987439307, "what": "cat << 'EOF' > /work/tile.py\nimport sys\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-my) for x,y in c))", "t": 1797097543.0143616}
+{"ev": "end", "id": 1, "cpu_s": 0.177770878, "rc": 0, "killed": null, "wall_s": 0.223, "t": 1797097543.2388499}
+{"ev": "begin", "id": 2, "limit_s": 239.809668429, "what": "cat << 'EOF' > /work/torus.py\nimport sys,time\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-my) for x,y ", "t": 1797097548.4678233}
+{"ev": "end", "id": 2, "cpu_s": 115.084867142, "rc": 124, "killed": null, "wall_s": 120.084, "t": 1797097668.5528936}
+{"ev": "begin", "id": 3, "limit_s": 124.724801287, "what": "cat << 'EOF' > /work/show.py\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-my) for x,y in c))\ndef orient", "t": 1797097678.5009336}
+{"ev": "end", "id": 3, "cpu_s": 0.052286105, "rc": 0, "killed": null, "wall_s": 0.101, "t": 1797097678.603604}
+{"ev": "begin", "id": 4, "limit_s": 124.67251518200001, "what": "cat << 'EOF' > /work/rect.py\nimport sys,time\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-my) for x,y i", "t": 1797097691.0531065}
+{"ev": "end", "id": 4, "cpu_s": 0.591133834, "rc": 0, "killed": null, "wall_s": 0.644, "t": 1797097691.6981044}
+{"ev": "begin", "id": 5, "limit_s": 124.08138134800001, "what": "cd /work && python3 -c \"\nimport importlib\nfor m in ['z3','pysat','ortools','pulp','networkx','numpy','scipy']:\n    try:\n        importlib.import_module(m); print(m,'yes')\n    except Exception as e: pr", "t": 1797097706.3949323}
+{"ev": "end", "id": 5, "cpu_s": 0.210263427, "rc": 0, "killed": null, "wall_s": 0.261, "t": 1797097706.6567802}
+{"ev": "begin", "id": 6, "limit_s": 123.871117921, "what": "cd /work && python3 -c \"import scipy; print(scipy.__version__); from scipy.optimize import milp, LinearConstraint, Bounds; print('milp ok')\"", "t": 1797097709.0061624}
+{"ev": "end", "id": 6, "cpu_s": 0.765303086, "rc": 0, "killed": null, "wall_s": 0.827, "t": 1797097709.8343863}
+{"ev": "begin", "id": 7, "limit_s": 123.105814835, "what": "cat << 'EOF' > /work/milp.py\nimport numpy as np, time, sys, json\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nfrom scipy.sparse import lil_matrix, csr_matrix\nP=[(0,0),(0,1),(0,2),(0,3),(1", "t": 1797097714.4533606}
+{"ev": "end", "id": 7, "cpu_s": 55.336556007, "rc": 0, "killed": null, "wall_s": 55.959, "t": 1797097770.4131863}
+{"ev": "begin", "id": 8, "limit_s": 67.769258828, "what": "cat << 'EOF' > /work/rect2.py\nimport sys,time\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-my) for x,y ", "t": 1797097784.422509}
+{"ev": "end", "id": 8, "cpu_s": 0.226102801, "rc": 0, "killed": null, "wall_s": 0.28, "t": 1797097784.7031264}
+{"ev": "begin", "id": 9, "limit_s": 67.54315602700001, "what": "cat << 'EOF' > /work/inv.py\nimport numpy as np, itertools\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-", "t": 1797097797.334906}
+{"ev": "end", "id": 9, "cpu_s": 0.332059171, "rc": 0, "killed": null, "wall_s": 0.388, "t": 1797097797.7271712}
+{"ev": "begin", "id": 10, "limit_s": 67.21109685600001, "what": "cat << 'EOF' > /work/milp2.py\nimport numpy as np, time, json\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nfrom scipy.sparse import csr_matrix\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]", "t": 1797097834.174345}
+{"ev": "end", "id": 10, "cpu_s": 40.22740354, "rc": 0, "killed": null, "wall_s": 40.954, "t": 1797097875.1307213}
+{"ev": "begin", "id": 11, "limit_s": 26.98369331600003, "what": "cat << 'EOF' > /work/period.py\nimport json,itertools\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-my) f", "t": 1797097924.9897738}
+{"ev": "end", "id": 11, "cpu_s": 0.089388198, "rc": 0, "killed": null, "wall_s": 0.293, "t": 1797097925.283475}
+{"ev": "begin", "id": 12, "limit_s": 26.894305118000034, "what": "cat << 'EOF' > /work/holes.py\nimport sys,time\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-my) for x,y ", "t": 1797097968.291163}
+{"ev": "end", "id": 12, "cpu_s": 17.055948286, "rc": 0, "killed": null, "wall_s": 18.439, "t": 1797097986.7318704}
+{"ev": "begin", "id": 13, "limit_s": 9.838356832000045, "what": "cd /work && python3 -c \"\nimport json\nper=json.load(open('per.json'))\nfr=json.load(open('frame.json'))\ninterior=[p for p in per if all(x<42 and y<42 for x,y in p)]\nprint('interior',len(interior))\ncells", "t": 1797098010.661209}
+{"ev": "end", "id": 13, "cpu_s": 0.062516324, "rc": 1, "killed": null, "wall_s": 0.128, "t": 1797098010.794621}
+{"ev": "begin", "id": 14, "limit_s": 9.775840508000044, "what": "cd /work && python3 -c \"\nimport json\nper=json.load(open('per.json'))\nfr=json.load(open('frame.json'))\ninterior=[[tuple(c) for c in p] for p in per if all(x<42 and y<42 for x,y in p)]\ncells=fr['cells']", "t": 1797098013.2629273}
+{"ev": "end", "id": 14, "cpu_s": 0.064747371, "rc": 0, "killed": null, "wall_s": 0.131, "t": 1797098013.3998384}
+{"ev": "begin", "id": 15, "limit_s": 9.711093137000034, "what": "cat << 'EOF' > /work/fix.py\nimport json\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-my) for x,y in c))", "t": 1797098038.4960873}
+{"ev": "end", "id": 15, "cpu_s": 0.216483869, "rc": 0, "killed": null, "wall_s": 0.286, "t": 1797098038.782836}
+{"ev": "begin", "id": 16, "limit_s": 9.494609268000033, "what": "cd /work && python3 -c \"\nexec(open('fix.py').read().split('interior=')[0])\njson.dump(r,open('per2.json','w'))\nwith open('solution.txt','w') as f:\n    for p in r: f.write(' '.join('%d %d'%(x,y) for x,y", "t": 1797098052.5616405}
+{"ev": "end", "id": 16, "cpu_s": 0.483053976, "rc": 0, "killed": null, "wall_s": 0.593, "t": 1797098053.1557198}
+{"ev": "begin", "id": 17, "limit_s": 9.011555292000025, "what": "cat << 'EOF' > /work/fill.py\nimport json,random,sys,time\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-m", "t": 1797098068.9144635}
+{"ev": "end", "id": 17, "cpu_s": 0.146955188, "rc": 0, "killed": null, "wall_s": 0.218, "t": 1797098069.134146}
+{"ev": "begin", "id": 18, "limit_s": 8.864600104000033, "what": "cat << 'EOF' > /work/bands.py\nimport json\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-my) for x,y in c", "t": 1797098127.7152998}
+{"ev": "end", "id": 18, "cpu_s": 8.387847823, "rc": 0, "killed": null, "wall_s": 8.484, "t": 1797098136.2007692}

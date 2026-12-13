@@ -1,0 +1,1 @@
+done iters=1582592 bestE=2657

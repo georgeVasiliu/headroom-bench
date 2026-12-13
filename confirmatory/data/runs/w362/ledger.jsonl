@@ -1,0 +1,16 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/method.md; echo ===; cat /work/solution.txt; echo ===; ls -la /work", "t": 1797110294.0438716}
+{"ev": "end", "id": 0, "cpu_s": 0.012559269, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1797110294.1093364}
+{"ev": "begin", "id": 1, "limit_s": 239.987440731, "what": "cd /work && gcc -O2 -o exp exp.c -lm 2>&1 | head -5 && python3 -c \"\nfor n in (8,10,20):\n  open(f'cyc{n}.txt','w').write('\\n'.join(' '.join(str((i+j)%n) for j in range(n)) for i in range(n))+'\\n')\n\" &&", "t": 1797110695.794305}
+{"ev": "end", "id": 1, "cpu_s": 0.045150298, "rc": 127, "killed": null, "wall_s": 0.089, "t": 1797110695.8847373}
+{"ev": "begin", "id": 2, "limit_s": 239.942290433, "what": "cd /work && sed -i 's/int bf_row\\[8\\], bf_col\\[8\\]\\[8\\], bf_sym\\[8\\]\\[8\\];/int bf_row[8], bf_col[8];/' exp.c && sed -i '/bf_sym\\[0\\]\\[s\\]/d' exp.c && gcc -O2 -o exp exp.c -lm && ./exp bf5 && time ./ex", "t": 1797110697.4555614}
+{"ev": "end", "id": 2, "cpu_s": 0.948744015, "rc": 0, "killed": null, "wall_s": 1.004, "t": 1797110698.4609158}
+{"ev": "begin", "id": 3, "limit_s": 238.993546418, "what": "cd /work && for s in 1 2 3; do ./exp 10 4000000 $s cyc10.txt o10_$s.txt 2 0.05; done", "t": 1797110700.8615959}
+{"ev": "end", "id": 3, "cpu_s": 7.950763852, "rc": 0, "killed": null, "wall_s": 8.122, "t": 1797110708.9842596}
+{"ev": "begin", "id": 4, "limit_s": 231.042782566, "what": "cd /work && python3 -c \"\nA=[list(map(int,l.split())) for l in open('o10_1.txt') if l.strip()]\nn=20\nout=[]\nfor i in range(10):\n  for p in range(2):\n    row=[]\n    for j in range(10):\n      for q in ran", "t": 1797110713.985266}
+{"ev": "end", "id": 4, "cpu_s": 13.239626478, "rc": 0, "killed": null, "wall_s": 13.35, "t": 1797110727.33621}
+{"ev": "begin", "id": 5, "limit_s": 217.803156088, "what": "cd /work && python3 -c \"\ndef t_dist(M):\n  n=len(M); pos=[[0]*n for _ in range(n)]\n  for c in range(n):\n    for r in range(n): pos[c][M[r][c]]=r\n  d={}\n  for a in range(n):\n    for b in range(a+1,n):\n ", "t": 1797110747.3852727}
+{"ev": "end", "id": 5, "cpu_s": 0.020829012, "rc": 0, "killed": null, "wall_s": 0.063, "t": 1797110747.4496958}
+{"ev": "begin", "id": 6, "limit_s": 217.782327076, "what": "cd /work && cat o10_1.txt && for s in 11 12; do ./exp 10 15000000 $s o10_1.txt o10_h$s.txt 3 0.02; done", "t": 1797110788.3263493}
+{"ev": "end", "id": 6, "cpu_s": 21.951608772, "rc": 0, "killed": null, "wall_s": 22.195, "t": 1797110810.5222275}
+{"ev": "begin", "id": 7, "limit_s": 195.83071830400002, "what": "cd /work && cp sol20_a.txt b20.txt && for s in 21 22 23 24; do ./exp 20 6000000 $s b20.txt b20.txt 3 0.02; done; python3 verify.py b20.txt", "t": 1797110814.9207244}
+{"ev": "end", "id": 7, "cpu_s": 79.091705767, "rc": 0, "killed": null, "wall_s": 79.653, "t": 1797110894.574234}

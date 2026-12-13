@@ -1,0 +1,5 @@
+start ic=1100
+round 1 best=1100 cur=1100 iters=2565760
+round 2 best=1100 cur=1100 iters=5204480
+round 3 best=1100 cur=1100 iters=7935104
+round 4 best=1100 cur=1100 iters=10506624

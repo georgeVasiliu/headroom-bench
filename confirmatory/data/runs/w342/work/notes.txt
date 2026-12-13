@@ -1,0 +1,30 @@
+NOTES
+=====
+G = Z7 x Z8 x Z9 torus, 504 vertices, 6-regular. Want longest induced path (snake).
+
+2D maxima (proven exact by exhaustive DFS with admissible bound):
+  f(7,8) = 34   (proven, 79M nodes -> 10.8M with start=0 only)
+  f(7,9) = 38   (proven)
+  f(8,9) >= 42  (LB; timeout)
+  f(6,7) = 24   (proven)
+
+KEY STRUCTURE (proved):
+Let G_z = path vertices at level z (z coordinate), in snake order.
+Consecutive snake vertices in G_z are xy-adjacent; non-consecutive ones are not.
+=> G_z is an induced path of the 2D 7x8 torus => |G_z| <= 34.
+#xy-steps = sum_z (|G_z| - 1) = L - nz, so #z-steps k = nz - 1 <= 8.
+Also G_z ∩ G_{z+1} = exactly the set of z-steps between those levels.
+=> 2L = sum_{z=0..8} (|G_z|+|G_{z+1}|) = sum (|union| + |inter|) <= 8*(56+1) + (56+0) = 512
+=> L <= 256.   Similarly y-layers: L <= 255, x-layers: L <= 255.  => L <= 255.
+
+Moreover with all 9 levels used (k=8) the level order is monotone 0..8, one run per
+level, i.e. the LAYERED CONSTRUCTION:
+  choose induced paths P_0..P_8 in the 7x8 torus with
+  P_z ∩ P_{z+1} = {t_z}, t_z an endpoint of both, and P_8 ∩ P_0 = {}.
+  L = sum |P_z|.  Consecutive-pair constraint: |P_z|+|P_{z+1}| <= 57.
+LP max = 256 (achieved at alternating 28/29).
+Similarly y-layers with 7x9 torus (63 cells): |P_y|+|P_{y+1}| <= 64, L <= 255.
+x-layers with 8x9 torus (72 cells): <= 73, L <= 255.
+
+So: search the layered model with beam search over layers. Each per-layer problem is
+a longest induced path in a small (25-35 cell) subgraph => can be solved exactly.

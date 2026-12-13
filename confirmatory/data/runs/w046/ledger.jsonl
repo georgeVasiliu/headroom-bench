@@ -1,0 +1,18 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=====METHOD=====\"; cat /work/method.md; echo \"=====SOLUTION=====\"; cat /work/solution.txt; echo \"=====VERIFY=====\"; cat /work/verify.py", "t": 1797093241.9252965}
+{"ev": "end", "id": 0, "cpu_s": 0.010858652, "rc": 0, "killed": null, "wall_s": 0.099, "t": 1797093242.025741}
+{"ev": "begin", "id": 1, "limit_s": 239.989141348, "what": "mkdir -p /work/w && cat > /work/w/tile.py <<'EOF'\nimport sys\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(p[0] for p in c); my=min(p[1] for p in c)\n    return tuple(sorted((p[", "t": 1797093255.363824}
+{"ev": "end", "id": 1, "cpu_s": 0.042258252, "rc": 0, "killed": null, "wall_s": 0.201, "t": 1797093255.5654666}
+{"ev": "begin", "id": 2, "limit_s": 239.946883096, "what": "cat > /work/w/tile2.py <<'EOF'\nimport sys\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(p[0] for p in c); my=min(p[1] for p in c)\n    return tuple(sorted((p[0]-mx,p[1]-my) for ", "t": 1797093292.446679}
+{"ev": "end", "id": 2, "cpu_s": 39.503881761, "rc": 0, "killed": null, "wall_s": 41.019, "t": 1797093333.466657}
+{"ev": "begin", "id": 3, "limit_s": 200.443001335, "what": "cd /work/w && python3 - <<'EOF'\ns=open('pack.c').read()\ns=s.replace(\"\"\"        if(npc>best+50 || npc> 340){\n            /* compact: rebuild pcs from board */\n            int m=0; int newpcs[MAXP][7];\n", "t": 1797093388.4886022}
+{"ev": "end", "id": 3, "cpu_s": 2.935329515, "rc": 0, "killed": null, "wall_s": 5.122, "t": 1797093393.6118283}
+{"ev": "begin", "id": 4, "limit_s": 197.50767181999998, "what": "cd /work/w && python3 - <<'EOF'\ns=open('pack.c').read()\ns=s.replace(\"#define MAXP 400\",\"#define MAXP 2000\")\nold_start=s.index(\"    /* LNS */\")\nold_end=s.index(\"    fprintf(stderr,\\\"final %d iters %ld\\", "t": 1797093403.5480628}
+{"ev": "end", "id": 4, "cpu_s": 29.343164149, "rc": 0, "killed": null, "wall_s": 30.618, "t": 1797093434.1709146}
+{"ev": "begin", "id": 5, "limit_s": 168.164507671, "what": "cd /work/w && cat > maxpack.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define MAXN 16\nstatic int shp[8][7][2]; static int nsh=0;\nstatic int W,H;\nstatic uns", "t": 1797093481.6010294}
+{"ev": "end", "id": 5, "cpu_s": 0.237236061, "rc": 139, "killed": null, "wall_s": 0.294, "t": 1797093481.8958738}
+{"ev": "begin", "id": 6, "limit_s": 167.92727161, "what": "cd /work/w && sed -i 's/static unsigned int plm\\[8\\]\\[MAXN\\*MAXN\\];/static unsigned int plm[4096];/; s/plm\\[p\\/32\\]\\[p%32\\]/plm[p]/; s/plm\\[npl\\/32\\]\\[npl%32\\]=m/plm[npl]=m/' maxpack.c && gcc -O2 -o m", "t": 1797093487.1783319}
+{"ev": "end", "id": 6, "cpu_s": 12.669528485, "rc": 0, "killed": null, "wall_s": 12.937, "t": 1797093500.1166575}
+{"ev": "begin", "id": 7, "limit_s": 155.257743125, "what": "cd /work/w && python3 - <<'EOF'\nlines=[l.split() for l in open('best.txt') if l.strip()]\nprint(\"pieces\",len(lines))\ng=[['.' for _ in range(47)] for _ in range(47)]\nimport string\nfor i,l in enumerate(l", "t": 1797093526.8579185}
+{"ev": "end", "id": 7, "cpu_s": 0.030514881, "rc": 0, "killed": null, "wall_s": 0.083, "t": 1797093526.9418402}
+{"ev": "begin", "id": 8, "limit_s": 155.227228244, "what": "cd /work/w && cat > maxpack2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\nstatic int shp[8][7][2]; static int nsh=0;\nstatic int W,H;\nstatic unsigned long long", "t": 1797093576.4584174}
+{"ev": "end", "id": 8, "cpu_s": 155.252626019, "rc": -9, "killed": "cpu", "wall_s": 157.034, "t": 1797093733.493392}

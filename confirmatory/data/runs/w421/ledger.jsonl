@@ -1,0 +1,48 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt; echo ---; ls -la /work", "t": 1797072617.2676165}
+{"ev": "end", "id": 0, "cpu_s": 0.013191033, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1797072617.3347023}
+{"ev": "begin", "id": 1, "limit_s": 239.986808967, "what": "cd /work && gcc -O2 -o snake snake.c 2>&1 | head -20 && ./snake 3 1 best.txt 2>&1 | tail -5 && python3 verify.py best.txt", "t": 1797072673.9949071}
+{"ev": "end", "id": 1, "cpu_s": 3.162031045, "rc": 0, "killed": null, "wall_s": 5.424, "t": 1797072679.4198608}
+{"ev": "begin", "id": 2, "limit_s": 236.824777922, "what": "cd /work && ./snake 20 7 b7.txt 2>&1 | tail -3 && python3 verify.py b7.txt", "t": 1797072682.9165123}
+{"ev": "end", "id": 2, "cpu_s": 20.029773778, "rc": 0, "killed": null, "wall_s": 21.654, "t": 1797072704.5717957}
+{"ev": "begin", "id": 3, "limit_s": 216.795004144, "what": "cd /work && sed -i 's/        if(rnd(2)) reverse_path_placeholder:;//' snake2.c && gcc -O2 -o snake2 snake2.c && ./snake2 10 1 b2.txt 2>&1 | tail -4 && python3 verify.py b2.txt", "t": 1797072727.6599123}
+{"ev": "end", "id": 3, "cpu_s": 10.165035202, "rc": 0, "killed": null, "wall_s": 11.012, "t": 1797072738.672776}
+{"ev": "begin", "id": 4, "limit_s": 206.629968942, "what": "cd /work && gcc -O2 -o snakeG snakeG.c && for d in \"4 4 4\" \"5 5 5\" \"3 4 5\" \"7 8 1\" \"8 9 1\" \"7 8 2\"; do echo -n \"$d : \"; ./snakeG 3 $d 1 bg.txt 2>/dev/null; done", "t": 1797072770.1332507}
+{"ev": "end", "id": 4, "cpu_s": 18.205555222, "rc": 0, "killed": null, "wall_s": 18.695, "t": 1797072788.8284605}
+{"ev": "begin", "id": 5, "limit_s": 188.42441372, "what": "cd /work && python3 - <<'EOF'\nP=[tuple(map(int,l.split())) for l in open('best.txt') if l.strip()]\nprint(len(P))\nfrom collections import Counter\nprint('x',sorted(Counter(p[0] for p in P).items()))\npri", "t": 1797072796.7798874}
+{"ev": "end", "id": 5, "cpu_s": 0.02385547, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1797072796.8448842}
+{"ev": "begin", "id": 6, "limit_s": 188.40055825, "what": "cd /work && ./snakeG 4 7 8 1 3 bg.txt 2>/dev/null && python3 - <<'EOF'\nP=[tuple(map(int,l.split())) for l in open('bg.txt') if l.strip()]\ng=[['.']*8 for _ in range(7)]\nfor i,(x,y,z) in enumerate(P): g", "t": 1797072814.6388028}
+{"ev": "end", "id": 6, "cpu_s": 4.021859172, "rc": 0, "killed": null, "wall_s": 4.169, "t": 1797072818.8083723}
+{"ev": "begin", "id": 7, "limit_s": 184.378699078, "what": "cd /work && gcc -O2 -o snake3 snake3.c && for b in 0 100 1000 5000; do echo -n \"budget $b: \"; ./snake3 6 7 8 9 1 best3.txt $b 0 2>/dev/null; done", "t": 1797072834.53657}
+{"ev": "end", "id": 7, "cpu_s": 24.197016195, "rc": 0, "killed": null, "wall_s": 24.694, "t": 1797072859.231172}
+{"ev": "begin", "id": 8, "limit_s": 160.181682883, "what": "cd /work && ./snake3 2 7 8 9 1 /tmp/x.txt 1000 0 2>&1 | tail -5", "t": 1797072866.0428953}
+{"ev": "end", "id": 8, "cpu_s": 2.010703995, "rc": 0, "killed": null, "wall_s": 2.112, "t": 1797072868.156104}
+{"ev": "begin", "id": 9, "limit_s": 158.17097888799998, "what": "cd /work && cat > /tmp/dbg.c <<'EOF'\n#include <stdio.h>\nint main(){return 0;}\nEOF\nsed 's|nodesleft--;|nodesleft--; if(nodesleft>999990) fprintf(stderr,\"dfs m=%d len=%d\\\\n\",m,len);|' snake3.c > /tmp/s4", "t": 1797072874.0443819}
+{"ev": "end", "id": 9, "cpu_s": 0.013171863, "rc": 0, "killed": null, "wall_s": 0.133, "t": 1797072874.1785138}
+{"ev": "begin", "id": 10, "limit_s": 158.157807025, "what": "cd /work && sed -n '55,90p' snake3.c", "t": 1797072877.456482}
+{"ev": "end", "id": 10, "cpu_s": 0.007870028, "rc": 0, "killed": null, "wall_s": 0.088, "t": 1797072877.5449371}
+{"ev": "begin", "id": 11, "limit_s": 158.149936997, "what": "cd /work && sed -n '90,115p' snake3.c", "t": 1797072880.4335785}
+{"ev": "end", "id": 11, "cpu_s": 0.008027525, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797072880.4997816}
+{"ev": "begin", "id": 12, "limit_s": 158.141909472, "what": "cd /work && sed 's|    /\\* sort by cost (insertion) with random tie-break \\*/|    if(nodesleft>999000) fprintf(stderr,\"dbg len=%d m=%d deg=%d\\\\n\",len,m,deg[e0]);|' snake3.c > /tmp/s5.c && gcc -O2 -o /", "t": 1797072883.455271}
+{"ev": "end", "id": 12, "cpu_s": 1.179606778, "rc": 0, "killed": null, "wall_s": 1.792, "t": 1797072885.247801}
+{"ev": "begin", "id": 13, "limit_s": 156.96230269400002, "what": "cd /work && sed 's|    /\\* sort by cost (insertion) with random tie-break \\*/|    { static int dc=0; if(dc<5){dc++; fprintf(stderr,\"dbg len=%d m=%d deg=%d e0=%d\\\\n\",len,m,deg[e0],e0);} }|' snake3.c > ", "t": 1797072887.4420621}
+{"ev": "end", "id": 13, "cpu_s": 1.184791718, "rc": 0, "killed": null, "wall_s": 1.243, "t": 1797072888.687583}
+{"ev": "begin", "id": 14, "limit_s": 155.777510976, "what": "cd /work && for b in 0 200 2000 20000; do echo -n \"budget $b: \"; ./snake3 5 7 8 9 1 $b 0 2>/dev/null; done", "t": 1797072891.7005656}
+{"ev": "end", "id": 14, "cpu_s": 20.013690304, "rc": 0, "killed": null, "wall_s": 21.008, "t": 1797072912.7097251}
+{"ev": "begin", "id": 15, "limit_s": 135.763820672, "what": "cd /work && gcc -O2 -o snake4 snake4.c && echo -n \"heur0: \" && ./snake4 6 7 8 9 1 0 0 85 /tmp/a.txt 2>/dev/null && echo -n \"heur1: \" && ./snake4 6 7 8 9 1 1 0 85 /tmp/b.txt 2>/dev/null && echo -n \"heu", "t": 1797072979.9563172}
+{"ev": "end", "id": 15, "cpu_s": 24.224345777, "rc": 0, "killed": null, "wall_s": 24.447, "t": 1797073004.4038517}
+{"ev": "begin", "id": 16, "limit_s": 111.53947489500001, "what": "cd /work && for cfg in \"1 0 50\" \"1 15 50\" \"1 0 30\" \"1 0 0\"; do echo -n \"heur/pacc/side $cfg: \"; ./snake4 5 7 8 9 2 $cfg /tmp/t.txt 2>/dev/null; done", "t": 1797073007.096349}
+{"ev": "end", "id": 16, "cpu_s": 20.015115525, "rc": 0, "killed": null, "wall_s": 20.258, "t": 1797073027.3548157}
+{"ev": "begin", "id": 17, "limit_s": 91.52435937000001, "what": "cd /work && cp /tmp/t.txt solution.txt && python3 verify.py solution.txt", "t": 1797073031.0343544}
+{"ev": "end", "id": 17, "cpu_s": 0.009266411, "rc": 1, "killed": null, "wall_s": 0.067, "t": 1797073031.102408}
+{"ev": "begin", "id": 18, "limit_s": 91.51509295900001, "what": "cd /work && ls -la /tmp/ | head; ls -la *.txt", "t": 1797073033.8989367}
+{"ev": "end", "id": 18, "cpu_s": 0.013819248, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1797073033.9590209}
+{"ev": "begin", "id": 19, "limit_s": 91.50127371100001, "what": "cd /work && for s in 20 30 40; do echo -n \"side $s: \"; ./snake4 6 7 8 9 3 1 0 $s /work/r$s.txt 2>/dev/null; done", "t": 1797073038.2336817}
+{"ev": "end", "id": 19, "cpu_s": 18.017885963, "rc": 0, "killed": null, "wall_s": 18.234, "t": 1797073056.4684296}
+{"ev": "begin", "id": 20, "limit_s": 73.48338774800001, "what": "cd /work && cp r20.txt solution.txt && python3 verify.py solution.txt", "t": 1797073059.5307343}
+{"ev": "end", "id": 20, "cpu_s": 0.0324875, "rc": 0, "killed": null, "wall_s": 0.079, "t": 1797073059.6105275}
+{"ev": "begin", "id": 21, "limit_s": 73.45090024800001, "what": "cd /work && sed -e 's/(rnd(100)<sidepref)/(rnd(100)<cur_sidepref)/g' -e 's/^static int sidepref=85;/static int sidepref=85;\\nstatic int cur_sidepref=50;/' -e 's/^        grow(rnd(3));/        if(sidep", "t": 1797073066.9501283}
+{"ev": "end", "id": 21, "cpu_s": 8.225144846, "rc": 0, "killed": null, "wall_s": 8.338, "t": 1797073075.2892008}
+{"ev": "begin", "id": 22, "limit_s": 65.225755402, "what": "cd /work && ./snake4 28 7 8 9 5 1 0 20 /work/r6.txt 2>/dev/null; ./snake4 28 7 8 9 6 1 0 20 /work/r7.txt 2>/dev/null; for f in r6.txt r7.txt; do echo -n \"$f \"; python3 verify.py $f; done", "t": 1797073078.0848837}
+{"ev": "end", "id": 22, "cpu_s": 56.055718346, "rc": 0, "killed": null, "wall_s": 56.609, "t": 1797073134.6952782}
+{"ev": "begin", "id": 23, "limit_s": 9.170037056000012, "what": "cd /work && ./snake4 6 7 8 9 7 1 0 20 /work/r8.txt 2>/dev/null; if [ $(wc -l < r8.txt) -gt $(wc -l < solution.txt) ]; then cp r8.txt solution.txt; echo upgraded; fi; python3 verify.py solution.txt; wc", "t": 1797073138.2890072}
+{"ev": "end", "id": 23, "cpu_s": 6.035964201, "rc": 0, "killed": null, "wall_s": 6.113, "t": 1797073144.4031909}

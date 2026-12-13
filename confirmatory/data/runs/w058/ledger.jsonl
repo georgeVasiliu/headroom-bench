@@ -1,0 +1,46 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; ls /work", "t": 1797105087.4994528}
+{"ev": "end", "id": 0, "cpu_s": 0.009081138, "rc": 0, "killed": null, "wall_s": 0.084, "t": 1797105087.584639}
+{"ev": "begin", "id": 1, "limit_s": 239.990918862, "what": "cat /work/verify.py; python3 -c \"print(1)\"", "t": 1797105149.6166923}
+{"ev": "end", "id": 1, "cpu_s": 0.021336199, "rc": 0, "killed": null, "wall_s": 0.134, "t": 1797105149.7519214}
+{"ev": "begin", "id": 2, "limit_s": 239.969582663, "what": "cd /work && timeout 100 python3 tile.py 4 4 0 0 && echo === && timeout 200 python3 tile.py 7 8 0 0", "t": 1797105164.6549}
+{"ev": "end", "id": 2, "cpu_s": 0.040472147, "rc": 0, "killed": null, "wall_s": 0.176, "t": 1797105164.8318002}
+{"ev": "begin", "id": 3, "limit_s": 239.929110516, "what": "cd /work && python3 -c \"\nimport tile\nw,h,ox,oy=7,8,0,0\nprint(tile.shapes)\n\" ", "t": 1797105169.2042394}
+{"ev": "end", "id": 3, "cpu_s": 0.02322166, "rc": 0, "killed": null, "wall_s": 0.138, "t": 1797105169.3431287}
+{"ev": "begin", "id": 4, "limit_s": 239.905888856, "what": "cd /work && python3 -c \"\nimport tile,time\nw,h=7,8\nn=w*h\nidx=lambda x,y: y*w+x\nplace=[]\nfor s in tile.shapes:\n    mw=max(c[0] for c in s)+1; mh=max(c[1] for c in s)+1\n    for ty in range(h-mh+1):\n     ", "t": 1797105172.3588161}
+{"ev": "end", "id": 4, "cpu_s": 0.022078118, "rc": 0, "killed": null, "wall_s": 0.134, "t": 1797105172.4935062}
+{"ev": "begin", "id": 5, "limit_s": 239.883810738, "what": "cd /work && sed -i 's/idx(x-ox,y-ox)/idx(x-ox,y-oy)/' tile.py && timeout 100 python3 tile.py 4 4 0 0 && echo === && timeout 300 python3 tile.py 7 8 0 0", "t": 1797105175.4343085}
+{"ev": "end", "id": 5, "cpu_s": 0.042156431, "rc": 0, "killed": null, "wall_s": 0.206, "t": 1797105175.6412733}
+{"ev": "begin", "id": 6, "limit_s": 239.841654307, "what": "cd /work && for a in \"7 7 0 0\" \"8 8 0 0\" \"4 8 0 0\" \"7 8 0 1\" \"7 8 1 0\" \"8 7 0 0\" \"5 8 0 0\" \"4 4 40 40\"; do echo -n \"$a : \"; timeout 60 python3 tile.py $a | head -1; done", "t": 1797105181.7565486}
+{"ev": "end", "id": 6, "cpu_s": 0.140889228, "rc": 0, "killed": null, "wall_s": 0.546, "t": 1797105182.3038437}
+{"ev": "begin", "id": 7, "limit_s": 239.700765079, "what": "cd /work && python3 -c \"\nimport tile\nw,h,ox,oy=5,8,0,0\nn=w*h\nidx=lambda x,y: y*w+x\nplace=[]\nfor s in tile.shapes:\n    mw=max(c[0] for c in s)+1; mh=max(c[1] for c in s)+1\n    for ty in range(h-mh+1):\n", "t": 1797105187.787631}
+{"ev": "end", "id": 7, "cpu_s": 0.020824593, "rc": 0, "killed": null, "wall_s": 0.109, "t": 1797105187.8978312}
+{"ev": "begin", "id": 8, "limit_s": 239.679940486, "what": "cd /work && python3 -c \"\nimport tile\nw,h=5,8\nn=w*h\nidx=lambda x,y: y*w+x\nplace=[]\nfor s in tile.shapes:\n    mw=max(c[0] for c in s)+1; mh=max(c[1] for c in s)+1\n    for ty in range(h-mh+1):\n        fo", "t": 1797105190.8230095}
+{"ev": "end", "id": 8, "cpu_s": 0.019010296, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1797105190.8853378}
+{"ev": "begin", "id": 9, "limit_s": 239.66093019, "what": "cd /work && timeout 200 python3 scan.py 2>&1 | tail -60", "t": 1797105227.3808203}
+{"ev": "end", "id": 9, "cpu_s": 2.312254269, "rc": 0, "killed": null, "wall_s": 2.931, "t": 1797105230.3131154}
+{"ev": "begin", "id": 10, "limit_s": 237.348675921, "what": "cd /work && timeout 200 python3 scan.py 2>&1 | grep -v \"0/[0-9]\" | head -60", "t": 1797105235.5656495}
+{"ev": "end", "id": 10, "cpu_s": 2.390821602, "rc": 0, "killed": null, "wall_s": 2.454, "t": 1797105238.020603}
+{"ev": "begin", "id": 11, "limit_s": 234.957854319, "what": "cd /work && python3 -c \"\nimport collections\nC=collections.Counter()\nfor a in range(0,47):\n    for b in range(-23,24):\n        if abs(b)<=a<=46-abs(b):\n            C[(a%2,b%2)]+=1\nprint(C, sum(C.values", "t": 1797105268.5806987}
+{"ev": "end", "id": 11, "cpu_s": 0.109482644, "rc": 0, "killed": null, "wall_s": 0.285, "t": 1797105268.8661168}
+{"ev": "begin", "id": 12, "limit_s": 234.848371675, "what": "cd /work && python3 -c \"\nimport scipy; print(scipy.__version__)\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nprint('milp ok')\n\"", "t": 1797105292.7642732}
+{"ev": "end", "id": 12, "cpu_s": 0.767070571, "rc": 0, "killed": null, "wall_s": 1.072, "t": 1797105293.8370018}
+{"ev": "begin", "id": 13, "limit_s": 234.081301104, "what": "cd /work && timeout 120 python3 greedy.py && python3 verify.py solution.txt", "t": 1797105300.864625}
+{"ev": "end", "id": 13, "cpu_s": 0.64397576, "rc": 0, "killed": null, "wall_s": 1.038, "t": 1797105301.9037962}
+{"ev": "begin", "id": 14, "limit_s": 233.437325344, "what": "cd /work && timeout 120 python3 milp.py 75 2>&1 | tail -40", "t": 1797105307.9122}
+{"ev": "end", "id": 14, "cpu_s": 64.16063635, "rc": 0, "killed": null, "wall_s": 76.143, "t": 1797105384.0593407}
+{"ev": "begin", "id": 15, "limit_s": 169.27668899399998, "what": "cd /work && timeout 60 python3 region.py border44 25 2000000 2>&1 | tail -15", "t": 1797105406.34878}
+{"ev": "end", "id": 15, "cpu_s": 0.036329127, "rc": 0, "killed": null, "wall_s": 0.082, "t": 1797105406.4314775}
+{"ev": "begin", "id": 16, "limit_s": 169.240359867, "what": "cd /work && cat > t1.py <<'EOF'\nimport region,sys\ntests=[('3x8@44,0',[(x,y) for y in range(0,8) for x in range(44,47)],3),\n       ('47x7@0,40',[(x,y) for y in range(40,47) for x in range(47)],41),\n   ", "t": 1797105441.692288}
+{"ev": "end", "id": 16, "cpu_s": 20.707183367, "rc": 0, "killed": null, "wall_s": 21.378, "t": 1797105463.070751}
+{"ev": "begin", "id": 17, "limit_s": 148.5331765, "what": "cd /work && cat > t2.py <<'EOF'\nimport region\nfor w in [9,11,13,15,17,19]:\n    cells=[(x,y) for y in range(w) for x in range(w)]\n    ev=sum(1 for c in cells if ((c[0]+c[1])&1)==0)\n    b,cs,nodes,dt=re", "t": 1797105486.745096}
+{"ev": "end", "id": 17, "cpu_s": 32.838285655, "rc": 0, "killed": null, "wall_s": 33.106, "t": 1797105519.8519738}
+{"ev": "begin", "id": 18, "limit_s": 115.694890845, "what": "cd /work && python3 - <<'EOF'\ns=open('lns.py').read()\ns=s.replace(\"\"\"        keep=[]; removed=[]\n        for pid in sol:\n            if PMASK[pid]&sum(0 for _ in ())  : pass\n        # find pieces inte", "t": 1797105568.7979262}
+{"ev": "end", "id": 18, "cpu_s": 0.353612912, "rc": 0, "killed": null, "wall_s": 0.412, "t": 1797105569.210895}
+{"ev": "begin", "id": 19, "limit_s": 115.341277933, "what": "cd /work && python3 - <<'EOF'\ns=open('lns.py').read()\ns=s.replace(\"    evenbyset=[bycell[i] for i in ev]\",\"    evenbyset=[None]*m\\n    for i in ev: evenbyset[i]=bycell[i]\")\nopen('lns.py','w').write(s)", "t": 1797105572.6536293}
+{"ev": "end", "id": 19, "cpu_s": 55.031811764, "rc": 0, "killed": null, "wall_s": 55.579, "t": 1797105628.2330227}
+{"ev": "begin", "id": 20, "limit_s": 60.30946616900002, "what": "cd /work && python3 verify.py solution.txt && timeout 70 python3 lns2.py 55 7 2>&1 | tail -15", "t": 1797105643.614186}
+{"ev": "end", "id": 20, "cpu_s": 54.843551111, "rc": 0, "killed": null, "wall_s": 55.151, "t": 1797105698.7668216}
+{"ev": "begin", "id": 21, "limit_s": 5.465915058000007, "what": "cd /work && timeout 5 python3 final.py 3.4 11 2>&1 | tail -6; echo \"---\"; head -1 solution.txt", "t": 1797105748.4424455}
+{"ev": "end", "id": 21, "cpu_s": 3.385329038, "rc": 0, "killed": null, "wall_s": 3.509, "t": 1797105751.9519827}
+{"ev": "begin", "id": 22, "limit_s": 2.0805860199999984, "what": "cd /work && sed -i 's/w=rnd.choice(\\[6,8,10,12\\]); h=rnd.choice(\\[6,8,10,12\\])/w=rnd.choice([10,12,14,16]); h=rnd.choice([10,12,14,16])/; s/got=solve(st,nr+1,500)/got=solve(st,nr+1,2500)/' final.py &&", "t": 1797105757.6200895}
+{"ev": "end", "id": 22, "cpu_s": 1.572062184, "rc": 0, "killed": null, "wall_s": 1.623, "t": 1797105759.243906}

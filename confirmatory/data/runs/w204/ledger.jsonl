@@ -1,0 +1,24 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/method.md; echo ===; cat /work/solution.txt; echo ===; ls -la /work", "t": 1797076622.1285975}
+{"ev": "end", "id": 0, "cpu_s": 0.015407215, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1797076622.1965022}
+{"ev": "begin", "id": 1, "limit_s": 239.984592785, "what": "cd /work && cat verify.py | head -50 && cat > gen_d20.py <<'EOF'\n# D_20 = <r,s | r^10, s^2, srs=r^-1>, elements (a,e) with a in Z10, e in Z2\n# order: index = 2*a+e ; group law (a,e)(b,d) = (a + (-1)^e", "t": 1797076836.5915563}
+{"ev": "end", "id": 1, "cpu_s": 0.052307306, "rc": 0, "killed": null, "wall_s": 0.236, "t": 1797076836.8285291}
+{"ev": "begin", "id": 2, "limit_s": 239.932285479, "what": "cd /work && cat > ledger.md <<'EOF'\n# Ledger\nB1: Perfect score 1900 (all C(20,2) row pairs perfect) is achievable. KILLED (proof: all-perfect => normalized differences are pairwise commuting FPF invol", "t": 1797076981.403524}
+{"ev": "end", "id": 2, "cpu_s": 0.24188303, "rc": 0, "killed": null, "wall_s": 0.284, "t": 1797076981.6884427}
+{"ev": "begin", "id": 3, "limit_s": 239.690402449, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\ns=s.replace(\"\"\"    int newsum=0;\n    for(int x=0;x<n;x++){ if(x!=r1) newsum+=paircount(r1,x); if(x!=r2) newsum+=paircount(r2,x); }\"\"\",\n\"\"\"    int ne", "t": 1797076989.0608244}
+{"ev": "end", "id": 3, "cpu_s": 11.231431951, "rc": 0, "killed": null, "wall_s": 11.395, "t": 1797077000.456773}
+{"ev": "begin", "id": 4, "limit_s": 228.458970498, "what": "cd /work && ./sa 6 7 1 2 1 o6.txt; ./sa 6 8 1 2 2 o6b.txt; ./sa 8 7 1 2 1 o8.txt; ./sa 8 9 1 2 2 o8b.txt; ./sa 10 5 1 3 1 o10c.txt; ./sa 10 6 1 3 2 o10d.txt", "t": 1797077021.215586}
+{"ev": "end", "id": 4, "cpu_s": 14.022013865, "rc": 0, "killed": null, "wall_s": 14.297, "t": 1797077035.5135288}
+{"ev": "begin", "id": 5, "limit_s": 214.436956633, "what": "cd /work && sed -i 's/if(init==2&&mode==2)/if(init==2)/' sa.c && sed -i 's/for(int it=0;it<200000;it++)/for(int it=0;it<400000;it++)/' sa.c && gcc -O2 -o sa sa.c -lm && for T in 0.4 0.8 1.5; do T0=$T ", "t": 1797077042.7770448}
+{"ev": "end", "id": 5, "cpu_s": 12.256174911, "rc": 0, "killed": null, "wall_s": 12.404, "t": 1797077055.1824875}
+{"ev": "begin", "id": 6, "limit_s": 202.180781722, "what": "cd /work && cat > enum6.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\nint n=6,L[8][8],best=-1; long cnt=0; int bestL[8][8];\nvoid rec(int r,int c){\n  if(r==n){ cnt++;\n    int s=0;\n    for(int r1=0;r", "t": 1797077178.037273}
+{"ev": "end", "id": 6, "cpu_s": 0.087481531, "rc": 0, "killed": null, "wall_s": 0.139, "t": 1797077178.1773622}
+{"ev": "begin", "id": 7, "limit_s": 202.093300191, "what": "cd /work && sed -i 's/if(c==n){rec(r+1,1);return;}/if(c==n){if(r+1<n)L[r+1][0]=r+1;rec(r+1,1);return;}/' enum6.c && gcc -O2 -o enum6 enum6.c && ./enum6", "t": 1797077183.2478898}
+{"ev": "end", "id": 7, "cpu_s": 0.114788068, "rc": 0, "killed": null, "wall_s": 0.183, "t": 1797077183.434387}
+{"ev": "begin", "id": 8, "limit_s": 201.978512123, "what": "cd /work && python3 -c \"\ndef cnt(fn):\n    L=[list(map(int,l.split())) for l in open(fn) if l.strip()]\n    n=len(L);s=0\n    for r1 in range(n):\n        for r2 in range(r1+1,n):\n            for c1 in ra", "t": 1797077192.810968}
+{"ev": "end", "id": 8, "cpu_s": 0.031986809, "rc": 1, "killed": null, "wall_s": 0.173, "t": 1797077192.9850292}
+{"ev": "begin", "id": 9, "limit_s": 201.94652531399998, "what": "cd /work && cat > sa2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define MAXN 24\nstatic int n,L[MAXN][MAXN],pos[MAXN][MAXN],pc[MAXN][MAXN]", "t": 1797077249.3920772}
+{"ev": "end", "id": 9, "cpu_s": 7.270389937, "rc": 0, "killed": null, "wall_s": 7.383, "t": 1797077256.775731}
+{"ev": "begin", "id": 10, "limit_s": 194.67613537699998, "what": "cd /work && ./sa2 10 3 1 10 1 o10a.txt 20000; ./sa2 10 4 1 10 2 o10b.txt 20000; ./sa2 10 5 1 10 0 o10c.txt 20000; ./sa2 20 3 1 45 1 o20a.txt 20000", "t": 1797077261.6137516}
+{"ev": "end", "id": 10, "cpu_s": 75.042488544, "rc": 0, "killed": null, "wall_s": 78.769, "t": 1797077340.3841333}
+{"ev": "begin", "id": 11, "limit_s": 119.633646833, "what": "cd /work && ./sa2 20 11 0 35 1 o20s.txt 20000; ./sa2 20 12 1 35 1 o20L.txt 120000; ./sa2 20 13 1 25 1 o20m.txt 40000", "t": 1797077349.9144115}
+{"ev": "end", "id": 11, "cpu_s": 95.016788613, "rc": 0, "killed": null, "wall_s": 96.248, "t": 1797077446.1634707}

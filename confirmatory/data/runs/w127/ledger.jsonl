@@ -1,0 +1,10 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; head -50 /work/solution.txt", "t": 1797110984.8668296}
+{"ev": "end", "id": 0, "cpu_s": 0.011582223, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1797110984.9263964}
+{"ev": "begin", "id": 1, "limit_s": 239.988417777, "what": "cd /work && cat > c1.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 20\nint L[N][N];\nint cnt;\nvoid count(){\n  cnt=0;\n  for(int r1=0;r1<N;r1++)for(int r2=r1+1;r2<N;r2++){", "t": 1797111364.0940654}
+{"ev": "end", "id": 1, "cpu_s": 0.105502085, "rc": 0, "killed": null, "wall_s": 0.157, "t": 1797111364.2518063}
+{"ev": "begin", "id": 2, "limit_s": 239.882915692, "what": "cd /work && cat > c2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n// enumerate all Latin squares of order 5, find max intercalates\nint M=5, g[5][5], best=0, nsq=0; int hist[50]", "t": 1797111493.7058425}
+{"ev": "end", "id": 2, "cpu_s": 0.166202755, "rc": 0, "killed": null, "wall_s": 0.221, "t": 1797111493.9278333}
+{"ev": "begin", "id": 3, "limit_s": 239.716712937, "what": "cd /work && cat > c3.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\nint G[16][5][5];\nint inv[16][5][5]; // inv[blk][row][val]=col\nint N5=0; unsigned char *allSQ", "t": 1797111507.687033}
+{"ev": "end", "id": 3, "cpu_s": 198.720320372, "rc": 0, "killed": null, "wall_s": 200.205, "t": 1797111707.8934858}
+{"ev": "begin", "id": 4, "limit_s": 40.99639256500001, "what": "cd /work && cat > c4.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\n#define N 20\nint L[N][N];\nint cnt=0;\nvoid count(){\n  cnt=0;\n  for(int r1=0;r1<N;r1++)for(int r2=r1+1;r2<N;r2++){\n    int p[N]; for", "t": 1797111763.3723235}
+{"ev": "end", "id": 4, "cpu_s": 0.101444304, "rc": 0, "killed": null, "wall_s": 0.146, "t": 1797111763.5197914}

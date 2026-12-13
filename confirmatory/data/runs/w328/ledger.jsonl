@@ -1,0 +1,28 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo ---- && cat solution.txt && echo ---- && cat verify.py", "t": 1797101778.644745}
+{"ev": "end", "id": 0, "cpu_s": 0.014340657, "rc": 0, "killed": null, "wall_s": 0.05, "t": 1797101778.699193}
+{"ev": "begin", "id": 1, "limit_s": 239.985659343, "what": "cd /work && gcc -O2 -o search search.c -lm 2>&1 | head -20 && time ./search 20 1 0 5 /work/t1.txt 0 1.2 && python3 verify.py t1.txt", "t": 1797102040.075306}
+{"ev": "end", "id": 1, "cpu_s": 0.225891108, "rc": 139, "killed": null, "wall_s": 0.269, "t": 1797102040.3456986}
+{"ev": "begin", "id": 2, "limit_s": 239.759768235, "what": "cd /work && gcc -O1 -g -fsanitize=address -o searchdbg search.c -lm && ./searchdbg 20 1 0 1 /work/t1.txt 0 1.2 2>&1 | head -30", "t": 1797102043.4253056}
+{"ev": "end", "id": 2, "cpu_s": 0.435593417, "rc": 0, "killed": null, "wall_s": 0.496, "t": 1797102043.922596}
+{"ev": "begin", "id": 3, "limit_s": 239.324174818, "what": "cd /work && sed -n '95,120p' search.c | cat -n", "t": 1797102051.9772742}
+{"ev": "end", "id": 3, "cpu_s": 0.012221419, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1797102052.0318935}
+{"ev": "begin", "id": 4, "limit_s": 239.311953399, "what": "cd /work && cat > dbg.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#define MAXN 20\nint n=20; int L[MAXN][MAXN];\nint main(){\n  int m=n/2;\n  for(int i=0;i<m;i++)for(int a=0;a<2;a++)for(int j=0;j<m;j", "t": 1797102060.9625616}
+{"ev": "end", "id": 4, "cpu_s": 0.06356537, "rc": 0, "killed": null, "wall_s": 0.119, "t": 1797102061.082645}
+{"ev": "begin", "id": 5, "limit_s": 239.248388029, "what": "cd /work && python3 - <<'EOF'\ns=open('search.c').read()\ns=s.replace(\"do{ int t=L[a][x]; L[a][x]=L[b][x]; L[b][x]=t; sw[nsw][0]=a; sw[nsw][1]=b; sw[nsw][2]=x; nsw++; x=p[x]; }while(x!=c0);\",\n\"do{ if(ns", "t": 1797102071.8778217}
+{"ev": "end", "id": 5, "cpu_s": 0.368954715, "rc": 0, "killed": null, "wall_s": 0.42, "t": 1797102072.299407}
+{"ev": "begin", "id": 6, "limit_s": 238.879433314, "what": "cd /work && python3 - <<'EOF'\ns=open('search.c').read()\nold=\"\"\"      for(int i=0;i<nsw;i++){ int r1=sw[i][0],c1=sw[i][1],c2=sw[i][2]; int t=L[r1][c1]; L[r1][c1]=L[r1][c2]; L[r1][c2]=t; }\"\"\"\nnew=\"\"\"   ", "t": 1797102080.3180702}
+{"ev": "end", "id": 6, "cpu_s": 9.243741805, "rc": 0, "killed": null, "wall_s": 9.376, "t": 1797102089.695305}
+{"ev": "begin", "id": 7, "limit_s": 229.635691509, "what": "cd /work && ./search 20 7 1 10 /work/r20.txt 0 2.0 && ./search 10 7 1 8 /work/r10.txt 0 1.5 && python3 verify.py r20.txt && python3 verify.py r10.txt", "t": 1797102092.3288512}
+{"ev": "end", "id": 7, "cpu_s": 18.085552111, "rc": 0, "killed": null, "wall_s": 18.336, "t": 1797102110.6652613}
+{"ev": "begin", "id": 8, "limit_s": 211.550139398, "what": "cd /work && gcc -O2 -o search search.c -lm && ./search 4 1 1 2 /work/t4.txt 1 3000 0 2 && ./search 8 1 1 4 /work/t8.txt 1 4000 0 3 && ./search 10 5 1 18 /work/i10a.txt 1 4000 0 3", "t": 1797102229.865003}
+{"ev": "end", "id": 8, "cpu_s": 24.30791516, "rc": 0, "killed": null, "wall_s": 28.499, "t": 1797102258.3651357}
+{"ev": "begin", "id": 9, "limit_s": 187.242224238, "what": "cd /work && ./search 20 1 0 0.2 /work/d20.txt 0 1.0 >/dev/null && python3 verify.py d20.txt && cp d20.txt solution.txt && python3 verify.py solution.txt", "t": 1797102336.874218}
+{"ev": "end", "id": 9, "cpu_s": 0.268558043, "rc": 0, "killed": null, "wall_s": 0.312, "t": 1797102337.1873012}
+{"ev": "begin", "id": 10, "limit_s": 186.973666195, "what": "cd /work && for s in 11 12 13 14; do ./search 10 $s 1 6 /work/o10_$s.txt 0 1.5 | tail -1; done", "t": 1797102346.5583699}
+{"ev": "end", "id": 10, "cpu_s": 24.024150907, "rc": 0, "killed": null, "wall_s": 24.222, "t": 1797102370.781461}
+{"ev": "begin", "id": 11, "limit_s": 162.949515288, "what": "cd /work && cat > s10.py <<'EOF'\nimport sys\ndef score(P):\n    n=len(P); c=0\n    for i in range(n):\n        for j in range(i+1,n):\n            sig=[0]*n\n            for x in range(n): sig[P[i][x]]=P[j]", "t": 1797102396.4959388}
+{"ev": "end", "id": 11, "cpu_s": 40.034215827, "rc": 0, "killed": null, "wall_s": 40.4, "t": 1797102436.8968575}
+{"ev": "begin", "id": 12, "limit_s": 122.915299461, "what": "cd /work && ./search 20 31 2 40 /work/k20.txt 1 20000 d20.txt 15 | tail -1; ./search 20 32 1 40 /work/x20.txt 0 2.5 | tail -1", "t": 1797102469.5772116}
+{"ev": "end", "id": 12, "cpu_s": 40.015652026, "rc": 0, "killed": null, "wall_s": 40.634, "t": 1797102510.2116735}
+{"ev": "begin", "id": 13, "limit_s": 82.89964743500002, "what": "cd /work && ./search 20 31 2 45 /work/k20.txt 1 d20.txt 20000 15 | tail -1; ./search 20 33 2 30 /work/k20b.txt 1 d20.txt 5000 40 | tail -1; for f in k20.txt k20b.txt d20.txt; do echo -n \"$f \"; python3", "t": 1797102513.474227}
+{"ev": "end", "id": 13, "cpu_s": 82.923082521, "rc": -9, "killed": "cpu", "wall_s": 83.497, "t": 1797102596.9720576}

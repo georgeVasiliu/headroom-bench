@@ -1,0 +1,30 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; cat /work/method.md; echo \"-----\"; ls -la /work", "t": 1797104895.8564775}
+{"ev": "end", "id": 0, "cpu_s": 0.011217551, "rc": 0, "killed": null, "wall_s": 0.05, "t": 1797104895.9083238}
+{"ev": "begin", "id": 1, "limit_s": 239.988782449, "what": "cat /work/verify.py; echo \"-----\"; cat /work/solution.txt", "t": 1797104896.656662}
+{"ev": "end", "id": 1, "cpu_s": 0.010293073, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1797104896.7148275}
+{"ev": "begin", "id": 2, "limit_s": 239.978489376, "what": "mkdir -p /work && cat > /work/ledger.md <<'EOF'\n# Ledger \u2014 polypack heptomino 47x47\n\nBeliefs:\n1. Upper bound floor(2209/7)=315; achievable count is 313-315 (open).\n2. The piece tiles some small rectan", "t": 1797104916.2820828}
+{"ev": "end", "id": 2, "cpu_s": 0.035412975, "rc": 0, "killed": null, "wall_s": 0.078, "t": 1797104916.3605602}
+{"ev": "begin", "id": 3, "limit_s": 239.943076401, "what": "cat > /work/tile2.py <<'EOF'\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-my) for x,y in c))\nshapes=set", "t": 1797104929.3799703}
+{"ev": "end", "id": 3, "cpu_s": 0.058260666, "rc": 0, "killed": null, "wall_s": 0.099, "t": 1797104929.4797614}
+{"ev": "begin", "id": 4, "limit_s": 239.884815735, "what": "python3 -c \"import numpy; print(numpy.__version__)\" 2>&1 | head -2; python3 -c \"import scipy; print(scipy.__version__)\" 2>&1|head -2", "t": 1797104945.4308534}
+{"ev": "end", "id": 4, "cpu_s": 0.250383699, "rc": 0, "killed": null, "wall_s": 0.293, "t": 1797104945.7249627}
+{"ev": "begin", "id": 5, "limit_s": 239.634432036, "what": "cat > /work/pack.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define W 47\n#define H 47\n#define NC (W*H)\nstatic const int PX[7]={0,0,0,0,1,2,2};\nstatic const ", "t": 1797104956.599994}
+{"ev": "end", "id": 5, "cpu_s": 25.193448972, "rc": 0, "killed": null, "wall_s": 26.768, "t": 1797104983.370272}
+{"ev": "begin", "id": 6, "limit_s": 214.440983064, "what": "cat > /work/mip.py <<'EOF'\nimport numpy as np, sys, time\nfrom scipy.sparse import csr_matrix, vstack\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nW=H=47; NC=W*H\nP=[(0,0),(0,1),(0,2),(0,3)", "t": 1797104991.537052}
+{"ev": "end", "id": 6, "cpu_s": 57.819469126, "rc": 0, "killed": null, "wall_s": 61.017, "t": 1797105052.5550077}
+{"ev": "begin", "id": 7, "limit_s": 156.621513938, "what": "cat > /work/ec.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define W 47\n#define H 47\n#define NC (W*H)\n#define MAXP 20000\nstatic const int PX[7]={0,0,0,0,1,2,", "t": 1797105072.8880212}
+{"ev": "end", "id": 7, "cpu_s": 25.149190647, "rc": 0, "killed": null, "wall_s": 32.767, "t": 1797105105.6558976}
+{"ev": "begin", "id": 8, "limit_s": 131.472323291, "what": "cat > /work/lp.py <<'EOF'\nimport numpy as np, time\nfrom scipy.sparse import csr_matrix\nfrom scipy.optimize import linprog\nW=H=47; NC=W*H\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    ", "t": 1797105121.0874546}
+{"ev": "end", "id": 8, "cpu_s": 71.756140458, "rc": 0, "killed": null, "wall_s": 80.521, "t": 1797105201.6095536}
+{"ev": "begin", "id": 9, "limit_s": 59.716182833000005, "what": "cd /work && cp ec_best.txt solution.txt && python3 verify.py solution.txt && cat > torus.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nstatic const int PX[7]={0,0,0,0,1,2,2};\nst", "t": 1797105222.1921172}
+{"ev": "end", "id": 9, "cpu_s": 0.151931411, "rc": 139, "killed": null, "wall_s": 0.417, "t": 1797105222.6102731}
+{"ev": "begin", "id": 10, "limit_s": 59.56425142200001, "what": "cat > /work/dfs.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define W 47\n#define H 47\n#define NC (W*H)\n#define MAXP 17000\nstatic const int PX[7]={0,0,0,0,1,2", "t": 1797105264.8850174}
+{"ev": "end", "id": 10, "cpu_s": 30.229523348, "rc": 0, "killed": null, "wall_s": 34.519, "t": 1797105299.4044523}
+{"ev": "begin", "id": 11, "limit_s": 29.334728073999997, "what": "cd /work && sed -e 's|int p=cand\\[rndi(ncan)\\];|int bsc=-1,bp=cand[0]; for(int ci=0;ci<ncan;ci++){int pp=cand[ci]; int sc=0; for(int k=0;k<7;k++){int d=PL[pp][k]; if(cnt[d]==1) sc+=4; else if(cnt[d]==", "t": 1797105312.2036588}
+{"ev": "end", "id": 11, "cpu_s": 0.007617539, "rc": 1, "killed": null, "wall_s": 0.087, "t": 1797105312.2917962}
+{"ev": "begin", "id": 12, "limit_s": 29.327110535000003, "what": "cd /work && python3 - <<'EOF'\ns=open('ec.c').read()\nold=\"      int p=cand[rndi(ncan)];\"\nnew=\"\"\"      int bsc=-1,bp=cand[0];\n      for(int ci=0;ci<ncan;ci++){int pp=cand[ci]; int sc=0; for(int k=0;k<7;", "t": 1797105315.2142453}
+{"ev": "end", "id": 12, "cpu_s": 12.706001411, "rc": 0, "killed": null, "wall_s": 22.399, "t": 1797105337.614253}
+{"ev": "begin", "id": 13, "limit_s": 16.621109124000014, "what": "cd /work && cp ec_best.txt solution.txt && python3 verify.py solution.txt && timeout 11 ./ec2 77 9 2>&1 | tail -3; n=$(wc -l < ec_best.txt); echo \"new run best=$n\"; if [ \"$n\" -gt 276 ]; then cp ec_bes", "t": 1797105344.3217967}
+{"ev": "end", "id": 13, "cpu_s": 9.110911695, "rc": 0, "killed": null, "wall_s": 10.919, "t": 1797105355.2412755}
+{"ev": "begin", "id": 14, "limit_s": 7.510197429000016, "what": "cd /work && python3 - <<'EOF'\ns=open('lns.c').read()\ns=s.replace(\"  int addedcells[400*7]; int ncells;\",\"  int addedcells[400*7]; int ncells; int holecells[300]; int nholes;\")\ns=s.replace(\"    nrem=0;", "t": 1797105388.3528059}
+{"ev": "end", "id": 14, "cpu_s": 5.218637813, "rc": 0, "killed": null, "wall_s": 5.362, "t": 1797105393.716606}

@@ -1,0 +1,28 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=====METHOD=====\"; cat /work/method.md; echo \"=====SOLUTION=====\"; cat /work/solution.txt", "t": 1797083622.4020765}
+{"ev": "end", "id": 0, "cpu_s": 0.012749761, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1797083622.4577165}
+{"ev": "begin", "id": 1, "limit_s": 239.987250239, "what": "cat /work/verify.py; ls -la /work; nproc; gcc --version | head -1", "t": 1797083652.1052122}
+{"ev": "end", "id": 1, "cpu_s": 0.017229723, "rc": 0, "killed": null, "wall_s": 0.063, "t": 1797083652.1690488}
+{"ev": "begin", "id": 2, "limit_s": 239.970020516, "what": "cd /work && gcc -O2 -march=native -o search search.c -lm 2>&1 | head -20 && time ./search 5 1 t_tabu.txt 0 && time ./search 5 2 t_sa.txt 1", "t": 1797083679.5338333}
+{"ev": "end", "id": 2, "cpu_s": 10.293012286, "rc": 0, "killed": null, "wall_s": 10.455, "t": 1797083689.989974}
+{"ev": "begin", "id": 3, "limit_s": 229.67700823, "what": "cd /work && gcc -O3 -march=native -funroll-loops -o search2 search2.c && time ./search2 6 7 b1.txt 1 1500 && time ./search2 6 7 b4.txt 4 1500", "t": 1797083746.907132}
+{"ev": "end", "id": 3, "cpu_s": 12.365097309, "rc": 0, "killed": null, "wall_s": 13.245, "t": 1797083760.1534047}
+{"ev": "begin", "id": 4, "limit_s": 217.311910921, "what": "cd /work && gcc -O3 -march=native -funroll-loops -o search3 search3.c -lm && echo \"--- TA T0=300 Tf=10 M=2e6\" && ./search3 8 11 sa1.txt 1 300 10 2000000 && echo \"--- TA T0=1000 Tf=20 M=5e6\" && ./searc", "t": 1797083804.1419199}
+{"ev": "end", "id": 4, "cpu_s": 22.261637751, "rc": 0, "killed": null, "wall_s": 29.441, "t": 1797083833.583804}
+{"ev": "begin", "id": 5, "limit_s": 195.05027317, "what": "cd /work && cat > skew.py <<'EOF'\nimport random\nN=178\ndef E(a):\n    n=len(a); e=0\n    for k in range(1,n):\n        c=sum(a[i]*a[i+k] for i in range(n-k)); e+=c*c\n    return e\nbest=None; bestE=10**9\nfo", "t": 1797083863.3967345}
+{"ev": "end", "id": 5, "cpu_s": 1.959554979, "rc": 0, "killed": null, "wall_s": 2.077, "t": 1797083865.4783652}
+{"ev": "begin", "id": 6, "limit_s": 193.090718191, "what": "cd /work && sed -i 's|if(s->iter - s->lastImp > s->stall){|if(now()-t0-lastRep>1.0){lastRep=now()-t0;fprintf(stderr,\"t=%.0f gbest=%d it=%lld\\\\n\",lastRep,gbestE,s->iter);}\\n        if(s->iter - s->last", "t": 1797083873.7880805}
+{"ev": "end", "id": 6, "cpu_s": 20.405226476, "rc": 0, "killed": null, "wall_s": 21.108, "t": 1797083894.896874}
+{"ev": "begin", "id": 7, "limit_s": 172.685491715, "what": "cd /work && gcc -O3 -march=native -funroll-loops -o search4 search4.c && echo \"=== tenure 8-16 nostall\" && ./search4 8 101 t1.txt 1 2000 8 16 0 1 2>&1 | tail -4 && echo \"=== tenure 30-60 nostall\" && .", "t": 1797083922.502655}
+{"ev": "end", "id": 7, "cpu_s": 24.292645971, "rc": 0, "killed": null, "wall_s": 24.503, "t": 1797083947.0071158}
+{"ev": "begin", "id": 8, "limit_s": 148.392845744, "what": "cd /work && gcc -O3 -march=native -funroll-loops -o search5 search5.c && echo \"=== b=8 pat=200\" && ./search5 8 201 bl1.txt 8 200 6 2>&1 | tail -3 && echo \"=== b=12 pat=60\" && ./search5 8 202 bl2.txt 1", "t": 1797083990.404996}
+{"ev": "end", "id": 8, "cpu_s": 16.30648956, "rc": 0, "killed": null, "wall_s": 18.314, "t": 1797084008.7201273}
+{"ev": "begin", "id": 9, "limit_s": 132.086356184, "what": "cd /work && gcc -O3 -march=native -funroll-loops -o search6 search6.c && for f in t1.txt t2.txt t3.txt bl1.txt bl2.txt; do echo -n \"$f: \"; python3 verify.py $f; done", "t": 1797084050.0284963}
+{"ev": "end", "id": 9, "cpu_s": 0.463116062, "rc": 0, "killed": null, "wall_s": 0.498, "t": 1797084050.5279253}
+{"ev": "begin", "id": 10, "limit_s": 131.623240122, "what": "cd /work && cp t1.txt solution.txt && python3 verify.py solution.txt && ./search6 100 777 prog1.txt 3 2000 t1.txt 2>&1 | tail -8", "t": 1797084055.8978198}
+{"ev": "end", "id": 10, "cpu_s": 100.036652056, "rc": 0, "killed": null, "wall_s": 100.885, "t": 1797084156.7833793}
+{"ev": "begin", "id": 11, "limit_s": 31.58658806599999, "what": "cd /work && cp prog1.txt solution.txt && python3 verify.py solution.txt && ./search6 20 4242 prog2.txt 3 2000 prog1.txt 2>&1 | tail -2 && cp prog2.txt solution.txt && python3 verify.py solution.txt", "t": 1797084161.128355}
+{"ev": "end", "id": 11, "cpu_s": 20.067683745, "rc": 0, "killed": null, "wall_s": 20.491, "t": 1797084181.6201518}
+{"ev": "begin", "id": 12, "limit_s": 11.51890432099998, "what": "cd /work && ./search6 8 555 prog3.txt 2 1500 prog1.txt 2>&1 | tail -2 && echo \"---\" && python3 verify.py prog3.txt && cat prog3.txt", "t": 1797084189.2260542}
+{"ev": "end", "id": 12, "cpu_s": 8.032180431, "rc": 0, "killed": null, "wall_s": 8.251, "t": 1797084197.4776695}
+{"ev": "begin", "id": 13, "limit_s": 3.486723889999979, "what": "cd /work && python3 verify.py solution.txt && head -c 60 solution.txt", "t": 1797084199.9954665}
+{"ev": "end", "id": 13, "cpu_s": 0.034261923, "rc": 0, "killed": null, "wall_s": 0.08, "t": 1797084200.0763643}

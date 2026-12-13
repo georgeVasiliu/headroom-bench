@@ -1,0 +1,1 @@
+pn=15840 nodes=10907003 best=14 holes=0 timeout=0

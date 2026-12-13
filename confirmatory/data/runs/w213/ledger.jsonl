@@ -1,0 +1,46 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/verify.py; echo ===; ls -la /work", "t": 1797099633.9228988}
+{"ev": "end", "id": 0, "cpu_s": 0.014943368, "rc": 0, "killed": null, "wall_s": 0.073, "t": 1797099633.9976172}
+{"ev": "begin", "id": 1, "limit_s": 239.985056632, "what": "cd /work && head -c 700 solution.txt; echo; python3 verify.py solution.txt; python3 -c \"import numpy; print(numpy.__version__)\"", "t": 1797099656.6454315}
+{"ev": "end", "id": 1, "cpu_s": 0.121903571, "rc": 0, "killed": null, "wall_s": 0.175, "t": 1797099656.8215847}
+{"ev": "begin", "id": 2, "limit_s": 239.863153061, "what": "cd /work && cat > an.py <<'EOF'\nimport numpy as np\nN=650\nc=np.zeros((N+1,N+1))\nfor d in range(1,N+1):\n    Nd=N//d\n    for i in range(1,Nd+1):\n        for j in range(1,Nd+1):\n            c[i*d][j*d]+= ", "t": 1797099664.5952291}
+{"ev": "end", "id": 2, "cpu_s": 0.496571183, "rc": 0, "killed": null, "wall_s": 0.556, "t": 1797099665.1520128}
+{"ev": "begin", "id": 3, "limit_s": 239.366581878, "what": "cd /work && cat > an2.py <<'EOF'\nimport numpy as np, random\nN=650\nc=np.zeros((N+1,N+1))\nfor d in range(1,N+1):\n    Nd=N//d\n    for i in range(1,Nd+1):\n        for j in range(1,Nd+1):\n            c[i*d", "t": 1797099668.5274725}
+{"ev": "end", "id": 3, "cpu_s": 0.765754127, "rc": 0, "killed": null, "wall_s": 0.804, "t": 1797099669.3325827}
+{"ev": "begin", "id": 4, "limit_s": 238.600827751, "what": "cd /work && cat > solve.cpp <<'EOF'\n#include <cstdio>\n#include <cstdlib>\n#include <cstring>\n#include <cmath>\n#include <vector>\n#include <algorithm>\n#include <random>\n#include <chrono>\nusing namespace ", "t": 1797099693.3107615}
+{"ev": "end", "id": 4, "cpu_s": 30.259254747, "rc": 0, "killed": null, "wall_s": 30.836, "t": 1797099724.1478214}
+{"ev": "begin", "id": 5, "limit_s": 208.341573004, "what": "cd /work && cp s1.txt solution.txt && python3 verify.py solution.txt", "t": 1797099726.798415}
+{"ev": "end", "id": 5, "cpu_s": 0.030385062, "rc": 0, "killed": null, "wall_s": 0.081, "t": 1797099726.8806448}
+{"ev": "begin", "id": 6, "limit_s": 208.311187942, "what": "cd /work && python3 -c \"\ns=open('s1.txt').read().strip()\nprint(len(s))\nx=[0]+[1 if c=='+' else -1 for c in s]\nN=650\nimport numpy as np\nc=np.zeros((N+1,N+1),dtype=np.int64)\nfor d in range(1,N+1):\n    N", "t": 1797099734.1160276}
+{"ev": "end", "id": 6, "cpu_s": 0.339212958, "rc": 0, "killed": null, "wall_s": 0.378, "t": 1797099734.4947577}
+{"ev": "begin", "id": 7, "limit_s": 207.97197498399998, "what": "cd /work && cat > dbg.cpp <<'EOF'\n#include <cstdio>\n#include <cstdlib>\n#include <random>\n#include <cstring>\nusing namespace std;\nstatic const int N=650;\nstatic long long C[N][N];\nstatic int x[N]; stat", "t": 1797099739.2924082}
+{"ev": "end", "id": 7, "cpu_s": 0.394252384, "rc": 0, "killed": null, "wall_s": 0.451, "t": 1797099739.7437959}
+{"ev": "begin", "id": 8, "limit_s": 207.57772260000002, "what": "cd /work && cat > dbg2.cpp <<'EOF'\n#include <cstdio>\n#include <cstdlib>\n#include <cstring>\n#include <cmath>\n#include <random>\n#include <chrono>\nusing namespace std;\nstatic const int N=650;\nstatic long", "t": 1797099746.2865813}
+{"ev": "end", "id": 8, "cpu_s": 0.41393024, "rc": 0, "killed": null, "wall_s": 0.457, "t": 1797099746.7451975}
+{"ev": "begin", "id": 9, "limit_s": 207.16379236, "what": "cd /work && cat > dbg3.cpp <<'EOF'\n#include <cstdio>\n#include <cstdlib>\nusing namespace std;\nstatic const int N=650;\nstatic long long C[N][N]; static int x[N];\nint main(int argc,char**argv){\n  for(int", "t": 1797099751.9646044}
+{"ev": "end", "id": 9, "cpu_s": 0.031468243, "rc": 1, "killed": null, "wall_s": 0.086, "t": 1797099752.051439}
+{"ev": "begin", "id": 10, "limit_s": 207.132324117, "what": "cd /work && sed -i '1i #include <algorithm>' dbg3.cpp && g++ -O2 -o dbg3 dbg3.cpp && ./dbg3 s1.txt", "t": 1797099753.36982}
+{"ev": "end", "id": 10, "cpu_s": 0.127995272, "rc": 0, "killed": null, "wall_s": 0.183, "t": 1797099753.5544307}
+{"ev": "begin", "id": 11, "limit_s": 207.004328845, "what": "cd /work && python3 -c \"\ns=open('s1.txt').read().strip()\nx=[0]+[1 if c=='+' else -1 for c in s]\nN=650\ntot=0\nfor d in range(1,N+1):\n    t=0\n    for i in range(d,N+1,d):\n        t+=x[i]; tot+=t*t\nprint(", "t": 1797099756.1846905}
+{"ev": "end", "id": 11, "cpu_s": 0.473021145, "rc": 0, "killed": null, "wall_s": 0.528, "t": 1797099756.7142265}
+{"ev": "begin", "id": 12, "limit_s": 206.5313077, "what": "cd /work && cat > dbg4.cpp <<'EOF'\n#include <algorithm>\n#include <cstdio>\nstatic const int N=650;\nstatic long long C[N][N];\nint main(){\n  for(int d=1;d<=N;d++){int Nd=N/d; for(int i=1;i<=Nd;i++)for(in", "t": 1797099760.3119864}
+{"ev": "end", "id": 12, "cpu_s": 0.433891733, "rc": 0, "killed": null, "wall_s": 0.78, "t": 1797099761.0927923}
+{"ev": "begin", "id": 13, "limit_s": 206.09741596700002, "what": "cd /work && sed -i 's|C\\[(i-1)\\*d\\]\\[(j-1)\\*d\\]|C[i*d-1][j*d-1]|' solve.cpp && grep -n \"i\\*d-1\" solve.cpp && g++ -O2 -o solve solve.cpp && ./solve 1 25 s2.txt 2>&1 | tail -5 && python3 verify.py s2.tx", "t": 1797099766.4963465}
+{"ev": "end", "id": 13, "cpu_s": 23.482904275, "rc": 0, "killed": null, "wall_s": 25.794, "t": 1797099792.2942703}
+{"ev": "begin", "id": 14, "limit_s": 182.614511692, "what": "cd /work && python3 -c \"\ns=open('s2.txt').read().strip()\nx=[0]+[1 if c=='+' else -1 for c in s]\nN=650\ntot=0; per={}\nfor d in range(1,N+1):\n    t=0; e=0\n    for i in range(d,N+1,d):\n        t+=x[i]; e+", "t": 1797099800.0547926}
+{"ev": "end", "id": 14, "cpu_s": 0.029849886, "rc": 0, "killed": null, "wall_s": 0.089, "t": 1797099800.1454148}
+{"ev": "begin", "id": 15, "limit_s": 182.584661806, "what": "cd /work && python3 -c \"\nimport numpy as np\nN=650\nc=np.zeros((N+1,N+1))\nfor d in range(1,N+1):\n    Nd=N//d\n    for i in range(1,Nd+1):\n        for j in range(1,Nd+1):\n            c[i*d][j*d]+= Nd-max(", "t": 1797099812.538223}
+{"ev": "end", "id": 15, "cpu_s": 0.491511619, "rc": 0, "killed": null, "wall_s": 0.554, "t": 1797099813.093176}
+{"ev": "begin", "id": 16, "limit_s": 182.093150187, "what": "cd /work && cat > tabu.cpp <<'EOF'\n#include <cstdio>\n#include <cstdlib>\n#include <cstring>\n#include <cmath>\n#include <random>\n#include <chrono>\n#include <algorithm>\nusing namespace std;\nstatic const i", "t": 1797099832.498232}
+{"ev": "end", "id": 16, "cpu_s": 25.285603599, "rc": 0, "killed": null, "wall_s": 25.625, "t": 1797099858.1250896}
+{"ev": "begin", "id": 17, "limit_s": 156.807546588, "what": "cd /work && python3 -c \"\nN=650\n# energy restricted to md<=T for the current best\ns=open('s2.txt').read().strip()\nx=[0]+[1 if c=='+' else -1 for c in s]\ndef Eupto(T):\n    tot=0\n    for d in range(1,N+1", "t": 1797099871.348624}
+{"ev": "end", "id": 17, "cpu_s": 0.023534936, "rc": 0, "killed": null, "wall_s": 0.063, "t": 1797099871.4130967}
+{"ev": "begin", "id": 18, "limit_s": 156.784011652, "what": "cd /work && cat > mem.cpp <<'EOF'\n#include <cstdio>\n#include <cstdlib>\n#include <cstring>\n#include <cmath>\n#include <random>\n#include <chrono>\n#include <algorithm>\n#include <vector>\nusing namespace st", "t": 1797099894.6327734}
+{"ev": "end", "id": 18, "cpu_s": 24.350434926, "rc": 0, "killed": null, "wall_s": 30.611, "t": 1797099925.245028}
+{"ev": "begin", "id": 19, "limit_s": 132.433576726, "what": "cd /work && cat > polish.cpp <<'EOF'\n#include <cstdio>\n#include <cstdlib>\n#include <cstring>\n#include <algorithm>\nusing namespace std;\nstatic const int N=650;\nstatic int C[N][N]; static int x[N]; stat", "t": 1797099957.2555432}
+{"ev": "end", "id": 19, "cpu_s": 0.146042941, "rc": 0, "killed": null, "wall_s": 0.457, "t": 1797099957.7137513}
+{"ev": "begin", "id": 20, "limit_s": 132.287533785, "what": "cd /work && cat > lns.cpp <<'EOF'\n#include <cstdio>\n#include <cstdlib>\n#include <cstring>\n#include <cmath>\n#include <random>\n#include <chrono>\n#include <algorithm>\n#include <vector>\nusing namespace st", "t": 1797099995.9080727}
+{"ev": "end", "id": 20, "cpu_s": 0.691670024, "rc": 0, "killed": null, "wall_s": 0.748, "t": 1797099996.657661}
+{"ev": "begin", "id": 21, "limit_s": 131.595863761, "what": "cd /work && sed -i 's/  int cx\\[N\\]; long long cE=E;/  signed char cx[N]; long long cE=E;/' lns.cpp && g++ -O3 -o lns lns.cpp 2>/dev/null && ./lns 11 30 l1.txt s2.txt 14 2>&1 | tail -6", "t": 1797099998.1160188}
+{"ev": "end", "id": 21, "cpu_s": 0.801035593, "rc": 0, "killed": null, "wall_s": 0.865, "t": 1797099998.9823854}
+{"ev": "begin", "id": 22, "limit_s": 130.794828168, "what": "cd /work && sed -i 's/static int C\\[N\\]\\[N\\]; static int x\\[N\\];/static int C[N][N]; static signed char x[N];/' lns.cpp && g++ -O3 -o lns lns.cpp 2>/dev/null && ./lns 11 30 l1.txt s2.txt 14 2>&1 | tai", "t": 1797100001.5653768}
+{"ev": "end", "id": 22, "cpu_s": 130.815094637, "rc": -9, "killed": "cpu", "wall_s": 136.911, "t": 1797100138.477883}

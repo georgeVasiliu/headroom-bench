@@ -1,0 +1,20 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1797108668.2621512}
+{"ev": "end", "id": 0, "cpu_s": 0.012879312, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1797108668.3176775}
+{"ev": "begin", "id": 1, "limit_s": 239.987120688, "what": "cd /work && cat > ev.py <<'EOF'\nimport sys\nN=650\ndef E(x):\n    x=[0]+list(x)\n    tot=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d,N+1,d):\n            t+=x[i]\n            tot+=t*t\n", "t": 1797108692.6662054}
+{"ev": "end", "id": 1, "cpu_s": 0.022734371, "rc": 0, "killed": null, "wall_s": 0.073, "t": 1797108692.740395}
+{"ev": "begin", "id": 2, "limit_s": 239.964386317, "what": "cd /work && cat > ev2.py <<'EOF'\nimport random\nN=650\ndef rowsE(x):\n    x=[0]+list(x)\n    out=[]\n    for d in range(1,N+1):\n        t=0;s=0\n        for i in range(d,N+1,d):\n            t+=x[i];s+=t*t\n ", "t": 1797108696.906432}
+{"ev": "end", "id": 2, "cpu_s": 0.022932168, "rc": 0, "killed": null, "wall_s": 0.08, "t": 1797108696.9874551}
+{"ev": "begin", "id": 3, "limit_s": 239.941454149, "what": "cd /work && cat > sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 650\nstatic int x[N+1];\nstatic int off[N+2], M[N+1];\nstatic int *", "t": 1797108714.502577}
+{"ev": "end", "id": 3, "cpu_s": 0.111248514, "rc": 0, "killed": null, "wall_s": 0.165, "t": 1797108714.6686373}
+{"ev": "begin", "id": 4, "limit_s": 239.830205635, "what": "cd /work && time ./sa 20 3000 0.5 200000 1 2>&1 | tail -20", "t": 1797108716.7811618}
+{"ev": "end", "id": 4, "cpu_s": 20.012034405, "rc": 0, "killed": null, "wall_s": 20.186, "t": 1797108736.967916}
+{"ev": "begin", "id": 5, "limit_s": 219.81817123, "what": "cd /work && cat > prof.py <<'EOF'\nimport sys\nN=650\ns=open(sys.argv[1]).read().strip()\nx=[0]+[1 if c=='+' else -1 for c in s]\ntot=0; rows=[]\nfor d in range(1,N+1):\n    t=0; e=0\n    for i in range(d,N+1", "t": 1797108741.8097115}
+{"ev": "end", "id": 5, "cpu_s": 0.022935625, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1797108741.8684843}
+{"ev": "begin", "id": 6, "limit_s": 219.795235605, "what": "cd /work && cat > lb.py <<'EOF'\nN=650\nL=sum(-(-(N//d)//2) for d in range(1,N+1))\nprint(\"odd-pair count L =\",L, \"-> score\",10**9//L)\n# DP lower bound on rows 1..k jointly: state = tuple of prefix sums\n", "t": 1797108786.879852}
+{"ev": "end", "id": 6, "cpu_s": 0.412500583, "rc": 0, "killed": null, "wall_s": 0.474, "t": 1797108787.3547254}
+{"ev": "begin", "id": 7, "limit_s": 219.382735022, "what": "cd /work && cat > sa2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 650\nstatic int x[N+1];\nstatic int off[N+2], M[N+1];\nstatic int ", "t": 1797108802.220776}
+{"ev": "end", "id": 7, "cpu_s": 45.194829379, "rc": 0, "killed": null, "wall_s": 45.809, "t": 1797108848.0310678}
+{"ev": "begin", "id": 8, "limit_s": 174.187905643, "what": "cd /work && python3 -c \"\nN=650\ns=open('best.txt').read().strip()\nx=[0]+[1 if c=='+' else -1 for c in s]\nt=0; ps=[]\nfor i in range(1,N+1):\n    t+=x[i]; ps.append(t)\nprint('row1 prefix sums:',ps[:120])\n", "t": 1797108868.450853}
+{"ev": "end", "id": 8, "cpu_s": 0.016964718, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797108868.5164156}
+{"ev": "begin", "id": 9, "limit_s": 174.170940925, "what": "cd /work && cat > tabu.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 650\nstatic int x[N+1];\nstatic int off[N+2], M[N+1];\nstatic int", "t": 1797108901.4193735}
+{"ev": "end", "id": 9, "cpu_s": 174.179693558, "rc": -9, "killed": "cpu", "wall_s": 197.277, "t": 1797109098.6971989}

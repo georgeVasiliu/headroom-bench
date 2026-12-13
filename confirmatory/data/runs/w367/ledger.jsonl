@@ -1,0 +1,36 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && ls -la && cat problem.md", "t": 1797070334.1953006}
+{"ev": "end", "id": 0, "cpu_s": 0.012739701, "rc": 0, "killed": null, "wall_s": 0.041, "t": 1797070334.2373595}
+{"ev": "begin", "id": 1, "limit_s": 239.987260299, "what": "cd /work && cat verify.py", "t": 1797070334.2378197}
+{"ev": "end", "id": 1, "cpu_s": 0.009318702, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1797070334.2945027}
+{"ev": "begin", "id": 2, "limit_s": 239.977941597, "what": "cd /work && cat solution.txt && python3 verify.py solution.txt", "t": 1797070363.2718844}
+{"ev": "end", "id": 2, "cpu_s": 0.02937291, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1797070363.3407824}
+{"ev": "begin", "id": 3, "limit_s": 239.948568687, "what": "cd /work && gcc -O2 -march=native -o search search.c -lm 2>&1 | head -20 && for m in 0 1 2; do echo \"mode $m\"; ./search 4 12345 $m 2>&1 | tail -3; done", "t": 1797070379.092624}
+{"ev": "end", "id": 3, "cpu_s": 12.259107323, "rc": 0, "killed": null, "wall_s": 12.367, "t": 1797070391.460534}
+{"ev": "begin", "id": 4, "limit_s": 227.689461364, "what": "cd /work && sed -i 's/    if(bestE>0 \\&\\& 0){ }//' search2.c && gcc -O2 -march=native -o search2 search2.c -lm && for T0 in 20 60 150; do echo \"T0=$T0\"; ./search2 5 999 $T0 0.5 200000 2>&1 | tail -2; ", "t": 1797070407.6450274}
+{"ev": "end", "id": 4, "cpu_s": 14.998489121, "rc": 0, "killed": null, "wall_s": 15.231, "t": 1797070422.877403}
+{"ev": "begin", "id": 5, "limit_s": 212.690972243, "what": "cd /work && echo TABU && ./search 25 777 2 40 2>&1 | tail -2 && echo SA2M && ./search 25 778 0 60 0.5 2>&1 | tail -2", "t": 1797070430.9412796}
+{"ev": "end", "id": 5, "cpu_s": 48.924602473, "rc": 0, "killed": null, "wall_s": 50.209, "t": 1797070481.1511598}
+{"ev": "begin", "id": 6, "limit_s": 163.76636976999998, "what": "cd /work && for T0 in 200 500 1000 2000; do echo \"T0=$T0\"; ./search2 5 4242 $T0 1.0 2000000 2>&1 | tail -2; done", "t": 1797070492.4554954}
+{"ev": "end", "id": 6, "cpu_s": 20.901030952, "rc": 0, "killed": null, "wall_s": 21.352, "t": 1797070513.8091831}
+{"ev": "begin", "id": 7, "limit_s": 142.865338818, "what": "cd /work && gcc -O2 -march=native -o search3 search3.c -lm && for T0 in 50 150 400; do echo \"T0=$T0\"; ./search3 5 4242 $T0 1.0 1 2>&1 | tail -2; done", "t": 1797070523.722911}
+{"ev": "end", "id": 7, "cpu_s": 14.887808231, "rc": 0, "killed": null, "wall_s": 15.181, "t": 1797070538.9053237}
+{"ev": "begin", "id": 8, "limit_s": 127.977530587, "what": "cd /work && gcc -O2 -march=native -o search4 search4.c -lm && for L in 1000 5000 20000; do echo \"L=$L\"; ./search4 5 31337 0 $L 0 2>&1 | tail -2; done && echo TABU && ./search4 5 31337 1 40 5000 6 2>&1", "t": 1797070563.4613564}
+{"ev": "end", "id": 8, "cpu_s": 19.906977429, "rc": 0, "killed": null, "wall_s": 20.187, "t": 1797070583.649634}
+{"ev": "begin", "id": 9, "limit_s": 108.070553158, "what": "cd /work && for ten in 10 25 44 80 150; do echo \"ten=$ten\"; ./search4 4 555 1 $ten 0 6 2>&1 | tail -1; done", "t": 1797070600.1126065}
+{"ev": "end", "id": 9, "cpu_s": 19.796118375, "rc": 0, "killed": null, "wall_s": 20.053, "t": 1797070620.1673353}
+{"ev": "begin", "id": 10, "limit_s": 88.274434783, "what": "cd /work && sed -i 's/static signed char ap\\[2\\*MAXN+8\\];/static signed char ap[1024];/' search4.c && grep -n \"ap\\[1024\\]\" search4.c && gcc -O2 -march=native -o search4 search4.c -lm && ./search4 3 55", "t": 1797070627.4606268}
+{"ev": "end", "id": 10, "cpu_s": 3.10702653, "rc": 0, "killed": null, "wall_s": 3.213, "t": 1797070630.6749408}
+{"ev": "begin", "id": 11, "limit_s": 85.16740825299999, "what": "cd /work && echo \"old:\" && ./search 3 555 2 40 2>&1|tail -1 && echo \"new:\" && ./search4 3 555 1 40 0 6 2>&1|tail -1 && echo \"new ten10:\" && ./search4 3 555 1 10 0 6 2>&1|tail -1", "t": 1797070636.6137059}
+{"ev": "end", "id": 11, "cpu_s": 8.769586659, "rc": 0, "killed": null, "wall_s": 9.069, "t": 1797070645.6839428}
+{"ev": "begin", "id": 12, "limit_s": 76.39782159399999, "what": "cd /work && sed -i 's/const signed char \\*p1=ap+OFF+i+1, \\*p2=ap+OFF+i-1;/const signed char *p1=ap+OFF+i, *p2=ap+OFF+i;/' search4.c && grep -n \"p1=ap\" search4.c && gcc -O2 -march=native -o search4 sea", "t": 1797070651.3103187}
+{"ev": "end", "id": 12, "cpu_s": 3.078641604, "rc": 0, "killed": null, "wall_s": 3.199, "t": 1797070654.5108852}
+{"ev": "begin", "id": 13, "limit_s": 73.31917998999998, "what": "cd /work && timeout 60 ./search4 55 20241215 1 40 80000 6 2>&1 | tail -25", "t": 1797070665.9925435}
+{"ev": "end", "id": 13, "cpu_s": 54.643925602, "rc": 0, "killed": null, "wall_s": 55.06, "t": 1797070721.0539594}
+{"ev": "begin", "id": 14, "limit_s": 18.675254387999985, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && wc -c best.txt && head -c 200 best.txt", "t": 1797070727.548217}
+{"ev": "end", "id": 14, "cpu_s": 0.029803795, "rc": 0, "killed": null, "wall_s": 0.076, "t": 1797070727.6256597}
+{"ev": "begin", "id": 15, "limit_s": 18.645450592999993, "what": "cd /work && cat > sa2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define MAXN 256\n#define OFF 256\nstatic int n=178;\nstatic signed char a[M", "t": 1797070746.1853824}
+{"ev": "end", "id": 15, "cpu_s": 13.98634717, "rc": 0, "killed": null, "wall_s": 14.19, "t": 1797070760.3765957}
+{"ev": "begin", "id": 16, "limit_s": 4.659103423000005, "what": "cd /work && cp best2.txt solution.txt && python3 verify.py solution.txt", "t": 1797070762.2594464}
+{"ev": "end", "id": 16, "cpu_s": 0.03015155, "rc": 0, "killed": null, "wall_s": 0.08, "t": 1797070762.3401105}
+{"ev": "begin", "id": 17, "limit_s": 4.628951873000005, "what": "cd /work && ./sa2 3.5 777 200 3 4 /work/best3.txt /work/best2.txt 2>&1 | tail -3; if [ -f best3.txt ]; then cp best3.txt solution.txt; fi; python3 verify.py solution.txt", "t": 1797070765.2863967}
+{"ev": "end", "id": 17, "cpu_s": 3.497529936, "rc": 0, "killed": null, "wall_s": 3.581, "t": 1797070768.8682406}

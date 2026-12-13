@@ -1,0 +1,36 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/method.md; echo ---; ls /work; echo ---; cat /work/solution.txt", "t": 1797096966.500793}
+{"ev": "end", "id": 0, "cpu_s": 0.013330911, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1797096966.5551195}
+{"ev": "begin", "id": 1, "limit_s": 239.986669089, "what": "cd /work && sed -n 1,200p verify.py", "t": 1797096982.7174299}
+{"ev": "end", "id": 1, "cpu_s": 0.007637241, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1797096982.7845428}
+{"ev": "begin", "id": 2, "limit_s": 239.979031848, "what": "cd /work && cat > tile.py <<'EOF'\nimport sys\nfrom functools import lru_cache\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(a for a,b in c); my=min(b for a,b in c)\n    return tu", "t": 1797096987.8185651}
+{"ev": "end", "id": 2, "cpu_s": 0.126118733, "rc": 0, "killed": null, "wall_s": 0.177, "t": 1797096987.996498}
+{"ev": "begin", "id": 3, "limit_s": 239.852913115, "what": "cd /work && cat > tile.py <<'EOF'\nimport sys\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(a for a,b in c); my=min(b for a,b in c)\n    return tuple(sorted((a-mx,b-my) for a,b i", "t": 1797096992.5638306}
+{"ev": "end", "id": 3, "cpu_s": 0.151749795, "rc": 0, "killed": null, "wall_s": 0.194, "t": 1797096992.7595074}
+{"ev": "begin", "id": 4, "limit_s": 239.70116332, "what": "cd /work && cat > pack.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 47\n#define NC (N*N)\n#define NP 7\n#define MAXPL 20000\n#define MAXPC 400\n\nstatic i", "t": 1797097056.8185134}
+{"ev": "end", "id": 4, "cpu_s": 5.181226228, "rc": 0, "killed": null, "wall_s": 5.278, "t": 1797097062.0971754}
+{"ev": "begin", "id": 5, "limit_s": 234.519937092, "what": "cd /work && cat > torus.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nstatic int shapes[8][7][2]; static int nsh;\nstatic int norm7(int c[7][2]){\n  int mx=999,my=999;\n  for(int i", "t": 1797097091.0799544}
+{"ev": "end", "id": 5, "cpu_s": 18.012181424, "rc": 124, "killed": null, "wall_s": 30.403, "t": 1797097121.4838448}
+{"ev": "begin", "id": 6, "limit_s": 216.507755668, "what": "cd /work && cat > maxrect.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nstatic int shapes[8][7][2]; static int nsh;\nstatic void norm7(int c[7][2]){int mx=999,my=999;\n  for(int i", "t": 1797097210.2246304}
+{"ev": "end", "id": 6, "cpu_s": 0.147486976, "rc": 0, "killed": null, "wall_s": 0.392, "t": 1797097210.617186}
+{"ev": "begin", "id": 7, "limit_s": 216.360268692, "what": "cd /work && cat > maxrect.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nstatic int shapes[8][7][2]; static int nsh;\nstatic void norm7(int c[7][2]){int mx=999,my=999;\n  for(int i", "t": 1797097226.1605887}
+{"ev": "end", "id": 7, "cpu_s": 25.557517219, "rc": 124, "killed": null, "wall_s": 30.322, "t": 1797097256.4859397}
+{"ev": "begin", "id": 8, "limit_s": 190.802751473, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && wc -l best.txt", "t": 1797097285.7342372}
+{"ev": "end", "id": 8, "cpu_s": 0.032090666, "rc": 0, "killed": null, "wall_s": 0.075, "t": 1797097285.8106878}
+{"ev": "begin", "id": 9, "limit_s": 190.770660807, "what": "cd /work && cat > pat.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nstatic int shapes[8][7][2]; static int nsh;\nstatic void norm7(int c[7][2]){int mx=999,my=999;\n  for(int i=0;i", "t": 1797097313.1759298}
+{"ev": "end", "id": 9, "cpu_s": 0.233820761, "rc": 0, "killed": null, "wall_s": 0.311, "t": 1797097313.4889665}
+{"ev": "begin", "id": 10, "limit_s": 190.536840046, "what": "cd /work && ./pat 7 14 | head -3", "t": 1797097322.8588188}
+{"ev": "end", "id": 10, "cpu_s": 0.106992429, "rc": 0, "killed": null, "wall_s": 0.343, "t": 1797097323.2022188}
+{"ev": "begin", "id": 11, "limit_s": 190.429847617, "what": "cd /work && sed -i 's|    dfs();\\n||' pat.c && python3 - <<'EOF'\ns=open('/work/pat.c').read()\ns=s.replace(\"\"\"    for(int i=0;i<7;i++)occ[pl[p][i]]=1; sol[nsol++]=p;\n    dfs();\n    nsol--; for(int i=0;", "t": 1797097328.7182431}
+{"ev": "end", "id": 11, "cpu_s": 0.241043423, "rc": 0, "killed": null, "wall_s": 0.673, "t": 1797097329.3918822}
+{"ev": "begin", "id": 12, "limit_s": 190.188804194, "what": "cd /work && python3 - <<'EOF'\ns=open('/work/pat.c').read()\nold=s[s.index('  printf(\"tiling pieces'):]\nnew='''  printf(\"tiling pieces %d\\\\n\",nsol);\n  int best=-1,bo=0,boy=0;\n  for(int ox=0;ox<W;ox++)fo", "t": 1797097339.2045326}
+{"ev": "end", "id": 12, "cpu_s": 0.326920347, "rc": 0, "killed": null, "wall_s": 0.887, "t": 1797097340.0928829}
+{"ev": "begin", "id": 13, "limit_s": 189.861883847, "what": "cd /work && cp pat.txt solution.txt && for wh in \"14 14\" \"7 21\" \"21 14\" \"14 21\" \"7 28\" \"28 14\" \"21 21\"; do echo -n \"$wh : \"; timeout 12 ./pat $wh 2>/dev/null | grep -E \"BEST|no tiling\" || echo \"timeou", "t": 1797097344.858167}
+{"ev": "end", "id": 13, "cpu_s": 12.503777915, "rc": 0, "killed": null, "wall_s": 15.162, "t": 1797097360.0209181}
+{"ev": "begin", "id": 14, "limit_s": 177.358105932, "what": "cd /work && cat > view.py <<'EOF'\nimport sys\nN=47\ng=[['.']*N for _ in range(N)]\nfor ln in open(sys.argv[1]):\n    t=ln.split()\n    if not t: continue\n    v=list(map(int,t))\n    for i in range(0,14,2):\n", "t": 1797097366.3759933}
+{"ev": "end", "id": 14, "cpu_s": 0.022696037, "rc": 0, "killed": null, "wall_s": 0.149, "t": 1797097366.5259817}
+{"ev": "begin", "id": 15, "limit_s": 177.335409895, "what": "cd /work && cat > exact.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\nstatic int shapes[8][7][2]; static int nsh;\nstatic void norm7(int c[7][2]){int mx=999,my=", "t": 1797097416.8767998}
+{"ev": "end", "id": 15, "cpu_s": 0.16594956, "rc": 0, "killed": null, "wall_s": 0.206, "t": 1797097417.0836663}
+{"ev": "begin", "id": 16, "limit_s": 177.169460335, "what": "cd /work && gcc -O2 -o beam beam.c 2>&1|head -3 && timeout 25 ./beam 200 30 /dev/null 0 2>/dev/null", "t": 1797097594.8883781}
+{"ev": "end", "id": 16, "cpu_s": 0.031675982, "rc": 127, "killed": null, "wall_s": 0.195, "t": 1797097595.087688}
+{"ev": "begin", "id": 17, "limit_s": 177.137784353, "what": "cd /work && sed -i 's/static int bucket_cnt\\[MAXHOLES+2\\]\\[200\\];/static int bucket_cnt[64][200];/' beam.c && sed -i 's/if(hh>MAXHOLES)continue;/if(hh>MAXHOLES||hh>63)continue;/g' beam.c && gcc -O2 -o", "t": 1797097596.7142315}
+{"ev": "end", "id": 17, "cpu_s": 0.203353841, "rc": 1, "killed": null, "wall_s": 0.548, "t": 1797097597.2628539}

@@ -1,0 +1,10 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/verify.py; echo ===; cat /work/solution.txt", "t": 1797092457.1249557}
+{"ev": "end", "id": 0, "cpu_s": 0.012582727, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797092457.1915383}
+{"ev": "begin", "id": 1, "limit_s": 239.987417273, "what": "mkdir -p /work/c && cat > /work/c/ls.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 20\nstatic int L[N][N], pos[N][N], cnt[N][N];\nst", "t": 1797092622.5348768}
+{"ev": "end", "id": 1, "cpu_s": 8.297197248, "rc": 0, "killed": null, "wall_s": 8.398, "t": 1797092630.9337006}
+{"ev": "begin", "id": 2, "limit_s": 231.690220025, "what": "cd /work && python3 verify.py c/best1.txt; head -3 c/best1.txt", "t": 1797092647.4492486}
+{"ev": "end", "id": 2, "cpu_s": 0.027525448, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1797092647.5124187}
+{"ev": "begin", "id": 3, "limit_s": 231.662694577, "what": "cd /work && cp c/best1.txt solution.txt && python3 verify.py solution.txt", "t": 1797092846.569628}
+{"ev": "end", "id": 3, "cpu_s": 0.032733927, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1797092846.6471434}
+{"ev": "begin", "id": 4, "limit_s": 231.62996065, "what": "cd /work/c && cat > land.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#define N 20\nint L[N][N], pos[N][N];\nint paircount(int a,int b){int f[N],s,c=0;for(s=0;s<N;s++)f[s]=L[b][pos[a][s]];for(s=0;s", "t": 1797092947.2622435}
+{"ev": "end", "id": 4, "cpu_s": 0.179931389, "rc": 0, "killed": null, "wall_s": 0.222, "t": 1797092947.4849682}

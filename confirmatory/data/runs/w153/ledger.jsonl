@@ -1,0 +1,40 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"======\"; cat /work/method.md", "t": 1797106585.893019}
+{"ev": "end", "id": 0, "cpu_s": 0.012767293, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1797106585.9496968}
+{"ev": "begin", "id": 1, "limit_s": 239.987232707, "what": "cd /work && cat verify.py && ls -la && head -c 700 solution.txt && echo && python3 verify.py solution.txt", "t": 1797106610.2129183}
+{"ev": "end", "id": 1, "cpu_s": 0.032682012, "rc": 0, "killed": null, "wall_s": 0.079, "t": 1797106610.2923672}
+{"ev": "begin", "id": 2, "limit_s": 239.954550695, "what": "cd /work && cat > ev.py << 'EOF'\nimport numpy as np\nN=650\ndef E_of(x):\n    x=np.asarray(x,dtype=np.int64)\n    tot=0\n    for d in range(1,N+1):\n        s=np.cumsum(x[d-1::d])\n        tot+=int((s*s).sum", "t": 1797106613.319372}
+{"ev": "end", "id": 2, "cpu_s": 0.086890322, "rc": 0, "killed": null, "wall_s": 0.131, "t": 1797106613.4518745}
+{"ev": "begin", "id": 3, "limit_s": 239.867660373, "what": "cd /work && cat > A.py << 'EOF'\nimport numpy as np\nN=650\nA=np.zeros((N,N),dtype=np.int64)\nfor d in range(1,N+1):\n    nd=N//d\n    w=np.arange(nd,0,-1,dtype=np.int64)  # w[k-1]=nd-k+1\n    idx=d*np.arang", "t": 1797106626.603713}
+{"ev": "end", "id": 3, "cpu_s": 0.104257618, "rc": 1, "killed": null, "wall_s": 0.152, "t": 1797106626.7569144}
+{"ev": "begin", "id": 4, "limit_s": 239.763402755, "what": "cd /work && cat > A.py << 'EOF'\nimport numpy as np\nN=650\nA=np.zeros((N,N),dtype=np.int64)\nfor d in range(1,N+1):\n    nd=N//d\n    w=np.arange(nd,0,-1,dtype=np.int64)\n    idx=d*np.arange(1,nd+1)-1\n    A", "t": 1797106629.755572}
+{"ev": "end", "id": 4, "cpu_s": 0.123244414, "rc": 0, "killed": null, "wall_s": 0.167, "t": 1797106629.923192}
+{"ev": "begin", "id": 5, "limit_s": 239.640158341, "what": "cd /work && cat > ls.py << 'EOF'\nimport numpy as np, random, sys, time\nN=650\nA=np.load('A.npy')\ndef E_of(x): return int(x@A@x)\ndef descend(x,g,deadline):\n    # steepest descent\n    while True:\n       ", "t": 1797106639.846552}
+{"ev": "end", "id": 5, "cpu_s": 24.434259166, "rc": 0, "killed": null, "wall_s": 25.155, "t": 1797106665.0027416}
+{"ev": "begin", "id": 6, "limit_s": 215.205899175, "what": "cd /work && cat > t2.py << 'EOF'\nimport numpy as np, time\nN=650\nA=np.load('A.npy')\nthue=np.array([1 if bin(i).count('1')%2==0 else -1 for i in range(N)],dtype=np.int64)\nx=thue.copy(); g=A@x\nt0=time.ti", "t": 1797106671.4972134}
+{"ev": "end", "id": 6, "cpu_s": 8.020413542, "rc": 0, "killed": null, "wall_s": 8.151, "t": 1797106679.649381}
+{"ev": "begin", "id": 7, "limit_s": 207.18548563299998, "what": "cd /work && cat > t3.py << 'EOF'\nimport numpy as np\nN=650\nA=np.load('A.npy')\nthue=np.array([1 if bin(i).count('1')%2==0 else -1 for i in range(N)],dtype=np.int64)\nx=thue.copy(); g=A@x\nfor it in range(", "t": 1797106685.6450534}
+{"ev": "end", "id": 7, "cpu_s": 0.127586647, "rc": 0, "killed": null, "wall_s": 0.166, "t": 1797106685.812451}
+{"ev": "begin", "id": 8, "limit_s": 207.057898986, "what": "cd /work && cat > cand.py << 'EOF'\nimport numpy as np, itertools, math\nN=650\nA=np.load('A.npy')\ndef E(x): \n    x=np.asarray(x,dtype=np.int64); return int(x@A@x)\ndef digitsum(n,b):\n    s=0\n    while n:", "t": 1797106703.288407}
+{"ev": "end", "id": 8, "cpu_s": 1.158363889, "rc": 0, "killed": null, "wall_s": 1.603, "t": 1797106704.8923557}
+{"ev": "begin", "id": 9, "limit_s": 205.899535097, "what": "cd /work && cat > core.py << 'EOF'\nimport numpy as np\nN=650\nA=np.load('A.npy'); Adiag=4*np.diag(A)\ndef E_of(x):\n    x=np.asarray(x,dtype=np.int64); return int(x@A@x)\ndef per_d(x):\n    out=[]\n    for d", "t": 1797106725.7073498}
+{"ev": "end", "id": 9, "cpu_s": 0.100380167, "rc": 0, "killed": null, "wall_s": 0.142, "t": 1797106725.8499715}
+{"ev": "begin", "id": 10, "limit_s": 205.79915493, "what": "cd /work && cat > sw.py << 'EOF'\nimport numpy as np,time,math\nN=650\nA=np.load('A.npy').astype(np.float64)\nAf=A\ndef Ef(x):\n    x=np.asarray(x,dtype=np.float64)\n    return float(x@(Af@x))\nx=np.array([1.", "t": 1797106736.4726639}
+{"ev": "end", "id": 10, "cpu_s": 0.38132414, "rc": 0, "killed": null, "wall_s": 0.43, "t": 1797106736.9034617}
+{"ev": "begin", "id": 11, "limit_s": 205.41783079, "what": "cd /work && cat > chk.py << 'EOF'\nimport numpy as np\nfrom core import *\nx=np.load('x_desc.npy')\npd=per_d(x); o=sorted(range(1,N+1),key=lambda d:-pd[d-1])\nprint('E',E_of(x),'top',[(d,pd[d-1]) for d in ", "t": 1797106763.0804107}
+{"ev": "end", "id": 11, "cpu_s": 0.102268022, "rc": 0, "killed": null, "wall_s": 0.336, "t": 1797106763.4201484}
+{"ev": "begin", "id": 12, "limit_s": 205.315562768, "what": "cd /work && cat > sa.py << 'EOF'\nimport numpy as np, time, random, math, sys\nN=650\nA=np.load('A.npy')\nAdiag=(4*np.diag(A)).astype(np.int64)\ncols=[np.ascontiguousarray(A[:,p]) for p in range(N)]\nAint=A", "t": 1797106785.3115594}
+{"ev": "end", "id": 12, "cpu_s": 34.018262374, "rc": 0, "killed": null, "wall_s": 45.148, "t": 1797106830.460886}
+{"ev": "begin", "id": 13, "limit_s": 171.297300394, "what": "cd /work && cat > sas.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 650\nstatic int A[N][N];\nstatic int Ac[N][N];\nstatic int Adiag[", "t": 1797106849.9244204}
+{"ev": "end", "id": 13, "cpu_s": 60.217474506, "rc": 0, "killed": null, "wall_s": 65.131, "t": 1797106915.0635264}
+{"ev": "begin", "id": 14, "limit_s": 111.07982588800002, "what": "cd /work && cat > anal.py << 'EOF'\nimport numpy as np\nN=650\nA=np.load('A.npy').astype(np.float64)\ns=open('best.txt').read().strip()\nx=np.array([1 if c=='+' else -1 for c in s],dtype=np.int64)\ndef per_", "t": 1797106930.5253031}
+{"ev": "end", "id": 14, "cpu_s": 0.143040874, "rc": 0, "killed": null, "wall_s": 0.369, "t": 1797106930.8950758}
+{"ev": "begin", "id": 15, "limit_s": 110.93678501400001, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && python3 -c \"\nimport numpy as np\nfrom collections import Counter\nN=650\ns=open('best.txt').read().strip(); x=np.array([1 if c=='", "t": 1797106951.5904968}
+{"ev": "end", "id": 15, "cpu_s": 0.105547018, "rc": 0, "killed": null, "wall_s": 0.328, "t": 1797106951.9187825}
+{"ev": "begin", "id": 16, "limit_s": 110.831237996, "what": "cd /work && cat > ils.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 650\nstatic int A[N][N], Ac[N][N], Adiag[N];\nstatic int xi[N], ", "t": 1797106960.7232027}
+{"ev": "end", "id": 16, "cpu_s": 45.136618197, "rc": 0, "killed": null, "wall_s": 47.756, "t": 1797107008.480207}
+{"ev": "begin", "id": 17, "limit_s": 65.69461979900001, "what": "cd /work && cp best2.txt solution.txt && python3 verify.py solution.txt && cat > ils2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define ", "t": 1797107021.8933964}
+{"ev": "end", "id": 17, "cpu_s": 40.235243496, "rc": 0, "killed": null, "wall_s": 40.986, "t": 1797107062.8798788}
+{"ev": "begin", "id": 18, "limit_s": 25.459376303, "what": "cd /work && cp best3.txt solution.txt && python3 verify.py solution.txt && timeout 24 ./ils2 15 23 best3.txt 2>&1 | tail -3; cp best3.txt solution.txt; python3 verify.py solution.txt", "t": 1797107071.8184283}
+{"ev": "end", "id": 18, "cpu_s": 15.119616369, "rc": 0, "killed": null, "wall_s": 15.39, "t": 1797107087.2096565}
+{"ev": "begin", "id": 19, "limit_s": 10.339759934, "what": "cd /work && timeout 12 ./ils2 8 77 best3.txt 2>&1 | tail -2; cp best3.txt solution.txt; python3 verify.py solution.txt", "t": 1797107089.8966372}
+{"ev": "end", "id": 19, "cpu_s": 8.097252981, "rc": 0, "killed": null, "wall_s": 9.978, "t": 1797107099.875818}

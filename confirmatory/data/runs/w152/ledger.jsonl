@@ -1,0 +1,8 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ----; cat /work/verify.py; echo ----; cat /work/solution.txt | head -50; echo ----; ls -la /work", "t": 1797074812.2844636}
+{"ev": "end", "id": 0, "cpu_s": 0.021309365, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1797074812.3528965}
+{"ev": "begin", "id": 1, "limit_s": 239.978690635, "what": "cd /work && python3 -c \"import numpy; print(numpy.__version__)\"; nproc; gcc --version | head -1", "t": 1797074847.4433703}
+{"ev": "end", "id": 1, "cpu_s": 0.096629852, "rc": 0, "killed": null, "wall_s": 0.149, "t": 1797074847.5933554}
+{"ev": "begin", "id": 2, "limit_s": 239.882060783, "what": "cd /work && cat > probe.py <<'EOF'\nimport numpy as np\nN=650\nA=np.zeros((N+1,N+1),dtype=np.int64)\nfor d in range(1,N+1):\n    idx=list(range(d,N+1,d)); L=len(idx)\n    # contribution: for positions a,b (", "t": 1797074858.0289464}
+{"ev": "end", "id": 2, "cpu_s": 0.405556543, "rc": 0, "killed": null, "wall_s": 0.46, "t": 1797074858.4905214}
+{"ev": "begin", "id": 3, "limit_s": 239.47650424, "what": "cd /work && gcc -O2 -march=native -o sa sa.c -lm && ./sa 8 1 4000 0.7 1500 30 && echo ==== && ./sa 8 2 800 0.5 3000 30", "t": 1797074918.6541235}
+{"ev": "end", "id": 3, "cpu_s": 239.497760148, "rc": -9, "killed": "cpu", "wall_s": 247.523, "t": 1797075166.178153}

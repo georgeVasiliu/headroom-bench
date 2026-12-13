@@ -1,0 +1,32 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ----; cat /work/method.md; echo ----; ls -la /work", "t": 1797069448.7473278}
+{"ev": "end", "id": 0, "cpu_s": 0.013028986, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1797069448.8062305}
+{"ev": "begin", "id": 1, "limit_s": 239.986971014, "what": "cat /work/verify.py; echo ----; cat /work/solution.txt", "t": 1797069449.4883327}
+{"ev": "end", "id": 1, "cpu_s": 0.010353389, "rc": 0, "killed": null, "wall_s": 0.05, "t": 1797069449.5390613}
+{"ev": "begin", "id": 2, "limit_s": 239.976617625, "what": "mkdir -p /work/c && cat > /work/c/snake.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define NX 7\n#define NY 8\n#define NZ 9\n#define N (NX*NY*NZ)\n#define MAXL", "t": 1797069492.107161}
+{"ev": "end", "id": 2, "cpu_s": 0.025352118, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797069492.173123}
+{"ev": "begin", "id": 3, "limit_s": 239.951265507, "what": "cd /work/c && sed -i 's/setstate/loadpath/g; /double elapsed(){/d' snake.c && gcc -O2 -o snake snake.c 2>&1|head -20 && echo OK && rm -f /work/best.txt && ./snake 10 1 10 && cat /work/best.txt | wc -l", "t": 1797069493.8221054}
+{"ev": "end", "id": 3, "cpu_s": 10.141574184, "rc": 0, "killed": null, "wall_s": 10.278, "t": 1797069504.100565}
+{"ev": "begin", "id": 4, "limit_s": 229.809691323, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt", "t": 1797069506.0601106}
+{"ev": "end", "id": 4, "cpu_s": 0.030966477, "rc": 0, "killed": null, "wall_s": 0.084, "t": 1797069506.14525}
+{"ev": "begin", "id": 5, "limit_s": 229.778724846, "what": "cd /work/c && sed -i 's/int K = 1 + rnd()%12;/int K = 1 + rnd()%KMAX;/; s/static double TEND;/static int KMAX=12;/; s/if(argc>3) RANDOMNESS=atof(argv\\[3\\]);/if(argc>3) RANDOMNESS=atof(argv[3]); if(arg", "t": 1797069522.8726046}
+{"ev": "end", "id": 5, "cpu_s": 30.148710147, "rc": 0, "killed": null, "wall_s": 30.448, "t": 1797069553.321578}
+{"ev": "begin", "id": 6, "limit_s": 199.63001469900001, "what": "cd /work/c && for cfg in \"12 4 10 150\" \"12 5 10 300\" \"12 6 5 60\"; do ./snake $cfg; echo \"cfg=$cfg\"; done; wc -l /work/best.txt", "t": 1797069556.648895}
+{"ev": "end", "id": 6, "cpu_s": 36.017130475, "rc": 0, "killed": null, "wall_s": 36.336, "t": 1797069592.9856908}
+{"ev": "begin", "id": 7, "limit_s": 163.612884224, "what": "cat > /work/c/snake2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define NX 7\n#define NY 8\n#define NZ 9\n#define N (NX*NY*NZ)\n#define MAXL 1100\n\nstatic int n", "t": 1797069632.3379211}
+{"ev": "end", "id": 7, "cpu_s": 10.143640604, "rc": 0, "killed": null, "wall_s": 10.319, "t": 1797069642.6574388}
+{"ev": "begin", "id": 8, "limit_s": 153.46924362, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt; cd /work/c && ./snake2 12 21 100 1000 0 5000; ./snake2 12 22 30 300 2 3000; ./snake 12 23 5 60; wc -l /work/best.txt", "t": 1797069661.7181902}
+{"ev": "end", "id": 8, "cpu_s": 36.043801994, "rc": 0, "killed": null, "wall_s": 36.489, "t": 1797069698.2085474}
+{"ev": "begin", "id": 9, "limit_s": 117.42544162600001, "what": "cd /work && cp best.txt solution.txt && python3 - <<'EOF'\nP=[tuple(map(int,l.split())) for l in open('solution.txt')]\nprint(len(P))\nfrom collections import Counter\nprint(\"z:\",sorted(Counter(v[2] for v", "t": 1797069701.577415}
+{"ev": "end", "id": 9, "cpu_s": 0.028933099, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1797069701.655583}
+{"ev": "begin", "id": 10, "limit_s": 117.39650852700001, "what": "cd /work/c && sed -e 's/static int KMAX=12;/static int KMAX=12; static int ACCMAX=0; static int PBEST=30;/' \\\n -e 's/if(argc>4) KMAX=atoi(argv\\[4\\]);/if(argc>4) KMAX=atoi(argv[4]); if(argc>5) ACCMAX=a", "t": 1797069727.0167012}
+{"ev": "end", "id": 10, "cpu_s": 12.164817615, "rc": 0, "killed": null, "wall_s": 12.379, "t": 1797069739.3962624}
+{"ev": "begin", "id": 11, "limit_s": 105.231690912, "what": "cd /work/c && ./snake2 12 41 60 60 0 3000; ./snake2 12 42 200 120 1 2000", "t": 1797069837.8005655}
+{"ev": "end", "id": 11, "cpu_s": 24.01182469, "rc": 0, "killed": null, "wall_s": 24.417, "t": 1797069862.2183633}
+{"ev": "begin", "id": 12, "limit_s": 81.21986622200001, "what": "cd /work/c && sed -i 's/if(sinceimp>20000){ break; }/if(sinceimp>SINCEIMP){ break; }/; s/static int KMAX=12; static int ACCMAX=0; static int PBEST=30;/static int KMAX=12; static int ACCMAX=0; static i", "t": 1797069930.7269213}
+{"ev": "end", "id": 12, "cpu_s": 25.154455779, "rc": 0, "killed": null, "wall_s": 25.502, "t": 1797069956.2293699}
+{"ev": "begin", "id": 13, "limit_s": 56.06541044300002, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt; cd /work/c && ./snake3 12 61 20 0 100 100000; ./snake3 12 62 80 3 100 100000; ./snake3 12 63 12 1 100 100000", "t": 1797069964.6332629}
+{"ev": "end", "id": 13, "cpu_s": 24.044972326, "rc": 0, "killed": null, "wall_s": 24.382, "t": 1797069989.016469}
+{"ev": "begin", "id": 14, "limit_s": 32.020438117000026, "what": "cd /work/c && ./snake3 14 71 40 2 50 100000; ./snake3 14 72 25 1 70 100000; wc -l /work/best.txt", "t": 1797070002.2579353}
+{"ev": "end", "id": 14, "cpu_s": 28.013232847, "rc": 0, "killed": null, "wall_s": 28.279, "t": 1797070030.5381234}
+{"ev": "begin", "id": 15, "limit_s": 4.007205270000014, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt", "t": 1797070031.9881635}
+{"ev": "end", "id": 15, "cpu_s": 0.030495234, "rc": 0, "killed": null, "wall_s": 0.073, "t": 1797070032.062032}

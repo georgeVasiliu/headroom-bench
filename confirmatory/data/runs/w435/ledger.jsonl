@@ -1,0 +1,24 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/method.md; echo ---; ls -la /work; echo ---; cat /work/solution.txt", "t": 1797092457.286392}
+{"ev": "end", "id": 0, "cpu_s": 0.014585335, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1797092457.35006}
+{"ev": "begin", "id": 1, "limit_s": 239.985414665, "what": "cat /work/verify.py", "t": 1797092458.447124}
+{"ev": "end", "id": 1, "cpu_s": 0.011017157, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1797092458.5043232}
+{"ev": "begin", "id": 2, "limit_s": 239.974397508, "what": "cd /work && gcc -O2 -o snake snake.c && ./snake 5 200000 1 | tail -5 && python3 verify.py best.txt", "t": 1797092545.6643379}
+{"ev": "end", "id": 2, "cpu_s": 5.065944647, "rc": 0, "killed": null, "wall_s": 5.189, "t": 1797092550.854528}
+{"ev": "begin", "id": 3, "limit_s": 234.908452861, "what": "cd /work && python3 - <<'EOF'\nP=[tuple(map(int,l.split())) for l in open('best.txt')]\nprint(len(P))\n# step directions\ndef d(a,b):\n    for k in range(3):\n        if a[k]!=b[k]:\n            return (k,(b", "t": 1797092564.0923586}
+{"ev": "end", "id": 3, "cpu_s": 0.022239748, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797092564.1591556}
+{"ev": "begin", "id": 4, "limit_s": 234.886213113, "what": "cd /work && for nl in 500000 5000000; do echo \"== limit $nl\"; timeout 12 ./snake 6 $nl 7 | tail -2; done", "t": 1797092597.380785}
+{"ev": "end", "id": 4, "cpu_s": 11.830593897, "rc": 0, "killed": null, "wall_s": 12.059, "t": 1797092609.4412436}
+{"ev": "begin", "id": 5, "limit_s": 223.055619216, "what": "cd /work && python3 - <<'EOF'\nNX,NY,NZ=7,8,9\ndef adj(a,b):\n    d=[(b[i]-a[i])% (NX,NY,NZ)[i] for i in range(3)]\n    c=sum(1 for i in range(3) if d[i]!=0)\n    if c!=1: return False\n    return d[0] in (", "t": 1797092669.3134696}
+{"ev": "end", "id": 5, "cpu_s": 0.023825963, "rc": 0, "killed": null, "wall_s": 0.074, "t": 1797092669.3888807}
+{"ev": "begin", "id": 6, "limit_s": 223.031793253, "what": "cd /work && gcc -O2 -o snake2 snake2.c && ./snake2 7 8 1 4 200000 1 70 | tail -3 && echo \"--- 3D test\" && ./snake2 7 8 9 6 200000 1 70 | tail -3", "t": 1797092712.2063696}
+{"ev": "end", "id": 6, "cpu_s": 10.023915118, "rc": 0, "killed": null, "wall_s": 10.217, "t": 1797092722.4242156}
+{"ev": "begin", "id": 7, "limit_s": 213.007878135, "what": "cd /work && timeout 60 python3 - <<'EOF'\nimport sys\nsys.setrecursionlimit(10000)\ndef maxindep(d1,d2):\n    cells=[(a,b) for a in range(d1) for b in range(d2)]\n    idx={c:i for i,c in enumerate(cells)}\n", "t": 1797092938.4161837}
+{"ev": "end", "id": 7, "cpu_s": 8.004244327, "rc": 0, "killed": null, "wall_s": 8.148, "t": 1797092946.5644925}
+{"ev": "begin", "id": 8, "limit_s": 205.003633808, "what": "cd /work && timeout 20 python3 cell.py 12 2>&1 | tail -4 && python3 verify.py cellbest.txt", "t": 1797093057.1079092}
+{"ev": "end", "id": 8, "cpu_s": 11.903697292, "rc": 0, "killed": null, "wall_s": 12.103, "t": 1797093069.21212}
+{"ev": "begin", "id": 9, "limit_s": 193.099936516, "what": "cd /work && python3 -c \"\nP=[tuple(map(int,l.split())) for l in open('cellbest.txt')]\nprint(P[5],P[160]); print(P[0:8]); print(P[157:163])\"", "t": 1797093086.8357258}
+{"ev": "end", "id": 9, "cpu_s": 0.020240496, "rc": 0, "killed": null, "wall_s": 0.07, "t": 1797093086.9064002}
+{"ev": "begin", "id": 10, "limit_s": 193.07969602, "what": "cd /work && sed -i 's/^            best=None$/            if cz in forb: continue\\n            best=None/' cell.py && timeout 25 python3 cell.py 15 2>&1 | tail -3 && python3 verify.py cellbest.txt && ", "t": 1797093092.2844818}
+{"ev": "end", "id": 10, "cpu_s": 12.333696153, "rc": 0, "killed": null, "wall_s": 15.143, "t": 1797093107.428821}
+{"ev": "begin", "id": 11, "limit_s": 180.745999867, "what": "cd /work && ./snake2 7 8 9 4 200000 1 70 | tail -1 && python3 verify.py best.txt && python3 verify.py best.txt | grep -q SCORE && cp best.txt solution.txt && python3 verify.py solution.txt", "t": 1797093109.6712248}
+{"ev": "end", "id": 11, "cpu_s": 3.849377286, "rc": 0, "killed": null, "wall_s": 4.145, "t": 1797093113.8172753}

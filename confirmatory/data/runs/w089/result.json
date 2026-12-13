@@ -1,0 +1,23 @@
+{
+ "status": "tokens",
+ "valid": false,
+ "score": null,
+ "verifier": "INVALID line 164: cell (20,15) already covered by an earlier piece\n",
+ "best_score": "200",
+ "turns": 33,
+ "tokens_used": 100151,
+ "token_budget": 100000,
+ "completion_tokens": 84211,
+ "fresh_prompt_tokens": 15940,
+ "billed_prompt_tokens": 1804505,
+ "billed_tokens": 1888716,
+ "billed_cap": null,
+ "cpu_used_s": 187.78738357299997,
+ "cpu_budget_s": 240.0,
+ "served_models": [
+  "deepseek/deepseek-v4.1-flash-1017"
+ ],
+ "served_providers": [
+  "DeepInfra"
+ ]
+}

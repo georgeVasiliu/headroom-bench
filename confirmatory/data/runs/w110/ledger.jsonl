@@ -1,0 +1,14 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/method.md; echo ===; ls -la /work", "t": 1797081067.5796573}
+{"ev": "end", "id": 0, "cpu_s": 0.012883431, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1797081067.6340158}
+{"ev": "begin", "id": 1, "limit_s": 239.987116569, "what": "cat /work/verify.py; echo ===; head -3 /work/solution.txt; python3 /work/verify.py /work/solution.txt", "t": 1797081068.3949542}
+{"ev": "end", "id": 1, "cpu_s": 0.036315372, "rc": 0, "killed": null, "wall_s": 0.089, "t": 1797081068.4856036}
+{"ev": "begin", "id": 2, "limit_s": 239.950801197, "what": "cd /work && gcc -O2 -o sa sa.c -lm 2>&1 | head -20 && time ./sa 10 20 1 - sq10.txt 2>log10.txt; tail -3 log10.txt", "t": 1797081478.799975}
+{"ev": "end", "id": 2, "cpu_s": 20.422279275, "rc": 0, "killed": null, "wall_s": 20.588, "t": 1797081499.3890548}
+{"ev": "begin", "id": 3, "limit_s": 219.528521922, "what": "cd /work && cat > ic.py <<'EOF'\nimport sys\ndef load(fn):\n    return [list(map(int,l.split())) for l in open(fn) if l.split()]\ndef ic(L):\n    n=len(L); pos=[[0]*n for _ in range(n)]\n    for r in range(", "t": 1797081503.3684196}
+{"ev": "end", "id": 3, "cpu_s": 0.054530806, "rc": 0, "killed": null, "wall_s": 0.118, "t": 1797081503.4879487}
+{"ev": "begin", "id": 4, "limit_s": 219.473991116, "what": "cd /work && gcc -O2 -o sa2 sa2.c -lm 2>&1|head -20 && ./sa2 10 3 7 - t10.txt 2>e.txt; cat e.txt|tail -2; python3 ic.py t10.txt", "t": 1797081555.4688547}
+{"ev": "end", "id": 4, "cpu_s": 3.336283692, "rc": 0, "killed": null, "wall_s": 3.432, "t": 1797081558.9021413}
+{"ev": "begin", "id": 5, "limit_s": 216.137707424, "what": "cd /work && ./sa2 10 8 21 - t10b.txt 6.0 0.15 4 2>e2.txt; tail -1 e2.txt; ./sa2 10 8 22 - t10c.txt 1.5 0.02 8 2>e3.txt; tail -1 e3.txt", "t": 1797081566.5177412}
+{"ev": "end", "id": 5, "cpu_s": 16.016708291, "rc": 0, "killed": null, "wall_s": 16.248, "t": 1797081582.7666967}
+{"ev": "begin", "id": 6, "limit_s": 200.120999133, "what": "cd /work && ./sa2 20 70 31 d10.txt b20a.txt 3.0 0.05 4 2>log20a.txt; tail -2 log20a.txt; python3 ic.py b20a.txt", "t": 1797081591.2428436}
+{"ev": "end", "id": 6, "cpu_s": 70.026802972, "rc": 0, "killed": null, "wall_s": 70.83, "t": 1797081662.0735416}

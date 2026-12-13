@@ -1,0 +1,5 @@
+start ic=25
+round 1 best=125 cur=125 iters=1290880
+round 2 best=125 cur=125 iters=2467712
+round 3 best=125 cur=125 iters=3680512
+round 4 best=125 cur=125 iters=4918528

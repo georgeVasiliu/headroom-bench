@@ -1,0 +1,40 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ====; cat /work/method.md; echo ====; cat /work/solution.txt | head -50; echo ====; ls -la /work", "t": 1797102473.1845074}
+{"ev": "end", "id": 0, "cpu_s": 0.018487711, "rc": 0, "killed": null, "wall_s": 0.135, "t": 1797102473.3211842}
+{"ev": "begin", "id": 1, "limit_s": 239.981512289, "what": "cat /work/verify.py; python3 /work/verify.py /work/solution.txt", "t": 1797102474.2528522}
+{"ev": "end", "id": 1, "cpu_s": 0.035168367, "rc": 0, "killed": null, "wall_s": 0.195, "t": 1797102474.4494143}
+{"ev": "begin", "id": 2, "limit_s": 239.946343922, "what": "cd /work && gcc -O2 -o snake snake.c && time ./snake 5 1 /work/best.txt && python3 verify.py best.txt", "t": 1797102532.782803}
+{"ev": "end", "id": 2, "cpu_s": 5.188879193, "rc": 0, "killed": null, "wall_s": 5.403, "t": 1797102538.1862648}
+{"ev": "begin", "id": 3, "limit_s": 234.757464729, "what": "cd /work && head -20 best.txt && echo ... && awk '{c[$3]++} END{for(k in c) print k,c[k]}' best.txt | sort -n && echo \"x-hist:\" && awk '{c[$1]++} END{for(k in c) print k,c[k]}' best.txt | sort -n | tr", "t": 1797102548.14365}
+{"ev": "end", "id": 3, "cpu_s": 0.027474725, "rc": 0, "killed": null, "wall_s": 0.083, "t": 1797102548.228026}
+{"ev": "begin", "id": 4, "limit_s": 234.729990004, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('snake2.c').read()\ns=s.replace('''int sbuf[CAP]; int slo,shi; char sinpath[N]; unsigned char scnt[N];\nvoid save_state(void){ memcpy(sbuf+lo,buf+lo,sizeof", "t": 1797102583.7765446}
+{"ev": "end", "id": 4, "cpu_s": 0.205165728, "rc": 134, "killed": null, "wall_s": 0.266, "t": 1797102584.0435338}
+{"ev": "begin", "id": 5, "limit_s": 234.524824276, "what": "cd /work && gcc -O1 -g -fsanitize=address -o snake2a snake2.c 2>&1 | head -5 && ./snake2a 2 7 /work/b2.txt 2>&1 | head -30", "t": 1797102594.2803016}
+{"ev": "end", "id": 5, "cpu_s": 0.347285871, "rc": 0, "killed": null, "wall_s": 0.395, "t": 1797102594.6763577}
+{"ev": "begin", "id": 6, "limit_s": 234.177538405, "what": "cd /work && python3 - <<'EOF'\ns=open('snake2.c').read()\ns=s.replace('''      int L=plen();\n      if(k>=L) k=L-1;\n      if(k<1) k=1;''','''      int L=plen();\n      if(L<2){ load_best(); L=plen(); if(L", "t": 1797102599.0478475}
+{"ev": "end", "id": 6, "cpu_s": 10.27837808, "rc": 0, "killed": null, "wall_s": 10.443, "t": 1797102609.4915774}
+{"ev": "begin", "id": 7, "limit_s": 223.899160325, "what": "cd /work && cp snake2.c snake3.c && python3 - <<'EOF'\ns=open('snake3.c').read()\n# absolute-index pos bookkeeping\ns=s.replace('''static inline void addhead(int u){ inpath[u]=1; buf[--lo]=u; for(int i=0", "t": 1797102651.1901174}
+{"ev": "end", "id": 7, "cpu_s": 10.245909004, "rc": 0, "killed": null, "wall_s": 10.347, "t": 1797102661.538461}
+{"ev": "begin", "id": 8, "limit_s": 213.653251321, "what": "cd /work && python3 - <<'EOF'\ns=open('snake3.c').read()\ns=s.replace('''static inline void recenter(void){\n  if(lo<4 || hi>CAP-4){ int m=plen(); memmove(buf+(CAP-m)/2, buf+lo, sizeof(int)*m); lo=(CAP-m", "t": 1797102669.9411635}
+{"ev": "end", "id": 8, "cpu_s": 10.300560879, "rc": 0, "killed": null, "wall_s": 10.443, "t": 1797102680.3854125}
+{"ev": "begin", "id": 9, "limit_s": 203.35269044199998, "what": "cd /work && cp snake3.c snake3d.c && python3 - <<'EOF'\ns=open('snake3d.c').read()\ns=s.replace('''void extend(void){''','''int validate(const char*where){\n  int m=plen();\n  if(m<=0){fprintf(stderr,\"EMP", "t": 1797102693.8390555}
+{"ev": "end", "id": 9, "cpu_s": 0.207988658, "rc": 0, "killed": null, "wall_s": 0.255, "t": 1797102694.0949047}
+{"ev": "begin", "id": 10, "limit_s": 203.144701784, "what": "cd /work && python3 - <<'EOF'\ns=open('snake3d.c').read()\ns=s.replace('''if(j!=i+1&&j!=i-1){fprintf(stderr,\"CHORD %s i=%d j=%d\\\\n\",where,i,j);return 1;}''',\n'''if(j!=i+1&&j!=i-1){int a[3],b[3];getcoord", "t": 1797102721.9605608}
+{"ev": "end", "id": 10, "cpu_s": 0.183792443, "rc": 0, "killed": null, "wall_s": 0.442, "t": 1797102722.4030333}
+{"ev": "begin", "id": 11, "limit_s": 202.960909341, "what": "cd /work && python3 - <<'EOF'\ns=open('snake2.c').read()\ns=s.replace('''    if(plen()>bestlen){ bestlen=plen(); memcpy(bestpath,path,sizeof(int)*plen); savebest(); sinceimp=0; }''','''''')\ns=s.replace(", "t": 1797102756.8231378}
+{"ev": "end", "id": 11, "cpu_s": 0.055755349, "rc": 1, "killed": null, "wall_s": 0.114, "t": 1797102756.9381127}
+{"ev": "begin", "id": 12, "limit_s": 202.905153992, "what": "cd /work && gcc -O2 -o snake4 snake4.c && time ./snake4 40 11 /work/b4.txt 2>&1 | tail -20 && python3 verify.py b4.txt", "t": 1797102771.8575795}
+{"ev": "end", "id": 12, "cpu_s": 40.238095477, "rc": 0, "killed": null, "wall_s": 40.519, "t": 1797102812.3772073}
+{"ev": "begin", "id": 13, "limit_s": 162.667058515, "what": "cd /work && gcc -O2 -o snake5 snake5.c && time ./snake5 20 3 /work/b5.txt 2000 20000 2>&1 | tail -12 && python3 verify.py b5.txt", "t": 1797102884.7225416}
+{"ev": "end", "id": 13, "cpu_s": 20.206345796, "rc": 0, "killed": null, "wall_s": 20.327, "t": 1797102905.0513408}
+{"ev": "begin", "id": 14, "limit_s": 142.46071271899999, "what": "cd /work && python3 - <<'EOF'\nimport collections\nP=[tuple(map(int,l.split())) for l in open('b5.txt') if l.strip()]\nS=set(P)\nprint(\"len\",len(P))\ndef nbrs(v):\n    out=[]\n    for k in range(3):\n        ", "t": 1797102910.3082535}
+{"ev": "end", "id": 14, "cpu_s": 0.028427837, "rc": 0, "killed": null, "wall_s": 0.076, "t": 1797102910.3855488}
+{"ev": "begin", "id": 15, "limit_s": 142.43228488199998, "what": "cd /work && gcc -O2 -o snake6 snake6.c && time ./snake6 30 5 /work/b6.txt /work/b5.txt 2>&1 | tail -8 && python3 verify.py b6.txt", "t": 1797102948.825832}
+{"ev": "end", "id": 15, "cpu_s": 30.194661869, "rc": 0, "killed": null, "wall_s": 30.439, "t": 1797102979.265802}
+{"ev": "begin", "id": 16, "limit_s": 112.23762301299999, "what": "cd /work && python3 - <<'EOF'\ns=open('snake6.c').read()\n# randomize DFS child order slightly: swap a random adjacent pair with prob\ns=s.replace('''  for(int i=0;i<nc;i++){\n    int u=mu[i];''','''  if(", "t": 1797103025.5110478}
+{"ev": "end", "id": 16, "cpu_s": 85.277169102, "rc": 0, "killed": null, "wall_s": 86.314, "t": 1797103111.8264103}
+{"ev": "begin", "id": 17, "limit_s": 26.960453911000002, "what": "cd /work && cp b6.txt solution.txt && python3 verify.py solution.txt && wc -l solution.txt", "t": 1797103117.5728676}
+{"ev": "end", "id": 17, "cpu_s": 0.039401816, "rc": 0, "killed": null, "wall_s": 0.206, "t": 1797103117.7818425}
+{"ev": "begin", "id": 18, "limit_s": 26.921052094999993, "what": "cd /work && timeout 25 ./snake6 22 777 /work/b9.txt /work/solution.txt 2>&1 | tail -4; ls -la b9.txt 2>/dev/null && python3 verify.py b9.txt", "t": 1797103120.9218853}
+{"ev": "end", "id": 18, "cpu_s": 22.035305002, "rc": 0, "killed": null, "wall_s": 22.366, "t": 1797103143.2890513}
+{"ev": "begin", "id": 19, "limit_s": 4.885747092999992, "what": "cd /work && cp b9.txt solution.txt && python3 verify.py solution.txt", "t": 1797103145.1251707}
+{"ev": "end", "id": 19, "cpu_s": 0.032535849, "rc": 0, "killed": null, "wall_s": 0.076, "t": 1797103145.2021394}

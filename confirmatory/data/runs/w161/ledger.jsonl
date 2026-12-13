@@ -1,0 +1,46 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; cat /work/method.md; echo \"-----\"; ls -la /work", "t": 1797085989.373943}
+{"ev": "end", "id": 0, "cpu_s": 0.012340009, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1797085989.435334}
+{"ev": "begin", "id": 1, "limit_s": 239.987659991, "what": "cat /work/verify.py; echo \"-----\"; cat /work/solution.txt", "t": 1797085990.3869412}
+{"ev": "end", "id": 1, "cpu_s": 0.009506101, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1797085990.441445}
+{"ev": "begin", "id": 2, "limit_s": 239.97815389, "what": "cd /work && cat > rect.py << 'EOF'\nimport sys\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\nshapes=set()\ncur=P\nfor _ in range(4):\n    cur=[(y,-x) for (x,y) in cur]\n    for s in (cur,[(-x,y) for x,y in", "t": 1797086014.8249}
+{"ev": "end", "id": 2, "cpu_s": 0.03307765, "rc": 0, "killed": null, "wall_s": 0.073, "t": 1797086014.898477}
+{"ev": "begin", "id": 3, "limit_s": 239.94507624, "what": "cd /work && cat > torus.py << 'EOF'\nimport sys\nfrom collections import defaultdict\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\nshapes=set()\ncur=P\nfor _ in range(4):\n    cur=[(y,-x) for (x,y) in cur]", "t": 1797086023.1635768}
+{"ev": "end", "id": 3, "cpu_s": 16.962147089, "rc": 0, "killed": null, "wall_s": 17.299, "t": 1797086040.4635313}
+{"ev": "begin", "id": 4, "limit_s": 222.982929151, "what": "cd /work && cat > rect2.py << 'EOF'\nimport sys\nfrom collections import defaultdict\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\nshapes=set()\ncur=P\nfor _ in range(4):\n    cur=[(y,-x) for (x,y) in cur]", "t": 1797086080.5891118}
+{"ev": "end", "id": 4, "cpu_s": 1.311790562, "rc": 0, "killed": null, "wall_s": 2.398, "t": 1797086082.9883606}
+{"ev": "begin", "id": 5, "limit_s": 221.671138589, "what": "cd /work && cat > pack.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define N 47\n#define NC (N*N)\n\nstatic const int PX[7]={0,0,0,0,1,2,2};\nstatic const int ", "t": 1797086148.392551}
+{"ev": "end", "id": 5, "cpu_s": 23.556745555, "rc": 0, "killed": null, "wall_s": 29.97, "t": 1797086178.3662932}
+{"ev": "begin", "id": 6, "limit_s": 198.114393034, "what": "cd /work && cat > pack2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define N 47\n#define NC (N*N)\nstatic const int PX[7]={0,0,0,0,1,2,2};\nstatic const int ", "t": 1797086204.8618448}
+{"ev": "end", "id": 6, "cpu_s": 30.747861383, "rc": 0, "killed": null, "wall_s": 31.018, "t": 1797086235.8810954}
+{"ev": "begin", "id": 7, "limit_s": 167.366531651, "what": "cd /work && cat > inv.py << 'EOF'\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\nshapes=set()\ncur=P\nfor _ in range(4):\n    cur=[(y,-x) for (x,y) in cur]\n    for s in (cur,[(-x,y) for x,y in cur]):\n    ", "t": 1797086266.3824499}
+{"ev": "end", "id": 7, "cpu_s": 6.244995879, "rc": 0, "killed": null, "wall_s": 6.387, "t": 1797086272.7708766}
+{"ev": "begin", "id": 8, "limit_s": 161.12153577200002, "what": "cd /work && cat > inv2.py << 'EOF'\nimport sys\nfrom collections import defaultdict\ndef shapes_of(P):\n    shapes=set(); cur=P\n    for _ in range(4):\n        cur=[(y,-x) for (x,y) in cur]\n        for s i", "t": 1797086281.4448235}
+{"ev": "end", "id": 8, "cpu_s": 0.028683749, "rc": 0, "killed": null, "wall_s": 0.083, "t": 1797086281.5286067}
+{"ev": "begin", "id": 9, "limit_s": 161.092852023, "what": "cd /work && cat > rect3.py << 'EOF'\nimport sys\nfrom collections import defaultdict\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\nshapes=set(); cur=P\nfor _ in range(4):\n    cur=[(y,-x) for (x,y) in cur", "t": 1797086288.553562}
+{"ev": "end", "id": 9, "cpu_s": 1.435439142, "rc": 0, "killed": null, "wall_s": 1.502, "t": 1797086290.05661}
+{"ev": "begin", "id": 10, "limit_s": 159.657412881, "what": "cd /work && cat > strip.py << 'EOF'\nimport sys\nfrom functools import lru_cache\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\nshapes=set(); cur=P\nfor _ in range(4):\n    cur=[(y,-x) for (x,y) in cur]\n  ", "t": 1797086304.4614935}
+{"ev": "end", "id": 10, "cpu_s": 6.935439333, "rc": 0, "killed": null, "wall_s": 10.793, "t": 1797086315.2555828}
+{"ev": "begin", "id": 11, "limit_s": 152.721973548, "what": "cd /work && cat > dlx.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define MAXW 64\nstatic int W,H,NC,MAXP;\nstatic const int PX[7]={0,0,0,0,1,2,2};\nstatic co", "t": 1797086375.9295273}
+{"ev": "end", "id": 11, "cpu_s": 0.20890037, "rc": 0, "killed": null, "wall_s": 0.254, "t": 1797086376.1843433}
+{"ev": "begin", "id": 12, "limit_s": 152.513073178, "what": "cd /work && cat > dbg.c << 'EOF'\n#define MAIN_DBG\n#include \"dlx.c\"\nEOF\nsed -n '1,50p' dlx.c > /dev/null\n# simpler: add debug prints via a patch\npython3 - << 'PY'\nsrc=open('/work/dlx.c').read()\nsrc=src", "t": 1797086391.7404191}
+{"ev": "end", "id": 12, "cpu_s": 0.16652396, "rc": 0, "killed": null, "wall_s": 0.511, "t": 1797086392.2557938}
+{"ev": "begin", "id": 13, "limit_s": 152.346549218, "what": "cd /work && python3 - << 'PY'\nsrc=open('/work/dlx.c').read()\nsrc=src.replace('static int *stackcol; // for reconstruct not needed','static int *stackcol; static int dbgdepth=0;')\nsrc=src.replace('''  ", "t": 1797086408.9340777}
+{"ev": "end", "id": 13, "cpu_s": 0.198138675, "rc": 0, "killed": null, "wall_s": 0.254, "t": 1797086409.1887987}
+{"ev": "begin", "id": 14, "limit_s": 152.148410543, "what": "cd /work && for hm in 10 20 40; do echo \"hm=$hm\"; timeout 30 ./dlx 10 10 3000000 $hm 2>&1|tail -3; done", "t": 1797086417.6330242}
+{"ev": "end", "id": 14, "cpu_s": 0.03561826, "rc": 0, "killed": null, "wall_s": 0.076, "t": 1797086417.710031}
+{"ev": "begin", "id": 15, "limit_s": 152.11279228299998, "what": "cd /work && cat >> strip.py << 'EOF'\n\nprint(\"H10W10\",strip(10,10))\nprint(\"H10W9\",strip(9,10))\nprint(\"H5W10\",strip(5,10))\nEOF\ntimeout 100 python3 strip.py 2>&1|tail -5", "t": 1797086425.9986937}
+{"ev": "end", "id": 15, "cpu_s": 29.468542745, "rc": 0, "killed": null, "wall_s": 36.973, "t": 1797086462.9723577}
+{"ev": "begin", "id": 16, "limit_s": 122.644249538, "what": "cd /work && cat > dlx4.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\nstatic int W,H,NC;\nstatic const int PX[7]={0,0,0,0,1,2,2};\nstatic const int PY[7]={0,1,2,", "t": 1797086501.8390372}
+{"ev": "end", "id": 16, "cpu_s": 0.338204837, "rc": 0, "killed": null, "wall_s": 0.379, "t": 1797086502.2190688}
+{"ev": "begin", "id": 17, "limit_s": 122.30604470099999, "what": "cd /work && time timeout 100 ./dlx4 47 47 100000000 200 2>&1|tail -6", "t": 1797086506.4039586}
+{"ev": "end", "id": 17, "cpu_s": 98.840528392, "rc": 0, "killed": null, "wall_s": 100.055, "t": 1797086606.4607205}
+{"ev": "begin", "id": 18, "limit_s": 23.46551630900001, "what": "cd /work && gcc -O2 -o stripdp stripdp.c 2>&1|head -5 && timeout 12 ./stripdp", "t": 1797086692.1822293}
+{"ev": "end", "id": 18, "cpu_s": 0.164119826, "rc": 139, "killed": null, "wall_s": 0.295, "t": 1797086692.47845}
+{"ev": "begin", "id": 19, "limit_s": 23.30139648300002, "what": "cd /work && python3 - << 'PY'\ns=open('stripdp.c').read()\ns=s.replace('''static int g_c, g_bestval, g_bestopt, g_optcount;\nstatic int ss[64]; static int ssn;''','''typedef struct { int c,bestval,bestop", "t": 1797086712.96818}
+{"ev": "end", "id": 19, "cpu_s": 4.05899248, "rc": 139, "killed": null, "wall_s": 4.157, "t": 1797086717.1260526}
+{"ev": "begin", "id": 20, "limit_s": 19.24240400300002, "what": "cd /work && sed -i 's/#define MAXH 12/#define MAXH 9/' stripdp.c && gcc -O2 -o stripdp stripdp.c && timeout 20 ./stripdp && head -2 solution.txt && wc -l solution.txt", "t": 1797086733.5441434}
+{"ev": "end", "id": 20, "cpu_s": 7.877964433, "rc": 0, "killed": null, "wall_s": 12.171, "t": 1797086745.7158315}
+{"ev": "begin", "id": 21, "limit_s": 11.36443957000003, "what": "cd /work && cp solution.txt sol285.txt && gcc -O2 -o stripdp2 stripdp2.c 2>&1|head -3 && timeout 11 ./stripdp2; echo \"---\"; wc -l solution.txt", "t": 1797086813.1273317}
+{"ev": "end", "id": 21, "cpu_s": 2.180733418, "rc": 0, "killed": null, "wall_s": 2.241, "t": 1797086815.3696418}
+{"ev": "begin", "id": 22, "limit_s": 9.183706152000042, "what": "cd /work && sed -i 's/static int ss\\[64\\];/static int ss[2048];/; s/static int recon_pl\\[64\\], recon_n/static int recon_pl[2048], recon_n/; s/CLOCKS_PER_SEC\\*8/CLOCKS_PER_SEC*6/' stripdp2.c && gcc -O2", "t": 1797086843.6753027}
+{"ev": "end", "id": 22, "cpu_s": 7.736849216, "rc": 0, "killed": null, "wall_s": 8.704, "t": 1797086852.380437}

@@ -1,0 +1,68 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"---\"; ls -la /work; echo \"---\"; cat /work/solution.txt | head -50", "t": 1797071914.6418574}
+{"ev": "end", "id": 0, "cpu_s": 0.01574104, "rc": 0, "killed": null, "wall_s": 0.126, "t": 1797071914.7695193}
+{"ev": "begin", "id": 1, "limit_s": 239.98425896, "what": "cat /work/verify.py; python3 /work/verify.py /work/solution.txt", "t": 1797071947.3648164}
+{"ev": "end", "id": 1, "cpu_s": 0.027930617, "rc": 0, "killed": null, "wall_s": 0.083, "t": 1797071947.4492137}
+{"ev": "begin", "id": 2, "limit_s": 239.956328343, "what": "cd /work && sed -i 's|for(int q=0;q<fl;q++){ int j=1+(int)(xr()%N); applyFlip(j); a\\[j\\]=-a\\[j\\]; }|for(int q=0;q<fl;q++){ int j=1+(int)(xr()%N); a[j]=-a[j]; }|' sa.c && gcc -O2 -o sa sa.c -lm && echo", "t": 1797071977.387542}
+{"ev": "end", "id": 2, "cpu_s": 6.681899889, "rc": 0, "killed": null, "wall_s": 8.221, "t": 1797071985.609861}
+{"ev": "begin", "id": 3, "limit_s": 233.274428454, "what": "cd /work && python3 verify.py best.txt && sed -i 's/static int Abuf\\[2\\*N+32\\];/static int Abuf[4*N+64];/' sa.c && gcc -O2 -o sa sa.c -lm 2>&1 | head -3; echo ok", "t": 1797071988.6797085}
+{"ev": "end", "id": 3, "cpu_s": 0.188054743, "rc": 0, "killed": null, "wall_s": 0.605, "t": 1797071989.2940042}
+{"ev": "begin", "id": 4, "limit_s": 233.086373711, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\ns=s.replace(\"  for(int i=-N-16;i<=N+16;i++) a[i]=0;\\n  for(int i=1;i<=N;i++) a[i] = (xr()&1)?1:-1;\",\n            \"  memset(Abuf,0,sizeof Abuf);\\n  f", "t": 1797071997.0700607}
+{"ev": "end", "id": 4, "cpu_s": 6.080545526, "rc": 0, "killed": null, "wall_s": 6.246, "t": 1797072003.3171906}
+{"ev": "begin", "id": 5, "limit_s": 227.00582818499998, "what": "cd /work && python3 -c \"\ns=''.join(open('best.txt').read().split())\nprint(len(s))\na=[1 if c=='+' else -1 for c in s]\nE=0\nfor k in range(1,len(a)):\n    c=sum(a[i]*a[i+k] for i in range(len(a)-k)); E+=c", "t": 1797072006.3048382}
+{"ev": "end", "id": 5, "cpu_s": 0.016578966, "rc": 0, "killed": null, "wall_s": 0.069, "t": 1797072006.37488}
+{"ev": "begin", "id": 6, "limit_s": 226.989249219, "what": "cd /work && cat > t.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\n#include <string.h>\n#define N 178\nstatic int Abuf[4*N+64];\nstatic int *a=Abuf+N+16;\nstatic long long C[N],E;\nst", "t": 1797072016.4663806}
+{"ev": "end", "id": 6, "cpu_s": 0.105506295, "rc": 1, "killed": null, "wall_s": 0.171, "t": 1797072016.6386566}
+{"ev": "begin", "id": 7, "limit_s": 226.883742924, "what": "cd /work && cat > t2.c <<'EOF'\n#include <stdio.h>\n#include <stdint.h>\n#include <string.h>\n#define N 178\nstatic int Abuf[4*N+64];\nstatic int *a=Abuf+N+16;\nstatic long long C[N],E;\nstatic uint64_t rs=12", "t": 1797072024.2088437}
+{"ev": "end", "id": 7, "cpu_s": 0.066871643, "rc": 0, "killed": null, "wall_s": 0.107, "t": 1797072024.3168366}
+{"ev": "begin", "id": 8, "limit_s": 226.816871281, "what": "cd /work && cat > t3.c <<'EOF'\n#include <stdio.h>\n#include <stdint.h>\n#include <string.h>\n#define N 178\nstatic int Abuf[4*N+64];\nstatic int *a=Abuf+N+16;\nstatic long long C[N],E;\nstatic uint64_t rs=12", "t": 1797072029.5727146}
+{"ev": "end", "id": 8, "cpu_s": 0.098249157, "rc": 0, "killed": null, "wall_s": 0.141, "t": 1797072029.7152898}
+{"ev": "begin", "id": 9, "limit_s": 226.718622124, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\ns=s.replace(\"\"\"  long long d=0; int aj=a[j];\n  const int *p1=a+j, *p2=a-j;\n  for(int k=1;k<N;k++){ int s=p1[k]+p2[k]; d += (long long)s*(s - aj*C[k]", "t": 1797072035.2128932}
+{"ev": "end", "id": 9, "cpu_s": 6.113103329, "rc": 0, "killed": null, "wall_s": 6.284, "t": 1797072041.4986694}
+{"ev": "begin", "id": 10, "limit_s": 220.605518795, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\ns=s.replace('long long steps = (mode==1||mode==2||mode==3)? 200000 : 200000;',\n            'long long steps = (argc>8)? atoll(argv[8]) : 200000;')\no", "t": 1797072056.3500175}
+{"ev": "end", "id": 10, "cpu_s": 17.395384616, "rc": 0, "killed": null, "wall_s": 20.642, "t": 1797072076.9930663}
+{"ev": "begin", "id": 11, "limit_s": 203.210134179, "what": "cd /work && cat > diag.c <<'EOF'\n#include <stdio.h>\n#include <stdint.h>\n#include <string.h>\n#include <stdlib.h>\n#include <math.h>\n#define N 178\nstatic int Abuf[4*N+64];\nstatic int *a=Abuf+N+16;\nstatic", "t": 1797072107.474416}
+{"ev": "end", "id": 11, "cpu_s": 0.192919865, "rc": 0, "killed": null, "wall_s": 0.248, "t": 1797072107.7235963}
+{"ev": "begin", "id": 12, "limit_s": 203.017214314, "what": "cd /work && for cfg in \"500 10 1000000\" \"1000 5 1000000\" \"2000 20 4000000\" \"300 2 1000000\"; do set -- $cfg; echo -n \"T0=$1 Tf=$2 steps=$3 -> \"; ./sa 0 3 5 /work/tmp.txt /work/best.txt $1 $2 $3 2>&1 | ", "t": 1797072111.373157}
+{"ev": "end", "id": 12, "cpu_s": 18.799215109, "rc": 0, "killed": null, "wall_s": 20.07, "t": 1797072131.4438765}
+{"ev": "begin", "id": 13, "limit_s": 184.217999205, "what": "cd /work && gcc -O2 -o tabu tabu.c -lm && time ./tabu 1 10 /work/tmp2.txt 2>&1 | tail -4", "t": 1797072146.6917734}
+{"ev": "end", "id": 13, "cpu_s": 6.51216976, "rc": 0, "killed": null, "wall_s": 10.291, "t": 1797072156.9838219}
+{"ev": "begin", "id": 14, "limit_s": 177.705829445, "what": "cd /work && for cfg in \"0 300 1 2000000\" \"1 300 1 2000000\"; do set -- $cfg; echo -n \"mode=$1 T0=$2 Tf=$3 st=$4 -> \"; ./sa $1 5 10 /work/tmp.txt /work/best.txt $2 $3 $4 2>&1 | tail -1; done", "t": 1797072167.4205158}
+{"ev": "end", "id": 14, "cpu_s": 19.645204901, "rc": 0, "killed": null, "wall_s": 20.063, "t": 1797072187.484533}
+{"ev": "begin", "id": 15, "limit_s": 158.060624544, "what": "cd /work && gcc -O2 -o skew skew.c -lm && echo \"--- ILS mode 8s:\" && ./skew 1 7 8 /work/tmp.txt 2>&1 | tail -2 && python3 verify.py tmp.txt && echo \"--- SA mode 8s T0=1000 Tf=5:\" && ./skew 0 3 8 /work", "t": 1797072211.4388003}
+{"ev": "end", "id": 15, "cpu_s": 15.998073524, "rc": 0, "killed": null, "wall_s": 16.3, "t": 1797072227.7402182}
+{"ev": "begin", "id": 16, "limit_s": 142.06255102, "what": "cd /work && cat > ts.c <<'EOF'\n#include <stdio.h>\n#include <stdint.h>\n#include <string.h>\n#include <stdlib.h>\n#define N 178\n#define H (N/2)\nstatic int Abuf[4*N+64];\nstatic int *a=Abuf+N+16;\nstatic lon", "t": 1797072239.6793542}
+{"ev": "end", "id": 16, "cpu_s": 0.107740233, "rc": 1, "killed": null, "wall_s": 0.158, "t": 1797072239.837939}
+{"ev": "begin", "id": 17, "limit_s": 141.95481078699999, "what": "cd /work && sed -i 's/if(i&1){a\\[i\\]=v;a\\[i2\\]=v;}else{a\\[i\\]=v;a\\[i2\\]=-v;}/if(i\\&1){a[i]=v;a[i2]=-v;}else{a[i]=v;a[i2]=v;}/' ts.c && gcc -O2 -o ts ts.c && ./ts | head -4 && sed -i 's/    if(i&1){ a\\", "t": 1797072246.0128357}
+{"ev": "end", "id": 17, "cpu_s": 6.173547502, "rc": 0, "killed": null, "wall_s": 6.35, "t": 1797072252.364685}
+{"ev": "begin", "id": 18, "limit_s": 135.781263285, "what": "cd /work && python3 - <<'EOF'\ns=open('ts.c').read()\ns=s.replace(\"if(i&1){a[i]=v;a[i2]=v;}else{a[i]=v;a[i2]=-v;}\",\"if(i&1){a[i]=v;a[i2]=-v;}else{a[i]=v;a[i2]=v;}\")\nopen('ts.c','w').write(s)\nEOF\ngrep -n", "t": 1797072267.0221639}
+{"ev": "end", "id": 18, "cpu_s": 0.148588032, "rc": 0, "killed": null, "wall_s": 0.333, "t": 1797072267.3565538}
+{"ev": "begin", "id": 19, "limit_s": 135.632675253, "what": "cd /work && python3 -c \"\nimport random\nrandom.seed(5)\nn=178; H=n//2\nfor conv in 'AB':\n    a=[0]*(n+1)\n    for i in range(1,H+1):\n        v=random.choice([1,-1]); i2=n+1-i\n        if conv=='A':\n       ", "t": 1797072271.440601}
+{"ev": "end", "id": 19, "cpu_s": 0.022873752, "rc": 0, "killed": null, "wall_s": 0.114, "t": 1797072271.5557902}
+{"ev": "begin", "id": 20, "limit_s": 135.609801501, "what": "cd /work && python3 -c \"\nimport random\nrandom.seed(1)\ndef test(n,conv):\n    H=n//2; a=[0]*(n+1)\n    for i in range(1,H+1):\n        v=random.choice([1,-1]); i2=n+1-i\n        if conv=='A': a[i]=v; a[i2]", "t": 1797072289.7589295}
+{"ev": "end", "id": 20, "cpu_s": 0.027239868, "rc": 0, "killed": null, "wall_s": 0.07, "t": 1797072289.8300931}
+{"ev": "begin", "id": 21, "limit_s": 135.582561633, "what": "cd /work && python3 -c \"\nimport random, itertools\nrandom.seed(2)\ndef check(n, pat):\n    # pat[i-1] in {1,-1}: a[n+1-i] = pat[i-1]*a[i], i=1..n/2\n    H=n//2\n    for trial in range(6):\n        a=[0]*(n+", "t": 1797072301.799541}
+{"ev": "end", "id": 21, "cpu_s": 0.024261547, "rc": 0, "killed": null, "wall_s": 0.135, "t": 1797072301.9358184}
+{"ev": "begin", "id": 22, "limit_s": 135.558300086, "what": "cd /work && python3 -c \"\nimport itertools\nfor n in [8,12]:\n    sols=[]\n    for bits in itertools.product([1,-1],repeat=n):\n        a=list(bits)\n        ok=all(sum(a[i]*a[i+k] for i in range(n-k))==0 f", "t": 1797072304.674089}
+{"ev": "end", "id": 22, "cpu_s": 0.027684764, "rc": 0, "killed": null, "wall_s": 0.107, "t": 1797072304.7837996}
+{"ev": "begin", "id": 23, "limit_s": 135.53061532200002, "what": "cd /work && for cfg in \"100 1 1000000\" \"50 0.5 1000000\" \"200 2 1000000\"; do set -- $cfg; echo -n \"T0=$1 Tf=$2 st=$3 -> \"; ./sa 0 11 5 /work/tmp.txt /work/best.txt $1 $2 $3 2>&1 | tail -1; done", "t": 1797072330.4695003}
+{"ev": "end", "id": 23, "cpu_s": 10.889157329, "rc": 0, "killed": null, "wall_s": 15.097, "t": 1797072345.5678022}
+{"ev": "begin", "id": 24, "limit_s": 124.641457993, "what": "cd /work && cat > eval.py <<'EOF'\nimport sys\ndef E_of(fn):\n    s=''.join(open(fn).read().split())\n    a=[1 if c=='+' else -1 for c in s]\n    n=len(a); E=0\n    for k in range(1,n):\n        c=sum(a[i]*a", "t": 1797072368.9056869}
+{"ev": "end", "id": 24, "cpu_s": 0.065462113, "rc": 0, "killed": null, "wall_s": 0.125, "t": 1797072369.0316834}
+{"ev": "begin", "id": 25, "limit_s": 124.57599588000001, "what": "cd /work && gcc -O2 -o ma ma.c -lm && ./ma 1 12 /work/tmpm.txt 30 2>&1 | tail -3 && python3 eval.py tmpm.txt", "t": 1797072383.9565847}
+{"ev": "end", "id": 25, "cpu_s": 8.944271413, "rc": 0, "killed": null, "wall_s": 12.345, "t": 1797072396.302659}
+{"ev": "begin", "id": 26, "limit_s": 115.63172446700001, "what": "cd /work && gcc -O3 -march=native -funroll-loops -o labs labs.c -lm && echo \"--- SA 5s T0=150 Tf=2:\" && ./labs 0 3 5 /work/t1.txt 150 2 1000000 2>&1|tail -1 && python3 eval.py t1.txt && echo \"--- tabu", "t": 1797072429.7741604}
+{"ev": "end", "id": 26, "cpu_s": 13.059728309, "rc": 0, "killed": null, "wall_s": 13.302, "t": 1797072443.0772495}
+{"ev": "begin", "id": 27, "limit_s": 102.57199615800002, "what": "cd /work && for cfg in \"300 2 1000000\" \"80 1 1000000\" \"150 2 10000000\"; do set -- $cfg; echo -n \"T0=$1 Tf=$2 st=$3 -> \"; ./labs 0 7 5 /work/t3.txt $1 $2 $3 2>&1|tail -1; python3 eval.py t3.txt; done", "t": 1797072448.5240428}
+{"ev": "end", "id": 27, "cpu_s": 14.842259881, "rc": 0, "killed": null, "wall_s": 15.153, "t": 1797072463.678306}
+{"ev": "begin", "id": 28, "limit_s": 87.72973627700003, "what": "cd /work && python3 - <<'EOF'\ns=open('labs.c').read()\ns=s.replace(\"      memset(tabu,0,sizeof(int)*(N+2));\\n      long long it=0;\",\"      memset(tabu,0,sizeof(int)*(N+2));\\n      long long it=0; lastI", "t": 1797072476.3536668}
+{"ev": "end", "id": 28, "cpu_s": 10.252975236, "rc": 0, "killed": null, "wall_s": 10.369, "t": 1797072486.7238648}
+{"ev": "begin", "id": 29, "limit_s": 77.47676104100003, "what": "cd /work && python3 - <<'EOF'\ns=open('labs.c').read()\nold=\"\"\"      double T=T0, cool=pow(Tf/T0,1.0/(double)steps);\n      for(long long s=0;s<steps;s++){\"\"\"\nnew=\"\"\"      double T0c=T0*(0.45+1.1*ur()), ", "t": 1797072497.0254426}
+{"ev": "end", "id": 29, "cpu_s": 3.396630053, "rc": 0, "killed": null, "wall_s": 4.645, "t": 1797072501.6798224}
+{"ev": "begin", "id": 30, "limit_s": 74.08013098800004, "what": "cd /work && ./labs 0 777 65 /work/best_sa.txt 150 2 1000000 /work/t1.txt 2>&1|tail -4 && python3 eval.py best_sa.txt", "t": 1797072514.2005095}
+{"ev": "end", "id": 30, "cpu_s": 63.955651105, "rc": 0, "killed": null, "wall_s": 65.111, "t": 1797072579.312106}
+{"ev": "begin", "id": 31, "limit_s": 10.124479883000049, "what": "cd /work && cp best_sa.txt solution.txt && python3 verify.py solution.txt", "t": 1797072583.902799}
+{"ev": "end", "id": 31, "cpu_s": 0.032426697, "rc": 0, "killed": null, "wall_s": 0.074, "t": 1797072583.9784381}
+{"ev": "begin", "id": 32, "limit_s": 10.092053186000044, "what": "cd /work && timeout 7 ./labs 0 12345 5.5 /work/hot.txt 800 30 2000000 /work/t1.txt 2>&1|tail -2 && python3 eval.py hot.txt", "t": 1797072587.4798656}
+{"ev": "end", "id": 32, "cpu_s": 5.504263431, "rc": 0, "killed": null, "wall_s": 5.58, "t": 1797072593.0613384}
+{"ev": "begin", "id": 33, "limit_s": 4.5877897550000455, "what": "cd /work && cat solution.txt && python3 eval.py solution.txt", "t": 1797072595.8371446}
+{"ev": "end", "id": 33, "cpu_s": 0.029195873, "rc": 0, "killed": null, "wall_s": 0.084, "t": 1797072595.9224255}

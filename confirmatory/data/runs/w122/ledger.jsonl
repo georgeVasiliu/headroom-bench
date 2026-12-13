@@ -1,0 +1,46 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=====METHOD=====\"; cat /work/method.md; echo \"=====SOLUTION=====\"; cat /work/solution.txt", "t": 1797086271.7153265}
+{"ev": "end", "id": 0, "cpu_s": 0.011994772, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1797086271.7823994}
+{"ev": "begin", "id": 1, "limit_s": 239.988005228, "what": "cat /work/verify.py; ls -la /work", "t": 1797086287.9067178}
+{"ev": "end", "id": 1, "cpu_s": 0.010320816, "rc": 0, "killed": null, "wall_s": 0.044, "t": 1797086287.9511888}
+{"ev": "begin", "id": 2, "limit_s": 239.977684412, "what": "cd /work && gcc -O2 -o solve solve.c -lm 2>&1 | head -20 && ./solve 12345 20 0 | tail -20", "t": 1797086303.3097954}
+{"ev": "end", "id": 2, "cpu_s": 20.393975853, "rc": 0, "killed": null, "wall_s": 24.117, "t": 1797086327.427836}
+{"ev": "begin", "id": 3, "limit_s": 219.583708559, "what": "cd /work && gcc -O3 -march=native -o labs2 labs2.c -lm 2>&1|head -5 && rm -f best.txt && ./labs2 777 15 1.4 | tail -12", "t": 1797086389.894016}
+{"ev": "end", "id": 3, "cpu_s": 15.305481059, "rc": 0, "killed": null, "wall_s": 15.516, "t": 1797086405.4130695}
+{"ev": "begin", "id": 4, "limit_s": 204.2782275, "what": "cd /work && cat > chk.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#define N 178\nstatic int A[3*N],a[N],C[N]; static long long E;\nint main(){ unsigned s=1; srand(7);\n for(int i=0;i<N;i++){a[i]=(ra", "t": 1797086414.76997}
+{"ev": "end", "id": 4, "cpu_s": 0.072425827, "rc": 0, "killed": null, "wall_s": 0.12, "t": 1797086414.891171}
+{"ev": "begin", "id": 5, "limit_s": 204.205801673, "what": "cd /work && sed -i 's/if(stag>20000) break;/if(stag>maxstag) break;/' labs2.c && sed -i 's/double tau = argc>3?atof(argv\\[3\\]):1.4;/double tau = argc>3?atof(argv[3]):1.4;\\n    long long maxstag = argc", "t": 1797086431.3647282}
+{"ev": "end", "id": 5, "cpu_s": 20.277844217, "rc": 0, "killed": null, "wall_s": 27.442, "t": 1797086458.8078058}
+{"ev": "begin", "id": 6, "limit_s": 183.927957456, "what": "cd /work && sed 's/^#define N 178/#ifndef N\\n#define N 178\\n#endif/' labs2.c > labs2p.c && gcc -O3 -march=native -DN=100 -o labs100 labs2p.c -lm && rm -f best.txt && ./labs100 4242 10 1.4 20000 | tail", "t": 1797086480.1580007}
+{"ev": "end", "id": 6, "cpu_s": 10.516795104, "rc": 0, "killed": null, "wall_s": 10.635, "t": 1797086490.7942548}
+{"ev": "begin", "id": 7, "limit_s": 173.41116235200002, "what": "cd /work && sed 's|^    clock_t t0=clock();|    if(mode==9){ random_init(); for(int t=0;t<3;t++){ compute_BR(); for(int i=0;i<N;i++){ long long e0=E; flip(i); long long e1=E; flip(i); if(e1-e0!=(long ", "t": 1797086559.529441}
+{"ev": "end", "id": 7, "cpu_s": 10.380875935, "rc": 0, "killed": null, "wall_s": 10.663, "t": 1797086570.1935565}
+{"ev": "begin", "id": 8, "limit_s": 163.030286417, "what": "cd /work && python3 -c \"\ndef legseq(p):\n    qr=set((i*i)%p for i in range(1,p))\n    return [1 if ((i%p) in qr) else -1 for i in range(p)]  # a_0 = -1 for QR set excluding 0\ndef legseq2(p):\n    qr=set(", "t": 1797086582.0498161}
+{"ev": "end", "id": 8, "cpu_s": 1.580112797, "rc": 0, "killed": null, "wall_s": 1.64, "t": 1797086583.6907074}
+{"ev": "begin", "id": 9, "limit_s": 161.45017362, "what": "cd /work && python3 -c \"\np=179\nqr=set((i*i)%p for i in range(1,p))\ns=[1 if ((i%p) in qr) else -1 for i in range(p)]\ndef energy(a):\n    n=len(a); E=0\n    for k in range(1,n):\n        c=sum(a[i]*a[i+k] ", "t": 1797086595.6941085}
+{"ev": "end", "id": 9, "cpu_s": 0.229066102, "rc": 0, "killed": null, "wall_s": 0.291, "t": 1797086595.9864562}
+{"ev": "begin", "id": 10, "limit_s": 161.221107518, "what": "cd /work && head -1 leg.txt > solution.txt && cp solution.txt best.txt && python3 verify.py solution.txt", "t": 1797086605.0304084}
+{"ev": "end", "id": 10, "cpu_s": 0.032693701, "rc": 0, "killed": null, "wall_s": 0.173, "t": 1797086605.203817}
+{"ev": "begin", "id": 11, "limit_s": 161.188413817, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('labs3.c').read()\ns=s.replace(\"\"\"        if(mode==0){\n            random_init();\"\"\",\"\"\"        if(mode==0){\n            if(pert<0) random_init();\n       ", "t": 1797086613.58479}
+{"ev": "end", "id": 11, "cpu_s": 8.297638982, "rc": 0, "killed": null, "wall_s": 8.631, "t": 1797086622.216451}
+{"ev": "begin", "id": 12, "limit_s": 152.890774835, "what": "cd /work && python3 -c \"\ns=open('solution.txt').read().strip()\na=[1 if c=='+' else -1 for c in s]\nn=len(a)\nC=[0]*(n)\nfor k in range(1,n):\n    C[k]=sum(a[i]*a[i+k] for i in range(n-k))\nE=sum(c*c for c ", "t": 1797086634.4322703}
+{"ev": "end", "id": 12, "cpu_s": 0.031811678, "rc": 0, "killed": null, "wall_s": 0.168, "t": 1797086634.6014876}
+{"ev": "begin", "id": 13, "limit_s": 152.858963157, "what": "cd /work && python3 - <<'EOF'\nimport random\ndef isprime(n):\n    if n<2: return False\n    i=2\n    while i*i<=n:\n        if n%i==0: return False\n        i+=1\n    return True\nseeds=set()\ndef legseq(p, mo", "t": 1797086656.9967458}
+{"ev": "end", "id": 13, "cpu_s": 1.014993192, "rc": 0, "killed": null, "wall_s": 1.081, "t": 1797086658.078572}
+{"ev": "begin", "id": 14, "limit_s": 151.84396996499999, "what": "cd /work && gcc -O3 -march=native -o seedsearch seedsearch.c -lm && ./seedsearch seeds.txt 15 0 10 20 1 | tail -6", "t": 1797086671.413235}
+{"ev": "end", "id": 14, "cpu_s": 15.204779673, "rc": 0, "killed": null, "wall_s": 15.368, "t": 1797086686.7822359}
+{"ev": "begin", "id": 15, "limit_s": 136.639190292, "what": "cd /work && python3 - <<'EOF'\ns=open('seedsearch.c').read()\ns=s.replace(\"\"\"    clock_t t0=clock();\n    long long passes=0, steps=0;\"\"\",\"\"\"    clock_t t0=clock();\n    long long passes=0, steps=0;\n    F", "t": 1797086696.8200243}
+{"ev": "end", "id": 15, "cpu_s": 6.840736104, "rc": 0, "killed": null, "wall_s": 7.488, "t": 1797086704.308308}
+{"ev": "begin", "id": 16, "limit_s": 129.798454188, "what": "cd /work && sort -n localE.txt | awk '{print $1}' | uniq -c | head -15 && echo \"---\" && awk '$1<2700' localE.txt | wc -l", "t": 1797086706.8467767}
+{"ev": "end", "id": 16, "cpu_s": 0.066656629, "rc": 0, "killed": null, "wall_s": 0.111, "t": 1797086706.9584444}
+{"ev": "begin", "id": 17, "limit_s": 129.731797559, "what": "cd /work && sort -n localE.txt | python3 -c \"\nimport sys\nseen=set(); out=[]\nfor ln in sys.stdin:\n    p=ln.split()\n    if len(p)!=2: continue\n    E,s=p[0],p[1]\n    r=s[::-1]\n    c=lambda x: ''.join('+'", "t": 1797086713.328175}
+{"ev": "end", "id": 17, "cpu_s": 0.887441695, "rc": 0, "killed": null, "wall_s": 0.911, "t": 1797086714.2399492}
+{"ev": "begin", "id": 18, "limit_s": 128.844355864, "what": "cd /work && head -1500 seeds2.txt > seeds3.txt && ./seedsearch seeds3.txt 65 2500 10 20 7 | tail -8", "t": 1797086718.1063354}
+{"ev": "end", "id": 18, "cpu_s": 65.020809573, "rc": 0, "killed": null, "wall_s": 72.106, "t": 1797086790.2147167}
+{"ev": "begin", "id": 19, "limit_s": 63.823546291000014, "what": "cd /work && gcc -O3 -march=native -o ilspool ilspool.c -lm 2>&1|head -5 && ./ilspool seeds3.txt 50 200 5 | tail -6", "t": 1797086816.0237224}
+{"ev": "end", "id": 19, "cpu_s": 0.287180827, "rc": 0, "killed": null, "wall_s": 0.327, "t": 1797086816.3515704}
+{"ev": "begin", "id": 20, "limit_s": 63.53636546400003, "what": "cd /work && sed -i 's|memcpy(poolS\\[pos\\],a,N);|for(int j=0;j<N;j++) poolS[pos][j]=(signed char)a[j];|' ilspool.c && grep -n \"poolS\\[pos\\]\\[j\\]\" ilspool.c && cp solution.txt best.txt && gcc -O3 -march", "t": 1797086828.8323636}
+{"ev": "end", "id": 20, "cpu_s": 45.28575643, "rc": 0, "killed": null, "wall_s": 47.102, "t": 1797086875.9355805}
+{"ev": "begin", "id": 21, "limit_s": 18.250609034000036, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && sed -i 's/int k=2+rndi(5);/int k=3+rndi(10);/' ilspool.c && gcc -O3 -march=native -o ilspool ilspool.c -lm && ./ilspool seeds3", "t": 1797086888.4734476}
+{"ev": "end", "id": 21, "cpu_s": 12.290240155, "rc": 0, "killed": null, "wall_s": 12.458, "t": 1797086900.9422567}
+{"ev": "begin", "id": 22, "limit_s": 5.960368879000043, "what": "cd /work && python3 verify.py solution.txt && wc -c solution.txt", "t": 1797086904.0756466}
+{"ev": "end", "id": 22, "cpu_s": 0.026248876, "rc": 0, "killed": null, "wall_s": 0.063, "t": 1797086904.139549}

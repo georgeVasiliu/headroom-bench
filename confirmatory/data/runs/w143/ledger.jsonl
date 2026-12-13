@@ -1,0 +1,22 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1797098143.8110898}
+{"ev": "end", "id": 0, "cpu_s": 0.014052693, "rc": 0, "killed": null, "wall_s": 0.083, "t": 1797098143.8949838}
+{"ev": "begin", "id": 1, "limit_s": 239.985947307, "what": "cd /work && cat > t.py <<'EOF'\nfrom lib import *\ndef D20():\n    # idx: k -> r^k (0..9), 10+k -> r^k s\n    def mul(a,b):\n        ta,ka=divmod(a,10); tb,kb=divmod(b,10)\n        if ta==0 and tb==0: retur", "t": 1797098343.6932013}
+{"ev": "end", "id": 1, "cpu_s": 0.031785304, "rc": 0, "killed": null, "wall_s": 0.086, "t": 1797098343.7801716}
+{"ev": "begin", "id": 2, "limit_s": 239.954162003, "what": "cd /work && cat > t2.py <<'EOF'\nfrom lib import *\ndef Z2k(k):\n    n=1<<k\n    return [[i^j for j in range(n)] for i in range(n)]\nprint(\"Z2^3\", count(Z2k(3)))\nprint(\"Z2^4\", count(Z2k(4)))\n# twist constr", "t": 1797098402.818149}
+{"ev": "end", "id": 2, "cpu_s": 0.027342087, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1797098402.896222}
+{"ev": "begin", "id": 3, "limit_s": 239.926819916, "what": "cd /work && python3 -c \"\ndef D20():\n    def mul(a,b):\n        ta,ka=divmod(a,10); tb,kb=divmod(b,10)\n        if ta==0 and tb==0: return (ka+kb)%10\n        if ta==0 and tb==1: return 10+(ka+kb)%10\n    ", "t": 1797098559.0601811}
+{"ev": "end", "id": 3, "cpu_s": 0.062200069, "rc": 0, "killed": null, "wall_s": 0.128, "t": 1797098559.1901135}
+{"ev": "begin", "id": 4, "limit_s": 239.864619847, "what": "cd /work && sed -i 's/newsum -= comp_t(r1,r2)+comp_t(r1,r3)+comp_t(r2,r3);/newsum -= comp_t(r1,r2)+comp_t(r1,r3)+comp_t(r2,r3);/' anneal.c && grep -n \"newsum -=\" anneal.c; gcc -O2 -o anneal anneal.c -", "t": 1797098585.320034}
+{"ev": "end", "id": 4, "cpu_s": 0.309299372, "rc": 0, "killed": null, "wall_s": 0.394, "t": 1797098585.7151814}
+{"ev": "begin", "id": 5, "limit_s": 239.555320475, "what": "cd /work && python3 -c \"\nn=10\nL=[[(i+j)%n for j in range(n)] for i in range(n)]\nopen('init10.txt','w').write('\\n'.join(' '.join(map(str,r)) for r in L)+'\\n')\n\" && ./anneal init10.txt out10.txt 1 2 2.0", "t": 1797098589.2362847}
+{"ev": "end", "id": 5, "cpu_s": 0.023674041, "rc": 1, "killed": null, "wall_s": 0.077, "t": 1797098589.3146856}
+{"ev": "begin", "id": 6, "limit_s": 239.531646434, "what": "cd /work && python3 - <<'EOF'\ns=open('anneal.c').read()\nold=\"\"\"    char line[8192]; n=-1;\n    while(fgets(line,sizeof line,f)){\n        int vals[MAXN], k=0; char*p=line; int off;\n        while(k<MAXN ", "t": 1797098595.6272438}
+{"ev": "end", "id": 6, "cpu_s": 2.280246566, "rc": 0, "killed": null, "wall_s": 2.411, "t": 1797098598.0399487}
+{"ev": "begin", "id": 7, "limit_s": 237.251399868, "what": "cd /work && for s in 1 2 3 4; do ./anneal init10.txt o10_$s.txt $s 5 3.0 0.02 2>/dev/null; done; python3 -c \"\nfrom lib import *\nimport glob\nbest=0;bl=None\nfor f in sorted(glob.glob('/work/o10_*.txt'))", "t": 1797098602.3568146}
+{"ev": "end", "id": 7, "cpu_s": 20.055228955, "rc": 0, "killed": null, "wall_s": 20.676, "t": 1797098623.0341332}
+{"ev": "begin", "id": 8, "limit_s": 217.196170913, "what": "cd /work && python3 -c \"\nfrom lib import *\nL=[list(map(int,l.split())) for l in open('best10.txt')]\nn=10\nimport collections\ndeg=[0]*n\ndist=collections.Counter()\nfor i in range(n):\n    for j in range(i", "t": 1797098628.4401124}
+{"ev": "end", "id": 8, "cpu_s": 0.027456587, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1797098628.5118737}
+{"ev": "begin", "id": 9, "limit_s": 217.16871432599999, "what": "cd /work && for s in 1 2; do ./anneal sol_d20.txt o20_$s.txt $s 12 2.0 0.05 2>&1 | tail -2; done", "t": 1797098648.4337246}
+{"ev": "end", "id": 9, "cpu_s": 24.015176922, "rc": 0, "killed": null, "wall_s": 24.652, "t": 1797098673.0866098}
+{"ev": "begin", "id": 10, "limit_s": 193.15353740400002, "what": "cd /work && python3 -c \"\nL=[[ (lambda a,i,b,j: ((a^b)*5+((i+j)%5)))( (r//5),(r%5),(c//5),(c%5)) for c in range(20)] for r in range(20)]\nopen('z225.txt','w').write('\\n'.join(' '.join(map(str,r)) for r ", "t": 1797098773.1744444}
+{"ev": "end", "id": 10, "cpu_s": 80.065622849, "rc": 0, "killed": null, "wall_s": 80.881, "t": 1797098854.0561435}

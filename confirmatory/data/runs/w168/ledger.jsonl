@@ -1,0 +1,34 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; ls -la /work; echo ---; cat /work/solution.txt", "t": 1797110345.470642}
+{"ev": "end", "id": 0, "cpu_s": 0.010266659, "rc": 0, "killed": null, "wall_s": 0.043, "t": 1797110345.5151002}
+{"ev": "begin", "id": 1, "limit_s": 239.989733341, "what": "cat /work/verify.py", "t": 1797110345.515615}
+{"ev": "end", "id": 1, "cpu_s": 0.006679911, "rc": 0, "killed": null, "wall_s": 0.047, "t": 1797110345.5635798}
+{"ev": "begin", "id": 2, "limit_s": 239.98305343, "what": "cd /work && cat > base.py <<'EOF'\nimport itertools, sys\nN=20\ndef inter(L):\n    n=len(L); c=0\n    for r1 in range(n):\n        a=L[r1]\n        for r2 in range(r1+1,n):\n            b=L[r2]\n            fo", "t": 1797110561.6653092}
+{"ev": "end", "id": 2, "cpu_s": 0.040534049, "rc": 0, "killed": null, "wall_s": 0.079, "t": 1797110561.7452605}
+{"ev": "begin", "id": 3, "limit_s": 239.942519381, "what": "cd /work && cat > base2.py <<'EOF'\ndef inter(L):\n    n=len(L); c=0\n    for r1 in range(n):\n        a=L[r1]\n        for r2 in range(r1+1,n):\n            b=L[r2]\n            for c1 in range(n):\n        ", "t": 1797110566.5864756}
+{"ev": "end", "id": 3, "cpu_s": 0.042045655, "rc": 0, "killed": null, "wall_s": 0.091, "t": 1797110566.6789527}
+{"ev": "begin", "id": 4, "limit_s": 239.900473726, "what": "cd /work && gcc -O2 -o ls ls.c -lm && ./ls enum 5 && ./ls enum 6 | head -3 && ./ls score 20 s_g.txt", "t": 1797110624.6141253}
+{"ev": "end", "id": 4, "cpu_s": 0.207391805, "rc": 0, "killed": null, "wall_s": 0.254, "t": 1797110624.8686388}
+{"ev": "begin", "id": 5, "limit_s": 239.693081921, "what": "cd /work && sed -i 's|if(r==n){ int s=score();|if(r==n){ buildpos(); int s=score();|' ls.c && gcc -O2 -o ls ls.c -lm && ./ls enum 5 && ./ls enum 6 | head -2", "t": 1797110627.767447}
+{"ev": "end", "id": 5, "cpu_s": 0.234160296, "rc": 0, "killed": null, "wall_s": 0.287, "t": 1797110628.0562518}
+{"ev": "begin", "id": 6, "limit_s": 239.458921625, "what": "cd /work && python3 -c \"\nels=[(i,t) for t in range(2) for i in range(5)]\ndef mul(x,y):\n    i,t=x;j,u=y\n    return ((i+(j if t==0 else -j))%5,t^u)\nL=[[els.index(mul(x,y)) for y in els] for x in els]\nop", "t": 1797110631.8325036}
+{"ev": "end", "id": 6, "cpu_s": 0.024209406, "rc": 1, "killed": null, "wall_s": 0.084, "t": 1797110631.916988}
+{"ev": "begin", "id": 7, "limit_s": 239.434712219, "what": "cd /work && python3 - <<'EOF'\ns=open('ls.c').read()\nold=\"\"\"      for(int c=0;c<n;c++){int s=ownerS[c]; match[m][c]=s;\n        for(int z=0;z<adjsz[c];z++) if(adj[c][z]==s){adj[c][z]=adj[c][adjsz[c]-1];", "t": 1797110640.5208404}
+{"ev": "end", "id": 7, "cpu_s": 1.511880121, "rc": 0, "killed": null, "wall_s": 1.557, "t": 1797110642.0784335}
+{"ev": "begin", "id": 8, "limit_s": 237.922832098, "what": "cd /work && for k in 2 3 4; do for s in 1 2; do ./ls sa 10 $k 300000 $s d10.txt o10_${k}_${s}.txt 2 0.02 | tail -1; done; done; ls -la o10_*; for f in o10_*.txt; do ./ls score 10 $f; done", "t": 1797110645.1237054}
+{"ev": "end", "id": 8, "cpu_s": 4.019883161, "rc": 0, "killed": null, "wall_s": 4.103, "t": 1797110649.2275383}
+{"ev": "begin", "id": 9, "limit_s": 233.902948937, "what": "cd /work && python3 -c \"\nn=10\nL=[[(i+j)%n for j in range(n)] for i in range(n)]\nopen('cyc10.txt','w').write('\\n'.join(' '.join(map(str,r)) for r in L)+'\\n')\n\" && ./ls score 10 cyc10.txt && time ./ls s", "t": 1797110651.4266558}
+{"ev": "end", "id": 9, "cpu_s": 0.57732406, "rc": 0, "killed": null, "wall_s": 0.628, "t": 1797110652.0552347}
+{"ev": "begin", "id": 10, "limit_s": 233.325624877, "what": "cd /work && for k in 3 5 8; do ./ls sa 10 $k 1000000 7 cyc10.txt t_$k.txt 4 0.05 | tail -1; ./ls score 10 t_$k.txt; done", "t": 1797110655.6409023}
+{"ev": "end", "id": 10, "cpu_s": 12.065051537, "rc": 0, "killed": null, "wall_s": 12.229, "t": 1797110667.8710372}
+{"ev": "begin", "id": 11, "limit_s": 221.26057334, "what": "cd /work && for cfg in \"4 3\" \"5 5\" \"6 7\" \"7 9\"; do set -- $cfg; for s in 11 12; do ./ls sa 10 $1 800000 $s d10.txt q_$1_$s.txt $2 0.03 | tail -1; ./ls score 10 q_$1_$s.txt; done; done", "t": 1797110747.7262363}
+{"ev": "end", "id": 11, "cpu_s": 26.556396115, "rc": 0, "killed": null, "wall_s": 26.757, "t": 1797110774.4849925}
+{"ev": "begin", "id": 12, "limit_s": 194.704177225, "what": "cd /work && for k in 5 8 12; do ./ls sa 20 $k 150000 21 s_g.txt r_$k.txt 8 0.1 | tail -1; done; ./ls score 20 r_5.txt; ./ls score 20 r_8.txt; ./ls score 20 r_12.txt", "t": 1797110889.1563225}
+{"ev": "end", "id": 12, "cpu_s": 8.002474569, "rc": 0, "killed": null, "wall_s": 8.176, "t": 1797110897.3330674}
+{"ev": "begin", "id": 13, "limit_s": 186.701702656, "what": "cd /work && cp s_g.txt solution.txt && python3 verify.py solution.txt && ./ls score 20 solution.txt", "t": 1797110919.5370193}
+{"ev": "end", "id": 13, "cpu_s": 0.025801998, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797110919.6027133}
+{"ev": "begin", "id": 14, "limit_s": 186.675900658, "what": "cd /work && python3 -c \"\nn=20\nL=[[(i+j)%n for j in range(n)] for i in range(n)]\nopen('cyc20.txt','w').write('\\n'.join(' '.join(map(str,r)) for r in L)+'\\n')\n\" && ./ls sa 20 10 40000 5 cyc20.txt rnd20.", "t": 1797110934.9096553}
+{"ev": "end", "id": 14, "cpu_s": 1.070353429, "rc": 0, "killed": null, "wall_s": 1.119, "t": 1797110936.0295868}
+{"ev": "begin", "id": 15, "limit_s": 185.605547229, "what": "cd /work && for k in 3 4 6; do for s in 1 2; do ./ls sa 20 $k 800000 $s s_g.txt p_${k}_$s.txt 0.6 0.02 | tail -1; done; done", "t": 1797110940.1683855}
+{"ev": "end", "id": 15, "cpu_s": 44.018367627, "rc": 0, "killed": null, "wall_s": 44.319, "t": 1797110984.4887333}
+{"ev": "begin", "id": 16, "limit_s": 141.587179602, "what": "cd /work && ./ls sa 10 10 1500000 99 d10.txt fin10.txt 3 0.05 | tail -1 && ./ls score 10 fin10.txt && python3 verify.py solution.txt", "t": 1797110995.8595834}
+{"ev": "end", "id": 16, "cpu_s": 9.14170425, "rc": 0, "killed": null, "wall_s": 9.242, "t": 1797111005.1021328}

@@ -1,0 +1,56 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1797067900.1193156}
+{"ev": "end", "id": 0, "cpu_s": 0.010663264, "rc": 0, "killed": null, "wall_s": 0.096, "t": 1797067900.2166235}
+{"ev": "begin", "id": 1, "limit_s": 239.989336736, "what": "cd /work && cat > g.py <<'EOF'\nimport random, sys\nD=(7,8,9)\ndef idx(x,y,z): return x*72+y*9+z\nN=504\nnbr=[0]*N\nfor x in range(7):\n    for y in range(8):\n        for z in range(9):\n            v=idx(x,y", "t": 1797067935.4278388}
+{"ev": "end", "id": 1, "cpu_s": 4.967210559, "rc": 0, "killed": null, "wall_s": 5.109, "t": 1797067940.5376458}
+{"ev": "begin", "id": 2, "limit_s": 235.022126177, "what": "cd /work && cat > snake.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 504\n#define W 8\nstatic unsigned long long st;\nstatic inline u", "t": 1797067963.5012045}
+{"ev": "end", "id": 2, "cpu_s": 0.010179157, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1797067963.5563335}
+{"ev": "begin", "id": 3, "limit_s": 235.01194702, "what": "cd /work && cat > snake.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 504\nstatic unsigned long long st;\nstatic inline unsigned long", "t": 1797067972.9897153}
+{"ev": "end", "id": 3, "cpu_s": 0.17227114, "rc": 0, "killed": null, "wall_s": 0.228, "t": 1797067973.2186818}
+{"ev": "begin", "id": 4, "limit_s": 234.83967588, "what": "cd /work && gcc -O2 -o snake snake.c -lm; echo \"rc=$?\"; ./snake 1 20 0.35 15; echo \"rc=$?\"; ls", "t": 1797067974.6310604}
+{"ev": "end", "id": 4, "cpu_s": 0.14923358, "rc": 0, "killed": null, "wall_s": 0.202, "t": 1797067974.8342385}
+{"ev": "begin", "id": 5, "limit_s": 234.6904423, "what": "cd /work && cat > snake.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 504\nstatic unsigned long long st;\nstatic inline unsigned long", "t": 1797067984.9768736}
+{"ev": "end", "id": 5, "cpu_s": 30.213765733, "rc": 0, "killed": null, "wall_s": 30.601, "t": 1797068015.5785177}
+{"ev": "begin", "id": 6, "limit_s": 204.476676567, "what": "cd /work && cat > dbg.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define N 504\nstatic unsigned long long st=99;\nstatic inline unsigned long long rnd(){ st^=", "t": 1797068033.748401}
+{"ev": "end", "id": 6, "cpu_s": 0.654314239, "rc": 0, "killed": null, "wall_s": 0.736, "t": 1797068034.485722}
+{"ev": "begin", "id": 7, "limit_s": 203.822362328, "what": "cd /work && ./snake 1 40 0.35 5 2>&1|tail -2; python3 verify.py best.txt; ./snake 1 40 0.35 5 >/dev/null 2>&1; python3 verify.py best.txt; head -3 best.txt", "t": 1797068042.4199538}
+{"ev": "end", "id": 7, "cpu_s": 10.058127586, "rc": 0, "killed": null, "wall_s": 10.604, "t": 1797068053.0280538}
+{"ev": "begin", "id": 8, "limit_s": 193.76423474199999, "what": "cd /work && sed -e 's|if(M>bestm){ bestm=M; memcpy(best,arr+H,M\\*sizeof(int)); savebest();|if(M>bestm){ if(!check()){fprintf(stderr,\"BADBEST it=%lld M=%d\\\\n\",iters,M);exit(1);} bestm=M; memcpy(best,ar", "t": 1797068059.0609162}
+{"ev": "end", "id": 8, "cpu_s": 0.033007534, "rc": 1, "killed": null, "wall_s": 0.085, "t": 1797068059.146561}
+{"ev": "begin", "id": 9, "limit_s": 193.731227208, "what": "cd /work && sed -i 's|^    int t=1+ri(K);|    int t=1+ri(K);\\n    int h0=H, m0=M;|' snake2.c && gcc -O2 -o snake2 snake2.c -lm && ./snake2 1 40 0.35 3 2>&1|tail -4", "t": 1797068070.1667778}
+{"ev": "end", "id": 9, "cpu_s": 0.035222075, "rc": 1, "killed": null, "wall_s": 0.078, "t": 1797068070.2455993}
+{"ev": "begin", "id": 10, "limit_s": 193.696005133, "what": "cd /work && sed -i '81d' snake2.c && sed -n '76,84p' snake2.c && gcc -O2 -o snake2 snake2.c -lm && ./snake2 1 40 0.35 3 2>&1|tail -4", "t": 1797068072.2862608}
+{"ev": "end", "id": 10, "cpu_s": 1.841771225, "rc": 0, "killed": null, "wall_s": 1.977, "t": 1797068074.2647042}
+{"ev": "begin", "id": 11, "limit_s": 191.854233908, "what": "cd /work && python3 - <<'EOF'\ns=open('snake2.c').read()\ns=s.replace('if(!check()){ fprintf(stderr,\"BADSTART it=%lld M=%d\\\\n\",iters,M); return 1; }',\n '''if(!check()){ fprintf(stderr,\"BADSTART it=%lld ", "t": 1797068082.2899702}
+{"ev": "end", "id": 11, "cpu_s": 1.716194079, "rc": 0, "killed": null, "wall_s": 1.807, "t": 1797068084.09774}
+{"ev": "begin", "id": 12, "limit_s": 190.138039829, "what": "cd /work && ./snake2 1 40 0.35 3 2>&1|grep -E \"BADSTART|dup|deg bad\"|head -20; ./snake2 1 40 0.35 3 2>&1 | grep -c \"inS mismatch\"", "t": 1797068085.1520095}
+{"ev": "end", "id": 12, "cpu_s": 3.256649298, "rc": 0, "killed": null, "wall_s": 3.39, "t": 1797068088.5436203}
+{"ev": "begin", "id": 13, "limit_s": 186.881390531, "what": "cd /work && python3 - <<'EOF'\ns=open('snake2.c').read()\n# add stage check macro\ns=s.replace('static void savebest(void){', '''static int chk(const char*stg){\n  static char seen[N]; memset(seen,0,N);\n ", "t": 1797068109.6724176}
+{"ev": "end", "id": 13, "cpu_s": 2.28348422, "rc": 0, "killed": null, "wall_s": 2.426, "t": 1797068112.099978}
+{"ev": "begin", "id": 14, "limit_s": 184.597906311, "what": "cd /work && python3 - <<'EOF'\ns=open('snake3.c').read()\ns=s.replace('if(!chk(\"pre-grow\")) return 1;','if(!chk(\"pre-grow\")){fprintf(stderr,\"H=%d M=%d t=%d h0=%d m0=%d\\\\n\",H,M,t,h0,m0); return 1;}')\ns=s", "t": 1797068123.5003786}
+{"ev": "end", "id": 14, "cpu_s": 3.490342726, "rc": 0, "killed": null, "wall_s": 5.059, "t": 1797068128.5598288}
+{"ev": "begin", "id": 15, "limit_s": 181.107563585, "what": "cd /work && gcc -O2 -o snake snake.c -lm && for k in 10 25 40; do echo \"K=$k\"; ./snake 7 $k 0.35 8 2>&1|tail -1; python3 verify.py best.txt; done", "t": 1797068144.7579384}
+{"ev": "end", "id": 15, "cpu_s": 24.200705558, "rc": 0, "killed": null, "wall_s": 24.644, "t": 1797068169.4045825}
+{"ev": "begin", "id": 16, "limit_s": 156.906858027, "what": "cd /work && python3 - <<'EOF'\ns=open('snake.c').read()\nchk='''static int chk(const char*stg){\n  static char seen[N]; memset(seen,0,N);\n  for(int i=0;i<M;i++){ if(seen[arr[H+i]]) {fprintf(stderr,\"STAGE", "t": 1797068186.238778}
+{"ev": "end", "id": 16, "cpu_s": 7.235301047, "rc": 0, "killed": null, "wall_s": 7.692, "t": 1797068193.933016}
+{"ev": "begin", "id": 17, "limit_s": 149.67155698, "what": "cd /work && python3 - <<'EOF'\ns=open('snake5.c').read()\ns=s.replace('fprintf(stderr,\"STAGE %s dup %d (H=%d M=%d)\\\\n\",stg,i,H,M)','fprintf(stderr,\"STAGE %s dup %d (H=%d M=%d) a=%d b=%d\\\\n\",stg,i,H,M,ar", "t": 1797068208.6327834}
+{"ev": "end", "id": 17, "cpu_s": 1.280556106, "rc": 0, "killed": null, "wall_s": 1.363, "t": 1797068209.9973056}
+{"ev": "begin", "id": 18, "limit_s": 148.39100087399999, "what": "cd /work && python3 - <<'EOF'\ns=open('snake6.c').read()\ns=s.replace('  for(int i=0;i<M;i++){ if(seen[arr[H+i]])','  if(strcmp(stg,\"top\")==0) fprintf(stderr,\"TOP H=%d M=%d\\\\n\",H,M);\\n  for(int i=0;i<M;", "t": 1797068224.1085634}
+{"ev": "end", "id": 18, "cpu_s": 2.029052768, "rc": 0, "killed": null, "wall_s": 2.658, "t": 1797068226.7676423}
+{"ev": "begin", "id": 19, "limit_s": 146.361948106, "what": "cd /work && gcc -O2 -o snake snake.c -lm && for k in 10 25 40 70; do echo \"K=$k\"; ./snake 7 $k 0.35 8 2>&1|tail -1; python3 verify.py best.txt; done", "t": 1797068276.5021274}
+{"ev": "end", "id": 19, "cpu_s": 32.25907618, "rc": 0, "killed": null, "wall_s": 32.631, "t": 1797068309.1340065}
+{"ev": "begin", "id": 20, "limit_s": 114.10287192599998, "what": "cd /work && python3 - <<'EOF'\ns=open('snake.c').read()\ns=s.replace('  int tail[600];','  int tail[600];\\n  long long lastimp=0; long long R = argc>5?atoll(argv[5]):2000000;')\ns=s.replace('      bestm=", "t": 1797068335.4954453}
+{"ev": "end", "id": 20, "cpu_s": 24.155511814, "rc": 0, "killed": null, "wall_s": 24.71, "t": 1797068360.2067275}
+{"ev": "begin", "id": 21, "limit_s": 89.94736011199998, "what": "cd /work && python3 verify.py best.txt && cp best.txt solution.txt && python3 verify.py solution.txt", "t": 1797068363.9867918}
+{"ev": "end", "id": 21, "cpu_s": 0.051800146, "rc": 0, "killed": null, "wall_s": 0.095, "t": 1797068364.08215}
+{"ev": "begin", "id": 22, "limit_s": 89.89555996599998, "what": "cd /work && for cfg in \"70 2.0\" \"70 4.0\" \"150 1.0\" \"150 2.0\"; do set -- $cfg; echo -n \"K=$1 T=$2: \"; ./snake 3 $1 $2 3 500000 2>/dev/null; done", "t": 1797068366.1351874}
+{"ev": "end", "id": 22, "cpu_s": 12.015481648, "rc": 0, "killed": null, "wall_s": 12.236, "t": 1797068378.3724737}
+{"ev": "begin", "id": 23, "limit_s": 77.88007831799999, "what": "cd /work && for cfg in \"250 1.0\" \"400 1.0\" \"250 0.6\"; do set -- $cfg; echo -n \"K=$1 T=$2: \"; ./snake 5 $1 $2 3 500000 2>/dev/null; done", "t": 1797068381.3289225}
+{"ev": "end", "id": 23, "cpu_s": 9.014792037, "rc": 0, "killed": null, "wall_s": 9.135, "t": 1797068390.4751928}
+{"ev": "begin", "id": 24, "limit_s": 68.86528628099998, "what": "cd /work && python3 -c \"\nP=[tuple(map(int,l.split())) for l in open('solution.txt') if l.strip()]\nprint(len(P))\nfrom collections import Counter\nprint('by z:',sorted(Counter(p[2] for p in P).items()))\n", "t": 1797068407.4360578}
+{"ev": "end", "id": 24, "cpu_s": 0.022695418, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1797068407.495555}
+{"ev": "begin", "id": 25, "limit_s": 68.84259086299997, "what": "cd /work && (./snake 11 150 1.0 15 500000 2>/dev/null; cp best.txt b1.txt); (./snake 12 110 1.0 15 500000 2>/dev/null; cp best.txt b2.txt); (./snake 13 200 1.2 14 500000 2>/dev/null; cp best.txt b3.tx", "t": 1797068414.0636296}
+{"ev": "end", "id": 25, "cpu_s": 44.075298731, "rc": 0, "killed": null, "wall_s": 44.558, "t": 1797068458.6224458}
+{"ev": "begin", "id": 26, "limit_s": 24.767292131999966, "what": "cd /work && cp b2.txt solution.txt && ./snake 21 110 1.0 18 500000 2>/dev/null; python3 - <<'EOF'\nimport subprocess\ndef sc(f):\n    return int(subprocess.run(['python3','verify.py',f],capture_output=Tr", "t": 1797068466.6435103}
+{"ev": "end", "id": 26, "cpu_s": 18.100014344, "rc": 0, "killed": null, "wall_s": 18.345, "t": 1797068484.9896405}
+{"ev": "begin", "id": 27, "limit_s": 6.6672777879999785, "what": "cd /work && ./snake 31 110 1.0 4.5 500000 2>/dev/null; python3 -c \"\na=len(open('solution.txt').read().split());b=len(open('best.txt').read().split());print(a,b)\nimport shutil\nif b>a: shutil.copy('best", "t": 1797068493.3158813}
+{"ev": "end", "id": 27, "cpu_s": 4.537161782, "rc": 0, "killed": null, "wall_s": 4.642, "t": 1797068497.9589953}

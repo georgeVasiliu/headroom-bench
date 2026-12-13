@@ -1,0 +1,26 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=====METHOD=====\"; cat /work/method.md", "t": 1797069188.1816123}
+{"ev": "end", "id": 0, "cpu_s": 0.011923594, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1797069188.236906}
+{"ev": "begin", "id": 1, "limit_s": 239.988076406, "what": "cat /work/verify.py; echo ====; cat /work/solution.txt; echo ====; python3 /work/verify.py /work/solution.txt", "t": 1797069189.3287477}
+{"ev": "end", "id": 1, "cpu_s": 0.034780111, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1797069189.4061127}
+{"ev": "begin", "id": 2, "limit_s": 239.953296295, "what": "mkdir -p /work/c && cd /work/c && cat > ls.h <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nint N=20;\nint I_count(int L[20][20]){\n  int tot=0;\n  for(int r1=0;r1<N;r1++)for(int r2=r", "t": 1797069415.0837162}
+{"ev": "end", "id": 2, "cpu_s": 0.108121222, "rc": 0, "killed": null, "wall_s": 0.16, "t": 1797069415.2451615}
+{"ev": "begin", "id": 3, "limit_s": 239.845175073, "what": "cd /work/c && cat > sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <math.h>\n#define N 20\ntypedef unsigned char uc;\nstatic uc L[N][N];\nstatic int tva", "t": 1797069444.4266214}
+{"ev": "end", "id": 3, "cpu_s": 10.152963316, "rc": 0, "killed": null, "wall_s": 10.29, "t": 1797069454.7173145}
+{"ev": "begin", "id": 4, "limit_s": 229.692211757, "what": "cd /work/c && cat > sa2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <math.h>\n#define MAXN 20\nint N;\nstatic int L[MAXN][MAXN];\nstatic int tval[MAXN][", "t": 1797069650.1330822}
+{"ev": "end", "id": 4, "cpu_s": 0.31318007, "rc": 0, "killed": null, "wall_s": 0.367, "t": 1797069650.501326}
+{"ev": "begin", "id": 5, "limit_s": 229.379031687, "what": "cd /work/c && cat > util.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define MAXN 20\nint N; int L[MAXN][MAXN];\nint Icount(int*A){int t=0;int p[MAXN];for(int r=0;r<N;r++)for(in", "t": 1797069659.9918835}
+{"ev": "end", "id": 5, "cpu_s": 0.155528536, "rc": 0, "killed": null, "wall_s": 0.204, "t": 1797069660.1974463}
+{"ev": "begin", "id": 6, "limit_s": 229.223503151, "what": "cd /work/c && python3 -c \"\ndef dih(n):\n    # elements (s,i) s in 0/1, i in Z_n\n    M=2*n\n    return [[ (lambda s,i,t,j: ((s+t)%2)*n+(( (i if t==0 else (-i)%n)+j)%n))(a//n,a%n,b//n,b%n) for b in range(", "t": 1797069670.6057577}
+{"ev": "end", "id": 6, "cpu_s": 50.044097679, "rc": 0, "killed": null, "wall_s": 20.44, "t": 1797069691.0465474}
+{"ev": "begin", "id": 7, "limit_s": 179.179405472, "what": "cd /work/c && python3 -c \"\ndef inflate(base,fib,out):\n    B=[list(map(int,l.split())) for l in open(base) if l.strip()]\n    F=[list(map(int,l.split())) for l in open(fib) if l.strip()]\n    m=len(B);k=", "t": 1797069712.1834402}
+{"ev": "end", "id": 7, "cpu_s": 85.042999944, "rc": 0, "killed": null, "wall_s": 40.494, "t": 1797069752.678459}
+{"ev": "begin", "id": 8, "limit_s": 94.13640552800001, "what": "cd /work/c && python3 /work/verify.py best_n20_s24.txt; python3 /work/verify.py inf181.txt; python3 /work/verify.py best_n10_s11.txt; python3 /work/verify.py best_n10_s21.txt; python3 /work/verify.py ", "t": 1797069762.8806105}
+{"ev": "end", "id": 8, "cpu_s": 0.130192897, "rc": 0, "killed": null, "wall_s": 0.18, "t": 1797069763.0619438}
+{"ev": "begin", "id": 9, "limit_s": 94.00621263100001, "what": "cd /work/c && python3 -c \"\nimport sys\ndef chk(fn):\n    rows=[list(map(int,l.split())) for l in open(fn) if l.strip()]\n    n=len(rows)\n    ok=all(sorted(r)==list(range(n)) for r in rows) and all(len(se", "t": 1797069774.6659245}
+{"ev": "end", "id": 9, "cpu_s": 0.022631099, "rc": 0, "killed": null, "wall_s": 0.07, "t": 1797069774.7370722}
+{"ev": "begin", "id": 10, "limit_s": 93.98358153200002, "what": "cd /work/c && cat >> sa2.c <<'EOF'\nEOF\npython3 - <<'PY'\ns=open('sa2.c').read()\ns=s.replace('''  printf(\"n=%d init? best %d iters %lld\\\\n\",N,bestI,it);fflush(stdout);''','''  {int ok=1;for(int i=0;i<N;", "t": 1797069800.891255}
+{"ev": "end", "id": 10, "cpu_s": 3.303519285, "rc": 139, "killed": null, "wall_s": 3.423, "t": 1797069804.315246}
+{"ev": "begin", "id": 11, "limit_s": 90.68006224700002, "what": "cd /work/c && gcc -O2 -o sa3 sa3.c -lm && (./sa3 10 /work/c/r10.txt 18 5 3 0.3 3 & ./sa3 10 /work/c/D10.txt 18 6 4 0.2 2 & wait) && ls -la b3_n10* && python3 -c \"\ndef inflate(base,fib,out):\n    B=[lis", "t": 1797069826.227697}
+{"ev": "end", "id": 11, "cpu_s": 18.198540614, "rc": 0, "killed": null, "wall_s": 18.48, "t": 1797069844.7085347}
+{"ev": "begin", "id": 12, "limit_s": 72.48152163300003, "what": "cd /work/c && cp D20.txt /work/solution.txt && gcc -O2 -o sa4 sa4.c -lm && (./sa4 10 /work/c/r10.txt 12 7 2.0 0.15 0.5 & ./sa4 10 /work/c/D10.txt 12 8 4.0 0.2 0.3 & ./sa4 10 /work/c/r10.txt 12 9 1.5 0", "t": 1797069872.017294}
+{"ev": "end", "id": 12, "cpu_s": 36.208476932, "rc": 0, "killed": null, "wall_s": 12.499, "t": 1797069884.5176208}

@@ -1,0 +1,44 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1797104849.4836051}
+{"ev": "end", "id": 0, "cpu_s": 0.012373647, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1797104849.5379822}
+{"ev": "begin", "id": 1, "limit_s": 239.987626353, "what": "cd /work && cat > exp1.py <<'EOF'\nimport numpy as np, itertools\nN=650\n# build A\nA=np.zeros((N+1,N+1),dtype=np.int64)\nfor d in range(1,N+1):\n    n=N//d\n    for i in range(1,n+1):\n        # weight for p", "t": 1797104886.6318061}
+{"ev": "end", "id": 1, "cpu_s": 0.165934648, "rc": 0, "killed": null, "wall_s": 0.222, "t": 1797104886.854265}
+{"ev": "begin", "id": 2, "limit_s": 239.821691705, "what": "cd /work && cat > exp2.py <<'EOF'\nimport numpy as np\nN=650\nA=np.zeros((N,N),dtype=np.int64)\nfor d in range(1,N+1):\n    n=N//d\n    idx=np.arange(1,n+1)*d-1\n    W=(n+1)-np.maximum.outer(np.arange(1,n+1)", "t": 1797104889.7591665}
+{"ev": "end", "id": 2, "cpu_s": 0.151898322, "rc": 0, "killed": null, "wall_s": 0.191, "t": 1797104889.951524}
+{"ev": "begin", "id": 3, "limit_s": 239.669793383, "what": "cd /work && cat > exp3.py <<'EOF'\nimport numpy as np, time\nN=650\nA=np.load('A.npy')\nAf=A.astype(np.float64)\ndiag=np.diag(Af).copy()\ndef E(x): return int(x@(A@x))\ndef descent(x,maxit=200000):\n    y=Af@", "t": 1797104895.9102676}
+{"ev": "end", "id": 3, "cpu_s": 0.200720627, "rc": 0, "killed": null, "wall_s": 0.229, "t": 1797104896.1399274}
+{"ev": "begin", "id": 4, "limit_s": 239.469072756, "what": "cd /work && cat > exp4.py <<'EOF'\nimport numpy as np\nA=np.load('A.npy').astype(np.float64)\nev,evec=np.linalg.eigh(A)\nnp.set_printoptions(precision=3,suppress=True,linewidth=250)\nv=evec[:,0]\nprint(\"ev0", "t": 1797104932.237674}
+{"ev": "end", "id": 4, "cpu_s": 0.142890575, "rc": 0, "killed": null, "wall_s": 0.183, "t": 1797104932.4216034}
+{"ev": "begin", "id": 5, "limit_s": 239.326182181, "what": "cd /work && cat > exp5.py <<'EOF'\nimport numpy as np\nN=650\nA=np.load('A.npy')\ndef E(x): return int(x@(A@x))\ndef per_d(x):\n    xx=np.concatenate(([0],x)); out=[]\n    for d in range(1,N+1):\n        p=np", "t": 1797104946.4376445}
+{"ev": "end", "id": 5, "cpu_s": 0.111931346, "rc": 0, "killed": null, "wall_s": 0.156, "t": 1797104946.5942302}
+{"ev": "begin", "id": 6, "limit_s": 239.214250835, "what": "cd /work && cat > exp6.py <<'EOF'\nimport numpy as np, time\nN=650\nA=np.load('A.npy'); Af=A.astype(np.float64); diag=np.diag(Af).copy()\ndef E(x): return int(x.astype(np.int64)@(A@x.astype(np.int64)))\nde", "t": 1797104958.7007413}
+{"ev": "end", "id": 6, "cpu_s": 0.326972195, "rc": 0, "killed": null, "wall_s": 0.372, "t": 1797104959.0737321}
+{"ev": "begin", "id": 7, "limit_s": 238.88727864, "what": "cd /work && cat > search.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <limits.h>\n\n#define N 650\nstatic int A[N][N];\nstatic int diag_[N];\nstatic int x", "t": 1797104975.8868957}
+{"ev": "end", "id": 7, "cpu_s": 0.025453872, "rc": 1, "killed": null, "wall_s": 0.173, "t": 1797104976.0610497}
+{"ev": "begin", "id": 8, "limit_s": 238.861824768, "what": "cd /work && sed -i 's/initstate/init_state/g' search.c && gcc -O2 -o search search.c && echo compiled && ./search 20 1 /work/best.txt 2>&1 | tail -20", "t": 1797104977.194356}
+{"ev": "end", "id": 8, "cpu_s": 20.135757232, "rc": 0, "killed": null, "wall_s": 22.308, "t": 1797104999.5083244}
+{"ev": "begin", "id": 9, "limit_s": 218.72606753600002, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && cat best.txt", "t": 1797105003.9990416}
+{"ev": "end", "id": 9, "cpu_s": 0.030582814, "rc": 0, "killed": null, "wall_s": 0.187, "t": 1797105004.1868122}
+{"ev": "begin", "id": 10, "limit_s": 218.695484722, "what": "cd /work && python3 -c \"\nimport numpy as np\ns=open('best.txt').read().strip()\nprint(len(s))\nx=np.array([1 if c=='+' else -1 for c in s],dtype=np.int64)\nA=np.load('A.npy')\nprint('E=',int(x@(A@x)))\nxx=n", "t": 1797105010.9817104}
+{"ev": "end", "id": 10, "cpu_s": 0.083505672, "rc": 0, "killed": null, "wall_s": 0.128, "t": 1797105011.1110404}
+{"ev": "begin", "id": 11, "limit_s": 218.61197905, "what": "cd /work && cat > t.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 650\nstatic int A[N][N],diag_[N],x[N],y[N];\nstatic long long Ecur;\nstatic void buildA(void){\n    memse", "t": 1797105020.6480315}
+{"ev": "end", "id": 11, "cpu_s": 0.077645459, "rc": 0, "killed": null, "wall_s": 0.3, "t": 1797105020.9534004}
+{"ev": "begin", "id": 12, "limit_s": 218.534333591, "what": "cd /work && cat > t2.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\n#define N 650\nstatic int A[N][N];\nint main(){\n    memset(A,0,sizeof(A));\n    for(int d=1;d<=N;d++){int n=N/d;\n        for(int i=1;", "t": 1797105029.5166247}
+{"ev": "end", "id": 12, "cpu_s": 0.151151985, "rc": 0, "killed": null, "wall_s": 0.458, "t": 1797105029.9758081}
+{"ev": "begin", "id": 13, "limit_s": 218.383181606, "what": "cd /work && sed -i 's/A\\[(i-1)\\*d\\]\\[(j-1)\\*d\\]/A[i*d-1][j*d-1]/' search.c t2.c && grep -n 'A\\[i\\*d' search.c && gcc -O2 -o t2 t2.c && ./t2 && gcc -O2 -o search search.c && ./search 25 1 /work/best.tx", "t": 1797105033.6124442}
+{"ev": "end", "id": 13, "cpu_s": 25.209240734, "rc": 0, "killed": null, "wall_s": 29.217, "t": 1797105062.830586}
+{"ev": "begin", "id": 14, "limit_s": 193.173940872, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && python3 -c \"\nimport numpy as np\ns=open('best.txt').read().strip(); x=np.array([1 if c=='+' else -1 for c in s])\nxx=np.concaten", "t": 1797105064.3721926}
+{"ev": "end", "id": 14, "cpu_s": 0.118153935, "rc": 0, "killed": null, "wall_s": 0.317, "t": 1797105064.6899507}
+{"ev": "begin", "id": 15, "limit_s": 193.055786937, "what": "cd /work && cat > search2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <limits.h>\n#define N 650\nstatic int A[N][N],diag_[N],x[N],y[N],bestx[N];\nstati", "t": 1797105080.5668013}
+{"ev": "end", "id": 15, "cpu_s": 40.161452211, "rc": 0, "killed": null, "wall_s": 51.132, "t": 1797105131.6998487}
+{"ev": "begin", "id": 16, "limit_s": 152.894334726, "what": "cd /work && cat > search3.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <limits.h>\n#define N 650\nstatic int A[N][N],diag_[N],x[N],y[N],bestx[N];\nstati", "t": 1797105141.8284283}
+{"ev": "end", "id": 16, "cpu_s": 40.154082043, "rc": 0, "killed": null, "wall_s": 47.293, "t": 1797105189.122337}
+{"ev": "begin", "id": 17, "limit_s": 112.74025268300001, "what": "cd /work && cat > search4.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <limits.h>\n#define N 650\n#define POOL 24\nstatic int A[N][N],diag_[N],x[N],y[N]", "t": 1797105209.4021213}
+{"ev": "end", "id": 17, "cpu_s": 40.18161485, "rc": 0, "killed": null, "wall_s": 44.946, "t": 1797105254.3487022}
+{"ev": "begin", "id": 18, "limit_s": 72.558637833, "what": "cd /work && cp best4.txt solution.txt && python3 verify.py solution.txt && python3 -c \"\nimport numpy as np\ns=open('solution.txt').read().strip(); x=np.array([1 if c=='+' else -1 for c in s])\nxx=np.con", "t": 1797105261.3646379}
+{"ev": "end", "id": 18, "cpu_s": 0.116534165, "rc": 0, "killed": null, "wall_s": 0.356, "t": 1797105261.7216854}
+{"ev": "begin", "id": 19, "limit_s": 72.44210366800002, "what": "cd /work && cat > search5.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#include <limits.h>\n#define N 650\n#define POOL 32\nstatic int A[N][N],diag_[N],x[N],y[N]", "t": 1797105277.4626377}
+{"ev": "end", "id": 19, "cpu_s": 55.216801595, "rc": 0, "killed": null, "wall_s": 74.052, "t": 1797105351.5157065}
+{"ev": "begin", "id": 20, "limit_s": 17.225302073000023, "what": "cd /work && E=$(./search5 11 991 /work/best6.txt /work/solution.txt 2>/dev/null | tail -1); echo \"E=$E\"; if [ \"$E\" -lt 6011 ]; then cp best6.txt solution.txt; echo COPIED; fi; ls -l solution.txt", "t": 1797105358.6864603}
+{"ev": "end", "id": 20, "cpu_s": 11.019919957, "rc": 0, "killed": null, "wall_s": 11.363, "t": 1797105370.0500195}
+{"ev": "begin", "id": 21, "limit_s": 6.20538211600001, "what": "cd /work && E=$(./search5 4 7777 /work/best7.txt /work/solution.txt 2>/dev/null | tail -1); echo \"E=$E\"; if [ \"$E\" -lt 5867 ]; then cp best7.txt solution.txt; echo COPIED; fi", "t": 1797105373.835269}
+{"ev": "end", "id": 21, "cpu_s": 4.019891373, "rc": 0, "killed": null, "wall_s": 4.216, "t": 1797105378.0519338}

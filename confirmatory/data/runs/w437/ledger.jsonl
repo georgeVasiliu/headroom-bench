@@ -1,0 +1,40 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=====METHOD=====\"; cat /work/method.md; echo \"=====SOLUTION=====\"; cat /work/solution.txt; echo \"=====LS=====\"; ls -la /work", "t": 1797107808.3081722}
+{"ev": "end", "id": 0, "cpu_s": 0.012238439, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1797107808.3690994}
+{"ev": "begin", "id": 1, "limit_s": 239.987761561, "what": "cat /work/verify.py", "t": 1797107839.1403475}
+{"ev": "end", "id": 1, "cpu_s": 0.007032912, "rc": 0, "killed": null, "wall_s": 0.088, "t": 1797107839.2296033}
+{"ev": "begin", "id": 2, "limit_s": 239.980728649, "what": "cd /work && gcc -O2 -o snake snake.c -lm && time ./snake 5 1 40 && head -3 solution.txt && wc -l solution.txt", "t": 1797107848.578314}
+{"ev": "end", "id": 2, "cpu_s": 5.128964756, "rc": 0, "killed": null, "wall_s": 5.207, "t": 1797107853.786916}
+{"ev": "begin", "id": 3, "limit_s": 234.851763893, "what": "cd /work && for rp in 10 25 60 85; do ./snake 8 $((rp+7)) $rp 2>&1 | tail -1 | sed \"s/^/rp=$rp /\"; done", "t": 1797107887.7185125}
+{"ev": "end", "id": 3, "cpu_s": 32.024897307, "rc": 0, "killed": null, "wall_s": 32.274, "t": 1797107919.993197}
+{"ev": "begin", "id": 4, "limit_s": 202.826866586, "what": "cd /work && cp solution.txt best192.txt && gcc -O2 -o snake2 snake2.c -lm && for b in 100 400 1500; do ./snake2 10 $((b+3)) 40 $b 10 2>&1 | tail -2 | tr '\\n' ' ' | sed \"s/^/b=$b /\"; echo; done; wc -l ", "t": 1797107995.9648983}
+{"ev": "end", "id": 4, "cpu_s": 30.14833775, "rc": 0, "killed": null, "wall_s": 34.688, "t": 1797108030.653745}
+{"ev": "begin", "id": 5, "limit_s": 172.678528836, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('snake2.c').read()\ns=s.replace('#include <time.h>','#include <time.h>\\n#include <math.h>')\ns=s.replace('static int used[N], cnt[N];','static int used[N],", "t": 1797108036.8651145}
+{"ev": "end", "id": 5, "cpu_s": 30.186680553, "rc": 0, "killed": null, "wall_s": 34.231, "t": 1797108071.096984}
+{"ev": "begin", "id": 6, "limit_s": 142.491848283, "what": "cd /work && python3 - <<'EOF'\nP=[tuple(map(int,l.split())) for l in open('best192.txt')]\nprint(len(P))\n# grid per z: mark used\nfor z in range(9):\n    print(\"z=\",z)\n    for y in range(8):\n        print", "t": 1797108084.2766001}
+{"ev": "end", "id": 6, "cpu_s": 0.021993374, "rc": 0, "killed": null, "wall_s": 0.069, "t": 1797108084.3461697}
+{"ev": "begin", "id": 7, "limit_s": 142.469854909, "what": "cd /work && gcc -O2 -o gen gen.c -lm && ./gen 7 8 1 4 11 40 400 10 50 2 /work/s2d.txt 2>&1 | tail -2 && ./gen 7 8 9 20 22 40 400 10 50 2 /work/s3a.txt 2>&1|tail -2 && ./gen 7 8 9 20 33 40 400 6 100 1 ", "t": 1797108170.784782}
+{"ev": "end", "id": 7, "cpu_s": 40.203733525, "rc": 0, "killed": null, "wall_s": 54.153, "t": 1797108224.9389536}
+{"ev": "begin", "id": 8, "limit_s": 102.266121384, "what": "cd /work && wc -l best192.txt s2d.txt s3a.txt s3b.txt solution.txt 2>/dev/null", "t": 1797108281.1444848}
+{"ev": "end", "id": 8, "cpu_s": 0.007912818, "rc": 1, "killed": null, "wall_s": 0.054, "t": 1797108281.1990228}
+{"ev": "begin", "id": 9, "limit_s": 102.25820856600001, "what": "cd /work && cp s3b.txt solution.txt && python3 - <<'EOF'\ns=open('fin.c').read()\ns=s.replace('''    double polfrac = argc>9? atof(argv[9]) : 0.25;\n    build();''','''    double polfrac = argc>9? atof(a", "t": 1797108301.6589782}
+{"ev": "end", "id": 9, "cpu_s": 6.189042409, "rc": 0, "killed": null, "wall_s": 6.275, "t": 1797108307.934623}
+{"ev": "begin", "id": 10, "limit_s": 96.06916615700001, "what": "cd /work && python3 - <<'EOF'\ns=open('fin.c').read()\ns=s.replace('''static void try_best(void){''','''static inline int has_cand(void){\n    int v=path[plen-1];\n    for(int i=0;i<DEG;i++){ int w=adj[v]", "t": 1797108315.5151653}
+{"ev": "end", "id": 10, "cpu_s": 6.220688884, "rc": 0, "killed": null, "wall_s": 6.369, "t": 1797108321.8852293}
+{"ev": "begin", "id": 11, "limit_s": 89.84847727300001, "what": "cd /work && sed -i 's/DEG = (D\\[0\\]>2?2:1)+(D\\[1\\]>2?2:1)+(D\\[2\\]>2?2:1);/DEG = (D[0]>2?2:1)+(D[1]>2?2:1)+(D[2]>2?2:0);/' gen.c && gcc -O2 -o gen gen.c -lm && ./gen 7 8 1 5 11 40 400 8 50 2 /work/s2d.", "t": 1797108346.425955}
+{"ev": "end", "id": 11, "cpu_s": 10.198222793, "rc": 0, "killed": null, "wall_s": 10.328, "t": 1797108356.7558465}
+{"ev": "begin", "id": 12, "limit_s": 79.65025448, "what": "cd /work && sed -i 's/static int seg_target, seg_L, bestk;/static int seg_target, seg_L, bestk, sollen;/; s/if(k>seg_L \\&\\& k>bestk){ bestk=k; memcpy(solpath,path,sizeof(int)\\*plen); }/if(k>seg_L \\&\\&", "t": 1797108423.4865057}
+{"ev": "end", "id": 12, "cpu_s": 8.162917556, "rc": 0, "killed": null, "wall_s": 8.245, "t": 1797108431.7319727}
+{"ev": "begin", "id": 13, "limit_s": 71.487336924, "what": "cd /work && python3 - <<'EOF'\nP=[tuple(map(int,l.split())) for l in open('s2d.txt')]\nprint(len(P))\nS=set(P)\nfor y in range(8):\n    print(''.join('#' if (x,y) in S else '.' for x in range(7)))\nprint()\n", "t": 1797108461.9253187}
+{"ev": "end", "id": 13, "cpu_s": 0.020144099, "rc": 0, "killed": null, "wall_s": 0.067, "t": 1797108461.992894}
+{"ev": "begin", "id": 14, "limit_s": 71.46719282500001, "what": "cd /work && for cfg in \"200 4 30 1 1\" \"1000 8 60 3 2\" \"3000 2 0 0 3\"; do set -- $cfg; ./fin 8 $((40+$5)) 40 $1 $2 $3 $4 /work/f$5.txt s3b.txt 2>&1|tail -1|sed \"s/^/b=$1 k=$2 f=$3 t=$4 : /\"; done; wc -", "t": 1797108469.94323}
+{"ev": "end", "id": 14, "cpu_s": 24.024647883, "rc": 0, "killed": null, "wall_s": 27.38, "t": 1797108497.324129}
+{"ev": "begin", "id": 15, "limit_s": 47.44254494200001, "what": "cd /work && ./fin 30 77 40 400 10 0 1 /work/g1.txt 0.2 s3b.txt 2>&1|tail -3; wc -l g1.txt", "t": 1797108504.7285495}
+{"ev": "end", "id": 15, "cpu_s": 30.009697332, "rc": 0, "killed": null, "wall_s": 33.831, "t": 1797108538.5599847}
+{"ev": "begin", "id": 16, "limit_s": 17.43284761000001, "what": "cd /work && sed -n '150,175p' fin.c", "t": 1797108546.156754}
+{"ev": "end", "id": 16, "cpu_s": 0.008436714, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1797108546.2176788}
+{"ev": "begin", "id": 17, "limit_s": 17.424410896000012, "what": "cd /work && cp s3b.txt solution.txt && sed -i 's/    clock_t t0=clock();\\n    bestlen=0;/    clock_t t0=clock();/' fin.c && python3 - <<'EOF'\ns=open('/work/fin.c').read()\ns=s.replace(\"    clock_t t0=c", "t": 1797108552.6308439}
+{"ev": "end", "id": 17, "cpu_s": 8.828692607, "rc": 0, "killed": null, "wall_s": 10.257, "t": 1797108562.8888323}
+{"ev": "begin", "id": 18, "limit_s": 8.595718289000018, "what": "cd /work && cp g2.txt solution.txt && timeout 6 ./fin 5 123 40 600 8 20 1 /work/g3.txt 0.1 solution.txt 2>&1|tail -1; wc -l g3.txt 2>/dev/null; python3 -c \"\nimport sys\na=[l for l in open('/work/soluti", "t": 1797108568.1896853}
+{"ev": "end", "id": 18, "cpu_s": 5.046601909, "rc": 0, "killed": null, "wall_s": 5.779, "t": 1797108573.9695148}
+{"ev": "begin", "id": 19, "limit_s": 3.549116380000015, "what": "cd /work && timeout 2.6 ./fin 2.2 777 40 800 6 0 1 /work/g4.txt 0.05 solution.txt 2>&1|tail -1; python3 -c \"\na=[l for l in open('/work/solution.txt') if l.strip()]\ntry: b=[l for l in open('/work/g4.tx", "t": 1797108577.5209198}
+{"ev": "end", "id": 19, "cpu_s": 2.224965721, "rc": 0, "killed": null, "wall_s": 2.288, "t": 1797108579.8098445}

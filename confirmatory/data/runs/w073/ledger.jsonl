@@ -1,0 +1,32 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; cat /work/method.md; echo \"-----\"; ls -la /work; echo \"-----\"; cat /work/solution.txt", "t": 1797090349.9438834}
+{"ev": "end", "id": 0, "cpu_s": 0.011126137, "rc": 0, "killed": null, "wall_s": 0.078, "t": 1797090350.022878}
+{"ev": "begin", "id": 1, "limit_s": 239.988873863, "what": "cat /work/verify.py", "t": 1797090350.8189046}
+{"ev": "end", "id": 1, "cpu_s": 0.00646707, "rc": 0, "killed": null, "wall_s": 0.082, "t": 1797090350.9016984}
+{"ev": "begin", "id": 2, "limit_s": 239.982406793, "what": "cd /work && python3 -c \"import scipy; print(scipy.__version__)\" 2>&1 | head -2; gcc --version | head -1; nproc; python3 -V; free -g | head -2", "t": 1797090432.6072097}
+{"ev": "end", "id": 2, "cpu_s": 0.125211242, "rc": 0, "killed": null, "wall_s": 0.175, "t": 1797090432.7829607}
+{"ev": "begin", "id": 3, "limit_s": 239.857195551, "what": "cd /work && cat > lp.py << 'EOF'\nimport numpy as np\nfrom scipy.optimize import linprog\nN=47\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cells):\n    mx=min(c[0] for c in cells); my=min(c[1] ", "t": 1797090437.048091}
+{"ev": "end", "id": 3, "cpu_s": 0.83894818, "rc": 1, "killed": null, "wall_s": 0.872, "t": 1797090437.920801}
+{"ev": "begin", "id": 4, "limit_s": 239.018247371, "what": "cd /work && cat > lp2.py << 'EOF'\nimport numpy as np\nfrom scipy.optimize import linprog\nN=47\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cells):\n    mx=min(c[0] for c in cells); my=min(c[1]", "t": 1797090443.8494513}
+{"ev": "end", "id": 4, "cpu_s": 1.316590643, "rc": 0, "killed": null, "wall_s": 1.374, "t": 1797090445.2238314}
+{"ev": "begin", "id": 5, "limit_s": 237.701656728, "what": "cd /work && cat > lp3.py << 'EOF'\nimport numpy as np\nN=47\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cells):\n    mx=min(c[0] for c in cells); my=min(c[1] for c in cells)\n    return tuple(s", "t": 1797090452.224006}
+{"ev": "end", "id": 5, "cpu_s": 0.128925778, "rc": 0, "killed": null, "wall_s": 0.19, "t": 1797090452.4149356}
+{"ev": "begin", "id": 6, "limit_s": 237.57273095, "what": "cd /work && cat > lp4.py << 'EOF'\nimport numpy as np, scipy.sparse as sp\nfrom scipy.optimize import linprog\nN=47\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cells):\n    mx=min(c[0] for c in", "t": 1797090465.5143304}
+{"ev": "end", "id": 6, "cpu_s": 63.315810979, "rc": 0, "killed": null, "wall_s": 69.359, "t": 1797090534.8746185}
+{"ev": "begin", "id": 7, "limit_s": 174.256919971, "what": "cd /work && cat > lp5.py << 'EOF'\nimport numpy as np, scipy.sparse as sp\nfrom scipy.optimize import linprog\nN=47\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cells):\n    mx=min(c[0] for c in", "t": 1797090542.0840292}
+{"ev": "end", "id": 7, "cpu_s": 62.81675118, "rc": 0, "killed": null, "wall_s": 69.743, "t": 1797090611.8274992}
+{"ev": "begin", "id": 8, "limit_s": 111.44016879100002, "what": "cd /work && cat > rect.c << 'EOF'\n#include <stdio.h>\n#include <string.h>\n#include <stdlib.h>\n#define MAXC 4096\nint W,H;\nunsigned long long full;\ntypedef struct { unsigned long long m; int cells[7]; } ", "t": 1797090636.62847}
+{"ev": "end", "id": 8, "cpu_s": 0.107904053, "rc": 139, "killed": null, "wall_s": 0.146, "t": 1797090636.7749317}
+{"ev": "begin", "id": 9, "limit_s": 111.33226473800002, "what": "cd /work && sed -i 's/int \\*cov\\[64\\]; int ncov\\[64\\];/int *cov[1024]; int ncov[1024];/' rect.c && sed -i 's/for(int i=0;i<64;i++) cov\\[i\\]=malloc(sizeof(int)\\*20000);/for(int i=0;i<1024;i++) cov[i]=m", "t": 1797090639.5773387}
+{"ev": "end", "id": 9, "cpu_s": 0.217207246, "rc": 0, "killed": null, "wall_s": 0.282, "t": 1797090639.8606448}
+{"ev": "begin", "id": 10, "limit_s": 111.11505749200003, "what": "cd /work && cat > pack.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 47\ntypedef unsigned long long u64;\nint ori[8][7][2]; int nori=0;\nint base[7][2]", "t": 1797090677.5285892}
+{"ev": "end", "id": 10, "cpu_s": 40.191276021, "rc": 0, "killed": null, "wall_s": 65.66, "t": 1797090743.1895857}
+{"ev": "begin", "id": 11, "limit_s": 70.92378147100004, "what": "cd /work && cat > exact.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\ntypedef unsigned long long u64;\nint W,H;\nint ori[8][7][2]; int nori=0;\nint base[7][2]={{", "t": 1797090766.7475564}
+{"ev": "end", "id": 11, "cpu_s": 6.545119998, "rc": 0, "killed": null, "wall_s": 6.643, "t": 1797090773.3925104}
+{"ev": "begin", "id": 12, "limit_s": 64.37866147300005, "what": "cd /work && cat > pack2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 47\ntypedef unsigned long long u64;\nint ori[8][7][2]; int nori=0;\nint base[7][2", "t": 1797090797.1135206}
+{"ev": "end", "id": 12, "cpu_s": 35.363449695, "rc": 0, "killed": null, "wall_s": 35.668, "t": 1797090832.7823448}
+{"ev": "begin", "id": 13, "limit_s": 29.015211778000037, "what": "cd /work && cat > pack3.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 47\ntypedef unsigned long long u64;\nint ori[8][7][2]; int nori=0;\nint base[7][2", "t": 1797090863.1238794}
+{"ev": "end", "id": 13, "cpu_s": 12.204085835, "rc": 0, "killed": null, "wall_s": 12.454, "t": 1797090875.5781991}
+{"ev": "begin", "id": 14, "limit_s": 16.811125943000036, "what": "cd /work && cp solution.txt sol268.txt && python3 verify.py solution.txt && sed -i 's|int before=nact;\\n    scanGreedy(x0,y0,x0+w,y0+h,mode);|XX|' pack3.c && python3 - << 'EOF'\nimport re\ns=open('/work", "t": 1797090888.9013991}
+{"ev": "end", "id": 14, "cpu_s": 12.264469219, "rc": 0, "killed": null, "wall_s": 12.417, "t": 1797090901.3200727}
+{"ev": "begin", "id": 15, "limit_s": 4.54665672400003, "what": "cd /work && cp solution.txt sol271.txt && python3 - << 'EOF'\ns=open('/work/pack3.c').read()\n# insert loader: read solution.txt as initial best\nloader = r'''\nint loadSol(const char*path){\n  FILE*f=fope", "t": 1797090913.6173463}
+{"ev": "end", "id": 15, "cpu_s": 3.466701399, "rc": 0, "killed": null, "wall_s": 3.629, "t": 1797090917.2474413}

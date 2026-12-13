@@ -1,0 +1,34 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && ls -la && cat problem.md && echo ==== && cat solution.txt && echo ==== && cat verify.py", "t": 1797099433.5124295}
+{"ev": "end", "id": 0, "cpu_s": 0.011839273, "rc": 0, "killed": null, "wall_s": 0.106, "t": 1797099433.6198082}
+{"ev": "begin", "id": 1, "limit_s": 239.988160727, "what": "cd /work && cat > explore.py <<'EOF'\nimport numpy as np\nN=650\ndef energy(x):\n    E=0\n    for d in range(1,N+1):\n        s=0\n        for i in range(d,N+1,d):\n            s+=x[i-1]\n            E+=s*s\n  ", "t": 1797099479.2841303}
+{"ev": "end", "id": 1, "cpu_s": 0.129650308, "rc": 0, "killed": null, "wall_s": 0.354, "t": 1797099479.6425385}
+{"ev": "begin", "id": 2, "limit_s": 239.858510419, "what": "cd /work && cat > opt.py <<'EOF'\nimport numpy as np, sys, time\nN=650\n# build A\nA=np.zeros((N,N),dtype=np.int64)\nfor d in range(1,N+1):\n    L=N//d\n    idx=np.arange(1,L+1)*d   # positions (1-based) d,2", "t": 1797099484.554218}
+{"ev": "end", "id": 2, "cpu_s": 0.522679982, "rc": 0, "killed": null, "wall_s": 0.58, "t": 1797099485.135093}
+{"ev": "begin", "id": 3, "limit_s": 239.335830437, "what": "cd /work && sed -i 's/A\\[i-1,j-1\\]+= L-max(a,b)+1/A[i-1,j-1]+= L-max(a,b)/' opt.py && python3 opt.py", "t": 1797099487.1782234}
+{"ev": "end", "id": 3, "cpu_s": 0.679145122, "rc": 0, "killed": null, "wall_s": 0.741, "t": 1797099487.920023}
+{"ev": "begin", "id": 4, "limit_s": 238.656685315, "what": "cd /work && cat > ls.py <<'EOF'\nimport numpy as np, sys, time, os\nN=650\nA=np.load('A.npy')\ndiag=np.diag(A).copy()\ndef energy_np(x):\n    tot=0\n    for d in range(1,N+1):\n        cs=np.cumsum(x[d-1::d])", "t": 1797099492.843623}
+{"ev": "end", "id": 4, "cpu_s": 0.142516001, "rc": 0, "killed": null, "wall_s": 0.187, "t": 1797099493.0338702}
+{"ev": "begin", "id": 5, "limit_s": 238.51416931400001, "what": "cd /work && cat >> ls.py <<'EOF'\n\ndef ILS2(iters, seed, tlimit, kmin=2,kmax=12, verbose=True):\n    rng=np.random.default_rng(seed)\n    tm=np.array([1 if bin(i).count('1')%2==0 else -1 for i in range(N", "t": 1797099496.210326}
+{"ev": "end", "id": 5, "cpu_s": 38.562429032, "rc": 0, "killed": null, "wall_s": 40.149, "t": 1797099536.3600724}
+{"ev": "begin", "id": 6, "limit_s": 199.951740282, "what": "cd /work && python3 -c \"\nimport numpy as np\nb=np.load('best.npy')\nopen('solution.txt','w').write(''.join('+' if v==1 else '-' for v in b)+'\\n')\n\" && python3 verify.py solution.txt", "t": 1797099556.092769}
+{"ev": "end", "id": 6, "cpu_s": 0.131471676, "rc": 0, "killed": null, "wall_s": 0.177, "t": 1797099556.2708454}
+{"ev": "begin", "id": 7, "limit_s": 199.820268606, "what": "cd /work && cat > small.py <<'EOF'\nimport numpy as np, itertools\ndef E_of(x):\n    N=len(x); tot=0; per={}\n    for d in range(1,N+1):\n        s=0; t=0\n        for i in range(d,N+1,d):\n            s+=x[", "t": 1797099559.2295985}
+{"ev": "end", "id": 7, "cpu_s": 7.296358427, "rc": 0, "killed": null, "wall_s": 7.48, "t": 1797099566.7104642}
+{"ev": "begin", "id": 8, "limit_s": 192.523910179, "what": "cd /work && cat > mult.py <<'EOF'\nimport numpy as np, time\nN=650\nprimes=[]\nfor n in range(2,N+1):\n    if all(n%p for p in primes if p*p<=n): primes.append(n)\nP=len(primes); print(\"primes\",P)\n# P matri", "t": 1797099585.2399793}
+{"ev": "end", "id": 8, "cpu_s": 0.195338947, "rc": 0, "killed": null, "wall_s": 0.256, "t": 1797099585.4968011}
+{"ev": "begin", "id": 9, "limit_s": 192.328571232, "what": "cd /work && cat > tabu.py <<'EOF'\nimport numpy as np, time, sys\nN=650\nA=np.load('A.npy'); diag=np.diag(A).copy()\ndef Eof(x): \n    S=np.cumsum(x); c=np.array([N//m for m in range(1,N+1)]); return None\n", "t": 1797099612.9130335}
+{"ev": "end", "id": 9, "cpu_s": 44.684426109, "rc": 0, "killed": null, "wall_s": 45.194, "t": 1797099658.1081212}
+{"ev": "begin", "id": 10, "limit_s": 147.644145123, "what": "cd /work && cat > calib.py <<'EOF'\nimport numpy as np, time\ndef buildA(N):\n    A=np.zeros((N,N),dtype=np.int64)\n    for d in range(1,N+1):\n        L=N//d\n        idx=np.arange(1,L+1)*d\n        M=np.ma", "t": 1797099692.0055542}
+{"ev": "end", "id": 10, "cpu_s": 49.17754544, "rc": 0, "killed": null, "wall_s": 49.67, "t": 1797099741.6763425}
+{"ev": "begin", "id": 11, "limit_s": 98.466599683, "what": "cd /work && cat > fam.py <<'EOF'\nimport numpy as np, time, sys\nN=650\nc=np.array([N//m for m in range(1,N+1)],dtype=np.int64)\ndef Eof(x):\n    S=np.cumsum(x); return int(np.sum(c*S*S))\ndef make_R(mode):", "t": 1797099757.5140424}
+{"ev": "end", "id": 11, "cpu_s": 30.293522209, "rc": 0, "killed": null, "wall_s": 32.336, "t": 1797099789.8514485}
+{"ev": "begin", "id": 12, "limit_s": 68.173077474, "what": "cd /work && python3 -c \"\nimport numpy as np\nx=np.load('fam_pp.npy')\nopen('solution.txt','w').write(''.join('+' if v==1 else '-' for v in x)+'\\n')\n\" && python3 verify.py solution.txt", "t": 1797099799.0448344}
+{"ev": "end", "id": 12, "cpu_s": 0.12169535, "rc": 0, "killed": null, "wall_s": 0.165, "t": 1797099799.2108183}
+{"ev": "begin", "id": 13, "limit_s": 68.05138212399999, "what": "cd /work && cat > final.py <<'EOF'\nimport numpy as np, time, sys\nT0=time.time()\nN=650\nA=np.load('A.npy'); diag=np.diag(A).copy()\nAf=A.astype(np.float64)\nc=np.array([N//m for m in range(1,N+1)],dtype=n", "t": 1797099875.261712}
+{"ev": "end", "id": 13, "cpu_s": 0.027662846, "rc": 0, "killed": null, "wall_s": 0.073, "t": 1797099875.335893}
+{"ev": "begin", "id": 14, "limit_s": 68.02371927799999, "what": "cd /work && cat > final.py <<'PY'\nimport numpy as np, time\nT0=time.time()\nN=650\nA=np.load('A.npy'); diag=np.diag(A).copy(); Af=A.astype(np.float64)\nc=np.array([N//m for m in range(1,N+1)],dtype=np.int", "t": 1797099884.58351}
+{"ev": "end", "id": 14, "cpu_s": 45.138731709, "rc": 0, "killed": null, "wall_s": 52.222, "t": 1797099936.8067229}
+{"ev": "begin", "id": 15, "limit_s": 22.884987568999975, "what": "cd /work && cat > cm2.py <<'PY'\nimport numpy as np, time\nT0=time.time()\nN=650\nc=np.array([N//m for m in range(1,N+1)],dtype=np.int64)\ndef energy_np(x):\n    tot=0\n    for d in range(1,N+1):\n        cs=", "t": 1797099947.9444678}
+{"ev": "end", "id": 15, "cpu_s": 14.337968876, "rc": 0, "killed": null, "wall_s": 17.338, "t": 1797099965.2837212}
+{"ev": "begin", "id": 16, "limit_s": 8.547018692999984, "what": "cd /work && cat > pol.py <<'PY'\nimport numpy as np, time\nT0=time.time(); N=650\nA=np.load('A.npy'); diag=np.diag(A).copy()\ndef energy_np(x):\n    tot=0\n    for d in range(1,N+1):\n        cs=np.cumsum(x[", "t": 1797099972.0881321}
+{"ev": "end", "id": 16, "cpu_s": 5.544217275, "rc": 0, "killed": null, "wall_s": 5.67, "t": 1797099977.7591417}

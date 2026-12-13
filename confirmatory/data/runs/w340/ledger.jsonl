@@ -1,0 +1,24 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; ls -la /work; echo ---; cat /work/solution.txt", "t": 1797105466.9489827}
+{"ev": "end", "id": 0, "cpu_s": 0.010123748, "rc": 0, "killed": null, "wall_s": 0.049, "t": 1797105466.999136}
+{"ev": "begin", "id": 1, "limit_s": 239.989876252, "what": "cat /work/verify.py", "t": 1797105466.99947}
+{"ev": "end", "id": 1, "cpu_s": 0.010730812, "rc": 0, "killed": null, "wall_s": 0.031, "t": 1797105467.0315046}
+{"ev": "begin", "id": 2, "limit_s": 239.97914544, "what": "cd /work && cat > counts.py <<'EOF'\nimport itertools, random\n\ndef ic(L):\n    n=len(L); tot=0; good=0\n    for r1 in range(n):\n        for r2 in range(r1+1,n):\n            a=L[r1]; b=L[r2]\n            #", "t": 1797105665.8422549}
+{"ev": "end", "id": 2, "cpu_s": 0.036545782, "rc": 1, "killed": null, "wall_s": 0.078, "t": 1797105665.9215548}
+{"ev": "begin", "id": 3, "limit_s": 239.942599658, "what": "cd /work && cat > counts.py <<'EOF'\ndef ic(L, verbose=False):\n    n=len(L); tot=0; good=0\n    hist={}\n    for r1 in range(n):\n        for r2 in range(r1+1,n):\n            a=L[r1]; b=L[r2]\n            ", "t": 1797105672.4273636}
+{"ev": "end", "id": 3, "cpu_s": 0.023346416, "rc": 0, "killed": null, "wall_s": 0.076, "t": 1797105672.5043874}
+{"ev": "begin", "id": 4, "limit_s": 239.919253242, "what": "cd /work && cat > fam.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define M 10\nint A[4][M][M];\nint best[4][M][M];\nint bestObj=-1;\nunsigned long long rs=88172", "t": 1797105869.2287564}
+{"ev": "end", "id": 4, "cpu_s": 1.098197209, "rc": 0, "killed": null, "wall_s": 1.143, "t": 1797105870.3723457}
+{"ev": "begin", "id": 5, "limit_s": 238.821056033, "what": "cd /work && python3 verify.py fam_best.txt && head -3 fam_best.txt", "t": 1797105871.709133}
+{"ev": "end", "id": 5, "cpu_s": 0.026568562, "rc": 0, "killed": null, "wall_s": 0.081, "t": 1797105871.791491}
+{"ev": "begin", "id": 6, "limit_s": 238.794487471, "what": "cd /work && cp fam_best.txt solution.txt && python3 verify.py solution.txt", "t": 1797105878.1973588}
+{"ev": "end", "id": 6, "cpu_s": 0.030088658, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1797105878.2755818}
+{"ev": "begin", "id": 7, "limit_s": 238.764398813, "what": "cd /work && cat > fam2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define M 10\nint A[4][M][M];\nint best[4][M][M];\nint bestObj=-1;\nunsigned long long rs=8817", "t": 1797105983.1888926}
+{"ev": "end", "id": 7, "cpu_s": 11.212974976, "rc": 0, "killed": null, "wall_s": 11.357, "t": 1797105994.5463948}
+{"ev": "begin", "id": 8, "limit_s": 227.551423837, "what": "cd /work && cat > t2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define M 10\nint A[4][M][M];\nint best[4][M][M];\nint bestObj=-1;\nunsigned long long rs=881726", "t": 1797106009.041451}
+{"ev": "end", "id": 8, "cpu_s": 0.837766471, "rc": 0, "killed": null, "wall_s": 0.882, "t": 1797106009.9244974}
+{"ev": "begin", "id": 9, "limit_s": 226.713657366, "what": "cd /work && sed -i 's|    if((it%100000)==0){ if(nv!=fullobj()).*$||' t2.c && gcc -O2 -o t2 t2.c -lm && ./t2 200000 && python3 verify.py t2_best.txt", "t": 1797106019.8643627}
+{"ev": "end", "id": 9, "cpu_s": 0.815247777, "rc": 0, "killed": null, "wall_s": 0.862, "t": 1797106020.7272358}
+{"ev": "begin", "id": 10, "limit_s": 225.898409589, "what": "cd /work && cat > dbg.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define M 10\nint A[4][M][M];\nunsigned long long rs=88172645463325252ULL;\nstatic inline unsi", "t": 1797106035.1846519}
+{"ev": "end", "id": 10, "cpu_s": 0.27128172, "rc": 0, "killed": null, "wall_s": 0.315, "t": 1797106035.5011551}
+{"ev": "begin", "id": 11, "limit_s": 225.627127869, "what": "cd /work && ./t2 3000000 && python3 verify.py t2_best.txt", "t": 1797106043.564795}
+{"ev": "end", "id": 11, "cpu_s": 7.065751176, "rc": 0, "killed": null, "wall_s": 7.139, "t": 1797106050.7051065}

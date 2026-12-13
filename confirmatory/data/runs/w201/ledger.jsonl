@@ -1,0 +1,24 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/method.md; echo ===; ls /work; echo ===; cat /work/solution.txt", "t": 1797103163.8361397}
+{"ev": "end", "id": 0, "cpu_s": 0.012490179, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1797103163.8941312}
+{"ev": "begin", "id": 1, "limit_s": 239.987509821, "what": "cd /work && cat verify.py && cat > ledger.md <<'EOF'\n# Ledger\n- B1: Dihedral group table of order 20 (11 involutions) gives T=1100, better than Z2^2xZ5 (300). status: open (to test)\n- B2: Local search", "t": 1797103366.885575}
+{"ev": "end", "id": 1, "cpu_s": 0.009859015, "rc": 0, "killed": null, "wall_s": 0.052, "t": 1797103366.9395297}
+{"ev": "begin", "id": 2, "limit_s": 239.977650806, "what": "mkdir -p /work/c && cd /work/c && cat > count.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 20\nint L[N][N];\nint count_all(void){\n  int tot=0; static int sig[N];\n  for(", "t": 1797103372.762778}
+{"ev": "end", "id": 2, "cpu_s": 0.096899703, "rc": 0, "killed": null, "wall_s": 0.139, "t": 1797103372.9032507}
+{"ev": "begin", "id": 3, "limit_s": 239.880751103, "what": "cd /work/c && cat > anneal.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define N 20\nstatic int L[N][N];\nstatic int tm[N][N];\nstatic int cur;\nstatic unsigned ", "t": 1797103383.4257927}
+{"ev": "end", "id": 3, "cpu_s": 0.129756369, "rc": 0, "killed": null, "wall_s": 0.186, "t": 1797103383.6126215}
+{"ev": "begin", "id": 4, "limit_s": 239.750994734, "what": "cd /work/c && time ./anneal dihedral.txt out1.txt 2000000 12345 3.0 0.05 2>&1 | tail -5; ./count out1.txt", "t": 1797103384.8036819}
+{"ev": "end", "id": 4, "cpu_s": 2.048193804, "rc": 0, "killed": null, "wall_s": 2.122, "t": 1797103386.9270732}
+{"ev": "begin", "id": 5, "limit_s": 237.70280093, "what": "cd /work/c && cat > ann2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define N 20\nstatic int L[N][N];\nstatic int tm[N][N];\nstatic int cur;\nstatic unsigned lo", "t": 1797103428.9015193}
+{"ev": "end", "id": 5, "cpu_s": 2.702347933, "rc": 0, "killed": null, "wall_s": 2.766, "t": 1797103431.6683493}
+{"ev": "begin", "id": 6, "limit_s": 235.000452997, "what": "cd /work/c && cat > ann3.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#define N 20\nstatic int L[N][N];\nstatic int tm[N][N]; /* tm[a][b] for a<b : f(p_a^{-1}p_", "t": 1797103566.94106}
+{"ev": "end", "id": 6, "cpu_s": 3.893343949, "rc": 0, "killed": null, "wall_s": 3.969, "t": 1797103570.9112031}
+{"ev": "begin", "id": 7, "limit_s": 231.107109048, "what": "cd /work/c && cat > nbr.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 20\nstatic int L[N][N];\nstatic inline int AT(int ax,int a,int c){ return ax? L[c][a] : L[a][c]; }\n", "t": 1797103591.0403314}
+{"ev": "end", "id": 7, "cpu_s": 1.157566861, "rc": 0, "killed": null, "wall_s": 1.245, "t": 1797103592.2864017}
+{"ev": "begin", "id": 8, "limit_s": 229.949542187, "what": "cd /work/c && cat > small.cpp <<'EOF'\n#include <stdio.h>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint n; int L[10][10];\nlong long best=0; int bestL[10][10];\nint evalT(){\n  int tot=0", "t": 1797103627.8961086}
+{"ev": "end", "id": 8, "cpu_s": 0.410065841, "rc": 0, "killed": null, "wall_s": 0.461, "t": 1797103628.357955}
+{"ev": "begin", "id": 9, "limit_s": 229.53947634600001, "what": "cd /work/c && cat > sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\nstatic int N;\n#define MAXN 20\nstatic int L[MAXN][MAXN];\nstatic int tm[MAXN][MAXN];\nstatic ", "t": 1797103660.079121}
+{"ev": "end", "id": 9, "cpu_s": 0.236162585, "rc": 0, "killed": null, "wall_s": 0.278, "t": 1797103660.3585706}
+{"ev": "begin", "id": 10, "limit_s": 229.303313761, "what": "cd /work/c && for t in 1.0 2.0 4.0; do for s in 1 2; do ./sa 10 d10.txt o10_${t}_${s}.txt 1500000 $((s*77)) $t 0.05 2>/dev/null; ./countn o10_${t}_${s}.txt 10; done; done", "t": 1797103664.0286338}
+{"ev": "end", "id": 10, "cpu_s": 5.05602866, "rc": 0, "killed": null, "wall_s": 5.105, "t": 1797103669.1350558}
+{"ev": "begin", "id": 11, "limit_s": 224.247285101, "what": "cd /work/c && for s in 1 2 3 4; do ./sa 10 d10.txt r10_$s.txt 300000 $((s*13)) 1000000 1000000 2>/dev/null; ./sa 10 r10_$s.txt a10_$s.txt 2000000 $((s*101)) 4.0 0.05 2>/dev/null; ./countn a10_$s.txt 1", "t": 1797103674.2765415}
+{"ev": "end", "id": 11, "cpu_s": 5.327681762, "rc": 0, "killed": null, "wall_s": 5.41, "t": 1797103679.6876411}

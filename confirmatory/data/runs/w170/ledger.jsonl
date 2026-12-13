@@ -1,0 +1,40 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1797095861.5241435}
+{"ev": "end", "id": 0, "cpu_s": 0.012864014, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1797095861.5824807}
+{"ev": "begin", "id": 1, "limit_s": 239.987135986, "what": "cd /work && cat > base.py <<'EOF'\nimport random, math\nN=650\ndef energy(x):\n    E=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d,N+1,d):\n            t+=x[i]\n            E+=t*t\n    re", "t": 1797095903.5373497}
+{"ev": "end", "id": 1, "cpu_s": 0.039540014, "rc": 0, "killed": null, "wall_s": 0.087, "t": 1797095903.625751}
+{"ev": "begin", "id": 2, "limit_s": 239.947595972, "what": "cd /work && cat > sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define N 650\nstatic int M[N+1][N+1];\nstatic int Mii[N+1];\nstatic signed ", "t": 1797095933.5061376}
+{"ev": "end", "id": 2, "cpu_s": 5.141037429, "rc": 0, "killed": null, "wall_s": 5.337, "t": 1797095938.844078}
+{"ev": "begin", "id": 3, "limit_s": 234.806558543, "what": "cd /work && sed -i 's/int v = (a==b)? (L-a+1) : 2\\*(L-b+1);/int v = (a==b)? (L-a+1) : (L-b+1);/' sa.c && gcc -O2 -o sa sa.c -lm && ./sa 5 1 t1.txt 400 1 && python3 -c \"\nimport sys\ns=open('/work/t1.txt", "t": 1797095944.7630277}
+{"ev": "end", "id": 3, "cpu_s": 5.165067949, "rc": 0, "killed": null, "wall_s": 5.328, "t": 1797095950.0915973}
+{"ev": "begin", "id": 4, "limit_s": 229.641490594, "what": "cd /work && cat > sa2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 650\nstatic int M[N+1][N+1];\nstatic int Mii[N+1];\nstatic signed ", "t": 1797095959.227844}
+{"ev": "end", "id": 4, "cpu_s": 2.132287245, "rc": 139, "killed": null, "wall_s": 2.236, "t": 1797095961.4655557}
+{"ev": "begin", "id": 5, "limit_s": 227.509203349, "what": "cd /work && python3 - <<'EOF'\ns=open('sa2.c').read()\ns=s.replace('''    if(r < -31.9){ int idx=(int)(-r*256.0); return (rnd()%1000000u) < (unsigned)(exptab[idx]*1000000.0); }\n    return 0;''','''    i", "t": 1797095965.0785446}
+{"ev": "end", "id": 5, "cpu_s": 20.160094332, "rc": 0, "killed": null, "wall_s": 20.358, "t": 1797095985.438934}
+{"ev": "begin", "id": 6, "limit_s": 207.349109017, "what": "cd /work && python3 -c \"\ns=open('b1.txt').read().strip()\nx=[0]+[1 if c=='+' else -1 for c in s]\nN=650\ntot=0; parts=[]\nfor d in range(1,N+1):\n    t=0;e=0\n    for i in range(d,N+1,d):\n        t+=x[i]; e", "t": 1797095990.3682961}
+{"ev": "end", "id": 6, "cpu_s": 0.023313134, "rc": 0, "killed": null, "wall_s": 0.131, "t": 1797095990.5008368}
+{"ev": "begin", "id": 7, "limit_s": 207.325795883, "what": "cd /work && cat > ils.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 650\nstatic int M[N+1][N+1];\nstatic int Mii[N+1];\nstatic signed ", "t": 1797096015.7737415}
+{"ev": "end", "id": 7, "cpu_s": 0.009160767, "rc": 0, "killed": null, "wall_s": 0.052, "t": 1797096015.8266613}
+{"ev": "begin", "id": 8, "limit_s": 207.31663511600001, "what": "cd /work && cat > ils.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 650\nstatic int M[N+1][N+1];\nstatic int Mii[N+1];\nstatic signed ", "t": 1797096020.9543555}
+{"ev": "end", "id": 8, "cpu_s": 15.118951814, "rc": 0, "killed": null, "wall_s": 15.45, "t": 1797096036.4049091}
+{"ev": "begin", "id": 9, "limit_s": 192.197683302, "what": "cd /work && python3 -c \"\nimport math\nN=650\ndef energy(x):\n    E=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d,N+1,d):\n            t+=x[i]; E+=t*t\n    return E\ndef mk(f): return [0]", "t": 1797096046.9004483}
+{"ev": "end", "id": 9, "cpu_s": 0.023791792, "rc": 0, "killed": null, "wall_s": 0.124, "t": 1797096047.0254474}
+{"ev": "begin", "id": 10, "limit_s": 192.17389151, "what": "cd /work && cat > ils2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 650\nstatic int M[N+1][N+1];\nstatic int Mii[N+1];\nstatic signed", "t": 1797096056.4230263}
+{"ev": "end", "id": 10, "cpu_s": 40.128273592, "rc": 0, "killed": null, "wall_s": 51.773, "t": 1797096108.1965616}
+{"ev": "begin", "id": 11, "limit_s": 152.045617918, "what": "cd /work && python3 -c \"\ns=open('b2.txt').read().strip()\nx=[0]+[1 if c=='+' else -1 for c in s]\nN=650\ntot=0; parts=[]\nfor d in range(1,N+1):\n    t=0;e=0\n    for i in range(d,N+1,d):\n        t+=x[i]; e", "t": 1797096119.3495514}
+{"ev": "end", "id": 11, "cpu_s": 0.021153792, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1797096119.4195633}
+{"ev": "begin", "id": 12, "limit_s": 152.024464126, "what": "cd /work && cat > polish.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 650\nstatic int M[N+1][N+1];\nstatic int Mii[N+1];\nstatic signed char x[N+1];\nstatic int g[N+1];\ns", "t": 1797096129.2969298}
+{"ev": "end", "id": 12, "cpu_s": 0.12506642, "rc": 0, "killed": null, "wall_s": 0.418, "t": 1797096129.7159884}
+{"ev": "begin", "id": 13, "limit_s": 151.899397706, "what": "cd /work && cat > tabu.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 650\nstatic int M[N+1][N+1];\nstatic int Mii[N+1];\nstatic signed", "t": 1797096147.992476}
+{"ev": "end", "id": 13, "cpu_s": 20.141015691, "rc": 0, "killed": null, "wall_s": 20.759, "t": 1797096168.7521088}
+{"ev": "begin", "id": 14, "limit_s": 131.758382015, "what": "cd /work && cat > lahc.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 650\nstatic int M[N+1][N+1];\nstatic int Mii[N+1];\nstatic signed", "t": 1797096184.8683343}
+{"ev": "end", "id": 14, "cpu_s": 25.146965102, "rc": 0, "killed": null, "wall_s": 26.346, "t": 1797096211.2155623}
+{"ev": "begin", "id": 15, "limit_s": 106.611416913, "what": "cd /work && cat > ils4.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 650\nstatic int M[N+1][N+1];\nstatic int Mii[N+1];\nstatic signed", "t": 1797096249.529461}
+{"ev": "end", "id": 15, "cpu_s": 20.16521944, "rc": 0, "killed": null, "wall_s": 20.899, "t": 1797096270.4295814}
+{"ev": "begin", "id": 16, "limit_s": 86.44619747299998, "what": "cd /work && cat > lns.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 650\nstatic int M[N+1][N+1];\nstatic int Mii[N+1];\nstatic signed ", "t": 1797096323.048653}
+{"ev": "end", "id": 16, "cpu_s": 20.218122827, "rc": 0, "killed": null, "wall_s": 21.111, "t": 1797096344.160228}
+{"ev": "begin", "id": 17, "limit_s": 66.22807464599998, "what": "cd /work && ./lns 5 52 e2.txt \"\" 12 2000 2>&1 | tail -6", "t": 1797096349.6200068}
+{"ev": "end", "id": 17, "cpu_s": 5.015962482, "rc": 0, "killed": null, "wall_s": 5.18, "t": 1797096354.8013582}
+{"ev": "begin", "id": 18, "limit_s": 61.21211216399999, "what": "cd /work && ./ils 30 61 f1.txt 4 2>&1 | tail -4", "t": 1797096363.3073213}
+{"ev": "end", "id": 18, "cpu_s": 30.016021439, "rc": 0, "killed": null, "wall_s": 30.249, "t": 1797096393.5575545}
+{"ev": "begin", "id": 19, "limit_s": 31.196090724999976, "what": "cd /work && cp b2.txt solution.txt && ./ils 28 71 f2.txt 8 2>&1 | tail -3", "t": 1797096398.3702683}
+{"ev": "end", "id": 19, "cpu_s": 28.020922471, "rc": 0, "killed": null, "wall_s": 28.241, "t": 1797096426.6124513}

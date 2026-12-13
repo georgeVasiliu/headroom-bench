@@ -1,0 +1,42 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt | head -50", "t": 1797104129.8765614}
+{"ev": "end", "id": 0, "cpu_s": 0.012000259, "rc": 0, "killed": null, "wall_s": 0.063, "t": 1797104129.9406056}
+{"ev": "begin", "id": 1, "limit_s": 239.987999741, "what": "mkdir -p /work && cat > /work/rect.py << 'EOF'\nimport sys\nfrom functools import lru_cache\n\nPIECE=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cells):\n    mx=min(c[0] for c in cells); my=min(c[", "t": 1797104142.432415}
+{"ev": "end", "id": 1, "cpu_s": 0.03535963, "rc": 0, "killed": null, "wall_s": 0.09, "t": 1797104142.5232887}
+{"ev": "begin", "id": 2, "limit_s": 239.952640111, "what": "cd /work && cat > /work/rect2.py << 'EOF'\nimport sys,time\nPIECE=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cells):\n    mx=min(c[0] for c in cells); my=min(c[1] for c in cells)\n    return tup", "t": 1797104148.0689335}
+{"ev": "end", "id": 2, "cpu_s": 0.054434727, "rc": 0, "killed": null, "wall_s": 0.099, "t": 1797104148.168983}
+{"ev": "begin", "id": 3, "limit_s": 239.898205384, "what": "cd /work && cat > /work/sanity.py << 'EOF'\n# sanity check exact cover solver with straight tetromino on 4x4\nimport time\nPIECE=[(0,0),(1,0),(2,0),(3,0)]\ndef norm(cells):\n    mx=min(c[0] for c in cells)", "t": 1797104160.659096}
+{"ev": "end", "id": 3, "cpu_s": 0.025364577, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1797104160.7183762}
+{"ev": "begin", "id": 4, "limit_s": 239.872840807, "what": "cd /work && cat > /work/decomp.py << 'EOF'\nPIECE=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cells):\n    mx=min(c[0] for c in cells); my=min(c[1] for c in cells)\n    return tuple(sorted((c[0]", "t": 1797104260.8735216}
+{"ev": "end", "id": 4, "cpu_s": 0.021805399, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1797104260.9270055}
+{"ev": "begin", "id": 5, "limit_s": 239.851035408, "what": "cd /work && python3 verify.py solution.txt; cat > /work/torus.py << 'EOF'\nimport time\nPIECE=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cells):\n    mx=min(c[0] for c in cells); my=min(c[1] fo", "t": 1797104278.5974896}
+{"ev": "end", "id": 5, "cpu_s": 84.240155213, "rc": 0, "killed": null, "wall_s": 84.998, "t": 1797104363.5966794}
+{"ev": "begin", "id": 6, "limit_s": 155.610880195, "what": "cd /work && python3 -c \"import scipy; print(scipy.__version__)\" 2>&1 | head -2; python3 -c \"import numpy; print(numpy.__version__)\" 2>&1|head -2; python3 -c \"import pulp\" 2>&1|head -1; ls /usr/bin | g", "t": 1797104390.1250458}
+{"ev": "end", "id": 6, "cpu_s": 0.223077594, "rc": 0, "killed": null, "wall_s": 0.275, "t": 1797104390.4012215}
+{"ev": "begin", "id": 7, "limit_s": 155.387802601, "what": "cd /work && cat > /work/lpbound.py << 'EOF'\nimport numpy as np\nfrom scipy.optimize import linprog\nPIECE=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cells):\n    mx=min(c[0] for c in cells); my", "t": 1797104395.5557978}
+{"ev": "end", "id": 7, "cpu_s": 0.834993434, "rc": 0, "killed": null, "wall_s": 1.0, "t": 1797104396.557179}
+{"ev": "begin", "id": 8, "limit_s": 154.55280916700002, "what": "cd /work && cat > /work/torus2.py << 'EOF'\nimport time,sys\nPIECE=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cells):\n    mx=min(c[0] for c in cells); my=min(c[1] for c in cells)\n    return tu", "t": 1797104412.210592}
+{"ev": "end", "id": 8, "cpu_s": 0.182245669, "rc": 0, "killed": null, "wall_s": 0.428, "t": 1797104412.6398633}
+{"ev": "begin", "id": 9, "limit_s": 154.37056349800002, "what": "cd /work && cat > /work/greedy.py << 'EOF'\nimport random,time\nPIECE=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cells):\n    mx=min(c[0] for c in cells); my=min(c[1] for c in cells)\n    return", "t": 1797104457.5059226}
+{"ev": "end", "id": 9, "cpu_s": 1.03585155, "rc": 0, "killed": null, "wall_s": 1.122, "t": 1797104458.6284842}
+{"ev": "begin", "id": 10, "limit_s": 153.334711948, "what": "cd /work && cat > /work/stats.py << 'EOF'\nPIECE=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cells):\n    mx=min(c[0] for c in cells); my=min(c[1] for c in cells)\n    return tuple(sorted((c[0]-", "t": 1797104469.3901289}
+{"ev": "end", "id": 10, "cpu_s": 0.029576969, "rc": 0, "killed": null, "wall_s": 0.155, "t": 1797104469.5457678}
+{"ev": "begin", "id": 11, "limit_s": 153.305134979, "what": "cd /work && cat > /work/pattern.py << 'EOF'\nimport json,itertools,random\ncells=json.load(open('/work/torus714.json'))  # 14 pieces of 7x14 torus, coords (x,y) 0<=x<7,0<=y<14\ndef sym(cells,kind):\n    o", "t": 1797104479.300607}
+{"ev": "end", "id": 11, "cpu_s": 0.04422253, "rc": 1, "killed": null, "wall_s": 0.22, "t": 1797104479.52204}
+{"ev": "begin", "id": 12, "limit_s": 153.260912449, "what": "cd /work && cat > /work/pattern.py << 'EOF'\nimport json,random\npieces=json.load(open('/work/torus714.json'))  # 14 pieces, each 7 cells (x,y) with 0<=x<7,0<=y<14\ndef sym(pc,kind):\n    out=[]\n    for (", "t": 1797104482.4961083}
+{"ev": "end", "id": 12, "cpu_s": 0.291896792, "rc": 0, "killed": null, "wall_s": 0.342, "t": 1797104482.8387938}
+{"ev": "begin", "id": 13, "limit_s": 152.969015657, "what": "cd /work && cat > /work/pattern2.py << 'EOF'\nimport json\npieces=json.load(open('/work/torus714.json'))\ndef sym(pc,kind):\n    out=[]\n    for (x,y) in pc:\n        if kind==0: nx,ny=x,y\n        elif kind", "t": 1797104488.5737932}
+{"ev": "end", "id": 13, "cpu_s": 6.991764842, "rc": 0, "killed": null, "wall_s": 8.907, "t": 1797104497.4838264}
+{"ev": "begin", "id": 14, "limit_s": 145.977250815, "what": "cd /work && cat > /work/pack.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 47\n#define NC 2209\n#define MAXPL 20000\n#define MAXCP 600\nstatic unsigned ", "t": 1797104561.1331825}
+{"ev": "end", "id": 14, "cpu_s": 25.126112503, "rc": 0, "killed": null, "wall_s": 27.942, "t": 1797104589.0767198}
+{"ev": "begin", "id": 15, "limit_s": 120.851138312, "what": "cd /work && sed -i 's|for(int i=0;i<ncell;i++){int c=cellList\\[i\\]; if(!occ\\[c\\]&&cnt\\[c\\]<bc){bc=cnt\\[c\\];best=c; if(bc==1)break;}}|for(int i=0;i<ncell;i++){int c=cellList[i]; if(!occ[c]\\&\\&cnt[c]>0\\", "t": 1797104596.8838165}
+{"ev": "end", "id": 15, "cpu_s": 25.12159145, "rc": 0, "killed": null, "wall_s": 26.686, "t": 1797104623.570538}
+{"ev": "begin", "id": 16, "limit_s": 95.729546862, "what": "cd /work && python3 - << 'EOF'\nimport json\np=json.load(open('/work/pattern_best.json'))\nwith open('/work/seed.txt','w') as f:\n    for pc in p:\n        f.write(' '.join('%d %d'%(x,y) for (x,y) in pc)+'", "t": 1797104652.2599192}
+{"ev": "end", "id": 16, "cpu_s": 0.229028217, "rc": 0, "killed": null, "wall_s": 0.275, "t": 1797104652.5362358}
+{"ev": "begin", "id": 17, "limit_s": 95.500518645, "what": "cd /work && timeout 60 /work/pack2 /work/seed.txt 15 /work/best1.txt 2>&1 | tail -20; python3 verify.py /work/best1.txt", "t": 1797104658.837403}
+{"ev": "end", "id": 17, "cpu_s": 15.036536852, "rc": 0, "killed": null, "wall_s": 15.213, "t": 1797104674.0512476}
+{"ev": "begin", "id": 18, "limit_s": 80.46398179299999, "what": "cd /work && wc -l seed.txt && python3 - << 'EOF'\nPIECE=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cells):\n    mx=min(c[0] for c in cells); my=min(c[1] for c in cells)\n    return tuple(sorted", "t": 1797104686.2833817}
+{"ev": "end", "id": 18, "cpu_s": 0.024378041, "rc": 0, "killed": null, "wall_s": 0.141, "t": 1797104686.4287782}
+{"ev": "begin", "id": 19, "limit_s": 80.43960375199998, "what": "cd /work && cat > /work/fixpat.py << 'EOF'\nimport json\npieces=json.load(open('/work/torus714.json'))\nPIECE=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(cells):\n    mx=min(c[0] for c in cells);", "t": 1797104701.7658482}
+{"ev": "end", "id": 19, "cpu_s": 0.046772174, "rc": 0, "killed": null, "wall_s": 0.196, "t": 1797104701.9798236}
+{"ev": "begin", "id": 20, "limit_s": 80.39283157799997, "what": "cd /work && cat > /work/pattern3.py << 'EOF'\nimport json\nlifted=json.load(open('/work/planepat.json'))\ndef sym(pc,kind):\n    out=[]\n    for (x,y) in pc:\n        if kind==0: nx,ny=x,y\n        elif kind", "t": 1797104705.216297}
+{"ev": "end", "id": 20, "cpu_s": 80.406387427, "rc": -9, "killed": "cpu", "wall_s": 96.455, "t": 1797104801.6718185}

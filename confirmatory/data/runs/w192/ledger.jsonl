@@ -1,0 +1,20 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1797068978.5279787}
+{"ev": "end", "id": 0, "cpu_s": 0.013639281, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1797068978.5910585}
+{"ev": "begin", "id": 1, "limit_s": 239.986360719, "what": "cd /work && python3 -c \"\n# count intercalates of D_20 group table\nn=20\n# elements: (0,i)=r^i i=0..9 ; (1,i)=s r^i\ndef mul(x,y):\n    a,i=x; b,j=y\n    if a==0 and b==0: return (0,(i+j)%10)\n    if a==0 a", "t": 1797069152.839158}
+{"ev": "end", "id": 1, "cpu_s": 0.024968308, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1797069152.9019494}
+{"ev": "begin", "id": 2, "limit_s": 239.961392411, "what": "cd /work && python3 -c \"\nn=20\n# element (a,i) = r^i s^a ; (a,i)(b,j) = (a^b, i + (-1)^a j)\ndef mul(x,y):\n    a,i=x; b,j=y\n    return (a^b, (i + (j if a==0 else -j))%10)\nel=[(a,i) for a in range(2) for", "t": 1797069156.276018}
+{"ev": "end", "id": 2, "cpu_s": 0.034098333, "rc": 0, "killed": null, "wall_s": 0.083, "t": 1797069156.3608053}
+{"ev": "begin", "id": 3, "limit_s": 239.927294078, "what": "cd /work && gcc -O2 -o search search.c -lm 2>&1 | head -20 && timeout 20 ./search /work/solution.txt 8 0 1 2>&1 | tail -20 && python3 verify.py solution.txt", "t": 1797069182.0952325}
+{"ev": "end", "id": 3, "cpu_s": 8.213255171, "rc": 0, "killed": null, "wall_s": 8.316, "t": 1797069190.412531}
+{"ev": "begin", "id": 4, "limit_s": 231.714038907, "what": "cd /work && gcc -O2 -o hc hc.c -lm && timeout 40 ./hc /work/hc_out.txt 25 2>&1 | tail -20; python3 verify.py hc_out.txt", "t": 1797069207.6153386}
+{"ev": "end", "id": 4, "cpu_s": 0.574335315, "rc": 0, "killed": null, "wall_s": 0.624, "t": 1797069208.2407475}
+{"ev": "begin", "id": 5, "limit_s": 231.139703592, "what": "cd /work && for n in 6 8 10; do gcc -O2 -DN=$n -o sa$n sa.c -lm || exit 1; done && for n in 6 8 10; do echo \"== n=$n\"; timeout 15 ./sa$n /work/b$n.txt 6 0 7 2>&1 | tail -4; done", "t": 1797069339.4171443}
+{"ev": "end", "id": 5, "cpu_s": 18.716652868, "rc": 0, "killed": null, "wall_s": 18.896, "t": 1797069358.3147438}
+{"ev": "begin", "id": 6, "limit_s": 212.423050724, "what": "cd /work && gcc -O2 -DN=12 -o sa12 sa.c -lm && gcc -O2 -DN=14 -o sa14 sa.c -lm && (timeout 25 ./sa12 /work/b12.txt 18 0 3 2>&1 | tail -3) && (timeout 25 ./sa10 /work/b10.txt 18 0 11 2>&1 | tail -3)", "t": 1797069478.8669136}
+{"ev": "end", "id": 6, "cpu_s": 36.432123515, "rc": 0, "killed": null, "wall_s": 36.8, "t": 1797069515.66826}
+{"ev": "begin", "id": 7, "limit_s": 175.990927209, "what": "cd /work && cat b12.txt && python3 -c \"\nL=[list(map(int,l.split())) for l in open('b12.txt')]\nn=12\ndef pc(a,b):\n    inv={v:i for i,v in enumerate(a)}\n    perm=[b[inv[s]] for s in range(n)]\n    return ", "t": 1797069520.5979044}
+{"ev": "end", "id": 7, "cpu_s": 0.025972144, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1797069520.6589694}
+{"ev": "begin", "id": 8, "limit_s": 175.96495506500003, "what": "cd /work && python3 -c \"\nL=[list(map(int,l.split())) for l in open('b12.txt')]\nn=12\ndef pc(a,b):\n    inv={v:i for i,v in enumerate(a)}\n    perm=[b[inv[s]] for s in range(n)]\n    return sum(1 for s in ", "t": 1797069563.1443224}
+{"ev": "end", "id": 8, "cpu_s": 0.023037601, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1797069563.2129781}
+{"ev": "begin", "id": 9, "limit_s": 175.94191746400003, "what": "cd /work && python3 -c \"\nL=[list(map(int,l.split())) for l in open('b12.txt')]\nn=12\ndef pc(a,b):\n    inv={v:i for i,v in enumerate(a)}\n    perm=[b[inv[s]] for s in range(n)]\n    return sum(1 for s in ", "t": 1797069628.3056266}
+{"ev": "end", "id": 9, "cpu_s": 0.023912046, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1797069628.3728564}

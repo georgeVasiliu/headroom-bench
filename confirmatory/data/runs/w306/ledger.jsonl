@@ -1,0 +1,24 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ====; cat /work/verify.py; echo ====; cat /work/solution.txt", "t": 1797095190.0091746}
+{"ev": "end", "id": 0, "cpu_s": 0.009642022, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1797095190.0698998}
+{"ev": "begin", "id": 1, "limit_s": 239.990357978, "what": "cd /work && gcc -O2 -o snake snake.c && time ./snake 3000000 12345 0 2>&1 | tail -5", "t": 1797095211.085181}
+{"ev": "end", "id": 1, "cpu_s": 0.098976793, "rc": 0, "killed": null, "wall_s": 0.143, "t": 1797095211.2288868}
+{"ev": "begin", "id": 2, "limit_s": 239.891381185, "what": "cd /work && ./snake 3000000 12345 0 2>err.txt | head -1; echo \"---stderr---\"; tail -3 err.txt", "t": 1797095212.4611752}
+{"ev": "end", "id": 2, "cpu_s": 0.0104924, "rc": 0, "killed": null, "wall_s": 0.046, "t": 1797095212.508428}
+{"ev": "begin", "id": 3, "limit_s": 239.880888785, "what": "cd /work && ./snake 100000000 12345 0 2>err.txt | head -1; grep -c best err.txt; tail -1 err.txt; wc -l < err.txt", "t": 1797095216.663847}
+{"ev": "end", "id": 3, "cpu_s": 0.014877317, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797095216.7292905}
+{"ev": "begin", "id": 4, "limit_s": 239.866011468, "what": "cd /work && sed -i 's/  printf(\"%d\\\\n\",bestlen);/  fprintf(stderr,\"TOTALNODES %lld\\\\n\",nodes);\\n  printf(\"%d\\\\n\",bestlen);/' snake.c && gcc -O2 -o snake snake.c && ./snake 100000000 12345 0 2>err.txt ", "t": 1797095220.8111098}
+{"ev": "end", "id": 4, "cpu_s": 0.087992322, "rc": 0, "killed": null, "wall_s": 0.133, "t": 1797095220.9453251}
+{"ev": "begin", "id": 5, "limit_s": 239.778019146, "what": "cd /work && sed -i 's/^int cand\\[6\\], nc;$/int candbuf[600][6]; int ncbuf[600]; int depth=0;/' snake.c && python3 - <<'EOF'\nimport re\ns=open('/work/snake.c').read()\ns=s.replace(\"  int last=path[plen-1", "t": 1797095229.0253773}
+{"ev": "end", "id": 5, "cpu_s": 0.06539072, "rc": 0, "killed": null, "wall_s": 0.132, "t": 1797095229.1584768}
+{"ev": "begin", "id": 6, "limit_s": 239.712628426, "what": "cd /work && gcc -O2 -o snake snake.c && timeout 60 ./snake 50000000 12345 0 2>err.txt | head -1; grep TOTAL err.txt; tail -2 err.txt", "t": 1797095235.2094855}
+{"ev": "end", "id": 6, "cpu_s": 2.377084204, "rc": 0, "killed": null, "wall_s": 2.497, "t": 1797095237.7077904}
+{"ev": "begin", "id": 7, "limit_s": 237.335544222, "what": "cd /work && timeout 100 ./snake 2000000000 999 0 2>err.txt | head -1; grep TOTAL err.txt; tail -2 err.txt", "t": 1797095239.9722896}
+{"ev": "end", "id": 7, "cpu_s": 91.427230316, "rc": 0, "killed": null, "wall_s": 97.433, "t": 1797095337.4062824}
+{"ev": "begin", "id": 8, "limit_s": 145.908313906, "what": "cd /work && gcc -O2 -o snake snake.c && for m in 0 1 2; do for s in 1 2 3; do r=$(timeout 30 ./snake 6 $((s*7919)) $m 0 100000000 2>/dev/null | head -1); echo \"mode $m seed $s -> $r\"; done; done", "t": 1797095362.4684503}
+{"ev": "end", "id": 8, "cpu_s": 77.732058023, "rc": 0, "killed": null, "wall_s": 81.764, "t": 1797095444.234018}
+{"ev": "begin", "id": 9, "limit_s": 68.17625588300001, "what": "cd /work && python3 - <<'EOF'\ns=open('snake.c').read()\ns=s.replace('''void dfs(int depth){\n  if(plen>rbestlen){ rbestlen=plen; memcpy(rbest,path,sizeof(int)*plen);\n     if(plen>bestlen){ bestlen=plen;", "t": 1797095452.5845323}
+{"ev": "end", "id": 9, "cpu_s": 51.940469539, "rc": 0, "killed": null, "wall_s": 55.228, "t": 1797095507.8131542}
+{"ev": "begin", "id": 10, "limit_s": 16.23578634400002, "what": "cd /work && tail -n +2 best_path.txt > solution.txt && python3 verify.py solution.txt && wc -l solution.txt", "t": 1797095509.6866722}
+{"ev": "end", "id": 10, "cpu_s": 0.033671666, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1797095509.7642927}
+{"ev": "begin", "id": 11, "limit_s": 16.202114678000015, "what": "cd /work && timeout 14 ./snake 13 424242 2 0 100000000000 bp2.txt 2>err2.txt >/dev/null; grep -E \"best 19\" err2.txt | tail -2; head -1 bp2.txt", "t": 1797095511.7642968}
+{"ev": "end", "id": 11, "cpu_s": 13.506857277, "rc": 0, "killed": null, "wall_s": 14.058, "t": 1797095525.8232586}

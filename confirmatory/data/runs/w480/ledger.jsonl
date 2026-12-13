@@ -1,0 +1,28 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1797105173.1246877}
+{"ev": "end", "id": 0, "cpu_s": 0.009997635, "rc": 0, "killed": null, "wall_s": 0.102, "t": 1797105173.227824}
+{"ev": "begin", "id": 1, "limit_s": 239.990002365, "what": "mkdir -p /work/s && cd /work && cat > rect.py <<'EOF'\nimport sys\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((", "t": 1797105192.8258798}
+{"ev": "end", "id": 1, "cpu_s": 0.018611797, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1797105192.885775}
+{"ev": "begin", "id": 2, "limit_s": 239.971390568, "what": "cd /work && cat > tile.py <<'EOF'\nimport sys\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-my) for x,y i", "t": 1797105196.5432777}
+{"ev": "end", "id": 2, "cpu_s": 0.049490318, "rc": 0, "killed": null, "wall_s": 0.103, "t": 1797105196.6474473}
+{"ev": "begin", "id": 3, "limit_s": 239.92190025, "what": "cd /work && cat > tile2.py <<'EOF'\nimport sys\ndef shapes_of(P):\n    def norm(c):\n        mx=min(x for x,y in c); my=min(y for x,y in c)\n        return tuple(sorted((x-mx,y-my) for x,y in c))\n    shape", "t": 1797105206.620058}
+{"ev": "end", "id": 3, "cpu_s": 0.119175743, "rc": 0, "killed": null, "wall_s": 0.167, "t": 1797105206.7873235}
+{"ev": "begin", "id": 4, "limit_s": 239.802724507, "what": "cd /work && cat > torus.py <<'EOF'\nimport random\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-my) for x", "t": 1797105223.260829}
+{"ev": "end", "id": 4, "cpu_s": 3.744447429, "rc": 0, "killed": null, "wall_s": 4.82, "t": 1797105228.0838172}
+{"ev": "begin", "id": 5, "limit_s": 236.058277078, "what": "cd /work && cat > inv.py <<'EOF'\nfrom fractions import Fraction\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x", "t": 1797105238.9348435}
+{"ev": "end", "id": 5, "cpu_s": 39.515277455, "rc": 0, "killed": null, "wall_s": 43.504, "t": 1797105282.4398165}
+{"ev": "begin", "id": 6, "limit_s": 196.54299962300001, "what": "cd /work && cat > t2.py <<'EOF'\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-my) for x,y in c))\nshapes=", "t": 1797105316.6817145}
+{"ev": "end", "id": 6, "cpu_s": 90.55541206, "rc": 0, "killed": null, "wall_s": 103.754, "t": 1797105420.4363894}
+{"ev": "begin", "id": 7, "limit_s": 105.987587563, "what": "cd /work && cat > ext.py <<'EOF'\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-my) for x,y in c))\nshapes", "t": 1797105446.020436}
+{"ev": "end", "id": 7, "cpu_s": 0.071901597, "rc": 0, "killed": null, "wall_s": 0.265, "t": 1797105446.2896407}
+{"ev": "begin", "id": 8, "limit_s": 105.91568596600001, "what": "cd /work && cat > clip.py <<'EOF'\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(x for x,y in c); my=min(y for x,y in c)\n    return tuple(sorted((x-mx,y-my) for x,y in c))\nshape", "t": 1797105460.1018121}
+{"ev": "end", "id": 8, "cpu_s": 0.09289371, "rc": 0, "killed": null, "wall_s": 0.299, "t": 1797105460.4019217}
+{"ev": "begin", "id": 9, "limit_s": 105.82279225600001, "what": "cd /work && gcc -O2 -o lns lns.c 2>&1 | head -20 && timeout 60 ./lns 40 1", "t": 1797105530.7061677}
+{"ev": "end", "id": 9, "cpu_s": 40.193547269, "rc": 0, "killed": null, "wall_s": 40.485, "t": 1797105571.1924198}
+{"ev": "begin", "id": 10, "limit_s": 65.62924498700002, "what": "cd /work && python3 - <<'EOF'\ns=open('lns.c').read()\nold=\"\"\"  int c=regc[pos];\n  int s=covStart[c], e=covStart[c+1], n=e-s;\n  int off=(n>1)?rnd(n):0;\n  for(int t=0;t<n;t++){\n    int p=covList[s+(t+off", "t": 1797105584.773945}
+{"ev": "end", "id": 10, "cpu_s": 32.231338772, "rc": 0, "killed": null, "wall_s": 32.788, "t": 1797105617.5627098}
+{"ev": "begin", "id": 11, "limit_s": 33.397906215000035, "what": "cd /work && gcc -O2 -o maxpack maxpack.c && timeout 30 ./maxpack 20 150000 1", "t": 1797105651.584178}
+{"ev": "end", "id": 11, "cpu_s": 20.121349333, "rc": 0, "killed": null, "wall_s": 20.316, "t": 1797105671.9010425}
+{"ev": "begin", "id": 12, "limit_s": 13.276556882000023, "what": "cd /work && gcc -O2 -o lns2 lns2.c && timeout 25 ./lns2 9 7 2>&1 | tail -25", "t": 1797105766.4475834}
+{"ev": "end", "id": 12, "cpu_s": 9.174058736, "rc": 0, "killed": null, "wall_s": 9.26, "t": 1797105775.7087913}
+{"ev": "begin", "id": 13, "limit_s": 4.102498146000016, "what": "cd /work && sed -i 's|int p=covList\\[s+(t+off)%n\\]; int ok=1;\\n        for(int k=0;k<7;k++) if(board\\[pl\\[p\\]\\[k\\]\\]){ok=0;break;}|X|' lns3.c && python3 - <<'EOF'\ns=open('lns3.c').read()\nold=\"\"\"      ", "t": 1797105809.2226825}
+{"ev": "end", "id": 13, "cpu_s": 2.788158408, "rc": 0, "killed": null, "wall_s": 2.854, "t": 1797105812.0775309}

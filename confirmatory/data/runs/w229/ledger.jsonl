@@ -1,0 +1,36 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/method.md; echo ===; ls -la /work", "t": 1797068585.742935}
+{"ev": "end", "id": 0, "cpu_s": 0.012085422, "rc": 0, "killed": null, "wall_s": 0.063, "t": 1797068585.8067398}
+{"ev": "begin", "id": 1, "limit_s": 239.987914578, "what": "cat /work/verify.py; echo ===; cat /work/solution.txt", "t": 1797068586.616613}
+{"ev": "end", "id": 1, "cpu_s": 0.009366308, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1797068586.6708918}
+{"ev": "begin", "id": 2, "limit_s": 239.97854827, "what": "cd /work && python3 - <<'EOF'\ns=open('solve.c').read()\nold=\"\"\"      /* check duplicate existing row */\n      int dup=0;\n      for(int r=0;r<nrows;r++){ int eq=1; for(int k=0;k<7;k++) if(cellrow[r][k]!", "t": 1797068657.4035945}
+{"ev": "end", "id": 2, "cpu_s": 0.369437928, "rc": 0, "killed": null, "wall_s": 0.46, "t": 1797068657.8644178}
+{"ev": "begin", "id": 3, "limit_s": 239.609110342, "what": "cd /work && timeout 60 ./solve 100 out100.txt 20; ls -la out100.txt 2>/dev/null; head -2 out100.txt 2>/dev/null", "t": 1797068664.0443282}
+{"ev": "end", "id": 3, "cpu_s": 20.015887727, "rc": 1, "killed": null, "wall_s": 24.922, "t": 1797068688.970098}
+{"ev": "begin", "id": 4, "limit_s": 219.593222615, "what": "cd /work && cat > rect.py <<'EOF'\nimport sys\nfrom functools import lru_cache\nbase=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(p[0] for p in c); my=min(p[1] for p in c)\n    retu", "t": 1797068696.3191752}
+{"ev": "end", "id": 4, "cpu_s": 0.041929645, "rc": 0, "killed": null, "wall_s": 0.21, "t": 1797068696.5298278}
+{"ev": "begin", "id": 5, "limit_s": 219.55129297, "what": "cd /work && sed -i 's/^static int timedout=0;/static int timedout=0;\\nstatic int maxdepth=0;/' solve.c && sed -i 's/  nodecount++;/  nodecount++; if(nchosen>maxdepth){maxdepth=nchosen; fprintf(stderr,", "t": 1797068701.7762272}
+{"ev": "end", "id": 5, "cpu_s": 0.354630361, "rc": 0, "killed": null, "wall_s": 0.652, "t": 1797068702.4302464}
+{"ev": "begin", "id": 6, "limit_s": 219.196662609, "what": "cd /work && python3 - <<'EOF'\ns=open('solve.c').read()\ns=s.replace(\"#define N 47\",\"#ifndef NVAL\\n#define NVAL 47\\n#endif\\n#define N NVAL\")\ns=s.replace('  nodecount++; if(nchosen>maxdepth){maxdepth=nch", "t": 1797068734.3295681}
+{"ev": "end", "id": 6, "cpu_s": 0.44521004, "rc": 0, "killed": null, "wall_s": 0.5, "t": 1797068734.8310373}
+{"ev": "begin", "id": 7, "limit_s": 218.751452569, "what": "cd /work && cat > bf.py <<'EOF'\nimport sys\nN=int(sys.argv[1]); H=int(sys.argv[2])\nbase=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(p[0] for p in c); my=min(p[1] for p in c)\n   ", "t": 1797068739.1456301}
+{"ev": "end", "id": 7, "cpu_s": 0.214621079, "rc": 0, "killed": null, "wall_s": 0.26, "t": 1797068739.406812}
+{"ev": "begin", "id": 8, "limit_s": 218.53683149, "what": "cd /work && timeout 100 python3 bf.py 10 6 | tail -1; timeout 60 ./solve10 6 t10_6.txt 20 2>&1|tail -1; timeout 40 ./solve 5 out5.txt 25 2>&1|tail -2; echo \"---\"; cat out5.txt 2>/dev/null|wc -l", "t": 1797068747.5219276}
+{"ev": "end", "id": 8, "cpu_s": 3.681242495, "rc": 0, "killed": null, "wall_s": 3.792, "t": 1797068751.3154712}
+{"ev": "begin", "id": 9, "limit_s": 214.855588995, "what": "cd /work && gcc -O2 -o greedy greedy.c && timeout 60 ./greedy 100000 g.txt 25 2>&1 | tail -15", "t": 1797068782.4633305}
+{"ev": "end", "id": 9, "cpu_s": 25.270708997, "rc": 0, "killed": null, "wall_s": 25.562, "t": 1797068808.0264592}
+{"ev": "begin", "id": 10, "limit_s": 189.58487999800002, "what": "cd /work && cat > torus.py <<'EOF'\nimport sys\nbase=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(p[0] for p in c); my=min(p[1] for p in c)\n    return tuple(sorted((p[0]-mx,p[1]-m", "t": 1797068841.2988887}
+{"ev": "end", "id": 10, "cpu_s": 118.861881143, "rc": 124, "killed": null, "wall_s": 120.059, "t": 1797068961.3599}
+{"ev": "begin", "id": 11, "limit_s": 70.72299885500001, "what": "cd /work && cp g.txt solution.txt && python3 verify.py solution.txt && wc -l solution.txt", "t": 1797068964.4593337}
+{"ev": "end", "id": 11, "cpu_s": 0.047169556, "rc": 0, "killed": null, "wall_s": 0.093, "t": 1797068964.5551646}
+{"ev": "begin", "id": 12, "limit_s": 70.67582929900001, "what": "cd /work && gcc -O2 -o lns lns.c && timeout 60 ./lns solution.txt lns_out.txt 45 2>&1 | tail -12; wc -l lns_out.txt", "t": 1797068997.0344186}
+{"ev": "end", "id": 12, "cpu_s": 45.244378535, "rc": 0, "killed": null, "wall_s": 45.534, "t": 1797069042.5746229}
+{"ev": "begin", "id": 13, "limit_s": 25.431450764000004, "what": "cd /work && gcc -O2 -o torus torus.c && timeout 20 ./torus 3000000 2>&1 | tail -20", "t": 1797069092.6485865}
+{"ev": "end", "id": 13, "cpu_s": 3.011201532, "rc": 0, "killed": null, "wall_s": 3.075, "t": 1797069095.724169}
+{"ev": "begin", "id": 14, "limit_s": 22.420249232000003, "what": "cd /work && python3 - <<'EOF'\ns=open('torus.c').read()\ns=s.replace('''int main(int argc,char**argv){\n  long long lim=atoll(argv[1]);\n  int sizes[][2]={{7,4},{4,7},{7,7},{7,8},{7,9},{7,11},{7,14},{8,7}", "t": 1797069118.7051616}
+{"ev": "end", "id": 14, "cpu_s": 0.378118606, "rc": 0, "killed": null, "wall_s": 0.423, "t": 1797069119.1291344}
+{"ev": "begin", "id": 15, "limit_s": 22.042130626000016, "what": "cd /work && cat > periodic.py <<'EOF'\nbase=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(p[0] for p in c); my=min(p[1] for p in c)\n    return tuple(sorted((p[0]-mx,p[1]-my) for p", "t": 1797069128.1109138}
+{"ev": "end", "id": 15, "cpu_s": 0.113989432, "rc": 0, "killed": null, "wall_s": 0.163, "t": 1797069128.2743208}
+{"ev": "begin", "id": 16, "limit_s": 21.928141194000005, "what": "cd /work && python3 verify.py periodic.txt && cp periodic.txt solution.txt && echo saved && timeout 20 ./lns2 periodic.txt lns_out.txt 12 2>&1 | tail -8; python3 verify.py lns_out.txt; wc -l lns_out.t", "t": 1797069132.114855}
+{"ev": "end", "id": 16, "cpu_s": 12.065830792, "rc": 0, "killed": null, "wall_s": 12.181, "t": 1797069144.2972243}
+{"ev": "begin", "id": 17, "limit_s": 9.862310401999991, "what": "cd /work && cp lns_out.txt solution.txt && python3 verify.py solution.txt && timeout 15 ./lns2 solution.txt lns_out2.txt 7 2>&1|tail -3; python3 verify.py lns_out2.txt 2>/dev/null; if [ -f lns_out2.tx", "t": 1797069151.0372157}
+{"ev": "end", "id": 17, "cpu_s": 7.095149028, "rc": 0, "killed": null, "wall_s": 7.196, "t": 1797069158.2345517}

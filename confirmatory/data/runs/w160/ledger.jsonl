@@ -1,0 +1,24 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/method.md; echo ===; ls -la /work", "t": 1797072599.985857}
+{"ev": "end", "id": 0, "cpu_s": 0.014446186, "rc": 0, "killed": null, "wall_s": 0.072, "t": 1797072600.0588467}
+{"ev": "begin", "id": 1, "limit_s": 239.985553814, "what": "cat /work/verify.py; echo ===; cat /work/solution.txt", "t": 1797072601.1317139}
+{"ev": "end", "id": 1, "cpu_s": 0.010456129, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1797072601.1857593}
+{"ev": "begin", "id": 2, "limit_s": 239.975097685, "what": "cd /work && gcc -O2 -o snake snake.c 2>&1 && time ./snake 200000 12345 && python3 verify.py best.txt", "t": 1797072655.9458182}
+{"ev": "end", "id": 2, "cpu_s": 51.108955354, "rc": -9, "killed": "wall", "wall_s": 60.018, "t": 1797072715.9647987}
+{"ev": "begin", "id": 3, "limit_s": 188.866142331, "what": "cd /work && sed -i 's/long long iters = argc>1? atoll(argv\\[1\\]) : 1000000;/long long iters = argc>1? atoll(argv[1]) : 1000000;\\n  double tlim = argc>3? atof(argv[3]) : 10.0;\\n  time_t t0=time(0);/' s", "t": 1797072718.4250138}
+{"ev": "end", "id": 3, "cpu_s": 17.850865142, "rc": 0, "killed": null, "wall_s": 19.594, "t": 1797072738.026835}
+{"ev": "begin", "id": 4, "limit_s": 171.01527718900002, "what": "cd /work && cat > dbg.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define NV 504\nstatic int nb[NV][6];\nstatic int idx(int x,int y,int z){return x*72+y*9+z;}\nstatic void build", "t": 1797072750.5881653}
+{"ev": "end", "id": 4, "cpu_s": 0.081025926, "rc": 0, "killed": null, "wall_s": 0.136, "t": 1797072750.7256858}
+{"ev": "begin", "id": 5, "limit_s": 170.93425126300002, "what": "cd /work && cat > dbg2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define NV 504\nstatic int nb[NV][6];\nstatic int p[NV],pos[NV],m;\nstatic unsigned long long rs=8817264546332", "t": 1797072762.054695}
+{"ev": "end", "id": 5, "cpu_s": 0.122977943, "rc": 1, "killed": null, "wall_s": 0.174, "t": 1797072762.2300026}
+{"ev": "begin", "id": 6, "limit_s": 170.81127332, "what": "cd /work && cat > dbg3.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define NV 504\nstatic int nb[NV][6];\nstatic int p[NV],pos[NV],m;\nstatic unsigned long long rs=8817264546332", "t": 1797072777.0462105}
+{"ev": "end", "id": 6, "cpu_s": 0.113510616, "rc": 0, "killed": null, "wall_s": 0.159, "t": 1797072777.2065632}
+{"ev": "begin", "id": 7, "limit_s": 170.697762704, "what": "cd /work && cat > dbg4.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define NV 504\nstatic int nb[NV][6];\nstatic int p[NV],pos[NV],m;\nstatic unsigned long long rs=8817264546332", "t": 1797072801.610305}
+{"ev": "end", "id": 7, "cpu_s": 0.115369036, "rc": 0, "killed": null, "wall_s": 0.16, "t": 1797072801.7713573}
+{"ev": "begin", "id": 8, "limit_s": 170.582393668, "what": "cd /work && gcc -O2 -o snake snake.c && ./snake 3000 12345 15 && python3 verify.py best.txt", "t": 1797072872.627854}
+{"ev": "end", "id": 8, "cpu_s": 12.028778519, "rc": 0, "killed": null, "wall_s": 14.405, "t": 1797072887.0339167}
+{"ev": "begin", "id": 9, "limit_s": 158.553615149, "what": "cd /work && ./snake 0 1 8 && ./snake 20000 7 8 && ./snake 200000 3 8", "t": 1797072889.4710772}
+{"ev": "end", "id": 9, "cpu_s": 22.79285235, "rc": 0, "killed": null, "wall_s": 23.536, "t": 1797072913.007668}
+{"ev": "begin", "id": 10, "limit_s": 135.76076279900002, "what": "cd /work && ./snake 3000 12345 6 >/dev/null; python3 -c \"\nimport sys\nP=[tuple(map(int,l.split())) for l in open('/work/best.txt')]\nprint(len(P))\nst=[]\nfor a,b in zip(P,P[1:]):\n    d=[(b[i]-a[i])%m for", "t": 1797072954.590806}
+{"ev": "end", "id": 10, "cpu_s": 5.054538714, "rc": 0, "killed": null, "wall_s": 5.434, "t": 1797072960.0256732}
+{"ev": "begin", "id": 11, "limit_s": 130.706224085, "what": "cd /work && gcc -O2 -o snake snake.c && ./snake 3000 11 10 && python3 verify.py best.txt", "t": 1797073056.1441875}
+{"ev": "end", "id": 11, "cpu_s": 9.720668256, "rc": 0, "killed": null, "wall_s": 9.889, "t": 1797073066.0346591}

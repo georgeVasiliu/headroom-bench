@@ -1,0 +1,1 @@
+seed 6 mode 1 par 400 bestE 10375

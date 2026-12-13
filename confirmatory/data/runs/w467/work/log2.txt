@@ -1,0 +1,2 @@
+start E=7303
+final E=7303 flips=169000000

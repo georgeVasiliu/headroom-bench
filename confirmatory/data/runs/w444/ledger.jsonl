@@ -1,0 +1,34 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; cat /work/method.md; echo \"-----\"; ls -la /work", "t": 1797067162.113191}
+{"ev": "end", "id": 0, "cpu_s": 0.012169174, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1797067162.1818962}
+{"ev": "begin", "id": 1, "limit_s": 239.987830826, "what": "cat /work/verify.py; echo \"-----\"; cat /work/solution.txt", "t": 1797067163.2350366}
+{"ev": "end", "id": 1, "cpu_s": 0.009197843, "rc": 0, "killed": null, "wall_s": 0.042, "t": 1797067163.2777019}
+{"ev": "begin", "id": 2, "limit_s": 239.978632983, "what": "cd /work && python3 -c \"\nimport sys\nprint(sys.version)\nfor m in ['scipy','numpy','pulp','ortools','networkx','z3','cvxpy']:\n    try:\n        __import__(m); print(m,'YES')\n    except Exception as e: pr", "t": 1797067206.8574297}
+{"ev": "end", "id": 2, "cpu_s": 0.270779169, "rc": 0, "killed": null, "wall_s": 0.717, "t": 1797067207.5754392}
+{"ev": "begin", "id": 3, "limit_s": 239.707853814, "what": "cd /work && python3 -c \"\nimport scipy; print(scipy.__version__)\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nprint('milp ok')\n\"", "t": 1797067208.9131536}
+{"ev": "end", "id": 3, "cpu_s": 0.825469637, "rc": 0, "killed": null, "wall_s": 3.803, "t": 1797067212.717628}
+{"ev": "begin", "id": 4, "limit_s": 238.882384177, "what": "cd /work && gcc -O2 -o snake snake.c && time ./snake 7 8 9 10 1 s1.txt 0 2>&1 | tail -20 && python3 verify.py s1.txt", "t": 1797067259.150697}
+{"ev": "end", "id": 4, "cpu_s": 10.164014283, "rc": 0, "killed": null, "wall_s": 10.253, "t": 1797067269.405156}
+{"ev": "begin", "id": 5, "limit_s": 228.718369894, "what": "cd /work && for d in \"3 4 5\" \"4 5 6\" \"3 5 7\"; do echo \"== $d\"; timeout 40 ./snake $d 8 1 /tmp/o.txt 1 2>&1 | tail -3; done", "t": 1797067295.9447594}
+{"ev": "end", "id": 5, "cpu_s": 28.121887645, "rc": 0, "killed": null, "wall_s": 24.282, "t": 1797067320.2284737}
+{"ev": "begin", "id": 6, "limit_s": 200.596482249, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('snake.c').read()\nold=s[s.index('/* strong bound'):s.index('static void dfs(void)')]\nnew='''/* strong bound: BFS from e over set {unused with cnt<=1} plu", "t": 1797067350.5861983}
+{"ev": "end", "id": 6, "cpu_s": 40.353550268, "rc": 0, "killed": null, "wall_s": 41.476, "t": 1797067392.0631864}
+{"ev": "begin", "id": 7, "limit_s": 160.242931981, "what": "cd /work && cp s1.txt solution.txt && python3 verify.py solution.txt", "t": 1797067422.7898266}
+{"ev": "end", "id": 7, "cpu_s": 0.034632653, "rc": 0, "killed": null, "wall_s": 0.074, "t": 1797067422.864324}
+{"ev": "begin", "id": 8, "limit_s": 160.208299328, "what": "cd /work && gcc -O2 -o ils ils.c && for d in \"3 4 5\" \"4 5 6\"; do echo \"== $d\"; timeout 30 ./ils $d 5 1 12 2>&1 | tail -1; done", "t": 1797067435.5807996}
+{"ev": "end", "id": 8, "cpu_s": 10.152136139, "rc": 0, "killed": null, "wall_s": 10.285, "t": 1797067445.866352}
+{"ev": "begin", "id": 9, "limit_s": 150.056163189, "what": "cd /work && python3 - <<'EOF'\ns=open('ils.c').read()\ni=s.index('  int remv_[MAXN];')\nj=s.index('  writeBest();\\n  fprintf(stderr')\nnew='''  int remv_[MAXN];\n  while(now()-t0<timeLimit){\n    iters++;\n ", "t": 1797067495.4944224}
+{"ev": "end", "id": 9, "cpu_s": 18.193647089, "rc": 0, "killed": null, "wall_s": 23.414, "t": 1797067518.9092717}
+{"ev": "begin", "id": 10, "limit_s": 131.8625161, "what": "cd /work && cat > lp.py <<'EOF'\nimport numpy as np, scipy.sparse as sp\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nD=(7,8,9)\ns1,s2=D[1]*D[2],D[2]\nN=D[0]*D[1]*D[2]\ndef vid(x,y,z): return ", "t": 1797067571.5268471}
+{"ev": "end", "id": 10, "cpu_s": 1.157081046, "rc": 0, "killed": null, "wall_s": 1.207, "t": 1797067572.734685}
+{"ev": "begin", "id": 11, "limit_s": 130.705435054, "what": "cd /work && sed -i 's/addrow(d,0,0)  # sum y - sum x = -1  (allow >= -1? path: sum y = sum x -1)/addrow(d,-1,-1)/' lp.py && timeout 100 python3 lp.py", "t": 1797067577.361908}
+{"ev": "end", "id": 11, "cpu_s": 0.944237961, "rc": 1, "killed": null, "wall_s": 0.986, "t": 1797067578.3492332}
+{"ev": "begin", "id": 12, "limit_s": 129.761197093, "what": "cd /work && python3 - <<'EOF'\nimport numpy as np, scipy.sparse as sp\nexec(open('lp.py').read().split('res=milp')[0])\nz=np.zeros(nv)\nz[0]=1;z[1]=1\n# find edge index of (0,1)\ni=edges.index((0,1))\nz[N+i]", "t": 1797067585.0340629}
+{"ev": "end", "id": 12, "cpu_s": 0.76585631, "rc": 0, "killed": null, "wall_s": 0.821, "t": 1797067585.856153}
+{"ev": "begin", "id": 13, "limit_s": 128.995340783, "what": "cd /work && sed -i 's/  addrow({u:1,N+i:-1},-np.inf,0)/  addrow({u:-1,N+i:1},-np.inf,0)/; s/  addrow({v:1,N+i:-1},-np.inf,0)/  addrow({v:-1,N+i:1},-np.inf,0)/' lp.py && timeout 200 python3 lp.py", "t": 1797067591.598647}
+{"ev": "end", "id": 13, "cpu_s": 2.130704694, "rc": 0, "killed": null, "wall_s": 2.201, "t": 1797067593.8010733}
+{"ev": "begin", "id": 14, "limit_s": 126.86463608899999, "what": "cd /work && cat > pat.py <<'EOF'\nimport itertools\nD=(7,8,9)\ndef walk(moves, maxlen=504):\n    pos={}\n    cur=[0,0,0]\n    path=[]\n    pos[tuple(cur)]=0\n    path.append(tuple(cur))\n    i=0\n    while len(", "t": 1797067624.1767986}
+{"ev": "end", "id": 14, "cpu_s": 0.106792545, "rc": 0, "killed": null, "wall_s": 0.158, "t": 1797067624.3362381}
+{"ev": "begin", "id": 15, "limit_s": 126.75784354399998, "what": "cd /work && cat > rows.py <<'EOF'\nimport sys, random\nD=(7,8,9)\ndef build(axis, seed, nodelim=200000):\n    # rows along 'axis', positions in the other two dims torus\n    o=[i for i in range(3) if i!=ax", "t": 1797067786.7862525}
+{"ev": "end", "id": 15, "cpu_s": 0.78577626, "rc": 0, "killed": null, "wall_s": 1.256, "t": 1797067788.0432658}
+{"ev": "begin", "id": 16, "limit_s": 125.97206728399998, "what": "cd /work && cat > rows2.py <<'EOF'\nimport random, sys\nD=(7,8,9)\ndef nbpos(p,A,B):\n    u,v=p\n    return [((u+1)%A,v),((u-1)%A,v),(u,(v+1)%B),(u,(v-1)%B)]\ndef run(axis, seed, tries=4000):\n    o=[i for i", "t": 1797067842.6344414}
+{"ev": "end", "id": 16, "cpu_s": 0.618127766, "rc": 0, "killed": null, "wall_s": 0.691, "t": 1797067843.3259866}

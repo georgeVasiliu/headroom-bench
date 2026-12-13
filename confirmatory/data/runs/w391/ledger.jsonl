@@ -1,0 +1,36 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo ---- && cat verify.py && echo ---- && cat solution.txt | head -50", "t": 1797074812.483548}
+{"ev": "end", "id": 0, "cpu_s": 0.019161924, "rc": 0, "killed": null, "wall_s": 0.048, "t": 1797074812.532606}
+{"ev": "begin", "id": 1, "limit_s": 239.980838076, "what": "cd /work && python3 verify.py solution.txt && wc -l solution.txt && ls", "t": 1797074840.5126598}
+{"ev": "end", "id": 1, "cpu_s": 0.033002332, "rc": 0, "killed": null, "wall_s": 0.08, "t": 1797074840.5938134}
+{"ev": "begin", "id": 2, "limit_s": 239.947835744, "what": "cd /work && timeout 60 python3 search.py 1 20 b1.txt && tail -3 b1.txt && python3 verify.py b1.txt", "t": 1797074854.9707005}
+{"ev": "end", "id": 2, "cpu_s": 0.043116219, "rc": 1, "killed": null, "wall_s": 0.097, "t": 1797074855.0692008}
+{"ev": "begin", "id": 3, "limit_s": 239.904719525, "what": "cd /work && timeout 60 python3 search.py 1 20 b1.txt && python3 verify.py b1.txt", "t": 1797074863.9578433}
+{"ev": "end", "id": 3, "cpu_s": 19.875993459, "rc": 0, "killed": null, "wall_s": 20.1, "t": 1797074884.0592065}
+{"ev": "begin", "id": 4, "limit_s": 220.028726066, "what": "cd /work && cat > growmod.py <<'EOF'\nimport random\nfrom collections import deque\nD=(7,8,9); N=504\ndef idx(x,y,z): return (x*8+y)*9+z\nadj=[None]*N; coords=[None]*N\nfor x in range(7):\n    for y in range", "t": 1797074913.8574355}
+{"ev": "end", "id": 4, "cpu_s": 0.038291385, "rc": 1, "killed": null, "wall_s": 0.083, "t": 1797074913.941693}
+{"ev": "begin", "id": 5, "limit_s": 219.990434681, "what": "cd /work && cat > t.py <<'EOF'\nimport sys, json\nsys.path.insert(0,'/work')\nfrom growmod import run\nseed=int(sys.argv[1]); tl=float(sys.argv[2]); kw=json.loads(sys.argv[3]); out=sys.argv[4]\nprint(sys.a", "t": 1797074921.1705515}
+{"ev": "end", "id": 5, "cpu_s": 6.403099635, "rc": 0, "killed": null, "wall_s": 7.222, "t": 1797074928.3930938}
+{"ev": "begin", "id": 6, "limit_s": 213.587335046, "what": "cd /work && nproc && python3 -c \"\nimport time\nt=time.time()\nx=0\nwhile time.time()-t<3: x+=1\nprint('done',x)\n\" && for i in 1 2 3 4; do python3 -c \"\nimport time\nt=time.time()\nx=0\nwhile time.time()-t<3: ", "t": 1797074932.742706}
+{"ev": "end", "id": 6, "cpu_s": 4.885667041, "rc": 0, "killed": null, "wall_s": 6.165, "t": 1797074938.9086027}
+{"ev": "begin", "id": 7, "limit_s": 208.701668005, "what": "cd /work && python3 search3.py 3 12 /tmp/a1.txt 200 && python3 search3.py 3 12 /tmp/a2.txt 2000", "t": 1797074974.9086766}
+{"ev": "end", "id": 7, "cpu_s": 23.764132797, "rc": 0, "killed": null, "wall_s": 24.083, "t": 1797074998.9922075}
+{"ev": "begin", "id": 8, "limit_s": 184.93753520799999, "what": "cd /work && python3 search3.py 3 15 /tmp/a3.txt 10000 && python3 search3.py 3 15 /tmp/a4.txt 40000", "t": 1797075001.5581172}
+{"ev": "end", "id": 8, "cpu_s": 29.627542887, "rc": 0, "killed": null, "wall_s": 30.143, "t": 1797075031.7024298}
+{"ev": "begin", "id": 9, "limit_s": 155.30999232099998, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('search4.py').read()\ns=s.replace(\"\"\"            seq=dfs_extend(P,budget,rng,1)\n            for w in seq:\n                P.appendleft(w); inpath[w]=1\n   ", "t": 1797075049.2216108}
+{"ev": "end", "id": 9, "cpu_s": 27.146582472, "rc": 0, "killed": null, "wall_s": 30.108, "t": 1797075079.3308337}
+{"ev": "begin", "id": 10, "limit_s": 128.163409849, "what": "cd /work && ls -la /tmp/*.txt 2>/dev/null; for f in /tmp/a1.txt /tmp/a2.txt /tmp/a3.txt /tmp/a4.txt; do [ -f $f ] && echo -n \"$f \" && python3 verify.py $f; done; python3 verify.py solution.txt", "t": 1797075110.6553402}
+{"ev": "end", "id": 10, "cpu_s": 0.03080192, "rc": 0, "killed": null, "wall_s": 0.082, "t": 1797075110.738856}
+{"ev": "begin", "id": 11, "limit_s": 128.13260792900002, "what": "cd /work && cat > dbg.py <<'PYEOF'\nimport sys, random\nsys.path.insert(0,'/work')\nimport search4 as S\nfrom collections import deque\n\ndef check(p):\n    pos={v:i for i,v in enumerate(p)}\n    for i,v in e", "t": 1797075129.608901}
+{"ev": "end", "id": 11, "cpu_s": 0.210264342, "rc": 0, "killed": null, "wall_s": 0.258, "t": 1797075129.8680005}
+{"ev": "begin", "id": 12, "limit_s": 127.922343587, "what": "cd /work && cat > dbg2.py <<'PYEOF'\nimport sys, random\nsys.path.insert(0,'/work')\nimport search4 as S\nfrom collections import deque\ndef check(p):\n    pos={v:i for i,v in enumerate(p)}\n    for i,v in e", "t": 1797075134.552595}
+{"ev": "end", "id": 12, "cpu_s": 0.162223078, "rc": 0, "killed": null, "wall_s": 0.202, "t": 1797075134.755398}
+{"ev": "begin", "id": 13, "limit_s": 127.760120509, "what": "cd /work && cat > dbg3.py <<'PYEOF'\nimport sys, random\nsys.path.insert(0,'/work')\nimport search4 as S\nfrom collections import deque\nrng=random.Random(1)\ns=[rng.randrange(S.N)]; S.load(s); P=deque(s); ", "t": 1797075144.190445}
+{"ev": "end", "id": 13, "cpu_s": 0.022937781, "rc": 0, "killed": null, "wall_s": 0.085, "t": 1797075144.275854}
+{"ev": "begin", "id": 14, "limit_s": 127.73718272800001, "what": "cd /work && python3 - <<'EOF'\ns=open('search4.py').read()\ns=s.replace(\"\"\"            for w in reversed(seq):\n                P.appendleft(w); inpath[w]=1\"\"\",\"\"\"            for w in seq:\n              ", "t": 1797075161.9954567}
+{"ev": "end", "id": 14, "cpu_s": 7.968410226, "rc": 0, "killed": null, "wall_s": 8.13, "t": 1797075170.1261375}
+{"ev": "begin", "id": 15, "limit_s": 119.768772502, "what": "cd /work && cp /tmp/t1.txt solution.txt && python3 - <<'EOF'\ns=open('search4.py').read()\ns=s.replace(\"\"\"        m=len(cur); k=rng.randrange(1,min(m-1,kmax)+1)\"\"\",\"\"\"        m=len(cur)\n        if rng.r", "t": 1797075176.545943}
+{"ev": "end", "id": 15, "cpu_s": 99.2069684, "rc": 0, "killed": null, "wall_s": 100.126, "t": 1797075276.6728363}
+{"ev": "begin", "id": 16, "limit_s": 20.561804101999996, "what": "cd /work && python3 search4.py 5 12 solution.txt \"{'budget':20000,'kmax':50,'mode':'both','p1':0.10}\" ; python3 verify.py solution.txt", "t": 1797075283.5928776}
+{"ev": "end", "id": 16, "cpu_s": 11.966710584, "rc": 0, "killed": null, "wall_s": 12.123, "t": 1797075295.7163024}
+{"ev": "begin", "id": 17, "limit_s": 8.595093517999999, "what": "cd /work && python3 search4.py 21 7 solution.txt \"{'budget':30000,'kmax':60,'mode':'both','p1':0.0,'init':'solution.txt}\" 2>/dev/null; python3 search4.py 21 7 solution.txt \"{'budget':30000,'kmax':60,'", "t": 1797075298.7883646}
+{"ev": "end", "id": 17, "cpu_s": 7.064309334, "rc": 0, "killed": null, "wall_s": 7.178, "t": 1797075305.9678292}

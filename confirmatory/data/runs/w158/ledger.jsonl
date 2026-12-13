@@ -1,0 +1,22 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/method.md; echo ---; ls -la /work", "t": 1797089262.968389}
+{"ev": "end", "id": 0, "cpu_s": 0.011237703, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1797089263.0259109}
+{"ev": "begin", "id": 1, "limit_s": 239.988762297, "what": "cat /work/verify.py; echo ---; head -3 /work/solution.txt; python3 /work/verify.py /work/solution.txt", "t": 1797089263.8727872}
+{"ev": "end", "id": 1, "cpu_s": 0.039849297, "rc": 0, "killed": null, "wall_s": 0.092, "t": 1797089263.9654107}
+{"ev": "begin", "id": 2, "limit_s": 239.948913, "what": "cd /work && cat > t.py << 'EOF'\ndef dihedral(n):  # n=2m\n    m=n//2\n    # elements (i,j) i in Zm, j in Z2 ; (i,j)*(i2,j2) = (i + (i2 if j==0 else -i2))%m, j^j2\n    elems=[(i,j) for i in range(m) for j", "t": 1797089660.9015672}
+{"ev": "end", "id": 2, "cpu_s": 0.028487658, "rc": 0, "killed": null, "wall_s": 0.069, "t": 1797089660.972096}
+{"ev": "begin", "id": 3, "limit_s": 239.920425342, "what": "cd /work && python3 -c \"\ndef dihedral(n):\n    m=n//2\n    elems=[(i,j) for i in range(m) for j in range(2)]\n    idx={e:k for k,e in enumerate(elems)}\n    L=[]\n    for (i,j) in elems:\n        row=[]\n   ", "t": 1797089675.3624163}
+{"ev": "end", "id": 3, "cpu_s": 0.04827486, "rc": 0, "killed": null, "wall_s": 0.094, "t": 1797089675.457082}
+{"ev": "begin", "id": 4, "limit_s": 239.872150482, "what": "cd /work && gcc -O2 -o sa sa.c -lm 2>&1 | head -5 && timeout 100 ./sa 1 0 60 2>&1 | tail -3 && python3 verify.py best.txt", "t": 1797089686.7073572}
+{"ev": "end", "id": 4, "cpu_s": 60.261971262, "rc": 0, "killed": null, "wall_s": 60.758, "t": 1797089747.466998}
+{"ev": "begin", "id": 5, "limit_s": 179.61017922, "what": "cd /work && sed 's/^#define N 20/#ifndef N\\n#define N 20\\n#endif/' sa.c > sa2.c && gcc -O2 -DN=10 -o sa10 sa2.c -lm && (./sa10 7 0 30 2>&1 | tail -1) && cp best.txt b10.txt && python3 verify.py b10.tx", "t": 1797089780.0759094}
+{"ev": "end", "id": 5, "cpu_s": 30.233175525, "rc": 0, "killed": null, "wall_s": 30.498, "t": 1797089810.57504}
+{"ev": "begin", "id": 6, "limit_s": 149.37700369499998, "what": "cd /work && sed -e 's/^#define N 20/#ifndef N\\n#define N 20\\n#endif/' -e 's|/\\* pick random start, follow its cycle \\*/|if(rnd()<0.75){int c1=rand()%N,c2=rand()%N;if(c1==c2)continue;int oldsum=K[r1][r", "t": 1797089824.201329}
+{"ev": "end", "id": 6, "cpu_s": 25.177199547, "rc": 0, "killed": null, "wall_s": 86.177, "t": 1797089910.3791757}
+{"ev": "begin", "id": 7, "limit_s": 124.199804148, "what": "cd /work && python3 -c \"\nL=[list(map(int,l.split())) for l in open('b10b.txt')]\nn=len(L);print(n,len(set(map(tuple,L))))\nok=all(len(set(L[r]))==n for r in range(n)) and all(len(set(L[r][c] for r in ra", "t": 1797089922.427387}
+{"ev": "end", "id": 7, "cpu_s": 0.043310569, "rc": 1, "killed": null, "wall_s": 0.088, "t": 1797089922.5163965}
+{"ev": "begin", "id": 8, "limit_s": 124.156493579, "what": "cd /work && python3 - << 'EOF'\ns=open('sa2.c').read()\nold=\"\"\"    int st=rand()%N, cyc[N],nc=0,x=st;\n    do{cyc[nc++]=x;x=sig[x];}while(x!=st && nc<N);\n    if(nc<2) continue;\"\"\"\nnew=\"\"\"    int sel[N],n", "t": 1797090036.7175615}
+{"ev": "end", "id": 8, "cpu_s": 60.186899203, "rc": 0, "killed": null, "wall_s": 60.796, "t": 1797090097.514632}
+{"ev": "begin", "id": 9, "limit_s": 63.969594376, "what": "cd /work && gcc -O2 -DN=12 -o sa12 sa5.c -lm && (./sa12 11 0 40 2>&1|tail -1) && cp best.txt b12.txt && head -1 b12.txt | cut -c1-30", "t": 1797090116.209653}
+{"ev": "end", "id": 9, "cpu_s": 40.185567723, "rc": 0, "killed": null, "wall_s": 44.775, "t": 1797090160.9857264}
+{"ev": "begin", "id": 10, "limit_s": 23.784026653000012, "what": "cd /work && python3 verify.py solution.txt && ls -l solution.txt", "t": 1797090171.3760448}
+{"ev": "end", "id": 10, "cpu_s": 0.027987539, "rc": 0, "killed": null, "wall_s": 0.069, "t": 1797090171.4463851}

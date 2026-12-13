@@ -1,0 +1,28 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ----; cat /work/method.md; echo ----; ls -la /work; echo ----; cat /work/solution.txt", "t": 1797071439.8364851}
+{"ev": "end", "id": 0, "cpu_s": 0.012273275, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1797071439.8998423}
+{"ev": "begin", "id": 1, "limit_s": 239.987726725, "what": "cat /work/verify.py; echo ----; cd /work && python3 verify.py solution.txt; python3 -c \"\na=[1 if c=='+' else -1 for c in open('solution.txt').read() if c in '+-']\nn=len(a); print(n)\nE=sum(sum(a[i]*a[i", "t": 1797071457.7045305}
+{"ev": "end", "id": 1, "cpu_s": 0.059383325, "rc": 0, "killed": null, "wall_s": 0.109, "t": 1797071457.8139129}
+{"ev": "begin", "id": 2, "limit_s": 239.9283434, "what": "cd /work && cat > tst.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#define N 178\nint a[N]; int C[N];\nstatic long long energy(){ long long e=0; for(int k=1;k<N;k++){ int s=0; for(int i=0;i+k<N;i++)", "t": 1797071491.4459202}
+{"ev": "end", "id": 2, "cpu_s": 10.183264308, "rc": 0, "killed": null, "wall_s": 10.339, "t": 1797071501.7859695}
+{"ev": "begin", "id": 3, "limit_s": 229.745079092, "what": "cd /work && gcc -O2 -march=native -o ils ils.c 2>&1 | head -5; for cfg in \"0 0.0\" \"1 0.0\" \"0 2.0\"; do set -- $cfg; ./ils 8 $RANDOM b_$1_$2.txt $1 $2; done", "t": 1797071545.865685}
+{"ev": "end", "id": 3, "cpu_s": 0.195321977, "rc": 127, "killed": null, "wall_s": 0.239, "t": 1797071546.105821}
+{"ev": "begin", "id": 4, "limit_s": 229.549757115, "what": "cd /work && gcc -O2 -march=native -o ils ils.c -lm 2>&1|head -3; for cfg in \"0 0.0\" \"1 0.0\" \"0 2.0\"; do set -- $cfg; ./ils 8 $RANDOM b_$1_$2.txt $1 $2; done", "t": 1797071547.2711902}
+{"ev": "end", "id": 4, "cpu_s": 24.202617489, "rc": 0, "killed": null, "wall_s": 24.609, "t": 1797071571.8805594}
+{"ev": "begin", "id": 5, "limit_s": 205.347139626, "what": "cd /work && gcc -O2 -march=native -o tabu tabu.c 2>&1|head -3; ./tabu 3 1 tb0.txt 0 10 1; ./tabu 12 7 tb0.txt 0 10 1; ./tabu 12 7 tb1.txt 1 10 1", "t": 1797071617.555375}
+{"ev": "end", "id": 5, "cpu_s": 27.219857479, "rc": 0, "killed": null, "wall_s": 28.358, "t": 1797071645.914612}
+{"ev": "begin", "id": 6, "limit_s": 178.12728214700002, "what": "cd /work && gcc -O2 -march=native -o lahc lahc.c 2>&1|head -3; for L in 300 3000 30000; do ./lahc 7 $((RANDOM+1)) l_$L.txt $L 0; done", "t": 1797071696.3280234}
+{"ev": "end", "id": 6, "cpu_s": 21.213741318, "rc": 0, "killed": null, "wall_s": 22.575, "t": 1797071718.9038997}
+{"ev": "begin", "id": 7, "limit_s": 156.913540829, "what": "cd /work && gcc -O2 -march=native -o eo eo.c -lm 2>&1|head -3; ./eo 12 5 eo14.txt 1.4; ./eo 12 5 eo30.txt 3.0", "t": 1797071774.3773222}
+{"ev": "end", "id": 7, "cpu_s": 24.120708549, "rc": 0, "killed": null, "wall_s": 29.245, "t": 1797071803.6230657}
+{"ev": "begin", "id": 8, "limit_s": 132.79283228, "what": "cd /work && gcc -O2 -march=native -o ils2 ils2.c 2>&1|head -3; for f in b_0_0.0.txt b_1_0.0.txt b_0_2.0.txt b1.txt best.txt tb0.txt tb1.txt l_30000.txt; do [ -f $f ] && python3 -c \"\nimport sys\na=[1 if", "t": 1797071829.9456491}
+{"ev": "end", "id": 8, "cpu_s": 4.329995869, "rc": 0, "killed": null, "wall_s": 4.487, "t": 1797071834.433212}
+{"ev": "begin", "id": 9, "limit_s": 128.462836411, "what": "cd /work && ./ils2 36 101 r1.txt & ./ils2 36 202 r2.txt & ./ils2 36 303 r3.txt & wait", "t": 1797071842.4090512}
+{"ev": "end", "id": 9, "cpu_s": 108.017246594, "rc": 0, "killed": null, "wall_s": 90.932, "t": 1797071933.3423877}
+{"ev": "begin", "id": 10, "limit_s": 20.445589816999984, "what": "cd /work && cp b_0_0.0.txt solution.txt && ./ils 15 987654 r4.txt 0 0.0 b_0_0.0.txt; python3 -c \"\ndef E(f):\n    a=[1 if c=='+' else -1 for c in open(f).read() if c in '+-']\n    n=len(a); return sum(su", "t": 1797071945.1772547}
+{"ev": "end", "id": 10, "cpu_s": 15.028367983, "rc": 0, "killed": null, "wall_s": 15.232, "t": 1797071960.410079}
+{"ev": "begin", "id": 11, "limit_s": 5.4172218339999745, "what": "cd /work && gcc -O2 -march=native -o vnd vnd.c 2>&1|head -3; ./vnd 2.2 solution.txt vnd.txt && python3 -c \"\na=[1 if c=='+' else -1 for c in open('vnd.txt').read() if c in '+-']\nn=len(a);E=sum(sum(a[i]", "t": 1797071980.031247}
+{"ev": "end", "id": 11, "cpu_s": 0.241356178, "rc": 0, "killed": null, "wall_s": 0.617, "t": 1797071980.6490867}
+{"ev": "begin", "id": 12, "limit_s": 5.175865655999985, "what": "cd /work && sed 's/\\/\\* best 2-flip \\*\\//\\/* best 3-flip *\\//' vnd.c > /dev/null; cat > trip.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define N 178\nstatic", "t": 1797071992.8764026}
+{"ev": "end", "id": 12, "cpu_s": 0.3548222, "rc": 0, "killed": null, "wall_s": 0.408, "t": 1797071993.2864466}
+{"ev": "begin", "id": 13, "limit_s": 4.821043455999984, "what": "cd /work && ./ils 4.2 424242 r6.txt 0 0.0; python3 -c \"\nimport os\ndef E(f):\n    a=[1 if c=='+' else -1 for c in open(f).read() if c in '+-']\n    n=len(a); return sum(sum(a[i]*a[i+k] for i in range(n-k", "t": 1797072004.14032}
+{"ev": "end", "id": 13, "cpu_s": 4.233973235, "rc": 0, "killed": null, "wall_s": 4.424, "t": 1797072008.56534}

@@ -1,0 +1,38 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1797107157.9993355}
+{"ev": "end", "id": 0, "cpu_s": 0.013016852, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1797107158.0590663}
+{"ev": "begin", "id": 1, "limit_s": 239.986983148, "what": "cd /work && ls -la && python3 verify.py solution.txt && nproc && gcc --version | head -2", "t": 1797107177.998757}
+{"ev": "end", "id": 1, "cpu_s": 0.033721194, "rc": 0, "killed": null, "wall_s": 0.083, "t": 1797107178.0831554}
+{"ev": "begin", "id": 2, "limit_s": 239.953261954, "what": "cd /work && sed -i 's/double p = (dE<=4000)? expTab\\[dE\\] : exp(-(double)dE\\/T);/double p = exp(-(double)dE\\/T);/' sa.c && sed -i 's/^      if((it&1023)==0){/      if(0){/' sa.c && gcc -O2 -o sa sa.c ", "t": 1797107188.9140644}
+{"ev": "end", "id": 2, "cpu_s": 2.360262495, "rc": 0, "killed": null, "wall_s": 2.414, "t": 1797107191.3296783}
+{"ev": "begin", "id": 3, "limit_s": 237.592999459, "what": "cd /work && cat > sweep.sh <<'EOF'\nfor T0 in 200 100 50 20 8; do\n for T1 in 0.5 0.05; do\n  for st in 200000; do\n   ./sa 7 $T0 $T1 $st 10 /tmp/sw.txt 1e9 2>/dev/null >/dev/null\n   echo \"T0=$T0 T1=$T1 s", "t": 1797107199.595905}
+{"ev": "end", "id": 3, "cpu_s": 7.340568346, "rc": 0, "killed": null, "wall_s": 7.406, "t": 1797107207.0025692}
+{"ev": "begin", "id": 4, "limit_s": 230.252431113, "what": "cd /work && gcc -O2 -march=native -o tabu tabu.c -lm && time ./tabu 1 8 18 1000000 5000 8 /tmp/b1.txt 8 2>&1 | tail -6", "t": 1797107239.2319415}
+{"ev": "end", "id": 4, "cpu_s": 8.128594554, "rc": 0, "killed": null, "wall_s": 10.647, "t": 1797107249.8794253}
+{"ev": "begin", "id": 5, "limit_s": 222.123836559, "what": "cd /work && gcc -O2 -march=native -o sa2 sa2.c -lm && time ./sa2 11 100 0.5 3000000 1 0 /tmp/s1.txt 7 2>&1 | tail -4", "t": 1797107264.6080499}
+{"ev": "end", "id": 5, "cpu_s": 1.094902873, "rc": 0, "killed": null, "wall_s": 1.152, "t": 1797107265.7612903}
+{"ev": "begin", "id": 6, "limit_s": 221.02893368600002, "what": "cd /work && for T0 in 30 100 300 1000; do for T1 in 0.1 1 5 20; do ./sa2 11 $T0 $T1 3000000 1 0 /tmp/s.txt 100 2>&1 | tail -1 | sed \"s/^/T0=$T0 T1=$T1 /\"; done; done", "t": 1797107270.6206653}
+{"ev": "end", "id": 6, "cpu_s": 15.953566452, "rc": 0, "killed": null, "wall_s": 18.706, "t": 1797107289.3272357}
+{"ev": "begin", "id": 7, "limit_s": 205.075367234, "what": "cd /work && cat > desc.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 178\n#define NN (3*N)\nstatic int ap[NN]; static int C[N]; stati", "t": 1797107320.707703}
+{"ev": "end", "id": 7, "cpu_s": 0.480846103, "rc": 0, "killed": null, "wall_s": 0.539, "t": 1797107321.2477005}
+{"ev": "begin", "id": 8, "limit_s": 204.594521131, "what": "cd /work && for T0 in 1000 3000 10000; do for T1 in 100 1000; do a=$(./sa2 11 $T0 $T1 3000000 1 0 /tmp/s.txt 100 2>&1 | tail -1); b=$(./sa2 12 $T0 $T1 3000000 1 0 /tmp/s.txt 100 2>&1 | tail -1); echo ", "t": 1797107332.0123804}
+{"ev": "end", "id": 8, "cpu_s": 21.958153559, "rc": 0, "killed": null, "wall_s": 22.283, "t": 1797107354.2968218}
+{"ev": "begin", "id": 9, "limit_s": 182.63636757199998, "what": "cd /work && cat > leg.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define P 179\n#define N 178\nstatic int L[P], s[P];\nstatic long long energy(int *b,int n){\n  long long E=0; fo", "t": 1797107381.7392044}
+{"ev": "end", "id": 9, "cpu_s": 0.580312203, "rc": 0, "killed": null, "wall_s": 0.657, "t": 1797107382.3969433}
+{"ev": "begin", "id": 10, "limit_s": 182.056055369, "what": "cd /work && cat leg_best.txt && python3 - <<'EOF'\nimport re\ns=open('/work/leg_best.txt').read().split()\nprint(len(s[0]), s[0])\nEOF\ncat > loadtest.c <<'EOF'\nEOF\nsed -i 's|    if(run==0 \\|\\| pert==0 \\|\\", "t": 1797107392.8725433}
+{"ev": "end", "id": 10, "cpu_s": 0.034073464, "rc": 0, "killed": null, "wall_s": 0.078, "t": 1797107392.9519384}
+{"ev": "begin", "id": 11, "limit_s": 182.021981905, "what": "cd /work && gcc -O2 -march=native -o search search.c -lm && ./search 1 1 1 1000 1 0 /tmp/x.txt 5 leg_best.txt 2>&1 | head -3 && echo \"--- speed test ---\" && time ./search 5 100 0.5 3000000 1 0 /tmp/x.", "t": 1797107402.2786462}
+{"ev": "end", "id": 11, "cpu_s": 0.585112463, "rc": 0, "killed": null, "wall_s": 0.634, "t": 1797107402.9139144}
+{"ev": "begin", "id": 12, "limit_s": 181.436869442, "what": "cd /work && for T0 in 3 10 30 100 400 2000; do for T1 in 0.3 2; do r=$(./search 21 $T0 $T1 3000000 1 0 /tmp/x.txt 100 leg_best.txt 2>&1 | tail -1); echo \"T0=$T0 T1=$T1 $r\"; done; done", "t": 1797107405.1111097}
+{"ev": "end", "id": 12, "cpu_s": 5.39471736, "rc": 0, "killed": null, "wall_s": 5.537, "t": 1797107410.6498072}
+{"ev": "begin", "id": 13, "limit_s": 176.042152082, "what": "cd /work && gcc -O2 -march=native -o skew skew.c -lm && for T0 in 100 300 1000 3000; do for T1 in 0.5 5; do r=$(./skew 3 $T0 $T1 3000000 1 0 /tmp/sk.txt 100 2>&1 | tail -1); echo \"T0=$T0 T1=$T1 $r\"; d", "t": 1797107431.968222}
+{"ev": "end", "id": 13, "cpu_s": 4.429637199, "rc": 0, "killed": null, "wall_s": 4.569, "t": 1797107436.538165}
+{"ev": "begin", "id": 14, "limit_s": 171.612514883, "what": "cd /work && python3 - <<'EOF'\nimport random\nn=178\ndef E_of(a):\n    return sum(sum(a[i]*a[i+k] for i in range(n-k))**2 for k in range(1,n))\ndef Cs(a):\n    return [sum(a[i]*a[i+k] for i in range(n-k)) f", "t": 1797107446.6063104}
+{"ev": "end", "id": 14, "cpu_s": 0.021010923, "rc": 0, "killed": null, "wall_s": 0.074, "t": 1797107446.6815515}
+{"ev": "begin", "id": 15, "limit_s": 171.59150395999998, "what": "cd /work && gcc -O2 -march=native -o tabu tabu.c -lm && time ./tabu 1 8 18 200000 100000 8 /tmp/t1.txt 6 leg_best.txt 2>&1 | tail -5", "t": 1797107463.5997024}
+{"ev": "end", "id": 15, "cpu_s": 6.13436233, "rc": 0, "killed": null, "wall_s": 6.626, "t": 1797107470.2261238}
+{"ev": "begin", "id": 16, "limit_s": 165.45714162999997, "what": "cd /work && echo \"=== A: long SA from random ===\" && for T0 in 500 2000; do for T1 in 5 50; do r=$(./search 31 $T0 $T1 20000000 1 0 /tmp/a.txt 4 2>&1 | tail -1); echo \"T0=$T0 T1=$T1 $r\"; done; done; e", "t": 1797107481.663686}
+{"ev": "end", "id": 16, "cpu_s": 28.868338853, "rc": 0, "killed": null, "wall_s": 30.377, "t": 1797107512.041141}
+{"ev": "begin", "id": 17, "limit_s": 136.58880277699998, "what": "cd /work && cat > stats.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 178\n#define NN (3*N)\nstatic int ap[NN]; static int rp[NN]; static int C[N]; static long long E;\ns", "t": 1797107523.0763075}
+{"ev": "end", "id": 17, "cpu_s": 0.071483305, "rc": 0, "killed": null, "wall_s": 0.315, "t": 1797107523.3917968}
+{"ev": "begin", "id": 18, "limit_s": 136.517319472, "what": "cd /work && gcc -O2 -march=native -o twobit twobit.c -lm && time ./twobit 1 leg_best.txt /tmp/tb.txt 20 0 6 2>&1 | tail -5", "t": 1797107542.228015}
+{"ev": "end", "id": 18, "cpu_s": 136.526122366, "rc": -9, "killed": "cpu", "wall_s": 154.975, "t": 1797107697.2040346}

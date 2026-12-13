@@ -1,0 +1,72 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo \"=====\" && cat verify.py && echo \"=====\" && cat solution.txt", "t": 1797086787.0199606}
+{"ev": "end", "id": 0, "cpu_s": 0.011065662, "rc": 0, "killed": null, "wall_s": 0.113, "t": 1797086787.133771}
+{"ev": "begin", "id": 1, "limit_s": 239.988934338, "what": "cd /work && python3 -c \"\ns=''.join('+' for _ in range(178))\nn=178\nE=sum((n-k)**2 for k in range(1,n))\nprint(E, 15842000000//E)\n\" && ls", "t": 1797086827.172316}
+{"ev": "end", "id": 1, "cpu_s": 0.021690247, "rc": 0, "killed": null, "wall_s": 0.067, "t": 1797086827.2407982}
+{"ev": "begin", "id": 2, "limit_s": 239.967244091, "what": "cd /work && nproc && gcc -O3 -march=native -o sa sa.c -lm -lpthread 2>&1 | head -20 && ./sa 2 5 200000 2>&1 | tail -5", "t": 1797086842.1486118}
+{"ev": "end", "id": 2, "cpu_s": 4.532646395, "rc": 0, "killed": null, "wall_s": 5.521, "t": 1797086847.6706893}
+{"ev": "begin", "id": 3, "limit_s": 235.434597696, "what": "cd /work && cat > dbg.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#define N 178\nint A[N],C[N];\nint evalE(int*a){int E=0;for(int k=1;k<N;k++){int c=0;for(int i=0;i<N-k;i++)c+=a[i]*a[i+k];E+=c*c;}", "t": 1797086854.7602756}
+{"ev": "end", "id": 3, "cpu_s": 0.669410658, "rc": 0, "killed": null, "wall_s": 0.73, "t": 1797086855.4913943}
+{"ev": "begin", "id": 4, "limit_s": 234.765187038, "what": "cd /work && sed -n '95,150p' sa.c", "t": 1797086862.1682656}
+{"ev": "end", "id": 4, "cpu_s": 0.009580234, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1797086862.223029}
+{"ev": "begin", "id": 5, "limit_s": 234.755606804, "what": "cd /work && python3 - << 'EOF'\nimport re\ns=open('sa.c').read()\nold=\"\"\"    int bj=-1, bE=E;\n    for(int j=1;j<N;j++){\n      int aj=A[j], dE=0;\n      for(int k=1;k<N;k++){\n        int s=0;\n        if(j-", "t": 1797086867.7063665}
+{"ev": "end", "id": 5, "cpu_s": 8.16279312, "rc": 0, "killed": null, "wall_s": 8.299, "t": 1797086876.0065267}
+{"ev": "begin", "id": 6, "limit_s": 226.592813684, "what": "cd /work && gcc -O3 -march=native -o sa2 sa2.c -lm && ./sa2 10 2000000 20 0.1 6 1 2>&1 | tail -6", "t": 1797086900.661477}
+{"ev": "end", "id": 6, "cpu_s": 10.137113261, "rc": 0, "killed": null, "wall_s": 10.268, "t": 1797086910.9309926}
+{"ev": "begin", "id": 7, "limit_s": 216.455700423, "what": "cd /work && cat best_seq.txt && python3 verify.py best_seq.txt", "t": 1797086939.8650656}
+{"ev": "end", "id": 7, "cpu_s": 0.030077616, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1797086939.9429808}
+{"ev": "begin", "id": 8, "limit_s": 216.425622807, "what": "cd /work && gcc -O3 -march=native -o ils ils.c -lm && ./ils 6 0 2>&1 | tail -20", "t": 1797086952.2935853}
+{"ev": "end", "id": 8, "cpu_s": 5.966596568, "rc": 0, "killed": null, "wall_s": 6.234, "t": 1797086958.5289729}
+{"ev": "begin", "id": 9, "limit_s": 210.459026239, "what": "cd /work && python3 - << 'EOF'\ndef E_of(a):\n    n=len(a); E=0\n    for k in range(1,n):\n        c=0\n        for i in range(n-k): c+=a[i]*a[i+k]\n        E+=c*c\n    return E\ndef MF(a):\n    n=len(a); E=E_", "t": 1797086971.339278}
+{"ev": "end", "id": 9, "cpu_s": 0.240859632, "rc": 0, "killed": null, "wall_s": 0.293, "t": 1797086971.6332405}
+{"ev": "begin", "id": 10, "limit_s": 210.218166607, "what": "cd /work && python3 - << 'EOF'\np=179\nchi=[0]*p\nfor i in range(1,p):\n    chi[i]=1 if pow(i,(p-1)//2,p)==1 else -1\ndef E_of(a):\n    n=len(a); E=0\n    for k in range(1,n):\n        c=sum(a[i]*a[i+k] for i", "t": 1797086993.179068}
+{"ev": "end", "id": 10, "cpu_s": 0.268044096, "rc": 0, "killed": null, "wall_s": 0.329, "t": 1797086993.5093799}
+{"ev": "begin", "id": 11, "limit_s": 209.950122511, "what": "cd /work && sed -i 's|%(tenure/2+2));|%(tenure/2+2);|' search.c && gcc -O3 -march=native -o search search.c -lm 2>&1 | head && echo BUILD_OK && ./search 12 1 0 0.5 8 1 seed0 legendre.txt 2>&1 | tail -", "t": 1797087015.2944808}
+{"ev": "end", "id": 11, "cpu_s": 0.048377755, "rc": 0, "killed": null, "wall_s": 0.102, "t": 1797087015.3975084}
+{"ev": "begin", "id": 12, "limit_s": 209.901744756, "what": "cd /work && sed -i 's|rnd(&s)%(tenure/2+2);|rnd(\\&s)%(tenure/2+2));|' search.c && gcc -O3 -march=native -o search search.c -lm 2>&1|head && echo OK && ./search 12 1 0 0.5 8 1 seed0 legendre.txt 2>&1 |", "t": 1797087016.8495996}
+{"ev": "end", "id": 12, "cpu_s": 0.26228883, "rc": 0, "killed": null, "wall_s": 0.3, "t": 1797087017.1509857}
+{"ev": "begin", "id": 13, "limit_s": 209.639455926, "what": "cd /work && sed -i 's|FILE\\*f=fopen(path,\"r\");int c,i=0;|FILE*f=fopen(path,\"r\");if(!f){fprintf(stderr,\"no seed\\\\n\");exit(1);}int c,i=0;|' search.c && gcc -O3 -march=native -o search search.c -lm && ./", "t": 1797087021.4116516}
+{"ev": "end", "id": 13, "cpu_s": 12.148993384, "rc": 0, "killed": null, "wall_s": 12.347, "t": 1797087033.759476}
+{"ev": "begin", "id": 14, "limit_s": 197.490462542, "what": "cd /work && cp best_seq.txt leg_best_backup.txt; ./search 12 2 0 0 12 1 legendre.txt 2>&1 | tail -4; echo \"--- now SA from legendre\"; ./search 12 0 2.0 0.05 6 7 legendre.txt 500000 2>&1 | tail -4", "t": 1797087053.890234}
+{"ev": "end", "id": 14, "cpu_s": 14.820483915, "rc": 0, "killed": null, "wall_s": 24.087, "t": 1797087077.978428}
+{"ev": "begin", "id": 15, "limit_s": 182.669978627, "what": "cd /work && sed -i 's/^#define N 178$/#ifndef N\\n#define N 178\\n#endif/' search.c && gcc -O3 -march=native -o search search.c -lm && gcc -O3 -march=native -DN=64 -o search64 search.c -lm && echo \"== n", "t": 1797087116.0886853}
+{"ev": "end", "id": 15, "cpu_s": 8.552617671, "rc": 0, "killed": null, "wall_s": 8.685, "t": 1797087124.7744792}
+{"ev": "begin", "id": 16, "limit_s": 174.117360956, "what": "cd /work && echo \"== n=178 ILS from legendre T=100 kicks<=20\" && ./search 18 1 0 100 20 3 legendre.txt 2>&1|tail -3 && echo \"== n=178 ILS random T=100\" && ./search 12 1 0 100 20 5 2>&1|tail -3", "t": 1797087128.6653311}
+{"ev": "end", "id": 16, "cpu_s": 28.241236892, "rc": 0, "killed": null, "wall_s": 30.055, "t": 1797087158.720855}
+{"ev": "begin", "id": 17, "limit_s": 145.876124064, "what": "cd /work && gcc -O3 -march=native -o memetic memetic.c -lm && ./memetic 15 1 1 legendre.txt 2>&1|tail -4", "t": 1797087185.7768912}
+{"ev": "end", "id": 17, "cpu_s": 13.578050708, "rc": 0, "killed": null, "wall_s": 15.41, "t": 1797087201.1878753}
+{"ev": "begin", "id": 18, "limit_s": 132.298073356, "what": "cd /work && for n in 11 13 19 25 33; do gcc -O3 -march=native -DN=$n -o m$n memetic.c -lm; echo \"n=$n:\"; ./m$n 2 1 1 2>&1|tail -2; done", "t": 1797087207.2461886}
+{"ev": "end", "id": 18, "cpu_s": 10.889587856, "rc": 0, "killed": null, "wall_s": 11.084, "t": 1797087218.332077}
+{"ev": "begin", "id": 19, "limit_s": 121.4084855, "what": "cd /work && python3 -c \"import numpy; print(numpy.__version__)\"", "t": 1797087256.829866}
+{"ev": "end", "id": 19, "cpu_s": 0.106475331, "rc": 0, "killed": null, "wall_s": 0.145, "t": 1797087256.9761226}
+{"ev": "begin", "id": 20, "limit_s": 121.302010169, "what": "cd /work && python3 - << 'EOF'\nimport numpy as np, itertools\nn=178\ndef E_of(a):\n    a=np.asarray(a,dtype=np.int32)\n    c=np.correlate(a,a,'full')[n-1+1:]  # lags 1..n-1\n    return int((c*c).sum())\ncan", "t": 1797087265.80862}
+{"ev": "end", "id": 20, "cpu_s": 0.665493581, "rc": 1, "killed": null, "wall_s": 0.728, "t": 1797087266.5382228}
+{"ev": "begin", "id": 21, "limit_s": 120.63651658799999, "what": "cd /work && python3 - << 'EOF'\nimport numpy as np\nn=178\ndef E_of(a):\n    a=np.asarray(a,dtype=np.int32)\n    c=np.correlate(a,a,'full')[n-1+1:]\n    return int((c*c).sum())\ncands=[]\nprimes=[p for p in r", "t": 1797087272.556537}
+{"ev": "end", "id": 21, "cpu_s": 0.672078794, "rc": 0, "killed": null, "wall_s": 0.737, "t": 1797087273.2943206}
+{"ev": "begin", "id": 22, "limit_s": 119.96443779399999, "what": "cd /work && echo \"SA T0=2000 T1=5 L=10M, 20s\" && ./search 20 0 2000 5 6 1 legendre.txt 10000000 2>&1|tail -5", "t": 1797087281.3860185}
+{"ev": "end", "id": 22, "cpu_s": 19.87673646, "rc": 0, "killed": null, "wall_s": 20.292, "t": 1797087301.679165}
+{"ev": "begin", "id": 23, "limit_s": 100.087701334, "what": "cd /work && python3 - << 'EOF'\nimport random\nrandom.seed(7)\nN=178\na=[0]*N\nfor i in range(N): a[i]=random.choice([1,-1])\ndef C_of(a):\n    C=[0]*N\n    for k in range(1,N):\n        C[k]=sum(a[i]*a[i+k] f", "t": 1797087376.324221}
+{"ev": "end", "id": 23, "cpu_s": 0.160596059, "rc": 0, "killed": null, "wall_s": 0.207, "t": 1797087376.5326316}
+{"ev": "begin", "id": 24, "limit_s": 99.927105275, "what": "cd /work && python3 - << 'EOF'\nimport random\nrandom.seed(7)\nN=178\na=[0]*N\nfor i in range(N): a[i]=random.choice([1,-1])\ndef C_of(a):\n    C=[0]*N\n    for k in range(1,N):\n        C[k]=sum(a[i]*a[i+k] f", "t": 1797087387.7416291}
+{"ev": "end", "id": 24, "cpu_s": 0.028210598, "rc": 0, "killed": null, "wall_s": 0.146, "t": 1797087387.888881}
+{"ev": "begin", "id": 25, "limit_s": 99.89889467700002, "what": "cd /work && python3 - << 'EOF'\nimport random\nrandom.seed(7)\nN=178\na=[random.choice([1,-1]) for _ in range(N)]\ndef C_of(a):\n    C=[0]*N\n    for k in range(1,N): C[k]=sum(a[i]*a[i+k] for i in range(N-k)", "t": 1797087394.9930007}
+{"ev": "end", "id": 25, "cpu_s": 0.02075696, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1797087395.0617268}
+{"ev": "begin", "id": 26, "limit_s": 99.87813771700002, "what": "cd /work && python3 - << 'EOF'\nimport random\nrandom.seed(7)\nN=178\na=[random.choice([1,-1]) for _ in range(N)]\ndef C_of(a):\n    C=[0]*N\n    for k in range(1,N): C[k]=sum(a[i]*a[i+k] for i in range(N-k)", "t": 1797087405.430842}
+{"ev": "end", "id": 26, "cpu_s": 0.020078103, "rc": 0, "killed": null, "wall_s": 0.069, "t": 1797087405.5009625}
+{"ev": "begin", "id": 27, "limit_s": 99.85805961400001, "what": "cd /work && python3 - << 'EOF'\nimport random\nrandom.seed(11)\nN=178\na=[random.choice([1,-1]) for _ in range(N)]\ndef C_of(a):\n    C=[0]*N\n    for k in range(1,N): C[k]=sum(a[i]*a[i+k] for i in range(N-k", "t": 1797087420.0047157}
+{"ev": "end", "id": 27, "cpu_s": 0.306883053, "rc": 0, "killed": null, "wall_s": 0.367, "t": 1797087420.374471}
+{"ev": "begin", "id": 28, "limit_s": 99.551176561, "what": "cd /work && gcc -O3 -march=native -o opt2 opt2.c -lm 2>&1|head && gcc -O3 -march=native -DN=13 -o o2_13 opt2.c -lm && ./o2_13 2 1 50 2>&1|tail -2 && ./opt2 10 1 50 legendre.txt 2>&1|tail -3", "t": 1797087444.3524446}
+{"ev": "end", "id": 28, "cpu_s": 11.532868743, "rc": 0, "killed": null, "wall_s": 12.662, "t": 1797087457.0149925}
+{"ev": "begin", "id": 29, "limit_s": 88.01830781800001, "what": "cd /work && gcc -O3 -march=native -DN=64 -o o2_64 opt2.c -lm && echo \"n=64 opt2 8s\" && ./o2_64 8 1 50 2>&1|tail -2 && echo \"n=178 opt2 30s\" && ./opt2 30 2 50 legendre.txt 2>&1|tail -3", "t": 1797087479.2999876}
+{"ev": "end", "id": 29, "cpu_s": 36.831171538, "rc": 0, "killed": null, "wall_s": 38.34, "t": 1797087517.641028}
+{"ev": "begin", "id": 30, "limit_s": 51.187136280000004, "what": "cd /work && python3 - << 'EOF'\ns=open('best_seq.txt').read().strip()\na=[1 if c=='+' else -1 for c in s]\nN=178\nC=[0]*N\nfor k in range(1,N):\n    C[k]=sum(a[i]*a[i+k] for i in range(N-k))\nprint(\"E\",sum(c", "t": 1797087539.4666512}
+{"ev": "end", "id": 30, "cpu_s": 0.025778704, "rc": 0, "killed": null, "wall_s": 0.067, "t": 1797087539.5346663}
+{"ev": "begin", "id": 31, "limit_s": 51.161357576, "what": "cd /work && timeout 30 python3 - << 'EOF'\nimport numpy as np\nn=178\ndef E_of(a):\n    a=np.asarray(a,dtype=np.int32); c=np.correlate(a,a,'full')[n-1+1:]; return int((c*c).sum())\n# GF(13^3) with primitiv", "t": 1797087556.9533434}
+{"ev": "end", "id": 31, "cpu_s": 6.730731894, "rc": 1, "killed": null, "wall_s": 6.856, "t": 1797087563.8107374}
+{"ev": "begin", "id": 32, "limit_s": 44.430625682, "what": "cd /work && cp best_seq.txt solution.txt && python3 verify.py solution.txt", "t": 1797087588.7889957}
+{"ev": "end", "id": 32, "cpu_s": 0.030899104, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1797087588.860683}
+{"ev": "begin", "id": 33, "limit_s": 44.399726577999985, "what": "cd /work && gcc -O3 -march=native -o lns lns.c -lm && ./lns 25 13 best_seq.txt 1 2>&1|tail -4", "t": 1797087603.2898526}
+{"ev": "end", "id": 33, "cpu_s": 24.938564266, "rc": 0, "killed": null, "wall_s": 25.239, "t": 1797087628.529296}
+{"ev": "begin", "id": 34, "limit_s": 19.461162312, "what": "cd /work && gcc -O3 -march=native -o beam beam.c 2>&1|head -5 && ./beam 5000 1 2>&1|tail -2 && ./beam 40000 2 2>&1|tail -2", "t": 1797087658.0071015}
+{"ev": "end", "id": 34, "cpu_s": 1.773071107, "rc": 0, "killed": null, "wall_s": 2.55, "t": 1797087660.557839}
+{"ev": "begin", "id": 35, "limit_s": 17.688091205000006, "what": "cd /work && python3 - << 'EOF'\nimport numpy as np\nn=178; p=179\nchi=np.zeros(p,dtype=np.int32)\nfor i in range(1,p): chi[i]=1 if pow(i,(p-1)//2,p)==1 else -1\ndef E_of(a):\n    a=np.asarray(a,dtype=np.int", "t": 1797087679.0272448}
+{"ev": "end", "id": 35, "cpu_s": 2.100048353, "rc": 0, "killed": null, "wall_s": 2.153, "t": 1797087681.1813552}

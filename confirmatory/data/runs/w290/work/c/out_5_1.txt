@@ -1,0 +1,5 @@
+greedy best 149
+it 0 best 149
+it 131072 best 203
+it 262144 best 203
+BEST 203

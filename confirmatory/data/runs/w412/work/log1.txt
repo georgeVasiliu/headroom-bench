@@ -1,0 +1,15 @@
+iter 1 new best E=10393
+iter 2 new best E=8969
+iter 3 new best E=7649
+iter 4 new best E=7169
+iter 5 new best E=6657
+iter 6 new best E=6089
+iter 7 new best E=5849
+iter 3397 new best E=5793
+iter 3398 new best E=5577
+iter 3402 new best E=5569
+iter 3403 new best E=5265
+iter 6797 new best E=5081
+iter 10184 new best E=4745
+iter 27114 new best E=4697
+done seed=3 mode=1 bestE=4697

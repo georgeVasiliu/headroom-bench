@@ -1,0 +1,10 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; ls -la /work", "t": 1797076294.5248923}
+{"ev": "end", "id": 0, "cpu_s": 0.011821205, "rc": 0, "killed": null, "wall_s": 0.051, "t": 1797076294.5773265}
+{"ev": "begin", "id": 1, "limit_s": 239.988178795, "what": "cat /work/verify.py; echo ---; cat /work/solution.txt", "t": 1797076294.5779183}
+{"ev": "end", "id": 1, "cpu_s": 0.014935309, "rc": 0, "killed": null, "wall_s": 0.041, "t": 1797076294.6195378}
+{"ev": "begin", "id": 2, "limit_s": 239.973243486, "what": "cd /work && nproc && gcc --version | head -1 && python3 -c \"print('ok')\" && python3 verify.py solution.txt", "t": 1797076502.3071988}
+{"ev": "end", "id": 2, "cpu_s": 0.062975848, "rc": 0, "killed": null, "wall_s": 0.104, "t": 1797076502.412052}
+{"ev": "begin", "id": 3, "limit_s": 239.910267638, "what": "cd /work && cat > gen1.py <<'EOF'\n# 2x10 block construction: P = Z2xZ5 table, Q = P^{-1}\n# elements of Z2xZ5 indexed 0..9: i -> (i%2, i//2)? use group add\ndef idx(a,b): return a*5+b   # a in Z2, b in ", "t": 1797076699.4056947}
+{"ev": "end", "id": 3, "cpu_s": 0.057188029, "rc": 0, "killed": null, "wall_s": 0.102, "t": 1797076699.5088136}
+{"ev": "begin", "id": 4, "limit_s": 239.853079609, "what": "cd /work && cat > gen1.py <<'EOF'\nimport sys\n# 2x10 block construction: L[(a,i)][(b,j)] = (a+b mod2, B_{a,b}[i][j]), B_{a,0}=P, B_{a,1}=P^{-1}\ndef makeP(mode):\n    def idx(a,b): return a*5+b\n    def a", "t": 1797076714.941615}
+{"ev": "end", "id": 4, "cpu_s": 0.097802743, "rc": 0, "killed": null, "wall_s": 0.156, "t": 1797076715.0993516}

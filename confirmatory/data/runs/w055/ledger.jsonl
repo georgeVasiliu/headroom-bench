@@ -1,0 +1,16 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; ls -la /work; echo ---; cat /work/solution.txt", "t": 1797089464.3530374}
+{"ev": "end", "id": 0, "cpu_s": 0.010417227, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1797089464.4138472}
+{"ev": "begin", "id": 1, "limit_s": 239.989582773, "what": "cat /work/verify.py", "t": 1797089816.4730678}
+{"ev": "end", "id": 1, "cpu_s": 0.008408833, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1797089816.527129}
+{"ev": "begin", "id": 2, "limit_s": 239.98117394, "what": "cd /work && cat > gen5.py <<'EOF'\nimport itertools\ndef ic(L):\n    n=len(L);c=0\n    for r1 in range(n):\n        a=L[r1]\n        for r2 in range(r1+1,n):\n            b=L[r2]\n            for c1 in range(", "t": 1797089820.494678}
+{"ev": "end", "id": 2, "cpu_s": 0.107745699, "rc": 0, "killed": null, "wall_s": 0.172, "t": 1797089820.676754}
+{"ev": "begin", "id": 3, "limit_s": 239.873428241, "what": "cd /work && cat > gen5.py <<'EOF'\ndef ic(L):\n    n=len(L);c=0\n    for r1 in range(n):\n        a=L[r1]\n        for r2 in range(r1+1,n):\n            b=L[r2]\n            for c1 in range(n):\n             ", "t": 1797089825.946261}
+{"ev": "end", "id": 3, "cpu_s": 0.051515702, "rc": 1, "killed": null, "wall_s": 0.126, "t": 1797089826.0731924}
+{"ev": "begin", "id": 4, "limit_s": 239.821912539, "what": "cd /work && cat > g.py <<'EOF'\nimport itertools\ndef ic(L):\n    n=len(L);c=0\n    for r1 in range(n):\n        a=L[r1]\n        for r2 in range(r1+1,n):\n            b=L[r2]\n            for c1 in range(n):", "t": 1797089837.8458924}
+{"ev": "end", "id": 4, "cpu_s": 0.024743941, "rc": 0, "killed": null, "wall_s": 0.145, "t": 1797089837.9918423}
+{"ev": "begin", "id": 5, "limit_s": 239.797168598, "what": "cd /work && python3 -c \"\ndef mul(a,b):\n    i,j=a;k,l=b\n    return ((i+(-1)**j*k)%10,(j+l)%2)\nel=[(i,j) for i in range(10) for j in range(2)]\nidx={e:n for n,e in enumerate(el)}\nL=[[idx[mul(a,b)] for b ", "t": 1797089876.4023664}
+{"ev": "end", "id": 5, "cpu_s": 15.257191664, "rc": 0, "killed": null, "wall_s": 15.385, "t": 1797089891.7878687}
+{"ev": "begin", "id": 6, "limit_s": 224.539976934, "what": "cd /work && cp seed.txt solution.txt && python3 verify.py solution.txt", "t": 1797089900.1638765}
+{"ev": "end", "id": 6, "cpu_s": 0.036602857, "rc": 0, "killed": null, "wall_s": 0.107, "t": 1797089900.2714915}
+{"ev": "begin", "id": 7, "limit_s": 224.503374077, "what": "cd /work && cp seed.txt d10.txt && python3 -c \"\nimport random\nrandom.seed(7)\nL=[list(map(int,l.split())) for l in open('d10.txt')]\nfor _ in range(20000):\n    r1,r2=random.sample(range(20),2); c1,c2=ra", "t": 1797089903.9344656}
+{"ev": "end", "id": 7, "cpu_s": 8.1334072, "rc": 0, "killed": null, "wall_s": 8.247, "t": 1797089912.1825297}

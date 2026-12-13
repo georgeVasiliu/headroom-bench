@@ -1,0 +1,44 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/method.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1797106586.1059508}
+{"ev": "end", "id": 0, "cpu_s": 0.012560246, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1797106586.1655622}
+{"ev": "begin", "id": 1, "limit_s": 239.987439754, "what": "cat > /work/search.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <time.h>\n\n#define N 178\nstatic int a[N];\nstatic int C[N];\nstatic long long E;\n\nstat", "t": 1797106615.7735987}
+{"ev": "end", "id": 1, "cpu_s": 7.142119455, "rc": 0, "killed": null, "wall_s": 7.257, "t": 1797106623.0321057}
+{"ev": "begin", "id": 2, "limit_s": 232.845320299, "what": "cat > /work/skew.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <time.h>\n#include <unistd.h>\n#define N 178\n#define M 89\nstatic int a[N];\nstatic int C", "t": 1797106641.287691}
+{"ev": "end", "id": 2, "cpu_s": 14.16973428, "rc": 0, "killed": null, "wall_s": 14.742, "t": 1797106656.0309556}
+{"ev": "begin", "id": 3, "limit_s": 218.675586019, "what": "cat > /work/search3.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <time.h>\n#include <unistd.h>\n#define N 178\nstatic int a[N]; static int C[N]; stati", "t": 1797106677.6474485}
+{"ev": "end", "id": 3, "cpu_s": 28.554749251, "rc": 0, "killed": null, "wall_s": 29.381, "t": 1797106707.0293486}
+{"ev": "begin", "id": 4, "limit_s": 190.120836768, "what": "cd /work && python3 - <<'EOF'\nfor fn in ['best3.txt','best_skew.txt','best.txt']:\n    s=open(fn).read().strip(); a=[1 if c=='+' else -1 for c in s]\n    C=[sum(a[i]*a[i+k] for i in range(len(a)-k)) for", "t": 1797106710.520467}
+{"ev": "end", "id": 4, "cpu_s": 0.021393253, "rc": 0, "killed": null, "wall_s": 0.067, "t": 1797106710.5879414}
+{"ev": "begin", "id": 5, "limit_s": 190.09944351500002, "what": "cd /work && python3 - <<'EOF'\nfor fn in ['best_skew.txt']:\n s=open(fn).read().strip(); a=[1 if c=='+' else -1 for c in s]\n bad=[p for p in range(89) if a[177-p] != ((-1)**(p+1))*a[p]]\n print(fn, len(a", "t": 1797106716.555279}
+{"ev": "end", "id": 5, "cpu_s": 0.022195262, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1797106716.6160054}
+{"ev": "begin", "id": 6, "limit_s": 190.077248253, "what": "find / -iname '*labs*' -o -iname '*acorr*' 2>/dev/null | head -50; ls /work", "t": 1797106737.3422732}
+{"ev": "end", "id": 6, "cpu_s": 0.170771087, "rc": 0, "killed": null, "wall_s": 0.228, "t": 1797106737.5715902}
+{"ev": "begin", "id": 7, "limit_s": 189.906477166, "what": "cat > /work/skewodd.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <time.h>\n#include <unistd.h>\n#define N 177\n#define M 89\nstatic int a[N]; static in", "t": 1797106752.2632}
+{"ev": "end", "id": 7, "cpu_s": 18.279250546, "rc": 0, "killed": null, "wall_s": 19.758, "t": 1797106772.0222466}
+{"ev": "begin", "id": 8, "limit_s": 171.62722662000002, "what": "cd /work && python3 - <<'EOF'\ns=open('best177.txt').read().strip();a=[1 if c=='+' else -1 for c in s]\n# append at end\nfor sign in [1,-1]:\n b=a+[sign]\n C=[sum(b[i]*b[i+k] for i in range(len(b)-k)) for ", "t": 1797106774.5013967}
+{"ev": "end", "id": 8, "cpu_s": 0.283321784, "rc": 0, "killed": null, "wall_s": 0.342, "t": 1797106774.8445628}
+{"ev": "begin", "id": 9, "limit_s": 171.34390483600004, "what": "cd /work && python3 - <<'EOF'\nfor fn in ['best3.txt']:\n a=[1 if c=='+' else -1 for c in open(fn).read().strip()]\n # relation for even n: try a[177-p]=(-1)^p a[p] or (-1)^{p+1}\n for sign in [1,-1]:\n  b", "t": 1797106780.8866742}
+{"ev": "end", "id": 9, "cpu_s": 0.020833205, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1797106780.9445088}
+{"ev": "begin", "id": 10, "limit_s": 171.323071631, "what": "cd /work && python3 - <<'EOF'\nimport sympy as sp\nEOF", "t": 1797106782.7679563}
+{"ev": "end", "id": 10, "cpu_s": 0.031171256, "rc": 1, "killed": null, "wall_s": 0.183, "t": 1797106782.951791}
+{"ev": "begin", "id": 11, "limit_s": 171.291900375, "what": "cd /work && python3 - <<'EOF'\ndef isprime(n):\n if n<2:return False\n for d in range(2,int(n**.5)+1):\n  if n%d==0:return False\n return True\ndef legendre(p):\n a=[1]*p\n for i in range(1,p):\n  a[i]=1 if po", "t": 1797106785.9852836}
+{"ev": "end", "id": 11, "cpu_s": 17.582495077, "rc": -9, "killed": "wall", "wall_s": 20.016, "t": 1797106806.0038426}
+{"ev": "begin", "id": 12, "limit_s": 153.70940529800004, "what": "cd /work && timeout 20 python3 - <<'EOF'\nimport numpy as np\ndef isprime(n):\n if n<2:return False\n for d in range(2,int(n**.5)+1):\n  if n%d==0:return False\n return True\ndef legendre(p):\n a=np.ones(p,dt", "t": 1797106809.2323074}
+{"ev": "end", "id": 12, "cpu_s": 11.624678903, "rc": 124, "killed": null, "wall_s": 20.075, "t": 1797106829.3078098}
+{"ev": "begin", "id": 13, "limit_s": 142.08472639500002, "what": "cat > /work/search4.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <time.h>\n#include <unistd.h>\n#define N 178\nstatic int a[N]; static int C[N]; stati", "t": 1797106848.2612078}
+{"ev": "end", "id": 13, "cpu_s": 18.686981363, "rc": 1, "killed": null, "wall_s": 19.97, "t": 1797106868.2326388}
+{"ev": "begin", "id": 14, "limit_s": 123.39774503200002, "what": "which minisat glucose cadical cryptominisat z3 cplex gurobi scip lp_solve 2>/dev/null; python3 - <<'EOF'\nimport importlib.util\nfor m in ['numpy','scipy','numba','ortools','pulp','cvxpy','networkx']:\n ", "t": 1797106883.4475868}
+{"ev": "end", "id": 14, "cpu_s": 0.028497316, "rc": 0, "killed": null, "wall_s": 0.164, "t": 1797106883.6123605}
+{"ev": "begin", "id": 15, "limit_s": 123.36924771600002, "what": "cd /work && python3 - <<'EOF'\n# verify pair flip delta correction formula on random small sequences\nimport random\nfor n in [10,15]:\n for trial in range(100):\n  a=[random.choice([-1,1]) for _ in range(", "t": 1797106914.402055}
+{"ev": "end", "id": 15, "cpu_s": 0.02798261, "rc": 0, "killed": null, "wall_s": 0.072, "t": 1797106914.4747765}
+{"ev": "begin", "id": 16, "limit_s": 123.34126510600002, "what": "cd /work && python3 - <<'EOF'\np='/work/skewodd.c'\ns=open(p).read()\ns=s.replace(\"\"\"    if(p==q){for(int k=1;k<N;k++){int dc=dcflip(p,k);d+=dc*(2*C[k]+dc);}return d;}\n    for(int k=1;k<N;k++){int dc=dcf", "t": 1797106918.9599762}
+{"ev": "end", "id": 16, "cpu_s": 29.212088505, "rc": 0, "killed": null, "wall_s": 30.269, "t": 1797106949.2297125}
+{"ev": "begin", "id": 17, "limit_s": 94.12917660100001, "what": "cd /work && python3 - <<'EOF'\na=[1 if c=='+' else -1 for c in open('best177.txt').read().strip()]\nb=[-1]+a\nopen('seed178.txt','w').write(''.join('+' if x>0 else '-' for x in b)+'\\n')\nEOF\npython3 /work", "t": 1797106965.7548022}
+{"ev": "end", "id": 17, "cpu_s": 76.222520475, "rc": 0, "killed": null, "wall_s": 80.278, "t": 1797107046.0335186}
+{"ev": "begin", "id": 18, "limit_s": 17.90665612600003, "what": "cat > /work/pairdesc.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <time.h>\n#include <unistd.h>\n#define N 178\nstatic int a[N],C[N];static long long ", "t": 1797107060.8120933}
+{"ev": "end", "id": 18, "cpu_s": 14.636943376, "rc": 0, "killed": null, "wall_s": 15.215, "t": 1797107076.0278978}
+{"ev": "begin", "id": 19, "limit_s": 3.269712750000025, "what": "cd /work && cp final1.txt solution.txt && python3 verify.py solution.txt && cat solution.txt", "t": 1797107082.4487152}
+{"ev": "end", "id": 19, "cpu_s": 0.0326645, "rc": 0, "killed": null, "wall_s": 0.173, "t": 1797107082.6230595}
+{"ev": "begin", "id": 20, "limit_s": 3.237048250000015, "what": "cat > /work/leg.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 178\nstatic int p; static int base[600];\nstatic long long energy(int*b,int n){long long E=0;for(int k=1;k<", "t": 1797107089.804322}
+{"ev": "end", "id": 20, "cpu_s": 0.118858458, "rc": 0, "killed": null, "wall_s": 0.185, "t": 1797107089.9900322}
+{"ev": "begin", "id": 21, "limit_s": 3.1181897920000097, "what": "cat > /work/leg.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#define N 178\nstatic int pw(int a,int e,int p){long long r=1,b=a;while(e){if(e&1)r=r*b%p;b=b*b%p;e>>=1;}return (int)r;}\nint main(){\n lo", "t": 1797107094.2008803}
+{"ev": "end", "id": 21, "cpu_s": 0.1594818, "rc": 0, "killed": null, "wall_s": 0.49, "t": 1797107094.6918683}

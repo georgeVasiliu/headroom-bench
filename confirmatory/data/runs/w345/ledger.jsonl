@@ -1,0 +1,28 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/method.md; echo ---; ls -la /work", "t": 1797085345.4641552}
+{"ev": "end", "id": 0, "cpu_s": 0.013597712, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1797085345.5195115}
+{"ev": "begin", "id": 1, "limit_s": 239.986402288, "what": "cat /work/verify.py; echo ---; cat /work/solution.txt; echo ---; python3 /work/verify.py /work/solution.txt", "t": 1797085346.4247954}
+{"ev": "end", "id": 1, "cpu_s": 0.031805006, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1797085346.496627}
+{"ev": "begin", "id": 2, "limit_s": 239.954597282, "what": "cd /work && gcc -O2 -o search search.c -lm 2>&1 | head -20 && cat > /tmp/ev.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 20\ntypedef unsigned char u8;\nu8 L[N][N];\nint ", "t": 1797085598.144832}
+{"ev": "end", "id": 2, "cpu_s": 0.28122267, "rc": 0, "killed": null, "wall_s": 0.339, "t": 1797085598.484752}
+{"ev": "begin", "id": 3, "limit_s": 239.673374612, "what": "cd /work && for i in 0 1 2 3; do echo -n \"init$i: \"; ./search /tmp/b$i.txt 1.5 0.99995 0 $((100+i)) $i; done; for i in 0 1 2 3; do echo -n \"ev$i: \"; /tmp/ev /tmp/b$i.txt; done", "t": 1797085600.47905}
+{"ev": "end", "id": 3, "cpu_s": 0.021207346, "rc": 127, "killed": null, "wall_s": 0.067, "t": 1797085600.5479414}
+{"ev": "begin", "id": 4, "limit_s": 239.652167266, "what": "cd /work && cp /tmp/ev.c ev.c 2>/dev/null; cat > ev.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#define N 20\ntypedef unsigned char u8;\nu8 L[N][N];\nint pair2(const u8*a,const u8*b){int p[N],cnt=0;", "t": 1797085607.9590514}
+{"ev": "end", "id": 4, "cpu_s": 13.761785649, "rc": 0, "killed": null, "wall_s": 13.888, "t": 1797085621.848657}
+{"ev": "begin", "id": 5, "limit_s": 225.890381617, "what": "cd /work && gcc -O2 -DNN=10 -o s10 search2.c && gcc -O2 -DNN=20 -o s20 search2.c && for sd in 1 2 3; do echo -n \"N10 seed$sd: \"; timeout 20 ./s10 /work/b10_$sd.txt 3000000 $sd -1 500 6; done", "t": 1797085704.832427}
+{"ev": "end", "id": 5, "cpu_s": 15.52140954, "rc": 0, "killed": null, "wall_s": 15.753, "t": 1797085720.5865777}
+{"ev": "begin", "id": 6, "limit_s": 210.368972077, "what": "cd /work && for n in 4 5 6 8 12; do gcc -O2 -DNN=$n -o s$n search2.c; done && for n in 4 5 6 8 12; do echo -n \"N$n: \"; timeout 25 ./s$n /work/b$n.txt 4000000 5 -1 300 6; done", "t": 1797085723.0098357}
+{"ev": "end", "id": 6, "cpu_s": 22.001498825, "rc": 0, "killed": null, "wall_s": 22.235, "t": 1797085745.2454796}
+{"ev": "begin", "id": 7, "limit_s": 188.367473252, "what": "cd /work && cat b12.txt && echo \"--- rowpair distribution:\" && python3 -c \"\nimport itertools\nL=[list(map(int,l.split())) for l in open('b12.txt')]\nn=12\ndef p2(a,b):\n    pos={s:c for c,s in enumerate(b", "t": 1797085755.1905427}
+{"ev": "end", "id": 7, "cpu_s": 0.01991544, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1797085755.2573261}
+{"ev": "begin", "id": 8, "limit_s": 188.347557812, "what": "cd /work && python3 -c \"\nL=[list(map(int,l.split())) for l in open('b12.txt')]\nn=12\ndef p2(a,b):\n    pos={s:c for c,s in enumerate(b)}\n    sig=[pos[x] for x in a]\n    return sum(1 for c in range(n) if", "t": 1797085776.5470994}
+{"ev": "end", "id": 8, "cpu_s": 53.469863077, "rc": 0, "killed": null, "wall_s": 53.921, "t": 1797085830.4686418}
+{"ev": "begin", "id": 9, "limit_s": 134.877694735, "what": "cd /work && python3 -c \"\nL=[list(map(int,l.split())) for l in open('b12.txt')]\nn=12\ndef sig(a,b):\n    pos={s:c for c,s in enumerate(b)}\n    return [pos[x] for x in a]\ndef p2(a,b):\n    s=sig(a,b)\n    r", "t": 1797085864.498622}
+{"ev": "end", "id": 9, "cpu_s": 0.018470953, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1797085864.5596094}
+{"ev": "begin", "id": 10, "limit_s": 134.85922378200002, "what": "cd /work && gcc -O2 -DNN=20 -o s20b search3.c && gcc -O2 -DNN=12 -o s12b search3.c && (timeout 3 ./s12b /tmp/x12.txt 3000000 3 2 3000 50 >/dev/null &) ; for sd in 21 22 23; do (timeout 35 ./s20b /work", "t": 1797086031.2481859}
+{"ev": "end", "id": 10, "cpu_s": 70.889916004, "rc": 0, "killed": null, "wall_s": 37.426, "t": 1797086068.6751611}
+{"ev": "begin", "id": 11, "limit_s": 63.969307778, "what": "cd /work && ls -la B2*.txt r2*.txt 2>/dev/null | head; for f in B21 B22 B23; do [ -f $f.txt ] && echo \"$f $(./ev $f.txt)\"; done", "t": 1797086074.0044444}
+{"ev": "end", "id": 11, "cpu_s": 0.016512806, "rc": 0, "killed": null, "wall_s": 0.074, "t": 1797086074.0830622}
+{"ev": "begin", "id": 12, "limit_s": 63.95279497199999, "what": "cd /work && cp best.txt solution.txt && timeout 32 ./s20b /work/try.txt 200000000 77 1 8000 0; s=$(./ev try.txt|awk '{print $2}'); echo try=$s; [ \"$s\" -gt 1100 ] && cp try.txt solution.txt; python3 ve", "t": 1797086079.8871636}
+{"ev": "end", "id": 12, "cpu_s": 23.882072301, "rc": 0, "killed": null, "wall_s": 32.173, "t": 1797086112.0611966}
+{"ev": "begin", "id": 13, "limit_s": 40.070722671, "what": "cd /work && gcc -O2 -DNN=20 -o s20 search2.c; for p in \"31 1 300 20\" \"32 0 800 12\" \"33 2 200 30\"; do set -- $p; (timeout 30 ./s20 /work/C$1.txt 200000000 $1 $2 $3 $4 >/dev/null 2>&1 &); done; sleep 31", "t": 1797086116.696683}
+{"ev": "end", "id": 13, "cpu_s": 19.072392541, "rc": 0, "killed": null, "wall_s": 31.585, "t": 1797086148.2823615}

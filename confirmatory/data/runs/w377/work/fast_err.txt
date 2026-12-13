@@ -1,0 +1,26 @@
+run 1 runBest 2833 global 2833 iters 220925
+run 2 runBest 2833 global 2833 iters 200012
+run 3 runBest 2961 global 2833 iters 517579
+run 4 runBest 2969 global 2833 iters 200021
+run 5 runBest 3057 global 2833 iters 206529
+run 6 runBest 2833 global 2833 iters 200011
+run 7 runBest 3009 global 2833 iters 423965
+iter 113794 E 2809 score 5639729
+run 8 runBest 2809 global 2809 iters 313795
+run 9 runBest 3025 global 2809 iters 237991
+run 10 runBest 2953 global 2809 iters 203018
+run 11 runBest 2865 global 2809 iters 356682
+run 12 runBest 2873 global 2809 iters 200019
+run 13 runBest 2985 global 2809 iters 308764
+run 14 runBest 2929 global 2809 iters 313324
+run 15 runBest 3041 global 2809 iters 239812
+run 16 runBest 2969 global 2809 iters 290397
+run 17 runBest 3017 global 2809 iters 377050
+run 18 runBest 3017 global 2809 iters 382732
+run 19 runBest 2809 global 2809 iters 200013
+run 20 runBest 3025 global 2809 iters 227419
+run 21 runBest 2985 global 2809 iters 251854
+run 22 runBest 2921 global 2809 iters 379605
+run 23 runBest 2809 global 2809 iters 200004
+run 24 runBest 2809 global 2809 iters 200017
+run 25 runBest 2937 global 2809 iters 461474

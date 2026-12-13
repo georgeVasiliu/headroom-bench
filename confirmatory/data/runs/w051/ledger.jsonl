@@ -1,0 +1,34 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && echo ---- && cat solution.txt && echo ---- && cat verify.py", "t": 1797100393.659036}
+{"ev": "end", "id": 0, "cpu_s": 0.01023748, "rc": 0, "killed": null, "wall_s": 0.051, "t": 1797100393.7110589}
+{"ev": "begin", "id": 1, "limit_s": 239.98976252, "what": "cd /work && python3 -c \"\nimport itertools\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(p[0] for p in c); my=min(p[1] for p in c)\n    return tuple(sorted((x-mx,y-my) for x,y in", "t": 1797100444.4620848}
+{"ev": "end", "id": 1, "cpu_s": 0.020374887, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797100444.5285783}
+{"ev": "begin", "id": 2, "limit_s": 239.969387633, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('dlx.c').read()\ns=s.replace(\"\"\"        int r=ROW[i];\n        memcpy(curlist[curdepth],rowcells[r],sizeof(rowcells[r]));\n        curdepth++;\"\"\",\"\"\"       ", "t": 1797100511.8023968}
+{"ev": "end", "id": 2, "cpu_s": 0.184577529, "rc": 0, "killed": null, "wall_s": 0.235, "t": 1797100512.0390422}
+{"ev": "begin", "id": 3, "limit_s": 239.784810104, "what": "cd /work && python3 - <<'EOF'\ns=open('dlx.c').read()\ns=s.replace(\"\"\"        for(int i=0;i<bestn;i++){\n            for(int j=0;j<7;j++){\"\"\",\"\"\"        int cnt=0;\n        for(int i=0;i<bestn;i++){\n     ", "t": 1797100513.8272035}
+{"ev": "end", "id": 3, "cpu_s": 0.18491215, "rc": 2, "killed": null, "wall_s": 0.223, "t": 1797100514.050986}
+{"ev": "begin", "id": 4, "limit_s": 239.599897954, "what": "cd /work && gcc -g -fsanitize=address -o dlxa dlx.c 2>&1 | head -5 && timeout 30 ./dlxa 5 1 2>&1 | head -30", "t": 1797100519.2420828}
+{"ev": "end", "id": 4, "cpu_s": 0.210010451, "rc": 0, "killed": null, "wall_s": 0.261, "t": 1797100519.5038738}
+{"ev": "begin", "id": 5, "limit_s": 239.389887503, "what": "cd /work && sed -i 's/int bestlist\\[400\\]\\[7\\];/int bestlist[1200][7];/; s/int curlist\\[400\\]\\[7\\];/int curlist[1200][7];/' dlx.c && gcc -O2 -o dlx dlx.c && timeout 90 ./dlx 40 1; echo \"exit=$?\"; wc -", "t": 1797100522.1477907}
+{"ev": "end", "id": 5, "cpu_s": 0.168203509, "rc": 0, "killed": null, "wall_s": 0.218, "t": 1797100522.3665624}
+{"ev": "begin", "id": 6, "limit_s": 239.221683994, "what": "cd /work && python3 - <<'EOF'\ns=open('dlx.c').read()\n# replace the dummy-row block with single dummy at specified cell, and wrap main loop\nold_start = s.index(\"    // dummy rows: single even cell (lea", "t": 1797100540.7056868}
+{"ev": "end", "id": 6, "cpu_s": 0.184740767, "rc": 0, "killed": null, "wall_s": 0.227, "t": 1797100540.9337695}
+{"ev": "begin", "id": 7, "limit_s": 239.036943227, "what": "cd /work && time timeout 60 ./dlx2 20 1 48; echo exit=$?", "t": 1797100542.8379145}
+{"ev": "end", "id": 7, "cpu_s": 20.195456376, "rc": 0, "killed": null, "wall_s": 20.378, "t": 1797100563.2172837}
+{"ev": "begin", "id": 8, "limit_s": 218.841486851, "what": "cd /work && python3 -c \"\nimport importlib\nfor m in ['numpy','scipy','pulp','ortools','networkx']:\n    try:\n        importlib.import_module(m); print(m,'yes')\n    except Exception as e: print(m,'no')\n\"", "t": 1797100596.3291976}
+{"ev": "end", "id": 8, "cpu_s": 0.225792753, "rc": 0, "killed": null, "wall_s": 0.279, "t": 1797100596.6086245}
+{"ev": "begin", "id": 9, "limit_s": 218.615694098, "what": "cd /work && cat > lp.py <<'EOF'\nimport numpy as np\nfrom scipy.sparse import lil_matrix, csr_matrix\nfrom scipy.optimize import linprog\nN=47\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n  ", "t": 1797100601.5039394}
+{"ev": "end", "id": 9, "cpu_s": 62.281195413, "rc": 0, "killed": null, "wall_s": 62.905, "t": 1797100664.410007}
+{"ev": "begin", "id": 10, "limit_s": 156.334498685, "what": "cd /work && cat > inv.py <<'EOF'\nimport itertools\nN=47\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(p[0] for p in c); my=min(p[1] for p in c)\n    return tuple(sorted((x-mx,y-m", "t": 1797100674.0716407}
+{"ev": "end", "id": 10, "cpu_s": 0.021214023, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1797100674.1338878}
+{"ev": "begin", "id": 11, "limit_s": 156.313284662, "what": "cd /work && cat > inv2.py <<'EOF'\nimport itertools, numpy as np\nfrom scipy.optimize import milp, LinearConstraint, Bounds\nN=47\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(p[0", "t": 1797100684.1178188}
+{"ev": "end", "id": 11, "cpu_s": 1.162553918, "rc": 0, "killed": null, "wall_s": 1.075, "t": 1797100685.1938741}
+{"ev": "begin", "id": 12, "limit_s": 155.150730744, "what": "cd /work && cat >> inv2.py <<'EOF'\n\np=3\nok3=[]\nfor h in holes(4,9):\n    f,_=feasible_h(p,h)\n    if f: ok3.append(h)\nprint('p3 feasible holes:',len(ok3))\nfor h in ok3: print(h)\nEOF\ntime python3 inv2.py", "t": 1797100686.4142325}
+{"ev": "end", "id": 12, "cpu_s": 12.895239846, "rc": 0, "killed": null, "wall_s": 9.531, "t": 1797100695.9462142}
+{"ev": "begin", "id": 13, "limit_s": 142.255490898, "what": "cd /work && python3 inv2.py 2>&1 | grep \"p3 feasible\"", "t": 1797100696.93066}
+{"ev": "end", "id": 13, "cpu_s": 12.563000178, "rc": 0, "killed": null, "wall_s": 9.205, "t": 1797100706.1368947}
+{"ev": "begin", "id": 14, "limit_s": 129.69249072000002, "what": "cd /work && cat > rect.py <<'EOF'\nimport sys\nsys.setrecursionlimit(10000)\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(p[0] for p in c); my=min(p[1] for p in c)\n    return tup", "t": 1797100724.8907518}
+{"ev": "end", "id": 14, "cpu_s": 0.06074993, "rc": 0, "killed": null, "wall_s": 0.103, "t": 1797100724.994162}
+{"ev": "begin", "id": 15, "limit_s": 129.63174079, "what": "cd /work && python3 - <<'EOF'\ns=open('pack.c').read()\ns=s.replace(\"\"\"        if(placed_count>bestsol[0][0]-1 || 1){\n            for(int i=0;i<placed_count;i++) memcpy(bestsol[i],solrows[i],sizeof(solr", "t": 1797100756.5670114}
+{"ev": "end", "id": 15, "cpu_s": 30.146888109, "rc": 0, "killed": null, "wall_s": 30.581, "t": 1797100787.1491675}
+{"ev": "begin", "id": 16, "limit_s": 99.484852681, "what": "cd /work && cat > torus.py <<'EOF'\nimport sys\nsys.setrecursionlimit(10000)\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef norm(c):\n    mx=min(p[0] for p in c); my=min(p[1] for p in c)\n    return tu", "t": 1797100798.5001113}
+{"ev": "end", "id": 16, "cpu_s": 99.492286509, "rc": -9, "killed": "cpu", "wall_s": 100.657, "t": 1797100899.157939}

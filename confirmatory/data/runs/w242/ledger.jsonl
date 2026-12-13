@@ -1,0 +1,36 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && cat problem.md && ls -la", "t": 1797073198.83399}
+{"ev": "end", "id": 0, "cpu_s": 0.009755849, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1797073198.8947}
+{"ev": "begin", "id": 1, "limit_s": 239.990244151, "what": "cd /work && cat verify.py && cat solution.txt", "t": 1797073198.8951204}
+{"ev": "end", "id": 1, "cpu_s": 0.013092721, "rc": 0, "killed": null, "wall_s": 0.039, "t": 1797073198.9346848}
+{"ev": "begin", "id": 2, "limit_s": 239.97715143, "what": "cd /work && python3 -c \"\nNX,NY,NZ=7,8,9\ndef helix_len():\n    seen={}\n    v=[0,0,0]\n    steps=[(1,0,0),(0,1,0),(0,0,1)]\n    t=0\n    while True:\n        p=tuple(v)\n        if p in seen: return seen[p], ", "t": 1797073367.0044992}
+{"ev": "end", "id": 2, "cpu_s": 0.023129303, "rc": 0, "killed": null, "wall_s": 0.067, "t": 1797073367.0730333}
+{"ev": "begin", "id": 3, "limit_s": 239.954022127, "what": "cd /work && gcc -O2 -o snake snake.c && ./snake 8 200000 best.txt 12345 2>/dev/null | tail -5 && python3 verify.py best.txt", "t": 1797073377.4464011}
+{"ev": "end", "id": 3, "cpu_s": 8.150517043, "rc": 0, "killed": null, "wall_s": 8.257, "t": 1797073385.7051358}
+{"ev": "begin", "id": 4, "limit_s": 231.803505084, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt", "t": 1797073493.0200665}
+{"ev": "end", "id": 4, "cpu_s": 0.032795759, "rc": 0, "killed": null, "wall_s": 0.082, "t": 1797073493.1028776}
+{"ev": "begin", "id": 5, "limit_s": 231.77070932499998, "what": "cd /work && gcc -O2 -o ils ils.c && timeout 30 ./ils 12 best_ils.txt 777 2>/dev/null | tail -8 && python3 verify.py best_ils.txt", "t": 1797073510.5101335}
+{"ev": "end", "id": 5, "cpu_s": 12.20439337, "rc": 0, "killed": null, "wall_s": 12.475, "t": 1797073522.9855769}
+{"ev": "begin", "id": 6, "limit_s": 219.566315955, "what": "cd /work && gcc -O2 -o pat pat.c && timeout 60 ./pat 7 2>/dev/null | tail -12", "t": 1797073565.0620828}
+{"ev": "end", "id": 6, "cpu_s": 0.12729452, "rc": 0, "killed": null, "wall_s": 0.193, "t": 1797073565.2560208}
+{"ev": "begin", "id": 7, "limit_s": 219.439021435, "what": "cd /work && cat > h.c << 'EOF'\n#include <stdio.h>\n#include <string.h>\n#define NX 7\n#define NY 8\n#define NZ 9\n#define N 504\nint nb[N][6]; int cnt[N]; unsigned char inS[N]; int path[N];\nstatic inline in", "t": 1797073579.1308637}
+{"ev": "end", "id": 7, "cpu_s": 0.066047511, "rc": 0, "killed": null, "wall_s": 0.108, "t": 1797073579.2397325}
+{"ev": "begin", "id": 8, "limit_s": 219.372973924, "what": "cd /work && gcc -O2 -o rot rot.c && timeout 40 ./rot 15 best_rot.txt 999 2>&1 | tail -12 && python3 verify.py best_rot.txt", "t": 1797073619.728744}
+{"ev": "end", "id": 8, "cpu_s": 15.245912981, "rc": 0, "killed": null, "wall_s": 15.454, "t": 1797073635.1832423}
+{"ev": "begin", "id": 9, "limit_s": 204.127060943, "what": "cd /work && python3 - << 'EOF'\ns=open('rot.c').read()\ns=s.replace(\"\"\"          for(int j=0;j<6;j++){ int p=nb[u][j]; if(inS[p]&&p!=cur2){ cands[nc]=-1-u; pivs[nc]=pos[p]; nc++; break; } } } }\"\"\",\n\"\"\" ", "t": 1797073656.4606037}
+{"ev": "end", "id": 9, "cpu_s": 15.255197561, "rc": 0, "killed": null, "wall_s": 15.491, "t": 1797073671.953386}
+{"ev": "begin", "id": 10, "limit_s": 188.87186338200002, "what": "cd /work && cat > chk.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define NX 7\n#define NY 8\n#define NZ 9\n#define N 504\nint nb[N][6]; unsigned char inS[N]; int cnt[N]; int pat", "t": 1797073692.9139376}
+{"ev": "end", "id": 10, "cpu_s": 0.039727452, "rc": 0, "killed": null, "wall_s": 0.21, "t": 1797073693.133899}
+{"ev": "begin", "id": 11, "limit_s": 188.83213593, "what": "cd /work && python3 - << 'EOF'\nsrc=open('/work/rot.c').read()\ni=src.index('#define NX')\nbody=src[i:]\nimport re\nbody=re.sub(r'\\bstatic (inline )?','',body)\nbody=body.replace('int main(','int oldmain(')", "t": 1797073700.1109545}
+{"ev": "end", "id": 11, "cpu_s": 0.294648072, "rc": 0, "killed": null, "wall_s": 0.724, "t": 1797073700.835404}
+{"ev": "begin", "id": 12, "limit_s": 188.537487858, "what": "cd /work && gcc -O3 -o dfs2 dfs2.c && timeout 70 ./dfs2 55 1000000000 best_dfs2.txt 2024 2>/dev/null | tail -4 && python3 verify.py best_dfs2.txt", "t": 1797073748.245991}
+{"ev": "end", "id": 12, "cpu_s": 55.393576925, "rc": 0, "killed": null, "wall_s": 56.948, "t": 1797073805.1945028}
+{"ev": "begin", "id": 13, "limit_s": 133.143910933, "what": "cd /work && gcc -O3 -o hyb hyb.c && timeout 40 ./hyb 25 3000 best_hyb.txt 4242 2>/dev/null | tail -5 && python3 verify.py best_hyb.txt", "t": 1797073844.4308648}
+{"ev": "end", "id": 13, "cpu_s": 25.431708884, "rc": 0, "killed": null, "wall_s": 29.804, "t": 1797073874.235316}
+{"ev": "begin", "id": 14, "limit_s": 107.71220204900001, "what": "cd /work && cp best_hyb.txt solution.txt && python3 verify.py solution.txt && python3 - << 'EOF'\ns=open('hyb.c').read()\ns=s.replace(\"int cut = 1 + rnd(curLen>60?60:curLen);\",\n            \"int mx = cur", "t": 1797073884.3350825}
+{"ev": "end", "id": 14, "cpu_s": 34.632295743, "rc": 0, "killed": null, "wall_s": 45.564, "t": 1797073929.8998475}
+{"ev": "begin", "id": 15, "limit_s": 73.079906306, "what": "cd /work && python3 - << 'EOF'\ns=open('hyb.c').read()\ns=s.replace(\"static int zeroE, zeroO;\",\"static int zeroE, zeroO;\\nstatic int thresh;\")\ns=s.replace(\"if(ub<=curBest) return;\",\"if(ub<=curBest) retu", "t": 1797073938.5246856}
+{"ev": "end", "id": 15, "cpu_s": 35.867776876, "rc": 0, "killed": null, "wall_s": 51.035, "t": 1797073989.563492}
+{"ev": "begin", "id": 16, "limit_s": 37.212129430000005, "what": "cd /work && python3 - << 'EOF'\ns=open('hyb.c').read()\ns=s.replace(\"int mx = curLen>70?70:curLen; int cut = (rnd(3)==0)? 1+rnd(mx) : 1+rnd(mx<12?mx:12);\",\n            \"int cut = 1 + rnd(curLen>60?60:cu", "t": 1797073994.337123}
+{"ev": "end", "id": 16, "cpu_s": 26.417989703, "rc": 0, "killed": null, "wall_s": 26.846, "t": 1797074021.1842403}
+{"ev": "begin", "id": 17, "limit_s": 10.794139727000015, "what": "cd /work && timeout 9 ./hyb 7 1500 best_hyb5.txt 555777 2>/dev/null | tail -2; n=$(wc -l < best_hyb5.txt); echo \"len=$n\"; if [ \"$n\" -gt 205 ]; then cp best_hyb5.txt solution.txt; echo upgraded; fi; wc", "t": 1797074026.0278869}
+{"ev": "end", "id": 17, "cpu_s": 7.023514524, "rc": 0, "killed": null, "wall_s": 7.152, "t": 1797074033.1820076}

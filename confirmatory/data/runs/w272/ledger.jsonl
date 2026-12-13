@@ -1,0 +1,22 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ====; cat /work/method.md; echo ====; cat /work/solution.txt", "t": 1797093870.2255728}
+{"ev": "end", "id": 0, "cpu_s": 0.009628357, "rc": 0, "killed": null, "wall_s": 0.048, "t": 1797093870.2743235}
+{"ev": "begin", "id": 1, "limit_s": 239.990371643, "what": "cd /work && cat verify.py | head -60; python3 -c \"import scipy\" 2>&1 | tail -1; gcc --version | head -1; nproc; ls", "t": 1797093879.6539629}
+{"ev": "end", "id": 1, "cpu_s": 0.127422691, "rc": 0, "killed": null, "wall_s": 0.174, "t": 1797093879.8291142}
+{"ev": "begin", "id": 2, "limit_s": 239.862948952, "what": "mkdir -p /work && cat > /work/rect.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\ntypedef struct{int x,y;}C;\nint ori[8][7][2]; int nori=0;\nint W,H;\nint occ[64][64];\nint pieces[6", "t": 1797093888.2327688}
+{"ev": "end", "id": 2, "cpu_s": 0.146705864, "rc": 0, "killed": null, "wall_s": 0.201, "t": 1797093888.4347456}
+{"ev": "begin", "id": 3, "limit_s": 239.716243088, "what": "cd /work && cat > t.c << 'EOF'\n#include <stdio.h>\n#include <string.h>\nint W,H,occ[64][64],rem,cnt;\nint ori[8][7][2],nori;\nint dfs(){\n  if(rem==0)return 1;\n  int bx=-1,by=-1;\n  for(int y=0;y<H&&bx<0;y+", "t": 1797093897.49729}
+{"ev": "end", "id": 3, "cpu_s": 0.09891913, "rc": 0, "killed": null, "wall_s": 0.158, "t": 1797093897.656547}
+{"ev": "begin", "id": 4, "limit_s": 239.617323958, "what": "cd /work && cat > tor.c << 'EOF'\n#include <stdio.h>\n#include <string.h>\n#include <time.h>\nint W,H,occ[80][80],rem,cnt; clock_t t0; int timeout;\nint ori[8][7][2],nori;\nint dfs(){\n  if(rem==0)return 1;\n", "t": 1797093904.8417642}
+{"ev": "end", "id": 4, "cpu_s": 162.921801673, "rc": 0, "killed": null, "wall_s": 164.436, "t": 1797094069.2782238}
+{"ev": "begin", "id": 5, "limit_s": 76.69552228499998, "what": "cd /work && gcc -O2 -o solve solve.c && timeout 25 ./solve 18 2>&1 | tail -20 && python3 verify.py best.txt", "t": 1797094118.3367035}
+{"ev": "end", "id": 5, "cpu_s": 18.212225583, "rc": 0, "killed": null, "wall_s": 18.813, "t": 1797094137.1511502}
+{"ev": "begin", "id": 6, "limit_s": 58.48329670199999, "what": "cd /work && gcc -O2 -o solve2 solve2.c && timeout 15 ./solve2 10 2>&1 | tail -8 && python3 verify.py best.txt", "t": 1797094174.9447916}
+{"ev": "end", "id": 6, "cpu_s": 10.183023853, "rc": 0, "killed": null, "wall_s": 11.536, "t": 1797094186.4816859}
+{"ev": "begin", "id": 7, "limit_s": 48.30027284899998, "what": "cd /work && sed -e 's/if(ok)tmpc\\[n++\\]=p;/if(ok)tmpc[n++]=p;/' solve2.c > /dev/null; cat > strip.c << 'EOF'\n#include <stdio.h>\n#include <string.h>\n#include <time.h>\nint W,H,occ[64][64],rem,cnt; clock", "t": 1797094215.2777693}
+{"ev": "end", "id": 7, "cpu_s": 19.185231961, "rc": 0, "killed": null, "wall_s": 19.469, "t": 1797094234.7475905}
+{"ev": "begin", "id": 8, "limit_s": 29.11504088799998, "what": "cd /work && gcc -O2 -o solve3 solve3.c && timeout 12 ./solve3 9 2>&1 | tail -6 && python3 verify.py best.txt", "t": 1797094257.452568}
+{"ev": "end", "id": 8, "cpu_s": 9.22699913, "rc": 0, "killed": null, "wall_s": 9.395, "t": 1797094266.8490806}
+{"ev": "begin", "id": 9, "limit_s": 19.888041757999986, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && timeout 18 ./solve3 15.5 2>&1 | tail -4 && python3 verify.py best.txt && cp best.txt solution.txt && python3 verify.py solutio", "t": 1797094271.2623062}
+{"ev": "end", "id": 9, "cpu_s": 15.579808697, "rc": 0, "killed": null, "wall_s": 15.832, "t": 1797094287.0948665}
+{"ev": "begin", "id": 10, "limit_s": 4.3082330609999815, "what": "cd /work && ./solve3 3.0 2>&1 | tail -2; s=$(python3 verify.py best.txt); echo \"$s\"; case \"$s\" in \"SCORE \"*) n=${s#SCORE }; if [ \"$n\" -gt 290 ]; then cp best.txt solution.txt; fi;; esac; python3 verif", "t": 1797094291.4129703}
+{"ev": "end", "id": 10, "cpu_s": 3.069458771, "rc": 0, "killed": null, "wall_s": 3.188, "t": 1797094294.6023846}

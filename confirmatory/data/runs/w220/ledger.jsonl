@@ -1,0 +1,22 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ====; cat /work/method.md; echo ====; ls -la /work; echo ====; cat /work/solution.txt", "t": 1797068863.2369568}
+{"ev": "end", "id": 0, "cpu_s": 0.012083122, "rc": 0, "killed": null, "wall_s": 0.106, "t": 1797068863.3438246}
+{"ev": "begin", "id": 1, "limit_s": 239.987916878, "what": "cd /work && cat verify.py && python3 -c \"\nimport itertools,random\nn=20\ndef score(L):\n    n=len(L); tot=0\n    for i in range(n):\n        for j in range(i+1,n):\n            # sigma = inv(row j) o row i ", "t": 1797069237.6526098}
+{"ev": "end", "id": 1, "cpu_s": 0.047402119, "rc": 1, "killed": null, "wall_s": 0.101, "t": 1797069237.7554047}
+{"ev": "begin", "id": 2, "limit_s": 239.940514759, "what": "cd /work && python3 -c \"\ndef d20(a,e): return a+10*e\ndef mul(x,y):\n    a,e=divmod(x,10); b,f=divmod(y,10)\n    return d20((a + (-b if e else b))%10, e^f)\nL=[[mul(x,y) for y in range(20)] for x in range", "t": 1797069244.4204776}
+{"ev": "end", "id": 2, "cpu_s": 0.022517956, "rc": 0, "killed": null, "wall_s": 0.072, "t": 1797069244.4938169}
+{"ev": "begin", "id": 3, "limit_s": 239.917996803, "what": "cd /work && cat > gen.py <<'EOF'\nimport sys\ndef score(L):\n    n=len(L); tot=0\n    for i in range(n):\n        for j in range(i+1,n):\n            posj=[0]*n\n            for c in range(n): posj[L[j][c]]=", "t": 1797069250.3155823}
+{"ev": "end", "id": 3, "cpu_s": 0.039023058, "rc": 1, "killed": null, "wall_s": 0.084, "t": 1797069250.4004054}
+{"ev": "begin", "id": 4, "limit_s": 239.878973745, "what": "cd /work && python3 -c \"\ndef dihedral(m):\n    def mul(x,y):\n        e,a = divmod(x,m); f,b = divmod(y,m)\n        return (a + (-b if e else b))%m + m*(e^f)\n    return [[mul(x,y) for y in range(m)] for ", "t": 1797069259.266942}
+{"ev": "end", "id": 4, "cpu_s": 0.021299791, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1797069259.3347814}
+{"ev": "begin", "id": 5, "limit_s": 239.857673954, "what": "cd /work && cat > gen.py <<'EOF'\ndef score(L):\n    n=len(L); tot=0\n    for i in range(n):\n        for j in range(i+1,n):\n            posj=[0]*n\n            for c in range(n): posj[L[j][c]]=c\n         ", "t": 1797069263.253234}
+{"ev": "end", "id": 5, "cpu_s": 0.049050771, "rc": 0, "killed": null, "wall_s": 0.1, "t": 1797069263.35453}
+{"ev": "begin", "id": 6, "limit_s": 239.808623183, "what": "cd /work && cp d20.txt solution.txt && python3 verify.py solution.txt && cat > ls.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define MAXN", "t": 1797069292.0875874}
+{"ev": "end", "id": 6, "cpu_s": 0.037929436, "rc": 0, "killed": null, "wall_s": 0.079, "t": 1797069292.1679509}
+{"ev": "begin", "id": 7, "limit_s": 239.770693747, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('ls.c').read()\nold=s[s.index('int main(int argc'):]\nnew='''int main(int argc,char**argv){\n  const char*in=argv[1]; const char*out=argv[2];\n  rs=strtoull(", "t": 1797069298.249059}
+{"ev": "end", "id": 7, "cpu_s": 0.051630474, "rc": 1, "killed": null, "wall_s": 0.106, "t": 1797069298.3558874}
+{"ev": "begin", "id": 8, "limit_s": 239.719063273, "what": "cd /work && sed -i 's/  double T=T0;/  double Temp=T0;/; s/exp((double)delta\\/T)/exp((double)delta\\/Temp)/; s/T\\*=0.9999995; if(T<T1) T=T1;/Temp*=0.9999995; if(Temp<T1) Temp=T1;/; s/best=%d T=%.4f/bes", "t": 1797069300.7264102}
+{"ev": "end", "id": 8, "cpu_s": 10.439245387, "rc": 0, "killed": null, "wall_s": 10.601, "t": 1797069311.3281326}
+{"ev": "begin", "id": 9, "limit_s": 229.279817886, "what": "cd /work && cat > gen2.py <<'EOF'\nimport sys\nsys.path.insert(0,'.')\nexec(open('gen.py').read().split('D20=')[0])\ndef cyc(n): return [[(i+j)%n for j in range(n)] for i in range(n)]\ndef write(L,name):\n ", "t": 1797069321.3093214}
+{"ev": "end", "id": 9, "cpu_s": 1.307516821, "rc": 0, "killed": null, "wall_s": 1.364, "t": 1797069322.6742144}
+{"ev": "begin", "id": 10, "limit_s": 227.972301065, "what": "cd /work && cat > enum6.c <<'EOF'\n#include <stdio.h>\n#include <string.h>\nint n=6;\nint L[6][6];\nint colused[6]; /* bitmask per column */\nint bestcnt=0; long long cnt=0; int bestL[6][6];\nint tcount(void", "t": 1797069390.2936268}
+{"ev": "end", "id": 10, "cpu_s": 1.046393075, "rc": 0, "killed": null, "wall_s": 1.092, "t": 1797069391.3872075}

@@ -1,0 +1,36 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; cat /work/solution.txt; echo \"-----\"; cat /work/verify.py", "t": 1797110787.561023}
+{"ev": "end", "id": 0, "cpu_s": 0.012801726, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1797110787.6261828}
+{"ev": "begin", "id": 1, "limit_s": 239.987198274, "what": "cd /work && gcc -O2 -o inter inter.c -lm 2>&1 | head -20 && ./inter -mode count -n 20 -in solution.txt && ./inter -mode init -n 20 -start dihedral -out d20.txt && ./inter -mode init -n 10 -start dihed", "t": 1797111107.905158}
+{"ev": "end", "id": 1, "cpu_s": 0.178324692, "rc": 0, "killed": null, "wall_s": 0.223, "t": 1797111108.1285896}
+{"ev": "begin", "id": 2, "limit_s": 239.808873582, "what": "cd /work && ./inter -mode sa -n 20 -seed 1 -secs 5 -in d20.txt -out t20.txt -t0 2 -t1 0.3 && ./inter -mode sa -n 10 -seed 1 -secs 5 -in d10.txt -out t10.txt -t0 2 -t1 0.3", "t": 1797111110.5184991}
+{"ev": "end", "id": 2, "cpu_s": 0.008539266, "rc": 139, "killed": null, "wall_s": 0.045, "t": 1797111110.5649219}
+{"ev": "begin", "id": 3, "limit_s": 239.800334316, "what": "cd /work && for s in 1 2 3; do timeout 5 ./inter -mode sa -n 20 -seed $s -secs 0.3 -in d20.txt -out t20.txt -t0 2 -t1 0.3; echo \"rc=$?\"; done", "t": 1797111135.023084}
+{"ev": "end", "id": 3, "cpu_s": 0.014067311, "rc": 0, "killed": null, "wall_s": 0.048, "t": 1797111135.071874}
+{"ev": "begin", "id": 4, "limit_s": 239.786267005, "what": "cd /work && gcc -g -O0 -fsanitize=address -o inter_asan inter.c -lm 2>&1|head -5 && ./inter_asan -mode sa -n 20 -seed 1 -secs 0.3 -in d20.txt -out t20.txt 2>&1 | head -25", "t": 1797111138.2872698}
+{"ev": "end", "id": 4, "cpu_s": 0.173201578, "rc": 0, "killed": null, "wall_s": 0.211, "t": 1797111138.5004556}
+{"ev": "begin", "id": 5, "limit_s": 239.613065427, "what": "cd /work && python3 - <<'EOF'\nsrc=open('inter.c').read()\nold_start=src.index('static int cyc[MAXN];')\nold_end=src.index('static void read_sq')\nnew='''static int cyc[MAXN];\nstatic int lastk,lasttype,la", "t": 1797111151.668523}
+{"ev": "end", "id": 5, "cpu_s": 0.20380392, "rc": 139, "killed": null, "wall_s": 0.257, "t": 1797111151.9268987}
+{"ev": "begin", "id": 6, "limit_s": 239.409261507, "what": "cd /work && grep -n \"undo_move\\|apply_move(type\" inter.c | head", "t": 1797111153.6577902}
+{"ev": "end", "id": 6, "cpu_s": 0.010424124, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1797111153.7136858}
+{"ev": "begin", "id": 7, "limit_s": 239.398837383, "what": "cd /work && cat > dbg.c <<'EOF'\n#define main oldmain\n#include \"inter.c\"\n#undef main\nint valid(void){\n  for(int r=0;r<n;r++){ int seen[24]={0}; for(int c=0;c<n;c++){ int v=L[r][c]; if(v<0||v>=n||seen[v", "t": 1797111160.293564}
+{"ev": "end", "id": 7, "cpu_s": 0.175676877, "rc": 0, "killed": null, "wall_s": 0.227, "t": 1797111160.5219176}
+{"ev": "begin", "id": 8, "limit_s": 239.223160506, "what": "cd /work && cat > dbg2.c <<'EOF'\n#define main oldmain\n#include \"inter.c\"\n#undef main\nint main(int argc,char**argv){\n  n=20; rs=999; for(int i=0;i<20;i++) rnd64();\n  init_dihedral();\n  int a=0,b=1,c0=0", "t": 1797111167.4073017}
+{"ev": "end", "id": 8, "cpu_s": 0.146170885, "rc": 0, "killed": null, "wall_s": 0.2, "t": 1797111167.6080978}
+{"ev": "begin", "id": 9, "limit_s": 239.076989621, "what": "cd /work && cat > dbg3.c <<'EOF'\n#define main oldmain\n#include \"inter.c\"\n#undef main\nint checkrow(int r){ int seen[24]={0}; for(int c=0;c<n;c++){int v=L[r][c]; if(v<0||v>=n||seen[v]) return 0; seen[v]", "t": 1797111172.4436717}
+{"ev": "end", "id": 9, "cpu_s": 0.136047169, "rc": 0, "killed": null, "wall_s": 0.181, "t": 1797111172.6260195}
+{"ev": "begin", "id": 10, "limit_s": 238.940942452, "what": "cd /work && cat > dbg4.c <<'EOF'\n#define main oldmain\n#include \"inter.c\"\n#undef main\nint checkall(void){\n  for(int r=0;r<n;r++){ int seen[24]={0}; for(int c=0;c<n;c++){int v=L[r][c]; if(v<0||v>=n||see", "t": 1797111179.4129245}
+{"ev": "end", "id": 10, "cpu_s": 0.154852483, "rc": 0, "killed": null, "wall_s": 0.213, "t": 1797111179.6278682}
+{"ev": "begin", "id": 11, "limit_s": 238.786089969, "what": "cd /work && cat > dbg5.c <<'EOF'\n#define main oldmain\n#include \"inter.c\"\n#undef main\nint checkall(int verbose){\n  for(int r=0;r<n;r++){ int seen[24]={0}; for(int c=0;c<n;c++){int v=L[r][c]; if(v<0||v>", "t": 1797111187.8767653}
+{"ev": "end", "id": 11, "cpu_s": 0.149546118, "rc": 0, "killed": null, "wall_s": 0.191, "t": 1797111188.0692189}
+{"ev": "begin", "id": 12, "limit_s": 238.636543851, "what": "cd /work && cat > dbg6.c <<'EOF'\n#define main oldmain\n#include \"inter.c\"\n#undef main\nint main(void){\n  n=20; rs=12345; for(int i=0;i<20;i++) rnd64();\n  init_dihedral();\n  int a=5,b=16,c0=19;\n  int k=0", "t": 1797111196.7151883}
+{"ev": "end", "id": 12, "cpu_s": 0.13874441, "rc": 0, "killed": null, "wall_s": 0.189, "t": 1797111196.9048932}
+{"ev": "begin", "id": 13, "limit_s": 238.497799441, "what": "cd /work && python3 - <<'EOF'\nsrc=open('inter.c').read()\na=src.index('static int cyc[MAXN];')\nb=src.index('static void read_sq')\nnew='''static int cyc[MAXN];\nstatic int lastk,lasttype,lasta,lastb;\nsta", "t": 1797111203.3163128}
+{"ev": "end", "id": 13, "cpu_s": 0.32125703, "rc": 139, "killed": null, "wall_s": 0.37, "t": 1797111203.6869755}
+{"ev": "begin", "id": 14, "limit_s": 238.176542411, "what": "cd /work && python3 - <<'EOF'\nsrc=open('inter.c').read()\na=src.index('static void swapcells')\nb=src.index('static void apply_move')\nnew='''static int cR[2*MAXN],cC[2*MAXN],cV[2*MAXN],nC;\nstatic void d", "t": 1797111217.6895716}
+{"ev": "end", "id": 14, "cpu_s": 5.379901909, "rc": 0, "killed": null, "wall_s": 5.462, "t": 1797111223.152888}
+{"ev": "begin", "id": 15, "limit_s": 232.796640502, "what": "cd /work && for s in 1 2 3 4; do ./inter -mode sa -n 10 -seed $s -secs 7 -start random -out b10_$s.txt -t0 1.5 -t1 0.25; done", "t": 1797111246.2838724}
+{"ev": "end", "id": 15, "cpu_s": 28.020212982, "rc": 0, "killed": null, "wall_s": 28.283, "t": 1797111274.5675495}
+{"ev": "begin", "id": 16, "limit_s": 204.77642752, "what": "cd /work && cat > gen.py <<'EOF'\nimport itertools, sys\ndef count(L,n=20):\n    c=0\n    for r1 in range(n):\n        a=L[r1]\n        for r2 in range(r1+1,n):\n            b=L[r2]\n            for c1 in ran", "t": 1797111373.8424578}
+{"ev": "end", "id": 16, "cpu_s": 0.029412766, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1797111373.907889}
+{"ev": "begin", "id": 17, "limit_s": 204.747014754, "what": "cd /work && cat > gen2.py <<'EOF'\nP=[[(x+y)%5 for y in range(5)] for x in range(5)]\nQ=[[(x-y)%5 for y in range(5)] for x in range(5)]\nch=[P,Q,P,Q]\nL=[[0]*20 for _ in range(20)]\nfor i in range(4):\n    ", "t": 1797111383.2988303}
+{"ev": "end", "id": 17, "cpu_s": 0.026190479, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1797111383.3672626}

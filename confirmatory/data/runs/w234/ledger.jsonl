@@ -1,0 +1,30 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ----; cat /work/method.md", "t": 1797073292.5646987}
+{"ev": "end", "id": 0, "cpu_s": 0.008016499, "rc": 0, "killed": null, "wall_s": 0.05, "t": 1797073292.619367}
+{"ev": "begin", "id": 1, "limit_s": 239.991983501, "what": "cd /work; cat verify.py; echo ---; wc -l solution.txt; head -3 solution.txt", "t": 1797073293.4453535}
+{"ev": "end", "id": 1, "cpu_s": 0.011303527, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1797073293.5046978}
+{"ev": "begin", "id": 2, "limit_s": 239.980679974, "what": "cd /work; ls; cat ledger.md 2>/dev/null; python3 verify.py solution.txt", "t": 1797073334.5019886}
+{"ev": "end", "id": 2, "cpu_s": 0.035128505, "rc": 0, "killed": null, "wall_s": 0.093, "t": 1797073334.5961974}
+{"ev": "begin", "id": 3, "limit_s": 239.945551469, "what": "cd /work; gcc -O2 -o snake snake.c && ./snake 8 && python3 verify.py best.txt", "t": 1797073345.0096698}
+{"ev": "end", "id": 3, "cpu_s": 8.141706347, "rc": 0, "killed": null, "wall_s": 8.283, "t": 1797073353.2931962}
+{"ev": "begin", "id": 4, "limit_s": 231.803845122, "what": "cd /work; gcc -O2 -o snake2 snake2.c && ./snake2 20 1 && python3 verify.py best.txt && cp best.txt s1.txt", "t": 1797073401.3773978}
+{"ev": "end", "id": 4, "cpu_s": 20.175673936, "rc": 0, "killed": null, "wall_s": 20.436, "t": 1797073421.8148842}
+{"ev": "begin", "id": 5, "limit_s": 211.628171186, "what": "cd /work; gcc -O2 -o snake3 snake3.c 2>&1 | head -20; ./snake3 20 1 60 && python3 verify.py best.txt", "t": 1797073453.5501502}
+{"ev": "end", "id": 5, "cpu_s": 20.186141796, "rc": 0, "killed": null, "wall_s": 20.401, "t": 1797073473.9545243}
+{"ev": "begin", "id": 6, "limit_s": 191.44202939000002, "what": "cd /work; gcc -O2 -o snake4 snake4.c 2>&1|head; ./snake4 20 20000 40 && python3 verify.py best.txt", "t": 1797073528.4439998}
+{"ev": "end", "id": 6, "cpu_s": 20.173600331, "rc": 0, "killed": null, "wall_s": 20.499, "t": 1797073548.9435418}
+{"ev": "begin", "id": 7, "limit_s": 171.268429059, "what": "cd /work; cp best.txt s204.txt; ./snake4 25 150000 60 && python3 verify.py best.txt; cp best.txt s_big.txt", "t": 1797073550.9932282}
+{"ev": "end", "id": 7, "cpu_s": 25.030046807, "rc": 0, "killed": null, "wall_s": 25.315, "t": 1797073576.3090343}
+{"ev": "begin", "id": 8, "limit_s": 146.238382252, "what": "cd /work; python3 -c \"\nP=[tuple(map(int,l.split())) for l in open('s204.txt') if l.strip()]\nprint(len(P))\npos={v:i for i,v in enumerate(P)}\nfor z in range(9):\n    print('z=',z)\n    for x in range(7):\n", "t": 1797073580.0890846}
+{"ev": "end", "id": 8, "cpu_s": 0.021642074, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1797073580.1607187}
+{"ev": "begin", "id": 9, "limit_s": 146.216740178, "what": "cd /work; cat > minedge.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define NX 7\n#define NY 8\n#define NZ 9\n#define NV 504\nstatic int adj[NV][6];\nstatic unsig", "t": 1797073613.2481492}
+{"ev": "end", "id": 9, "cpu_s": 10.101571686, "rc": 0, "killed": null, "wall_s": 10.245, "t": 1797073623.4943633}
+{"ev": "begin", "id": 10, "limit_s": 136.115168492, "what": "cd /work; python3 - <<'EOF'\ns=open('snake5.c').read()\ns=s.replace(\"\"\"  budget--;\n  int e=buf[head+plen-1];\"\"\",\"\"\"  budget--;\n  if(nbseg==0 && plen>besttotal){ besttotal=plen; gbestlen=glen; memcpy(gbe", "t": 1797073687.9485316}
+{"ev": "end", "id": 10, "cpu_s": 20.19640489, "rc": 0, "killed": null, "wall_s": 24.215, "t": 1797073712.164679}
+{"ev": "begin", "id": 11, "limit_s": 115.918763602, "what": "cd /work; python3 - <<'EOF'\ns=open('snake5.c').read()\ns=s.replace(\"\"\"    int L = 1+rndi(maxhole);\n    int i = rndi(blen+1);\n    int j = i+L; if(j>blen) j=blen;\"\"\",\"\"\"    int L = 1+rndi(maxhole);\n    i", "t": 1797073745.7738895}
+{"ev": "end", "id": 11, "cpu_s": 20.23422908, "rc": 0, "killed": null, "wall_s": 20.821, "t": 1797073766.5958092}
+{"ev": "begin", "id": 12, "limit_s": 95.684534522, "what": "cd /work; python3 - <<'EOF'\ns=open('snake4.c').read()\ns=s.replace(\"\"\"  build();\n  clock_t t0=clock();\n  /* initial: random start, greedy grow via dfs with modest budget */\n  head=HALF; plen=0;\n  memse", "t": 1797073826.9711444}
+{"ev": "end", "id": 12, "cpu_s": 45.220793107, "rc": 0, "killed": null, "wall_s": 50.827, "t": 1797073877.7998216}
+{"ev": "begin", "id": 13, "limit_s": 50.463741415000015, "what": "cd /work; python3 - <<'EOF'\ns=open('snake5.c').read()\ns=s.replace(\"\"\"  clock_t t0=clock();\n  /* initial solution: greedy dfs from random start, no B */\n  head=HALF; plen=0; memset(cnt,0,sizeof cnt); m", "t": 1797073887.5952995}
+{"ev": "end", "id": 13, "cpu_s": 40.219554613, "rc": 0, "killed": null, "wall_s": 53.092, "t": 1797073940.6901186}
+{"ev": "begin", "id": 14, "limit_s": 10.244186802000002, "what": "cd /work; cp d4/best.txt solution.txt; python3 verify.py solution.txt; cp solution.txt d6init.txt; mkdir -p d6; cp solution.txt d6/init.txt; (cd d6 && ../snake5b 8 120000 40 init.txt > o.txt); cat d6/", "t": 1797073943.1846795}
+{"ev": "end", "id": 14, "cpu_s": 8.063572704, "rc": 0, "killed": null, "wall_s": 12.815, "t": 1797073956.0006168}

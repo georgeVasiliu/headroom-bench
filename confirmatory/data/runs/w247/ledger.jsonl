@@ -1,0 +1,42 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/method.md; echo ---; ls -la /work", "t": 1797086682.2686102}
+{"ev": "end", "id": 0, "cpu_s": 0.009908417, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1797086682.3278801}
+{"ev": "begin", "id": 1, "limit_s": 239.990091583, "what": "cat /work/verify.py; echo ---; cat /work/solution.txt; echo; python3 /work/verify.py /work/solution.txt", "t": 1797086683.2909868}
+{"ev": "end", "id": 1, "cpu_s": 0.027909534, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1797086683.3694596}
+{"ev": "begin", "id": 2, "limit_s": 239.962182049, "what": "cd /work && gcc -O2 -march=native -o sa sa.c -lm && time ./sa 0 1 2000000 30 1.5 - /tmp/t1.txt", "t": 1797086725.6488125}
+{"ev": "end", "id": 2, "cpu_s": 0.609554044, "rc": 0, "killed": null, "wall_s": 1.241, "t": 1797086726.8910782}
+{"ev": "begin", "id": 3, "limit_s": 239.352628005, "what": "cd /work && (./sa 0 11 20000000 20 2 - /tmp/f0.txt 2>&1; ./sa 1 12 10000000 20 2 - /tmp/s0.txt 2>&1; ./sa 0 13 20000000 60 8 - /tmp/f1.txt 2>&1; ./sa 1 14 10000000 60 8 - /tmp/s1.txt 2>&1)", "t": 1797086754.2749531}
+{"ev": "end", "id": 3, "cpu_s": 36.214103943, "rc": 0, "killed": null, "wall_s": 36.686, "t": 1797086790.961558}
+{"ev": "begin", "id": 4, "limit_s": 203.138524062, "what": "cd /work && gcc -O2 -march=native -o sa2 sa2.c -lm && echo built && time ./sa2 2 5 20 - - - /tmp/d.txt 2>&1 | tail -3 && echo \"--- skew check\" && ./sa2 10 1 1000 10 10 - /tmp/x.txt 2>&1 | tail -2", "t": 1797086853.0094755}
+{"ev": "end", "id": 4, "cpu_s": 0.225883547, "rc": 0, "killed": null, "wall_s": 0.267, "t": 1797086853.2775195}
+{"ev": "begin", "id": 5, "limit_s": 202.912640515, "what": "cd /work && cat > t.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#define N 178\n#define PN (3*N)\nstatic signed char a[N]; static signed char P[PN]; static int C[N]; static long long Ecur;\nstatic u", "t": 1797086862.5443203}
+{"ev": "end", "id": 5, "cpu_s": 0.120307088, "rc": 0, "killed": null, "wall_s": 0.165, "t": 1797086862.7103333}
+{"ev": "begin", "id": 6, "limit_s": 202.79233342700002, "what": "cd /work && for a in \"2 7 20000 - - - /tmp/m2.txt\" \"3 7 4000 0 0 - /tmp/i2.txt 2\" \"4 7 40000 0 0 - /tmp/tb.txt 20\" \"1 7 20000000 4 4 - /tmp/s4.txt\"; do echo \"== $a\"; /usr/bin/time -f \"%e s\" ./sa2 $a 2", "t": 1797086870.35963}
+{"ev": "end", "id": 6, "cpu_s": 0.015670154, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1797086870.4170327}
+{"ev": "begin", "id": 7, "limit_s": 202.776663273, "what": "cd /work && run(){ s=$(date +%s.%N); ./sa2 \"$@\" 2>/dev/null; e=$(date +%s.%N); echo \"  time=$(echo \"$e-$s\"|bc)\"; }; \necho \"== multistart 20000\"; run 2 7 20000 - - - /tmp/m2.txt\necho \"== ILS k2 4000\"; ", "t": 1797086872.482924}
+{"ev": "end", "id": 7, "cpu_s": 21.205176814, "rc": 0, "killed": null, "wall_s": 21.488, "t": 1797086893.9723563}
+{"ev": "begin", "id": 8, "limit_s": 181.571486459, "what": "cd /work && sed -i 's/a\\[M+i\\]=((i&1)?-v:v); }/a[M+i]=((i\\&1)?v:-v); }/; s/a\\[M+i\\]=((i&1)?-v:v);}/a[M+i]=((i\\&1)?v:-v);}/' sa2.c && grep -n \"M+i\" sa2.c", "t": 1797086914.1944187}
+{"ev": "end", "id": 8, "cpu_s": 0.011226876, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1797086914.256544}
+{"ev": "begin", "id": 9, "limit_s": 181.560259583, "what": "cd /work && gcc -O2 -march=native -o sa2 sa2.c -lm && run(){ s=$(date +%s.%N); r=$(./sa2 \"$@\" 2>/tmp/err.txt); e=$(date +%s.%N); echo \"$r  time=$(echo \"$e-$s\"|bc)\"; tail -2 /tmp/err.txt; };\necho \"== s", "t": 1797086916.7936199}
+{"ev": "end", "id": 9, "cpu_s": 25.690366166, "rc": 0, "killed": null, "wall_s": 25.934, "t": 1797086942.7284107}
+{"ev": "begin", "id": 10, "limit_s": 155.86989341700001, "what": "cd /work && python3 -c \"\nimport itertools\ndef C(a,k):\n    n=len(a); return sum(a[i]*a[i+k] for i in range(n-k))\nfor n in (6,8):\n    good=[]\n    for a in itertools.product((1,-1),repeat=n):\n        if ", "t": 1797086957.3288684}
+{"ev": "end", "id": 10, "cpu_s": 0.021668878, "rc": 0, "killed": null, "wall_s": 0.143, "t": 1797086957.4732447}
+{"ev": "begin", "id": 11, "limit_s": 155.848224539, "what": "cd /work && python3 -c \"\nimport itertools\ndef C(a,k):\n    n=len(a); return sum(a[i]*a[i+k] for i in range(n-k))\nfor n in (8,10):\n    for par in (0,1):\n        good=[a for a in itertools.product((1,-1)", "t": 1797086962.293747}
+{"ev": "end", "id": 11, "cpu_s": 0.023788292, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1797086962.3656564}
+{"ev": "begin", "id": 12, "limit_s": 155.824436247, "what": "cd /work && gcc -O3 -march=native -funroll-loops -o sa3 sa3.c -lm && CHK=1 ./sa3 2 1 0 - /tmp/z.txt && run(){ s=$(date +%s.%N); r=$(./sa3 \"$@\" 2>/dev/null); e=$(date +%s.%N); echo \"$r time=$(echo \"$e-", "t": 1797087001.4261062}
+{"ev": "end", "id": 12, "cpu_s": 2.911782732, "rc": 0, "killed": null, "wall_s": 2.98, "t": 1797087004.4070182}
+{"ev": "begin", "id": 13, "limit_s": 152.912653515, "what": "cd /work && gcc -O3 -march=native -funroll-loops -o sa4 sa4.c -lm && run(){ s=$(date +%s.%N); r=$(./sa4 \"$@\" 2>/dev/null); e=$(date +%s.%N); echo \"$r time=$(echo \"$e-$s\"|bc)\"; };\necho \"== tabu t20 300", "t": 1797087038.9661553}
+{"ev": "end", "id": 13, "cpu_s": 3.233869122, "rc": 0, "killed": null, "wall_s": 3.31, "t": 1797087042.2774022}
+{"ev": "begin", "id": 14, "limit_s": 149.678784393, "what": "cd /work && run(){ s=$(date +%s.%N); r=$(./sa4 \"$@\" 2>/dev/null); e=$(date +%s.%N); echo \"$r time=$(echo \"$e-$s\"|bc)\"; };\necho \"== tabu t20 2M ra200k\"; run 6 11 2000000 - /tmp/T1.txt 20 200000\necho \"=", "t": 1797087048.4766896}
+{"ev": "end", "id": 14, "cpu_s": 29.553263113, "rc": 0, "killed": null, "wall_s": 43.477, "t": 1797087091.955076}
+{"ev": "begin", "id": 15, "limit_s": 120.12552127999999, "what": "cd /work && gcc -O3 -march=native -funroll-loops -o gls gls.c -lm && run(){ s=$(date +%s.%N); r=$(./gls \"$@\" 2>/dev/null); e=$(date +%s.%N); echo \"$r time=$(echo \"$e-$s\"|bc)\"; };\necho \"== GLS t10 per2", "t": 1797087148.8248453}
+{"ev": "end", "id": 15, "cpu_s": 15.161907643, "rc": 0, "killed": null, "wall_s": 17.225, "t": 1797087166.0508752}
+{"ev": "begin", "id": 16, "limit_s": 104.96361363699998, "what": "cd /work && for f in /tmp/T1.txt /tmp/T2.txt /tmp/b1.txt /tmp/b.txt /tmp/c.txt /tmp/d.txt /tmp/a.txt; do echo -n \"$f \"; python3 verify.py $f 2>/dev/null; done", "t": 1797087187.386861}
+{"ev": "end", "id": 16, "cpu_s": 0.140793684, "rc": 0, "killed": null, "wall_s": 0.434, "t": 1797087187.821802}
+{"ev": "begin", "id": 17, "limit_s": 104.82281995299999, "what": "cd /work && gcc -O3 -march=native -funroll-loops -o sa6 sa6.c -lm && s=$(date +%s.%N) && ./sa6 1 6000000 - /work/b1.txt 2>&1 | tail -5 && e=$(date +%s.%N) && echo \"time=$(echo \"$e-$s\"|bc)\" && python3 ", "t": 1797087199.426167}
+{"ev": "end", "id": 17, "cpu_s": 41.165411392, "rc": 0, "killed": null, "wall_s": 42.092, "t": 1797087241.5185597}
+{"ev": "begin", "id": 18, "limit_s": 63.65740856099998, "what": "cd /work && cp b1.txt solution.txt && s=$(date +%s.%N) && ./sa6 2 4000000 b1.txt /work/b2.txt 2>&1 | tail -2 && e=$(date +%s.%N) && echo \"t1=$(echo \"$e-$s\"|bc)\" && s=$(date +%s.%N) && ./sa6 3 4000000 ", "t": 1797087248.2544444}
+{"ev": "end", "id": 18, "cpu_s": 51.995472549, "rc": 0, "killed": null, "wall_s": 52.573, "t": 1797087300.828005}
+{"ev": "begin", "id": 19, "limit_s": 11.661936011999984, "what": "cd /work && ./sa6 4 1000000 b2.txt /work/b4.txt 2>&1 | tail -1 && python3 -c \"\nimport glob\ndef E(p):\n    s=''.join(c for c in open(p).read() if c in '+-'); a=[1 if c=='+' else -1 for c in s]\n    retur", "t": 1797087305.105698}
+{"ev": "end", "id": 19, "cpu_s": 6.643181997, "rc": 0, "killed": null, "wall_s": 6.755, "t": 1797087311.8618474}
+{"ev": "begin", "id": 20, "limit_s": 5.018754014999985, "what": "cd /work && timeout 4 ./sa6 5 500000 b2.txt /work/b5.txt 2>&1 | tail -1; python3 -c \"\ndef E(p):\n    s=''.join(c for c in open(p).read() if c in '+-'); a=[1 if c=='+' else -1 for c in s]\n    return sum", "t": 1797087317.0582666}
+{"ev": "end", "id": 20, "cpu_s": 3.186712101, "rc": 0, "killed": null, "wall_s": 3.256, "t": 1797087320.3154998}

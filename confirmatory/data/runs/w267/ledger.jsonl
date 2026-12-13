@@ -1,0 +1,16 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/method.md; echo ===; ls -la /work; echo ===; cat /work/solution.txt", "t": 1797108770.6370068}
+{"ev": "end", "id": 0, "cpu_s": 0.009788237, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1797108770.6920483}
+{"ev": "begin", "id": 1, "limit_s": 239.990211763, "what": "cat /work/verify.py; python3 /work/verify.py /work/solution.txt", "t": 1797108771.5914178}
+{"ev": "end", "id": 1, "cpu_s": 0.026339305, "rc": 0, "killed": null, "wall_s": 0.069, "t": 1797108771.661055}
+{"ev": "begin", "id": 2, "limit_s": 239.963872458, "what": "cd /work && python3 -c \"import numpy; print(numpy.__version__)\" && cat > ledger.md <<'EOF'\n# Ledger\n1. (open) Alternating +- is near-optimal. Evidence: initial solution SCORE 72 (E~1.39e7) is alternat", "t": 1797108801.8090868}
+{"ev": "end", "id": 2, "cpu_s": 0.101518833, "rc": 0, "killed": null, "wall_s": 0.153, "t": 1797108801.9633727}
+{"ev": "begin", "id": 3, "limit_s": 239.862353625, "what": "cd /work && cat > lib.py <<'EOF'\nimport numpy as np\nN=650\ndef energy(x):\n    # x: array length N (0-indexed) values +-1\n    x=np.asarray(x,dtype=np.int64)\n    E=0\n    for d in range(1,N+1):\n        t=", "t": 1797108804.501166}
+{"ev": "end", "id": 3, "cpu_s": 0.095477276, "rc": 1, "killed": null, "wall_s": 0.305, "t": 1797108804.8068898}
+{"ev": "begin", "id": 4, "limit_s": 239.766876349, "what": "cd /work && cat > lib.py <<'EOF'\nimport numpy as np\nN=650\ndef energy(x):\n    x=np.asarray(x,dtype=np.int64)\n    E=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d-1,N,d):\n            ", "t": 1797108807.480159}
+{"ev": "end", "id": 4, "cpu_s": 0.14174141, "rc": 0, "killed": null, "wall_s": 0.304, "t": 1797108807.7854118}
+{"ev": "begin", "id": 5, "limit_s": 239.625134939, "what": "cd /work && cat > genA.py <<'EOF'\nimport numpy as np, lib\nA=lib.buildA()\nnp.save('A.npy',A)\nprint(A.dtype, A.min(), A.max(), A.sum())\nEOF\npython3 genA.py", "t": 1797108844.2575538}
+{"ev": "end", "id": 5, "cpu_s": 0.133992729, "rc": 0, "killed": null, "wall_s": 0.178, "t": 1797108844.4370072}
+{"ev": "begin", "id": 6, "limit_s": 239.49114221, "what": "cd /work && python3 -c \"\nimport numpy as np\nA=np.load('A.npy').astype('<i4')\nA.tofile('A.bin')\nprint(A.shape)\n\" && cat > sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <stdint.h>\n#includ", "t": 1797108853.8248613}
+{"ev": "end", "id": 6, "cpu_s": 0.199408696, "rc": 0, "killed": null, "wall_s": 0.254, "t": 1797108854.079963}
+{"ev": "begin", "id": 7, "limit_s": 239.291733514, "what": "cd /work && ./sa 20 12345 0 8 2>&1 | tail -20; python3 -c \"\nimport lib\ns=open('best_x.txt').read().strip()\nx=[1 if c=='+' else -1 for c in s]\nprint(len(x), lib.energy(x))\"", "t": 1797108855.2976913}
+{"ev": "end", "id": 7, "cpu_s": 239.295238686, "rc": -9, "killed": "cpu", "wall_s": 1328.231, "t": 1797110183.529426}

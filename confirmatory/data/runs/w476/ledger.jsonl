@@ -1,0 +1,38 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=====METHOD=====\"; cat /work/method.md", "t": 1797107308.9428535}
+{"ev": "end", "id": 0, "cpu_s": 0.009280972, "rc": 0, "killed": null, "wall_s": 0.052, "t": 1797107308.995879}
+{"ev": "begin", "id": 1, "limit_s": 239.990719028, "what": "cat /work/verify.py; echo \"=====SOL=====\"; cat /work/solution.txt; echo; ls -la /work", "t": 1797107309.9342551}
+{"ev": "end", "id": 1, "cpu_s": 0.012120845, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1797107309.9889183}
+{"ev": "begin", "id": 2, "limit_s": 239.978598183, "what": "cd /work && gcc -O2 -o labs labs.c -lm 2>&1 | head -20 && time ./labs 0 8 /work/b0.txt 1 | tail -5", "t": 1797107345.7340531}
+{"ev": "end", "id": 2, "cpu_s": 8.163802481, "rc": 0, "killed": null, "wall_s": 8.311, "t": 1797107354.0461698}
+{"ev": "begin", "id": 3, "limit_s": 231.814795702, "what": "cd /work && for m in 1 2 3; do echo \"== mode $m\"; timeout 20 ./labs $m 6 /work/b$m.txt $((m+7)) | tail -2; done", "t": 1797107357.72415}
+{"ev": "end", "id": 3, "cpu_s": 21.614451084, "rc": 0, "killed": null, "wall_s": 21.86, "t": 1797107379.5851471}
+{"ev": "begin", "id": 4, "limit_s": 210.200344618, "what": "cd /work && cat > meas.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n#define NN 178\nint n=NN; signed char a[NN+2]; int C[NN+2]; long long E;\nunsigned long long st=8817264546332525", "t": 1797107389.4129715}
+{"ev": "end", "id": 4, "cpu_s": 0.083649898, "rc": 0, "killed": null, "wall_s": 0.128, "t": 1797107389.5421746}
+{"ev": "begin", "id": 5, "limit_s": 210.11669472, "what": "cd /work && gcc -O3 -march=native -o labs2 labs2.c -lm && for T0 in 100 300 800; do for md in 0 1; do echo \"T0=$T0 mode=$md\"; ./labs2 $md 4 /work/t_${T0}_${md}.txt 1 $T0 1.0 500 | tail -1; done; done", "t": 1797107427.6648579}
+{"ev": "end", "id": 5, "cpu_s": 24.454277389, "rc": 0, "killed": null, "wall_s": 24.781, "t": 1797107452.4466321}
+{"ev": "begin", "id": 6, "limit_s": 185.662417331, "what": "cd /work && cat > test.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#define NN 178\nint n=NN; signed char Abuf[3*NN+4]; signed char*pa=Abuf+NN; int C[NN+2]; long long E;\nunsigned long long st=12345", "t": 1797107465.72979}
+{"ev": "end", "id": 6, "cpu_s": 0.090167873, "rc": 1, "killed": null, "wall_s": 0.151, "t": 1797107465.8816059}
+{"ev": "begin", "id": 7, "limit_s": 185.572249458, "what": "cd /work && sed -i 's|pa\\[n + 1 - i\\] = (i & 1) ? v : -v;|pa[n + 1 - i] = (i \\& 1) ? -v : v;|' labs2.c && sed -i 's|for(int i=1;i<=n/2;i++){signed char v=(rndn(2)?1:-1);pa\\[i\\]=v;pa\\[n+1-i\\]=(i\\&1)?v:", "t": 1797107479.4705598}
+{"ev": "end", "id": 7, "cpu_s": 0.088995161, "rc": 1, "killed": null, "wall_s": 0.15, "t": 1797107479.6212995}
+{"ev": "begin", "id": 8, "limit_s": 185.483254297, "what": "cd /work && grep -n \"n+1-i\" test.c", "t": 1797107481.003976}
+{"ev": "end", "id": 8, "cpu_s": 0.008025624, "rc": 0, "killed": null, "wall_s": 0.048, "t": 1797107481.0528798}
+{"ev": "begin", "id": 9, "limit_s": 185.475228673, "what": "cd /work && for cy in 2000 10000 40000; do echo \"cycle=$cy\"; ./labs2 0 8 /work/c$cy.txt 3 300 1.0 $cy | tail -1; done", "t": 1797107506.7023027}
+{"ev": "end", "id": 9, "cpu_s": 24.511780774, "rc": 0, "killed": null, "wall_s": 27.657, "t": 1797107534.3606312}
+{"ev": "begin", "id": 10, "limit_s": 160.96344789900002, "what": "cd /work && gcc -O3 -march=native -o labs3 labs3.c -lm && for t in \"8 16\" \"20 40\" \"45 90\"; do set -- $t; echo \"ten=$1-$2\"; ./labs3 7 /work/tb_$1.txt 5 $1 $2 30000 | tail -1; done", "t": 1797107550.374117}
+{"ev": "end", "id": 10, "cpu_s": 21.785619544, "rc": 0, "killed": null, "wall_s": 26.265, "t": 1797107576.6397836}
+{"ev": "begin", "id": 11, "limit_s": 139.177828355, "what": "cd /work && cat > leg.py <<'EOF'\nimport math\ndef isprime(x):\n    if x<2: return False\n    for d in range(2,int(x**.5)+1):\n        if x%d==0: return False\n    return True\ndef legendre(p):\n    # returns", "t": 1797107593.3369358}
+{"ev": "end", "id": 11, "cpu_s": 0.509056777, "rc": 0, "killed": null, "wall_s": 0.773, "t": 1797107594.1108706}
+{"ev": "begin", "id": 12, "limit_s": 138.66877157800002, "what": "cd /work && cat > fam.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#define N 178\nint a[N+2]; unsigned long long st=99991;\nstatic inline unsigned long long xr(){st^=st<<13;st^=st>>7;st^=st<<17;retu", "t": 1797107610.9719434}
+{"ev": "end", "id": 12, "cpu_s": 0.082663397, "rc": 0, "killed": null, "wall_s": 0.141, "t": 1797107611.1134584}
+{"ev": "begin", "id": 13, "limit_s": 138.586108181, "what": "cd /work && echo \"== stagn=100k\"; ./labs3 11 /work/ts_a.txt 11 20 40 100000 | tail -3; echo \"== stagn=1M\"; ./labs3 11 /work/ts_b.txt 12 20 40 1000000 | tail -3", "t": 1797107626.9281247}
+{"ev": "end", "id": 13, "cpu_s": 43.0784167, "rc": 0, "killed": null, "wall_s": 58.791, "t": 1797107685.719802}
+{"ev": "begin", "id": 14, "limit_s": 95.507691481, "what": "cd /work && cat > mkleg.py <<'EOF'\np=179\nqr=set((i*i)%p for i in range(1,p))\nL=[1 if (i==0 or i in qr) else -1 for i in range(p)]\nbest=None\ndef energy(a):\n    n=len(a);E=0\n    for k in range(1,n):\n   ", "t": 1797107699.692003}
+{"ev": "end", "id": 14, "cpu_s": 0.16607255, "rc": 0, "killed": null, "wall_s": 0.215, "t": 1797107699.9076498}
+{"ev": "begin", "id": 15, "limit_s": 95.341618931, "what": "cd /work && sed -i 's/int primes\\[8\\] = {179, 181, 173, 167, 163, 191, 193, 157};/int primes[4] = {179, 181, 173, 167};/; s/for (int pi = 0; pi < 8; pi++)/for (int pi = 0; pi < 4; pi++)/' labs4.c && g", "t": 1797107722.8242233}
+{"ev": "end", "id": 15, "cpu_s": 40.673787563, "rc": 0, "killed": null, "wall_s": 42.886, "t": 1797107765.7111504}
+{"ev": "begin", "id": 16, "limit_s": 54.66783136800001, "what": "cd /work && cp best4.txt solution.txt && python3 verify.py solution.txt && gcc -O3 -march=native -o labs5 labs5.c -lm && ./labs5 45 /work/best5.txt 21 100 0.5 3000 1 | tail -8", "t": 1797107796.1551805}
+{"ev": "end", "id": 16, "cpu_s": 45.31373173, "rc": 0, "killed": null, "wall_s": 46.437, "t": 1797107842.5941148}
+{"ev": "begin", "id": 17, "limit_s": 9.354099638000008, "what": "cd /work && cp best5.txt solution.txt && python3 verify.py solution.txt && sed -e 's/int primes\\[12\\] = {179, 181, 173, 167, 163, 157, 151, 149, 139, 131, 137, 127};/int primes[12] = {191, 193, 197, 1", "t": 1797107862.4071763}
+{"ev": "end", "id": 17, "cpu_s": 1.511252553, "rc": 0, "killed": null, "wall_s": 1.575, "t": 1797107863.9834328}
+{"ev": "begin", "id": 18, "limit_s": 7.842847085000017, "what": "cd /work && cp best5.txt solution.txt && python3 verify.py solution.txt && python3 -c \"\na=[1 if c=='+' else -1 for c in open('/work/solution.txt').read().strip()]\nE=sum(sum(a[i]*a[i+k] for i in range(", "t": 1797107868.0534942}
+{"ev": "end", "id": 18, "cpu_s": 0.042521678, "rc": 0, "killed": null, "wall_s": 0.085, "t": 1797107868.1398385}

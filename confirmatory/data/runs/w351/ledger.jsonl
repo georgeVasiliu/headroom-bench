@@ -1,0 +1,8 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; cat /work/method.md; echo \"-----\"; cat /work/solution.txt; echo \"-----\"; ls -la /work", "t": 1797097611.1822615}
+{"ev": "end", "id": 0, "cpu_s": 0.011401898, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1797097611.2439969}
+{"ev": "begin", "id": 1, "limit_s": 239.988598102, "what": "cd /work && cat verify.py && python3 -c \"import numpy; print(numpy.__version__)\" ; python3 -c \"\ns=open('solution.txt').read().replace('\\n','').replace(' ','')\nprint(len(s))\nx=[1 if c=='+' else -1 for ", "t": 1797097641.5447114}
+{"ev": "end", "id": 1, "cpu_s": 0.11619058, "rc": 0, "killed": null, "wall_s": 0.317, "t": 1797097641.8629131}
+{"ev": "begin", "id": 2, "limit_s": 239.872407522, "what": "cd /work && cat > exp1.py <<'EOF'\nimport numpy as np\nn=650\ndef energy(x):\n    x=np.asarray(x,dtype=np.int64); E=0\n    for d in range(1,n+1):\n        c=np.cumsum(x[d-1::d]); E+=int((c*c).sum())\n    ret", "t": 1797097650.0565436}
+{"ev": "end", "id": 2, "cpu_s": 2.668847592, "rc": 0, "killed": null, "wall_s": 4.272, "t": 1797097654.333191}
+{"ev": "begin", "id": 3, "limit_s": 237.20355993, "what": "cd /work && sed -i 's/#include <time.h>/#include <time.h>\\n#include <math.h>/' search.c && gcc -O2 -o search search.c -lm && rm -f best.txt && (./search 8 1 1 2>err1.txt; tail -3 err1.txt; python3 -c ", "t": 1797097674.0821104}
+{"ev": "end", "id": 3, "cpu_s": 237.223226386, "rc": -9, "killed": "cpu", "wall_s": 240.237, "t": 1797097914.320169}

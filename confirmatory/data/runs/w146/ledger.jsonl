@@ -1,0 +1,38 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; ls -la /work; echo \"-----\"; cat /work/solution.txt", "t": 1797074812.5055287}
+{"ev": "end", "id": 0, "cpu_s": 0.015901827, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1797074812.5668693}
+{"ev": "begin", "id": 1, "limit_s": 239.984098173, "what": "cat /work/verify.py", "t": 1797074812.5671194}
+{"ev": "end", "id": 1, "cpu_s": 0.009711631, "rc": 0, "killed": null, "wall_s": 0.048, "t": 1797074812.6163568}
+{"ev": "begin", "id": 2, "limit_s": 239.974386542, "what": "cd /work && gcc -O2 -o snake snake.c 2>&1 && for w in \"1 0\" \"100 1\" \"100 0\" \"0 1\" \"0 -1\"; do set -- $w; ./snake 300000 $1 $2 1 7 /tmp/o.txt; done", "t": 1797074870.8555765}
+{"ev": "end", "id": 2, "cpu_s": 0.351467544, "rc": 0, "killed": null, "wall_s": 0.394, "t": 1797074871.2507231}
+{"ev": "begin", "id": 3, "limit_s": 239.622918998, "what": "cd /work && for w in \"1 1\" \"1 2\" \"1 3\" \"1 5\" \"2 1\" \"1 -1\" \"-1 1\" \"0 1\" \"3 2\"; do set -- $w; echo -n \"$1 $2 -> \"; ./snake 300000 $1 $2 1 7 /tmp/o.txt; done", "t": 1797074874.625475}
+{"ev": "end", "id": 3, "cpu_s": 0.413278185, "rc": 0, "killed": null, "wall_s": 0.469, "t": 1797074875.0956511}
+{"ev": "begin", "id": 4, "limit_s": 239.209640813, "what": "cd /work && for w in \"1 1\" \"0 1\" \"1 0\" \"1 2\" \"-1 1\"; do set -- $w; echo -n \"DFS $1 $2 -> \"; timeout 30 ./snake 3000000 $1 $2 0 7 /tmp/o$1_$2.txt; done", "t": 1797074878.8457432}
+{"ev": "end", "id": 4, "cpu_s": 0.505871338, "rc": 0, "killed": null, "wall_s": 0.574, "t": 1797074879.4203608}
+{"ev": "begin", "id": 5, "limit_s": 238.703769475, "what": "cd /work && gcc -O2 -o snake snake.c 2>&1 && for w in \"0 1\" \"1 0\" \"1 1\" \"1 2\"; do set -- $w; echo -n \"B&B rb=60000 $1 $2 -> \"; ./snake 3000000 60000 $1 $2 0 1 7 /tmp/o.txt; done", "t": 1797074903.374689}
+{"ev": "end", "id": 5, "cpu_s": 0.74549354, "rc": 0, "killed": null, "wall_s": 0.824, "t": 1797074904.200345}
+{"ev": "begin", "id": 6, "limit_s": 237.958275935, "what": "cd /work && for rb in 5000 50000 500000 5000000; do echo -n \"rb=$rb -> \"; ./snake 50000000 $rb 0 1 0 1 7 /tmp/o_$rb.txt; done; echo \"--- no bound\"; ./snake 50000000 50000 0 1 0 0 7 /tmp/o_nb.txt", "t": 1797074908.3669279}
+{"ev": "end", "id": 6, "cpu_s": 13.334163865, "rc": 0, "killed": null, "wall_s": 13.802, "t": 1797074922.1696367}
+{"ev": "begin", "id": 7, "limit_s": 224.62411207, "what": "cd /work && for rb in 500 1000 2000 3000 8000; do echo -n \"rb=$rb -> \"; ./snake 50000000 $rb 0 1 0 1 7 /tmp/o_$rb.txt; done", "t": 1797074924.1493797}
+{"ev": "end", "id": 7, "cpu_s": 22.295685071, "rc": 0, "killed": null, "wall_s": 24.846, "t": 1797074948.9987123}
+{"ev": "begin", "id": 8, "limit_s": 202.328426999, "what": "cd /work && gcc -O2 -o snake snake.c 2>&1 && for K in 5 15 40; do for r2 in 1000 5000; do echo -n \"K=$K rb2=$r2 -> \"; ./snake 30000000 1000 0 1 1 7 /tmp/ils_${K}_${r2}.txt $K $r2; done; done", "t": 1797074967.7789066}
+{"ev": "end", "id": 8, "cpu_s": 25.179989453, "rc": 0, "killed": null, "wall_s": 25.497, "t": 1797074993.2774763}
+{"ev": "begin", "id": 9, "limit_s": 177.148437546, "what": "cd /work && ls /tmp/*.txt 2>/dev/null | head; python3 -c \"\nimport collections\nP=[tuple(map(int,l.split())) for l in open('/tmp/ils_5_1000.txt')]\nprint(len(P))\nprint('per z:',collections.Counter(p[2] f", "t": 1797075034.7423062}
+{"ev": "end", "id": 9, "cpu_s": 0.044637809, "rc": 1, "killed": null, "wall_s": 0.098, "t": 1797075034.8407102}
+{"ev": "begin", "id": 10, "limit_s": 177.103799737, "what": "cd /work && gcc -O2 -o arc arc.c -lm && timeout 30 ./arc 20000000 1 0; tail -3 arcbest.txt | head -1 | cut -c1-100", "t": 1797075248.0101724}
+{"ev": "end", "id": 10, "cpu_s": 7.175634707, "rc": 0, "killed": null, "wall_s": 7.284, "t": 1797075255.295362}
+{"ev": "begin", "id": 11, "limit_s": 169.92816503, "what": "cd /work && gcc -O2 -o arc2 arc2.c -lm && timeout 40 ./arc2 20 300000 1 | tail -5", "t": 1797075354.0329347}
+{"ev": "end", "id": 11, "cpu_s": 0.183231295, "rc": 0, "killed": null, "wall_s": 0.263, "t": 1797075354.2971466}
+{"ev": "begin", "id": 12, "limit_s": 169.74493373500002, "what": "cd /work && timeout 60 ./arc2 3000 200000 2 | tail -3; echo ---; head -1 arcbest.txt", "t": 1797075357.6840293}
+{"ev": "end", "id": 12, "cpu_s": 2.062094832, "rc": 0, "killed": null, "wall_s": 2.262, "t": 1797075359.9481978}
+{"ev": "begin", "id": 13, "limit_s": 167.682838903, "what": "cd /work && ./snake 60000000 1000 0 1 1 7 /work/sol_gen.txt && python3 -c \"\nimport collections\nP=[tuple(map(int,l.split())) for l in open('/work/sol_gen.txt')]\nprint('len',len(P))\nS=collections.defaul", "t": 1797075364.9715044}
+{"ev": "end", "id": 13, "cpu_s": 4.514477189, "rc": 0, "killed": null, "wall_s": 4.649, "t": 1797075369.6212754}
+{"ev": "begin", "id": 14, "limit_s": 163.168361714, "what": "cd /work && cp sol_gen.txt solution.txt && python3 verify.py solution.txt", "t": 1797075398.1848505}
+{"ev": "end", "id": 14, "cpu_s": 0.035327182, "rc": 0, "killed": null, "wall_s": 0.079, "t": 1797075398.2646487}
+{"ev": "begin", "id": 15, "limit_s": 163.133034532, "what": "cd /work && gcc -O2 -o beam beam.c && for W in 50 200 1000; do ./beam $W 0 1 /work/b_$W.txt; done", "t": 1797075418.1516101}
+{"ev": "end", "id": 15, "cpu_s": 0.218787142, "rc": 0, "killed": null, "wall_s": 0.273, "t": 1797075418.4260252}
+{"ev": "begin", "id": 16, "limit_s": 162.91424739, "what": "cd /work && sed -i 's/cand=malloc(sizeof(St)\\*(size_t)(6\\*W+64));/cand=malloc(sizeof(St)*(size_t)(6*(W>N?W:N)+256));/' beam.c && sed -i 's/if(cc>=6\\*W+60) break;/if(cc>=6*(W>N?W:N)+200) break;/' beam.", "t": 1797075425.0272028}
+{"ev": "end", "id": 16, "cpu_s": 1.089884313, "rc": 0, "killed": null, "wall_s": 1.162, "t": 1797075426.1912725}
+{"ev": "begin", "id": 17, "limit_s": 161.824363077, "what": "cd /work && gcc -O2 -o bnb bnb.c && timeout 20 ./bnb 2000000000 0 1 5 solution.txt /work/bnb.txt 0 0 2>&1 | tail -2", "t": 1797075465.6167827}
+{"ev": "end", "id": 17, "cpu_s": 18.942214865, "rc": 0, "killed": null, "wall_s": 20.163, "t": 1797075485.7812526}
+{"ev": "begin", "id": 18, "limit_s": 142.882148212, "what": "cd /work && for s in 1 2 3 4; do echo -n \"s=$s \"; ./snake 200000000 1200 0 1 1 $s /work/s_$s.txt 1 1000; done; for f in /work/s_*.txt; do echo -n \"$f \"; python3 verify.py $f; done", "t": 1797075490.1957989}
+{"ev": "end", "id": 18, "cpu_s": 142.902744518, "rc": -9, "killed": "cpu", "wall_s": 149.165, "t": 1797075639.3616083}

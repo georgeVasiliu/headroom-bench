@@ -1,0 +1,58 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; cat /work/method.md; echo \"-----\"; ls -la /work", "t": 1797108873.399174}
+{"ev": "end", "id": 0, "cpu_s": 0.009677451, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1797108873.4558597}
+{"ev": "begin", "id": 1, "limit_s": 239.990322549, "what": "cat /work/verify.py; echo \"-----\"; cat /work/solution.txt; echo; python3 /work/verify.py /work/solution.txt", "t": 1797108874.2803612}
+{"ev": "end", "id": 1, "cpu_s": 0.028615376, "rc": 0, "killed": null, "wall_s": 0.083, "t": 1797108874.3639069}
+{"ev": "begin", "id": 2, "limit_s": 239.961707173, "what": "cd /work && cat > sa.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define N 178\n\nstatic int a[N+1];\nstatic int C[N+1];\nstatic long E;\nstat", "t": 1797108903.2094789}
+{"ev": "end", "id": 2, "cpu_s": 0.032008398, "rc": 1, "killed": null, "wall_s": 0.155, "t": 1797108903.3651125}
+{"ev": "begin", "id": 3, "limit_s": 239.929698775, "what": "cd /work && cat > sa.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define N 178\n#define KMAX (N-1)\n\nstatic int a[N+1];\nstatic int C[N+1];\n", "t": 1797108910.6643014}
+{"ev": "end", "id": 3, "cpu_s": 3.117831781, "rc": 0, "killed": null, "wall_s": 3.975, "t": 1797108914.6397889}
+{"ev": "begin", "id": 4, "limit_s": 236.811866994, "what": "cd /work && cat > sa2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 178\nstatic int a[N+1]; static int C[N+1]; static long E;\nstati", "t": 1797108930.6439517}
+{"ev": "end", "id": 4, "cpu_s": 3.121880091, "rc": 0, "killed": null, "wall_s": 4.455, "t": 1797108935.099822}
+{"ev": "begin", "id": 5, "limit_s": 233.689986903, "what": "cd /work && for T0 in 30 100 300; do for T1 in 0.5 2.0 8.0; do echo -n \"T0=$T0 T1=$T1 : \"; ./sa2 2 $((T0*7+T1*13+1)) $T0 $T1; done; done", "t": 1797108938.5883653}
+{"ev": "end", "id": 5, "cpu_s": 0.006948672, "rc": 1, "killed": null, "wall_s": 0.044, "t": 1797108938.633134}
+{"ev": "begin", "id": 6, "limit_s": 233.683038231, "what": "cd /work && for T0 in 30 100 300; do for T1 in 0.5 2.0 8.0; do echo -n \"T0=$T0 T1=$T1 : \"; ./sa2 2 12345 $T0 $T1; done; done", "t": 1797108940.5758426}
+{"ev": "end", "id": 6, "cpu_s": 18.023868899, "rc": 0, "killed": null, "wall_s": 24.953, "t": 1797108965.5291553}
+{"ev": "begin", "id": 7, "limit_s": 215.659169332, "what": "cd /work && ./sa2 20 999 400 0.3 && python3 verify.py best_a.txt && cp best_a.txt cur.txt", "t": 1797108994.2399824}
+{"ev": "end", "id": 7, "cpu_s": 20.032491088, "rc": 0, "killed": null, "wall_s": 20.843, "t": 1797109015.0843496}
+{"ev": "begin", "id": 8, "limit_s": 195.626678244, "what": "cd /work && cat > ts.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 178\nstatic int a[N+1]; static int C[N+1]; static long E;\nstatic", "t": 1797109035.6767786}
+{"ev": "end", "id": 8, "cpu_s": 5.150206066, "rc": 0, "killed": null, "wall_s": 5.472, "t": 1797109041.149298}
+{"ev": "begin", "id": 9, "limit_s": 190.476472178, "what": "cd /work && cat > leg.py << 'EOF'\nimport itertools, math\nN=178\ndef E(a):\n    n=len(a); s=0\n    for k in range(1,n):\n        c=sum(a[i]*a[i+k] for i in range(n-k)); s+=c*c\n    return s\ndef legendre(p):", "t": 1797109053.5122824}
+{"ev": "end", "id": 9, "cpu_s": 0.912848709, "rc": 0, "killed": null, "wall_s": 0.988, "t": 1797109054.501175}
+{"ev": "begin", "id": 10, "limit_s": 189.563623469, "what": "cd /work && cat > srch.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 178\nstatic int a[N+1]; static int C[N+1]; static long E;\nstat", "t": 1797109065.3813393}
+{"ev": "end", "id": 10, "cpu_s": 8.160007198, "rc": 0, "killed": null, "wall_s": 13.688, "t": 1797109079.0699372}
+{"ev": "begin", "id": 11, "limit_s": 181.40361627099998, "what": "cd /work && cat > srch.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 178\nstatic int a[N+1]; static int C[N+1]; static long E;\nstat", "t": 1797109087.5240028}
+{"ev": "end", "id": 11, "cpu_s": 12.129365368, "rc": 0, "killed": null, "wall_s": 12.462, "t": 1797109099.9866276}
+{"ev": "begin", "id": 12, "limit_s": 169.274250903, "what": "cd /work && cat > s2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 178\n#define OFF N\nstatic int ap[3*N+8];\nstatic int C[N+2];\nstat", "t": 1797109136.0403411}
+{"ev": "end", "id": 12, "cpu_s": 6.236566017, "rc": 0, "killed": null, "wall_s": 6.303, "t": 1797109142.3448308}
+{"ev": "begin", "id": 13, "limit_s": 163.037684886, "what": "cd /work && cat > s3.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 178\n#define OFF N\nstatic int ap[3*N+8];\nstatic int C[N+2];\nstat", "t": 1797109159.0028906}
+{"ev": "end", "id": 13, "cpu_s": 24.128192223, "rc": 0, "killed": null, "wall_s": 24.518, "t": 1797109183.521829}
+{"ev": "begin", "id": 14, "limit_s": 138.90949266299998, "what": "cd /work && cat > sk.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 178\n#define H (N/2)   /* 89 free bits */\nstatic int a[N+2];\nsta", "t": 1797109224.1744747}
+{"ev": "end", "id": 14, "cpu_s": 0.272218482, "rc": 1, "killed": null, "wall_s": 0.333, "t": 1797109224.5079896}
+{"ev": "begin", "id": 15, "limit_s": 138.637274181, "what": "cd /work && sed -e 's/int s=0; int aj=A(j);/int s=0; int aj=A(j);/' s2.c > /dev/null; cat > lh.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>", "t": 1797109276.5363414}
+{"ev": "end", "id": 15, "cpu_s": 15.162082402, "rc": 0, "killed": null, "wall_s": 15.334, "t": 1797109291.871075}
+{"ev": "begin", "id": 16, "limit_s": 123.475191779, "what": "cd /work && cat > sk2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 178\n#define H (N/2)\nstatic int a[N+2]; static int C[N+2]; stat", "t": 1797109325.548669}
+{"ev": "end", "id": 16, "cpu_s": 18.310363657, "rc": 0, "killed": null, "wall_s": 19.957, "t": 1797109345.5078092}
+{"ev": "begin", "id": 17, "limit_s": 105.16482812199999, "what": "cd /work && cp best_a.txt solution.txt && python3 verify.py solution.txt && cat > diag.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define", "t": 1797109367.9021397}
+{"ev": "end", "id": 17, "cpu_s": 11.503650182, "rc": 0, "killed": null, "wall_s": 11.655, "t": 1797109379.5582786}
+{"ev": "begin", "id": 18, "limit_s": 93.66117793999999, "what": "cd /work && python3 -c \"import numpy; print(numpy.__version__)\" 2>&1 | head -2", "t": 1797109399.5328896}
+{"ev": "end", "id": 18, "cpu_s": 0.084515904, "rc": 0, "killed": null, "wall_s": 0.127, "t": 1797109399.6610591}
+{"ev": "begin", "id": 19, "limit_s": 93.57666203599999, "what": "cd /work && cat > flat.py << 'EOF'\nimport numpy as np\nN=178; M=512\ndef E_of(a):\n    a=np.asarray(a,dtype=np.int64)\n    s=0\n    for k in range(1,N):\n        c=int(np.dot(a[:N-k],a[k:])); s+=c*c\n    ret", "t": 1797109403.28756}
+{"ev": "end", "id": 19, "cpu_s": 11.987226268, "rc": 0, "killed": null, "wall_s": 12.162, "t": 1797109415.4503157}
+{"ev": "begin", "id": 20, "limit_s": 81.58943576799999, "what": "cd /work && cat > scan.py << 'EOF'\nimport numpy as np, itertools, time\nN=178\ndef Eof(a):\n    a=np.asarray(a,dtype=np.int32)\n    c=np.correlate(a,a,'full')[N-1:]  # lags 0..N-1\n    return int(np.sum(c[", "t": 1797109454.9460232}
+{"ev": "end", "id": 20, "cpu_s": 1.551397241, "rc": 0, "killed": null, "wall_s": 1.593, "t": 1797109456.5394905}
+{"ev": "begin", "id": 21, "limit_s": 80.038038527, "what": "cd /work && cat > scan2.py << 'EOF'\nimport numpy as np, time\nN=178\ndef Eof(a):\n    a=np.asarray(a,dtype=np.int32)\n    c=np.correlate(a,a,'full')[N-1:]\n    return int(np.sum(c[1:].astype(np.int64)**2))", "t": 1797109468.4320683}
+{"ev": "end", "id": 21, "cpu_s": 4.236016551, "rc": 0, "killed": null, "wall_s": 4.332, "t": 1797109472.7648354}
+{"ev": "begin", "id": 22, "limit_s": 75.80202197599999, "what": "cd /work && python3 -c \"\nimport numpy as np\np=163\nL=np.zeros(p,dtype=int); L[0]=1\nfor x in range(1,p): L[x]= 1 if pow(x,(p-1)//2,p)==1 else -1\na=np.tile(L,2); w=np.take(a,np.arange(33,33+178),mode='wr", "t": 1797109484.4540532}
+{"ev": "end", "id": 22, "cpu_s": 30.278374667, "rc": 0, "killed": null, "wall_s": 30.806, "t": 1797109515.2612321}
+{"ev": "begin", "id": 23, "limit_s": 45.52364730899998, "what": "cd /work && cat > scan3.py << 'EOF'\nimport numpy as np, time\nN=178\ndef Eof(a):\n    a=np.asarray(a,dtype=np.int32)\n    c=np.correlate(a,a,'full')[N-1:]\n    return int(np.sum(c[1:].astype(np.int64)**2))", "t": 1797109531.801891}
+{"ev": "end", "id": 23, "cpu_s": 6.011629866, "rc": 0, "killed": null, "wall_s": 6.097, "t": 1797109537.8995523}
+{"ev": "begin", "id": 24, "limit_s": 39.51201744299999, "what": "cd /work && cat > scan4.py << 'EOF'\nimport numpy as np, time\nN=178\ndef legvals(p):\n    q=np.zeros(p,dtype=np.int8); q[0]=1\n    for x in range(1,p): q[x]= 1 if pow(x,(p-1)//2,p)==1 else -1\n    return q", "t": 1797109561.8497455}
+{"ev": "end", "id": 24, "cpu_s": 0.733396759, "rc": 0, "killed": null, "wall_s": 0.781, "t": 1797109562.6319952}
+{"ev": "begin", "id": 25, "limit_s": 38.778620684, "what": "cd /work && sed -i 's/^best=(10\\*\\*9,None)$/best=[10**9,None]/' scan4.py && sed -i 's/best\\[1\\]=(p,r1,r2)/best[1]=(p,r1,r2)/' scan4.py && timeout 60 python3 scan4.py 2>&1 | tail -20; python3 verify.py", "t": 1797109564.970768}
+{"ev": "end", "id": 25, "cpu_s": 6.626504826, "rc": 0, "killed": null, "wall_s": 6.771, "t": 1797109571.7430544}
+{"ev": "begin", "id": 26, "limit_s": 32.152115858, "what": "cd /work && cat > fin.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 178\n#define OFF N\nstatic int ap[3*N+8]; static int C[N+2]; sta", "t": 1797109584.3716216}
+{"ev": "end", "id": 26, "cpu_s": 0.009035033, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1797109584.449652}
+{"ev": "begin", "id": 27, "limit_s": 32.143080825, "what": "cd /work && cat > fin.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 178\n#define OFF N\nstatic int ap[3*N+8]; static int C[N+2]; sta", "t": 1797109590.4988742}
+{"ev": "end", "id": 27, "cpu_s": 24.175720411, "rc": 0, "killed": null, "wall_s": 24.508, "t": 1797109615.007883}
+{"ev": "begin", "id": 28, "limit_s": 7.967360413999984, "what": "cd /work && python3 verify.py solution.txt && python3 -c \"\nimport numpy as np\na=[1 if c=='+' else -1 for c in open('solution.txt').read() if c in '+-']\nN=178; E=sum(sum(a[i]*a[i+k] for i in range(N-k)", "t": 1797109617.3472238}
+{"ev": "end", "id": 28, "cpu_s": 0.11454888, "rc": 0, "killed": null, "wall_s": 0.178, "t": 1797109617.5260248}

@@ -1,0 +1,24 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; ls -la /work; echo ---; cat /work/solution.txt | head -50", "t": 1797067162.4021325}
+{"ev": "end", "id": 0, "cpu_s": 0.011475604, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1797067162.4631455}
+{"ev": "begin", "id": 1, "limit_s": 239.988524396, "what": "cat /work/verify.py", "t": 1797067162.4634328}
+{"ev": "end", "id": 1, "cpu_s": 0.007174798, "rc": 0, "killed": null, "wall_s": 0.032, "t": 1797067162.4956014}
+{"ev": "begin", "id": 2, "limit_s": 239.981349598, "what": "cd /work && cat > brainstorm.md << 'EOF'\n# Brainstorm: longest induced path in Z7 x Z8 x Z9 (504 vertices, 6-regular torus)\n\n1. **Randomized DFS with restarts (greedy + limited backtracking).** Grow a", "t": 1797067263.823789}
+{"ev": "end", "id": 2, "cpu_s": 0.007993028, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1797067263.8800538}
+{"ev": "begin", "id": 3, "limit_s": 239.97335657, "what": "cd /work && cat > snake.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n\n#define X 7\n#define Y 8\n#define Z 9\n#define N (X*Y*Z)\n\nstatic int nbr[N][6];\nstatic int", "t": 1797067271.5296276}
+{"ev": "end", "id": 3, "cpu_s": 15.135854187, "rc": 0, "killed": null, "wall_s": 15.339, "t": 1797067286.8703952}
+{"ev": "begin", "id": 4, "limit_s": 224.83750238300001, "what": "cd /work && cat > exp.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define X 7\n#define Y 8\n#define Z 9\n#define N (X*Y*Z)\nstatic int nbr[N][6];\nstatic int occ", "t": 1797067337.3592455}
+{"ev": "end", "id": 4, "cpu_s": 12.10601688, "rc": 0, "killed": null, "wall_s": 12.25, "t": 1797067349.6108954}
+{"ev": "begin", "id": 5, "limit_s": 212.731485503, "what": "cd /work && cat > exp2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define X 7\n#define Y 8\n#define Z 9\n#define N (X*Y*Z)\nstatic int nbr[N][6];\nstatic int oc", "t": 1797067474.3467827}
+{"ev": "end", "id": 5, "cpu_s": 12.128904145, "rc": 0, "killed": null, "wall_s": 15.355, "t": 1797067489.7023962}
+{"ev": "begin", "id": 6, "limit_s": 200.602581358, "what": "cd /work && cat > ana.py << 'EOF'\nimport sys\nfrom collections import Counter\nP=[tuple(map(int,l.split())) for l in open(sys.argv[1]) if l.strip()]\nprint(\"len\",len(P))\nc=Counter(z for x,y,z in P)\nprint", "t": 1797067676.0046797}
+{"ev": "end", "id": 6, "cpu_s": 0.050714796, "rc": 0, "killed": null, "wall_s": 0.092, "t": 1797067676.098594}
+{"ev": "begin", "id": 7, "limit_s": 200.551866562, "what": "cd /work && cat > b.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\n#define X 7\n#define Y 8\n#define Z 9\n#define N (X*Y*Z)\nstatic int nbr[N][6];\nstatic int occ[N", "t": 1797067686.7299893}
+{"ev": "end", "id": 7, "cpu_s": 40.223358015, "rc": 0, "killed": null, "wall_s": 46.938, "t": 1797067733.67078}
+{"ev": "begin", "id": 8, "limit_s": 160.328508547, "what": "cd /work && cp bb.txt solution.txt && python3 verify.py solution.txt && ./b 70 999 20000 /work/bb2.txt >/dev/null 2>&1; python3 verify.py bb2.txt", "t": 1797067736.8796134}
+{"ev": "end", "id": 8, "cpu_s": 70.051577413, "rc": 0, "killed": null, "wall_s": 71.022, "t": 1797067807.902699}
+{"ev": "begin", "id": 9, "limit_s": 90.276931134, "what": "cd /work && sed 's|memset(occ,0,sizeof(occ));|memset(occ,0,sizeof(occ));\\n  if(argc>5){FILE*g=fopen(argv[5],\"r\");int x,y,z;while(g\\&\\&fscanf(g,\"%d %d %d\",\\&x,\\&y,\\&z)==3)best[bestlen++]=vid(x,y,z);if(", "t": 1797067815.3077824}
+{"ev": "end", "id": 9, "cpu_s": 64.22708138, "rc": 0, "killed": null, "wall_s": 64.976, "t": 1797067880.2842414}
+{"ev": "begin", "id": 10, "limit_s": 26.04984975399998, "what": "cd /work && cp c11.txt solution.txt && ./b3 18 33 6000 /work/c33.txt solution.txt >/dev/null 2>&1; python3 -c \"\nimport os,shutil\na=len([l for l in open('c33.txt') if l.strip()]);b=len([l for l in open", "t": 1797067884.4827957}
+{"ev": "end", "id": 10, "cpu_s": 18.054903825, "rc": 0, "killed": null, "wall_s": 19.995, "t": 1797067904.4789662}
+{"ev": "begin", "id": 11, "limit_s": 7.994945928999982, "what": "cd /work && ./b3 6 777 5000 /work/c77.txt solution.txt >/dev/null 2>&1; python3 -c \"\nimport shutil\na=len([l for l in open('c77.txt') if l.strip()]);b=len([l for l in open('solution.txt') if l.strip()]", "t": 1797067907.2569938}
+{"ev": "end", "id": 11, "cpu_s": 6.054317995, "rc": 0, "killed": null, "wall_s": 6.262, "t": 1797067913.5201185}

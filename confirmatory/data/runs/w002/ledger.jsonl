@@ -1,0 +1,40 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ----; cat /work/method.md; echo ----; ls -la /work", "t": 1797096966.5291288}
+{"ev": "end", "id": 0, "cpu_s": 0.015030591, "rc": 0, "killed": null, "wall_s": 0.04, "t": 1797096966.5800793}
+{"ev": "begin", "id": 1, "limit_s": 239.984969409, "what": "cat /work/verify.py; echo ----; cat /work/solution.txt; echo ----; python3 /work/verify.py /work/solution.txt", "t": 1797096967.6003673}
+{"ev": "end", "id": 1, "cpu_s": 0.0303827, "rc": 0, "killed": null, "wall_s": 0.073, "t": 1797096967.674824}
+{"ev": "begin", "id": 2, "limit_s": 239.954586709, "what": "cd /work && python3 -c \"\nimport numpy as np, random\nprint(np.__version__)\nN=650\ndef E(x):\n    x=[0]+list(x)\n    tot=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d,N+1,d):\n          ", "t": 1797097009.0414364}
+{"ev": "end", "id": 2, "cpu_s": 0.088755862, "rc": 0, "killed": null, "wall_s": 0.138, "t": 1797097009.1806576}
+{"ev": "begin", "id": 3, "limit_s": 239.865830847, "what": "cd /work && gcc -O2 -o opt opt.c -lm && time ./opt -t 5 -s 1 -o b1.txt && cat b1.txt | head -c 200 && echo && python3 verify.py b1.txt", "t": 1797097027.6100755}
+{"ev": "end", "id": 3, "cpu_s": 0.158863191, "rc": 139, "killed": null, "wall_s": 0.202, "t": 1797097027.8131435}
+{"ev": "begin", "id": 4, "limit_s": 239.706967656, "what": "cd /work && sed -i 's/static short Sarr\\[N\\*4\\];/static short Sarr[8192];/' opt.c && gcc -O2 -o opt opt.c -lm && time ./opt -t 5 -s 1 -o b1.txt && python3 verify.py b1.txt", "t": 1797097029.5830894}
+{"ev": "end", "id": 4, "cpu_s": 5.159332172, "rc": 0, "killed": null, "wall_s": 5.266, "t": 1797097034.8499246}
+{"ev": "begin", "id": 5, "limit_s": 234.547635484, "what": "cd /work && python3 -c \"\nN=650\ns=open('b1.txt').read().strip()\nx=[0]+[1 if c=='+' else -1 for c in s]\nper={}\nfor d in range(1,N+1):\n    t=0;e=0\n    for i in range(d,N+1,d):\n        t+=x[i];e+=t*t\n    ", "t": 1797097040.7072606}
+{"ev": "end", "id": 5, "cpu_s": 0.024117996, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797097040.7734137}
+{"ev": "begin", "id": 6, "limit_s": 234.523517488, "what": "cd /work && python3 -c \"\nimport numpy as np\nN=650\n# Q matrix: E = sum_{i,j} Q[i-1,j-1] x_i x_j\nQ=np.zeros((N,N))\nfor d in range(1,N+1):\n    L=N//d\n    for a in range(1,L+1):\n        for b in range(a,L", "t": 1797097053.4343283}
+{"ev": "end", "id": 6, "cpu_s": 0.27154693, "rc": 0, "killed": null, "wall_s": 0.322, "t": 1797097053.757056}
+{"ev": "begin", "id": 7, "limit_s": 234.251970558, "what": "cd /work && python3 -c \"\ns=open('b1.txt').read().strip()\nprint(s[:200]); print(s[200:400]); print(s[400:])\nx=[1 if c=='+' else -1 for c in s]\n# runs\nruns=[];c=1\nfor i in range(1,len(x)):\n    if x[i]==", "t": 1797097080.1683037}
+{"ev": "end", "id": 7, "cpu_s": 0.020416633, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1797097080.230264}
+{"ev": "begin", "id": 8, "limit_s": 234.231553925, "what": "cd /work && gcc -O2 -o tabu tabu.c -lm && time ./tabu -t 10 -s 1 -o t1.txt -i b1.txt 2>&1 | tail -20 && python3 verify.py t1.txt", "t": 1797097097.9248476}
+{"ev": "end", "id": 8, "cpu_s": 10.77166061, "rc": 0, "killed": null, "wall_s": 108.69, "t": 1797097206.618495}
+{"ev": "begin", "id": 9, "limit_s": 223.459893315, "what": "cd /work && cat > dbg.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#define N 650\nstatic int x[N+1],L[N+1],ndiv[N+1],divd[N+1][32],g[N+1];\nstatic long long E;\nstatic int tmpS[N", "t": 1797097217.5362358}
+{"ev": "end", "id": 9, "cpu_s": 0.08485087, "rc": 1, "killed": null, "wall_s": 0.316, "t": 1797097217.8532348}
+{"ev": "begin", "id": 10, "limit_s": 223.375042445, "what": "cd /work && cat > dbg2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#define N 40\nstatic int x[N+1],L[N+1],g[N+1],Q[N+1][N+1];\nstatic int tmpS[N+1],tmpT[N+2];\nstatic void build_g(void){\n    for (i", "t": 1797097228.7394075}
+{"ev": "end", "id": 10, "cpu_s": 0.086749998, "rc": 0, "killed": null, "wall_s": 0.329, "t": 1797097229.0690057}
+{"ev": "begin", "id": 11, "limit_s": 223.288292447, "what": "cd /work && python3 - << 'EOF'\nimport re\ns=open('tabu.c').read()\ns=s.replace(\"static long long tabu[N+1];\",\"static long long tabu[N+1];\\nstatic int qdiag[N+1];\")\ns=s.replace(\"    for (int d=1; d<=N; d", "t": 1797097238.6418881}
+{"ev": "end", "id": 11, "cpu_s": 10.19470799, "rc": 0, "killed": null, "wall_s": 11.853, "t": 1797097250.4958122}
+{"ev": "begin", "id": 12, "limit_s": 213.093584457, "what": "cd /work && for T in 6 12 25 50 100; do ./tabu -t 4 -s 3 -T $T -o tt.txt -i b1.txt 2>/dev/null | tr '\\n' ' '; echo \"tenure=$T\"; done", "t": 1797097253.485512}
+{"ev": "end", "id": 12, "cpu_s": 20.026482095, "rc": 0, "killed": null, "wall_s": 28.766, "t": 1797097282.251841}
+{"ev": "begin", "id": 13, "limit_s": 193.067102362, "what": "cd /work && python3 -c \"\nN=650\ndef E(x):\n    x=[0]+list(x); tot=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d,N+1,d):\n            t+=x[i]; tot+=t*t\n    return tot\ndef tm(i):\n    re", "t": 1797097310.4222922}
+{"ev": "end", "id": 13, "cpu_s": 0.060865607, "rc": 0, "killed": null, "wall_s": 0.268, "t": 1797097310.6917994}
+{"ev": "begin", "id": 14, "limit_s": 193.006236755, "what": "cd /work && for cfg in \"-g 200000 -T 50\" \"-g 100000000 -T 50\" \"-g 100000000 -T 25\"; do echo -n \"[$cfg] \"; ./tabu -t 10 -s 11 $cfg -o tt.txt -i t1.txt 2>/dev/null | tr '\\n' ' '; echo; done", "t": 1797097315.47569}
+{"ev": "end", "id": 14, "cpu_s": 30.01926784, "rc": 0, "killed": null, "wall_s": 39.555, "t": 1797097355.031339}
+{"ev": "begin", "id": 15, "limit_s": 162.986968915, "what": "cd /work && python3 - << 'EOF'\ns=open('tabu.c').read()\nold=\"\"\"        } else if (iter - lastimp > stag){\n            /* restart from best with kick */\n            memcpy(x,bestx,sizeof(x));\n          ", "t": 1797097360.4382026}
+{"ev": "end", "id": 15, "cpu_s": 0.157414451, "rc": 0, "killed": null, "wall_s": 0.365, "t": 1797097360.8038116}
+{"ev": "begin", "id": 16, "limit_s": 162.829554464, "what": "cd /work && ./tabu -t 120 -s 21 -g 200000 -T 50 -o long1.txt -i t1.txt 2>&1 | tail -5; python3 verify.py long1.txt", "t": 1797097361.932413}
+{"ev": "end", "id": 16, "cpu_s": 120.034623427, "rc": 0, "killed": null, "wall_s": 122.548, "t": 1797097484.4811845}
+{"ev": "begin", "id": 17, "limit_s": 42.794931037000026, "what": "cd /work && cp long1.txt solution.txt && python3 verify.py solution.txt && ./tabu -t 34 -s 33 -g 200000 -T 50 -o long2.txt -i long1.txt 2>&1 | tail -3 && python3 verify.py long2.txt", "t": 1797097487.0811741}
+{"ev": "end", "id": 17, "cpu_s": 34.069729205, "rc": 0, "killed": null, "wall_s": 34.344, "t": 1797097521.426244}
+{"ev": "begin", "id": 18, "limit_s": 8.725201832000039, "what": "cd /work && cp long2.txt solution.txt && python3 verify.py solution.txt && ls -l solution.txt", "t": 1797097522.7073846}
+{"ev": "end", "id": 18, "cpu_s": 0.03346045, "rc": 0, "killed": null, "wall_s": 0.067, "t": 1797097522.775267}
+{"ev": "begin", "id": 19, "limit_s": 8.691741382000032, "what": "cd /work && ./tabu -t 6 -s 77 -g 200000 -T 50 -o long3.txt -i long2.txt 2>/dev/null; python3 verify.py long3.txt; cp long3.txt solution.txt; python3 verify.py solution.txt", "t": 1797097524.9101002}
+{"ev": "end", "id": 19, "cpu_s": 6.056093089, "rc": 0, "killed": null, "wall_s": 6.158, "t": 1797097531.0692863}

@@ -1,0 +1,20 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=====METHOD=====\"; cat /work/method.md; echo \"=====LS=====\"; ls -la /work", "t": 1797076966.1951828}
+{"ev": "end", "id": 0, "cpu_s": 0.014042966, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1797076966.2550972}
+{"ev": "begin", "id": 1, "limit_s": 239.985957034, "what": "cat /work/verify.py; echo ====; cat /work/solution.txt", "t": 1797076966.9885466}
+{"ev": "end", "id": 1, "cpu_s": 0.011775912, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1797076967.0459895}
+{"ev": "begin", "id": 2, "limit_s": 239.974181122, "what": "cd /work && gcc -O2 -o snake snake.c && timeout 30 ./snake 20 12345 2>&1 | tail -20 && python3 verify.py best.txt", "t": 1797077054.0621128}
+{"ev": "end", "id": 2, "cpu_s": 20.129209291, "rc": 0, "killed": null, "wall_s": 20.389, "t": 1797077074.4518862}
+{"ev": "begin", "id": 3, "limit_s": 219.844971831, "what": "cd /work && gcc -O2 -o snake2d snake2d.c && ./snake2d 7 8 8 1 && ./snake2d 7 9 8 2 && ./snake2d 8 9 8 3", "t": 1797077208.8361475}
+{"ev": "end", "id": 3, "cpu_s": 24.116821165, "rc": 0, "killed": null, "wall_s": 24.783, "t": 1797077233.6198397}
+{"ev": "begin", "id": 4, "limit_s": 195.728150666, "what": "cd /work && gcc -O2 -o s2d s2d.c && ./s2d 7 8 20 1 /work/p78.txt && cat /work/p78.txt | head -40", "t": 1797077265.652839}
+{"ev": "end", "id": 4, "cpu_s": 19.80115603, "rc": 0, "killed": null, "wall_s": 23.058, "t": 1797077288.711879}
+{"ev": "begin", "id": 5, "limit_s": 175.92699463600002, "what": "cd /work && sed 's/for(int s=0;s<V \\&\\& !stopflag;s++)/for(int s=0;s<1 \\&\\& !stopflag;s++)/' s2d.c > s2db.c && gcc -O2 -o s2db s2db.c && ./s2db 7 8 6 1 && ./s2db 7 9 12 2", "t": 1797077316.0234866}
+{"ev": "end", "id": 5, "cpu_s": 9.178454338, "rc": 0, "killed": null, "wall_s": 9.34, "t": 1797077325.363927}
+{"ev": "begin", "id": 6, "limit_s": 166.74854029800002, "what": "cd /work && ./s2db 8 9 30 3 && ./s2db 6 7 4 4", "t": 1797077327.471718}
+{"ev": "end", "id": 6, "cpu_s": 31.443504744, "rc": 0, "killed": null, "wall_s": 31.688, "t": 1797077359.1610992}
+{"ev": "begin", "id": 7, "limit_s": 135.30503555400003, "what": "cd /work && python3 - <<'EOF'\ns=open('layered.c').read()\n# track best only among complete states\ns=s.replace(\"\"\"        if(n->sum>bestSum){bestSum=n->sum;bestSt=*n;}\"\"\",\n\"\"\"        if(n->nlayers==NL &", "t": 1797077511.4689672}
+{"ev": "end", "id": 7, "cpu_s": 1.393744401, "rc": 0, "killed": null, "wall_s": 1.457, "t": 1797077512.9269469}
+{"ev": "begin", "id": 8, "limit_s": 133.911291153, "what": "cd /work && gcc -O2 -o layered layered.c && time ./layered 2 12 200 40000 7 1 2>&1 | tail -12 && python3 verify.py best3d.txt", "t": 1797077528.6897833}
+{"ev": "end", "id": 8, "cpu_s": 1.243807509, "rc": 0, "killed": null, "wall_s": 1.768, "t": 1797077530.4610417}
+{"ev": "begin", "id": 9, "limit_s": 132.66748364400001, "what": "cd /work && python3 - <<'EOF'\ns=open('layered.c').read()\ns=s.replace('  fprintf(stderr,\"FINAL %d\\\\n\",bestSum);',\n '  fprintf(stderr,\"FINAL %d layers:\",bestSum); for(int i=0;i<bestSt.nlayers;i++) fprin", "t": 1797077535.747867}
+{"ev": "end", "id": 9, "cpu_s": 13.238793964, "rc": 0, "killed": null, "wall_s": 14.631, "t": 1797077550.3802934}

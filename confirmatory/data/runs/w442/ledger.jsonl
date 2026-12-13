@@ -1,0 +1,28 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ----; cat /work/method.md; echo ----; cat /work/solution.txt | head -50; echo ----; ls -la /work", "t": 1797089490.566042}
+{"ev": "end", "id": 0, "cpu_s": 0.014961245, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1797089490.6228447}
+{"ev": "begin", "id": 1, "limit_s": 239.985038755, "what": "cd /work && cat verify.py && python3 - <<'EOF'\n# D_20 Cayley table\ndef mul(x,y):\n    a,e = divmod(x,10)  # x = r^a s^e\n    b,f = divmod(y,10)\n    # (r^a s^e)(r^b s^f) = r^{a + (-1)^e b} s^{e+f}\n    if", "t": 1797089704.6876352}
+{"ev": "end", "id": 1, "cpu_s": 0.046173403, "rc": 0, "killed": null, "wall_s": 0.101, "t": 1797089704.7901728}
+{"ev": "begin", "id": 2, "limit_s": 239.938865352, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('sa.c').read()\ns=s.replace(\"static unsigned char pos[MAXN][MAXN]; /* pos[r][s] = column */\",\n \"static unsigned char pos[MAXN][MAXN]; /* pos[r][s] = colum", "t": 1797089741.4240172}
+{"ev": "end", "id": 2, "cpu_s": 3.261111431, "rc": 0, "killed": null, "wall_s": 10.008, "t": 1797089751.4334855}
+{"ev": "begin", "id": 3, "limit_s": 236.677753921, "what": "cd /work && python3 - <<'EOF'\ndef mulidx(x,y):\n    a,e = x%10, x//10\n    b,f = y%10, y//10\n    A = (a+b) if e==0 else (a-b)\n    return (A%10) + 10*((e+f)%2)\nn=20\nL=[[mulidx(r,c) for c in range(n)] for", "t": 1797089759.0803595}
+{"ev": "end", "id": 3, "cpu_s": 0.051383341, "rc": 0, "killed": null, "wall_s": 0.092, "t": 1797089759.173051}
+{"ev": "begin", "id": 4, "limit_s": 236.62637058, "what": "cd /work && cp d20.txt solution.txt && python3 verify.py solution.txt && ./sa 20 10 12345 d20.txt && python3 verify.py best_20.txt", "t": 1797089760.663859}
+{"ev": "end", "id": 4, "cpu_s": 10.073291506, "rc": 0, "killed": null, "wall_s": 26.887, "t": 1797089787.551882}
+{"ev": "begin", "id": 5, "limit_s": 226.553079074, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\ns=s.replace(\"for(int i=0;i<nS;i++){ int c=cycl[i]; pos[r1][L[r1][c]]=c; pos[r2][L[r2][c]]=c; }\",\"setpos();\")\nopen('sa.c','w').write(s)\nEOF\ngrep -n \"", "t": 1797089789.858293}
+{"ev": "end", "id": 5, "cpu_s": 10.249653644, "rc": 0, "killed": null, "wall_s": 23.167, "t": 1797089813.0259352}
+{"ev": "begin", "id": 6, "limit_s": 216.30342543, "what": "cd /work && python3 - <<'EOF'\ns=open('sa.c').read()\ns=s.replace('  long cur=total();\\n  long best=cur;','  long cur=total();\\n  fprintf(stderr,\"init total=%ld\\\\n\",cur);\\n  long best=cur;')\ns=s.replace", "t": 1797089824.5159454}
+{"ev": "end", "id": 6, "cpu_s": 3.358856299, "rc": 0, "killed": null, "wall_s": 9.032, "t": 1797089833.5485349}
+{"ev": "begin", "id": 7, "limit_s": 212.944569131, "what": "cd /work && gcc -O2 -o sa sa.c -lm && ./sa 20 5 12345 d20.txt && python3 verify.py best_20.txt && ./sa 10 3 999 d10.txt 2>/dev/null; python3 - <<'EOF'\nn=10\ndef mulidx(x,y):\n    a,e = x%5, x//5\n    b,f", "t": 1797089856.8887863}
+{"ev": "end", "id": 7, "cpu_s": 5.242613347, "rc": 0, "killed": null, "wall_s": 5.409, "t": 1797089862.2988462}
+{"ev": "begin", "id": 8, "limit_s": 207.701955784, "what": "cd /work && python3 - <<'EOF'\ndef count(L):\n    n=len(L); c=0\n    for r1 in range(n):\n        for r2 in range(r1+1,n):\n            for c1 in range(n):\n                for c2 in range(c1+1,n):\n        ", "t": 1797090021.8379955}
+{"ev": "end", "id": 8, "cpu_s": 0.035599262, "rc": 0, "killed": null, "wall_s": 0.084, "t": 1797090021.9230638}
+{"ev": "begin", "id": 9, "limit_s": 207.666356522, "what": "cd /work && gcc -O2 -o ils ils.c -lm && ./ils 10 8 777 d10.txt && python3 verify.py best_10.txt && ./ils 20 30 4242 d20.txt && python3 verify.py best_20.txt", "t": 1797090107.7348893}
+{"ev": "end", "id": 9, "cpu_s": 38.22840306, "rc": 0, "killed": null, "wall_s": 54.357, "t": 1797090162.0935426}
+{"ev": "begin", "id": 10, "limit_s": 169.437953462, "what": "cd /work && python3 - <<'EOF'\ns=open('ils.c').read()\ni=s.index('/* returns delta')\nj=s.index('int main(')\nnew='''static int PA[MAXN*MAXN],PB[MAXN*MAXN],NP;\nstatic void collectpairs(int r1,int r2,int i", "t": 1797090182.2967682}
+{"ev": "end", "id": 10, "cpu_s": 12.251483533, "rc": 0, "killed": null, "wall_s": 35.435, "t": 1797090217.7332673}
+{"ev": "begin", "id": 11, "limit_s": 157.186469929, "what": "cd /work && python3 - <<'EOF'\ns=open('ils.c').read()\ns=s.replace(\"for(int a=0;a<N;a++) if(in[a]) for(int b=a+1;b<N;b++) if(in[b]){ PA[NP]=a;PB[NP++]=b; }\",\n            \"for(int a=0;a<N;a++) if(in[a]) ", "t": 1797090225.8562512}
+{"ev": "end", "id": 11, "cpu_s": 12.279233009, "rc": 0, "killed": null, "wall_s": 12.59, "t": 1797090238.447549}
+{"ev": "begin", "id": 12, "limit_s": 144.90723692, "what": "cd /work && sed -i 's|int ok = (d>=0) \\|\\| (rndf()<exp(d/Temp));|int ok = (d>0) \\|\\| (d==0? (rndn(2)==0) : (rndf()<exp(d/Temp)));|' ils.c && sed -i 's/double Temp=1.0;/double Temp=0.2;/; s/Temp=1.0;/T", "t": 1797090245.00275}
+{"ev": "end", "id": 12, "cpu_s": 75.314551391, "rc": 0, "killed": null, "wall_s": 91.645, "t": 1797090336.648774}
+{"ev": "begin", "id": 13, "limit_s": 69.592685529, "what": "cd /work && python3 - <<'EOF'\ns=open('ils.c').read()\ns=s.replace(\"static int rpc[MAXN][MAXN];\",\"static int rpc[MAXN][MAXN];\\nstatic unsigned char BL[MAXN][MAXN];\")\ns=s.replace(\"FILE*f=fopen(fn,\\\"w\\\");", "t": 1797090343.026011}
+{"ev": "end", "id": 13, "cpu_s": 40.248473142, "rc": 0, "killed": null, "wall_s": 47.702, "t": 1797090390.7290955}

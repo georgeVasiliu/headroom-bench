@@ -1,0 +1,2 @@
+init total 1100
+BEST 1100

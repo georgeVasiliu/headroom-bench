@@ -1,0 +1,30 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cd /work && ls -la && cat problem.md", "t": 1797108421.2731192}
+{"ev": "end", "id": 0, "cpu_s": 0.009608495, "rc": 0, "killed": null, "wall_s": 0.049, "t": 1797108421.322975}
+{"ev": "begin", "id": 1, "limit_s": 239.990391505, "what": "cd /work && cat verify.py && echo ---- && cat solution.txt", "t": 1797108421.3233845}
+{"ev": "end", "id": 1, "cpu_s": 0.008864459, "rc": 0, "killed": null, "wall_s": 0.058, "t": 1797108421.381789}
+{"ev": "begin", "id": 2, "limit_s": 239.981527046, "what": "cd /work && cat > explore.py << 'EOF'\nimport random\nN=650\ndef E(x):\n    e=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d,N+1,d):\n            t+=x[i-1]; e+=t*t\n    return e\ndef liouv", "t": 1797108453.1725922}
+{"ev": "end", "id": 2, "cpu_s": 0.025954957, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1797108453.2389946}
+{"ev": "begin", "id": 3, "limit_s": 239.955572089, "what": "cd /work && cat > explore2.py << 'EOF'\nimport random\nN=650\ndef Eparts(x):\n    parts=[]\n    for d in range(1,N+1):\n        t=0; e=0\n        for i in range(d,N+1,d):\n            t+=x[i-1]; e+=t*t\n      ", "t": 1797108469.0031052}
+{"ev": "end", "id": 3, "cpu_s": 0.533974156, "rc": 0, "killed": null, "wall_s": 0.58, "t": 1797108469.584036}
+{"ev": "begin", "id": 4, "limit_s": 239.421597933, "what": "cd /work && cat > savemult.py << 'EOF'\nN=650\nprimes=[]\nsieve=[True]*(N+1)\nfor i in range(2,N+1):\n    if sieve[i]:\n        primes.append(i)\n        for j in range(i*i,N+1,i): sieve[j]=False\ndef build(s", "t": 1797108485.8830054}
+{"ev": "end", "id": 4, "cpu_s": 0.550619621, "rc": 0, "killed": null, "wall_s": 1.144, "t": 1797108487.027833}
+{"ev": "begin", "id": 5, "limit_s": 238.870978312, "what": "cd /work && cat > opt.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define N 650\n\nstatic unsigned long long rngs=88172645463325252ULL;\nsta", "t": 1797108510.3910806}
+{"ev": "end", "id": 5, "cpu_s": 0.147639375, "rc": 0, "killed": null, "wall_s": 0.365, "t": 1797108510.756584}
+{"ev": "begin", "id": 6, "limit_s": 238.723338937, "what": "cd /work && cat > opt2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n\n#define N 650\nstatic unsigned long long rngs=88172645463325252ULL;\nstatic inline unsigne", "t": 1797108519.1531065}
+{"ev": "end", "id": 6, "cpu_s": 7.273093993, "rc": 0, "killed": null, "wall_s": 10.658, "t": 1797108529.8119066}
+{"ev": "begin", "id": 7, "limit_s": 231.450244944, "what": "cd /work && cp best_prime.txt solution.txt && python3 verify.py solution.txt && timeout 60 ./opt2 8 0.3 1000000 60 12345", "t": 1797108534.0094218}
+{"ev": "end", "id": 7, "cpu_s": 46.642926292, "rc": 0, "killed": null, "wall_s": 49.351, "t": 1797108583.361082}
+{"ev": "begin", "id": 8, "limit_s": 184.807318652, "what": "cd /work && cp best_prime.txt solution.txt && python3 verify.py solution.txt && cp best_prime.txt cur_best.txt && timeout 30 ./opt 2 cur_best.txt 3 0.2 400000 3 55 2>&1 | tail -20", "t": 1797108585.8208656}
+{"ev": "end", "id": 8, "cpu_s": 0.740663772, "rc": 0, "killed": null, "wall_s": 0.794, "t": 1797108586.615764}
+{"ev": "begin", "id": 9, "limit_s": 184.06665488, "what": "cd /work && cat > analyze.py << 'EOF'\nN=650\ns=open('cur_best.txt').read().strip()\nf=[0]+[1 if c=='+' else -1 for c in s]\nF=[0]*(N+1)\nfor m in range(1,N+1): F[m]=F[m-1]+f[m]\nw=[0]+[N//m for m in range(", "t": 1797108601.3147311}
+{"ev": "end", "id": 9, "cpu_s": 0.033242623, "rc": 0, "killed": null, "wall_s": 0.078, "t": 1797108601.3935626}
+{"ev": "begin", "id": 10, "limit_s": 184.033412257, "what": "cd /work && cat > opt3.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 650\nstatic unsigned long long rngs=88172645463325252ULL;\nstat", "t": 1797108625.4463873}
+{"ev": "end", "id": 10, "cpu_s": 60.209357938, "rc": 0, "killed": null, "wall_s": 60.563, "t": 1797108686.0101855}
+{"ev": "begin", "id": 11, "limit_s": 123.824054319, "what": "cd /work && cp best_prime.txt solution.txt && python3 verify.py solution.txt && cat > opt4.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#de", "t": 1797108710.7199802}
+{"ev": "end", "id": 11, "cpu_s": 100.283526365, "rc": 0, "killed": null, "wall_s": 101.156, "t": 1797108811.876446}
+{"ev": "begin", "id": 12, "limit_s": 23.540527953999998, "what": "cd /work && python3 analyze.py 2>&1 | head -30 && timeout 12 ./opt 2 cur_best.txt 2 0.1 1500000 1 77 2>&1 | tail -5", "t": 1797108817.445937}
+{"ev": "end", "id": 12, "cpu_s": 0.980229143, "rc": 0, "killed": null, "wall_s": 1.558, "t": 1797108819.0050619}
+{"ev": "begin", "id": 13, "limit_s": 22.560298810999996, "what": "cd /work && cp solution.txt cur_best.txt && python3 analyze.py 2>&1 | head -14 && timeout 14 ./opt 2 cur_best.txt 4 0.2 3000000 1 99 2>&1 | tail -3", "t": 1797108834.8253016}
+{"ev": "end", "id": 13, "cpu_s": 1.903457775, "rc": 0, "killed": null, "wall_s": 2.0, "t": 1797108836.8257728}
+{"ev": "begin", "id": 14, "limit_s": 20.656841036000003, "what": "cd /work && sed -e 's/int nk=1+(int)(rnd()\\*3); for(int a=0;a<nk;a++){int j=(int)(rnd()\\*np);if(j>=np)j=np-1;signp\\[j\\]=-signp\\[j\\];}/int nk; if(rnd()<0.35){for(int j=0;j<np;j++)signp[j]=(rnd()<0.5)?1", "t": 1797108845.3525112}
+{"ev": "end", "id": 14, "cpu_s": 17.243078906, "rc": 0, "killed": null, "wall_s": 17.419, "t": 1797108862.7727213}

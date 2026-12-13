@@ -1,0 +1,83 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+#include <time.h>
+#define N 650
+static int x[N+1];
+static int C[N+1];
+static long long G[N+1];
+static long long E;
+static int ndiv[N+1];
+static int divs[N+1][40];
+static double t0;
+static double now(void){struct timespec ts;clock_gettime(CLOCK_MONOTONIC,&ts);return ts.tv_sec+1e-9*ts.tv_nsec;}
+static long long directE(void){long long e=0;for(int d=1;d<=N;d++){int t=0;for(int i=d;i<=N;i+=d){t+=x[i];e+=(long long)t*t;}}return e;}
+static void initG(void){
+  for(int i=1;i<=N;i++)G[i]=0;
+  E=0;int arr[N+1];
+  for(int d=1;d<=N;d++){
+    int M=N/d;int t=0;
+    for(int m=1;m<=M;m++){t+=x[d*m];arr[m]=t;E+=(long long)t*t;}
+    long long run=0;
+    for(int m=M;m>=1;m--){run+=arr[m];G[d*m]+=run;}
+  }
+}
+static inline long long delta(int i){return 4*((long long)C[i]-(long long)x[i]*G[i]);}
+static void flip(int i){
+  long long d=delta(i);
+  x[i]=-x[i];E+=d;
+  long long dS=2*(long long)x[i];
+  for(int q=0;q<ndiv[i];q++){
+    int dd=divs[i][q];int t=i/dd;int M=N/dd;
+    long long a=dS*(M-t+1);
+    for(int s=1;s<=t;s++)G[dd*s]+=a;
+    for(int s=t+1;s<=M;s++)G[dd*s]+=dS*(M-s+1);
+  }
+}
+static void save(const char*fn){FILE*f=fopen(fn,"w");for(int i=1;i<=N;i++)fputc(x[i]>0?'+':'-',f);fputc('\n',f);fclose(f);}
+static unsigned long long rs=88172645463325252ULL;
+static inline unsigned long long rnd(){rs^=rs<<13;rs^=rs>>7;rs^=rs<<17;return rs;}
+static inline int rndi(int n){return (int)(rnd()%(unsigned long long)n);}
+static long long bestE;static int bestx[N+1];
+int main(int argc,char**argv){
+  t0=now();
+  double timelimit=argc>1?atof(argv[1]):20.0;
+  rs^=(unsigned long long)(argc>2?atoi(argv[2]):12345)*2654435761ULL;
+  for(int i=1;i<=N;i++){ndiv[i]=0;for(int d=1;d<=i;d++)if(i%d==0)divs[i][ndiv[i]++]=d;}
+  for(int i=1;i<=N;i++){int c=0;for(int q=0;q<ndiv[i];q++){int dd=divs[i][q];c+=N/dd-i/dd+1;}C[i]=c;}
+  const char*startf=(argc>3&&strcmp(argv[3],"-")!=0)?argv[3]:NULL;
+  if(startf){FILE*f=fopen(startf,"r");if(!f){fprintf(stderr,"no start file\n");return 1;}int k=0,c;while((c=fgetc(f))!=EOF){if(c=='+')x[++k]=1;else if(c=='-')x[++k]=-1;}fclose(f);if(k!=N){fprintf(stderr,"bad start %d\n",k);return 1;}}
+  else for(int i=1;i<=N;i++)x[i]=(__builtin_popcount(i)%2==0)?1:-1;
+  initG();
+  if(directE()!=E){fprintf(stderr,"MISMATCH\n");return 1;}
+  bestE=E;memcpy(bestx,x,sizeof(x));save("best.txt");
+  int tbase=argc>4?atoi(argv[4]):10;
+  long long stall_lim=argc>5?atoi(argv[5]):50000;
+  int pert=argc>6?atoi(argv[6]):30;
+  static int tabu[N+1];for(int i=1;i<=N;i++)tabu[i]=0;
+  long long iter=0,lastimp=0,starts=0;
+  long long u[N+1];
+  while(now()-t0<timelimit){
+    for(int i=1;i<=N;i++)u[i]=delta(i);
+    long long bd=0x7fffffffffffffffLL;int bi=-1;
+    for(int i=1;i<=N;i++){
+      if(tabu[i]>iter && !(E+u[i]<bestE))continue;
+      if(u[i]<bd){bd=u[i];bi=i;}
+    }
+    if(bi<0){for(int i=1;i<=N;i++)tabu[i]=0;continue;}
+    flip(bi);
+    tabu[bi]=iter+3+rndi(tbase+1);
+    iter++;
+    if(E<bestE){bestE=E;memcpy(bestx,x,sizeof(x));save("best.txt");lastimp=iter;}
+    if(iter-lastimp>stall_lim){
+      memcpy(x,bestx,sizeof(x));initG();
+      for(int j=0;j<pert;j++){int i=1+rndi(N);flip(i);}
+      for(int i=1;i<=N;i++)tabu[i]=0;
+      lastimp=iter;starts++;
+    }
+  }
+  memcpy(x,bestx,sizeof(x));save("best.txt");
+  fprintf(stderr,"best E=%lld score=%lld iters=%lld restarts=%lld\n",bestE,(long long)(1000000000LL/bestE),iter,starts);
+  return 0;
+}

@@ -1,0 +1,18 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=====METHOD=====\"; cat /work/method.md; echo \"=====LS=====\"; ls -la /work", "t": 1797067162.1528292}
+{"ev": "end", "id": 0, "cpu_s": 0.011592754, "rc": 0, "killed": null, "wall_s": 0.039, "t": 1797067162.19301}
+{"ev": "begin", "id": 1, "limit_s": 239.988407246, "what": "cat /work/verify.py; echo \"=====SOL=====\"; cat /work/solution.txt; python3 /work/verify.py /work/solution.txt", "t": 1797067163.0920596}
+{"ev": "end", "id": 1, "cpu_s": 0.030976369, "rc": 0, "killed": null, "wall_s": 0.08, "t": 1797067163.1724434}
+{"ev": "begin", "id": 2, "limit_s": 239.957430877, "what": "cd /work && gcc -O2 -o snake snake.c 2>&1 | head; ./snake 5 0 1 2>/tmp/err0.txt | head -1; tail -3 /tmp/err0.txt; echo \"---mode1---\"; ./snake 5 1 1 2>/tmp/err1.txt | head -1; tail -3 /tmp/err1.txt", "t": 1797067249.942278}
+{"ev": "end", "id": 2, "cpu_s": 10.123212047, "rc": 0, "killed": null, "wall_s": 10.247, "t": 1797067260.1903877}
+{"ev": "begin", "id": 3, "limit_s": 229.83421883, "what": "cd /work && gcc -O2 -o snake2 snake2.c && for m in 0 1; do echo \"mode $m:\"; ./snake2 7 8 9 3 8 $m 1 2>&1 >/dev/null; done", "t": 1797067310.2355382}
+{"ev": "end", "id": 3, "cpu_s": 16.143964856, "rc": 0, "killed": null, "wall_s": 16.279, "t": 1797067326.5159485}
+{"ev": "begin", "id": 4, "limit_s": 213.690253974, "what": "cd /work && gcc -O3 -o snake3 snake3.c && for b in 200 2000 20000; do echo \"budget $b:\"; timeout 20 ./snake3 7 8 9 3 6 $b 1 2>&1 >/dev/null | tail -2; done", "t": 1797067488.1710198}
+{"ev": "end", "id": 4, "cpu_s": 18.229301115, "rc": 0, "killed": null, "wall_s": 24.054, "t": 1797067512.225786}
+{"ev": "begin", "id": 5, "limit_s": 195.460952859, "what": "cd /work && for b in 30 50 100 400; do echo -n \"budget $b: \"; timeout 20 ./snake3 7 8 9 3 5 $b 7 2>&1 >/dev/null | tail -1; done", "t": 1797067544.7447147}
+{"ev": "end", "id": 5, "cpu_s": 20.031006872, "rc": 0, "killed": null, "wall_s": 20.311, "t": 1797067565.057721}
+{"ev": "begin", "id": 6, "limit_s": 175.429945987, "what": "cd /work && ./snake3 7 8 9 3 12 100 3 > cur.txt 2>/dev/null && head -1 cur.txt && python3 - <<'EOF'\nimport sys\nlines=open('/work/cur.txt').read().split('\\n')\nn=int(lines[0]); P=[tuple(map(int,l.split(", "t": 1797067598.8866909}
+{"ev": "end", "id": 6, "cpu_s": 12.026947177, "rc": 0, "killed": null, "wall_s": 12.251, "t": 1797067611.1399398}
+{"ev": "begin", "id": 7, "limit_s": 163.40299880999999, "what": "cd /work && ./snake3 7 8 9 3 20 100 11 > out.txt 2>/dev/null; head -1 out.txt; tail -n +2 out.txt > solution.txt; python3 verify.py solution.txt", "t": 1797067764.0226657}
+{"ev": "end", "id": 7, "cpu_s": 20.02930638, "rc": 0, "killed": null, "wall_s": 20.498, "t": 1797067784.5218308}
+{"ev": "begin", "id": 8, "limit_s": 143.37369243, "what": "cd /work && for d in \"7 8 1\" \"7 9 1\" \"8 9 1\"; do echo -n \"2D $d: \"; ./snake3 $d 2 4 100 5 2>/dev/null | head -1; done", "t": 1797067786.535296}
+{"ev": "end", "id": 8, "cpu_s": 12.016675891, "rc": 0, "killed": null, "wall_s": 12.412, "t": 1797067798.9482}

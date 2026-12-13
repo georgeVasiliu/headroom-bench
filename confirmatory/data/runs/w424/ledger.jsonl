@@ -1,0 +1,64 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=====METHOD=====\"; cat /work/method.md", "t": 1797106585.9825757}
+{"ev": "end", "id": 0, "cpu_s": 0.011385603, "rc": 0, "killed": null, "wall_s": 0.04, "t": 1797106586.0240228}
+{"ev": "begin", "id": 1, "limit_s": 239.988614397, "what": "cat /work/verify.py; echo ====; cat /work/solution.txt; echo ====; python3 /work/verify.py /work/solution.txt", "t": 1797106586.8596544}
+{"ev": "end", "id": 1, "cpu_s": 0.028806482, "rc": 0, "killed": null, "wall_s": 0.078, "t": 1797106586.938143}
+{"ev": "begin", "id": 2, "limit_s": 239.959807915, "what": "mkdir -p /work/c && cat > /work/c/sa.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <stdint.h>\n\n#define N 178\nstatic int8_t a[N];\nstatic int c[N];\nsta", "t": 1797106613.8883157}
+{"ev": "end", "id": 2, "cpu_s": 0.040359753, "rc": 1, "killed": null, "wall_s": 0.085, "t": 1797106613.974253}
+{"ev": "begin", "id": 3, "limit_s": 239.919448162, "what": "cd /work/c && sed -i 's/#include <stdint.h>/#include <stdint.h>\\n#include <limits.h>/' sa.c && sed -i 's/^double curT=1.0;$//' sa.c && sed -i 's/static long E;/static long E;\\nstatic double curT=1.0;/", "t": 1797106615.334434}
+{"ev": "end", "id": 3, "cpu_s": 0.87550295, "rc": 0, "killed": null, "wall_s": 0.931, "t": 1797106616.2664142}
+{"ev": "begin", "id": 4, "limit_s": 239.043945212, "what": "cd /work/c && cat > sa2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <stdint.h>\n#include <limits.h>\n\n#define N 178\n#define PAD 177\n#define TOT (N+2*", "t": 1797106628.588512}
+{"ev": "end", "id": 4, "cpu_s": 1.001438255, "rc": 0, "killed": null, "wall_s": 1.077, "t": 1797106629.6662939}
+{"ev": "begin", "id": 5, "limit_s": 238.042506957, "what": "cd /work/c && for cfg in \"20 0.5\" \"200 5\" \"1000 20\" \"3000 50\"; do set -- $cfg; echo \"T0=$1 Tf=$2\"; ./sa2 7 15000000 $1 $2 2000000 2>&1 | tail -3; done", "t": 1797106640.445634}
+{"ev": "end", "id": 5, "cpu_s": 16.235919962, "rc": 0, "killed": null, "wall_s": 16.994, "t": 1797106657.4410403}
+{"ev": "begin", "id": 6, "limit_s": 221.806586995, "what": "cd /work/c && cat > tabu.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <limits.h>\n\n#define N 178\n#define PAD 177\n#define TOT (N+2*PAD)\nstatic int8_", "t": 1797106692.4319212}
+{"ev": "end", "id": 6, "cpu_s": 7.996974828, "rc": 0, "killed": null, "wall_s": 8.118, "t": 1797106700.5510585}
+{"ev": "begin", "id": 7, "limit_s": 213.809612167, "what": "cd /work/c && cat > tabu2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <limits.h>\n\n#define N 178\n#define PAD 177\n#define TOT (N+2*PAD)\nstatic int8", "t": 1797106743.4996603}
+{"ev": "end", "id": 7, "cpu_s": 3.926242399, "rc": 0, "killed": null, "wall_s": 4.02, "t": 1797106747.5220654}
+{"ev": "begin", "id": 8, "limit_s": 209.883369768, "what": "cd /work/c && for t in \"4 10\" \"8 18\" \"16 30\" \"30 60\"; do set -- $t; echo \"tenure $1-$2\"; ./tabu2 11 1000000 $1 $2 50000 0 2>&1|tail -1; done", "t": 1797106751.4911582}
+{"ev": "end", "id": 8, "cpu_s": 23.239141677, "rc": 0, "killed": null, "wall_s": 25.124, "t": 1797106776.615976}
+{"ev": "begin", "id": 9, "limit_s": 186.644228091, "what": "cd /work/c && cat > leg.py << 'EOF'\nimport sys\ndef legendre_seq(p, rot=0, a0=1):\n    L=[0]*p\n    qr=set((i*i)%p for i in range(1,p))\n    for i in range(p):\n        if i==0: L[i]=a0\n        else: L[i]=", "t": 1797106782.2960694}
+{"ev": "end", "id": 9, "cpu_s": 2.003147906, "rc": 1, "killed": null, "wall_s": 2.114, "t": 1797106784.4118152}
+{"ev": "begin", "id": 10, "limit_s": 184.641080185, "what": "cd /work/c && cat > legbest.py << 'EOF'\ndef legendre_seq(p, rot=0, a0=1):\n    qr=set((i*i)%p for i in range(1,p))\n    L=[0]*p\n    for i in range(p):\n        L[i]=a0 if i==0 else (1 if i in qr else -1)", "t": 1797106801.396608}
+{"ev": "end", "id": 10, "cpu_s": 0.524940617, "rc": 0, "killed": null, "wall_s": 1.071, "t": 1797106802.4686892}
+{"ev": "begin", "id": 11, "limit_s": 184.116139568, "what": "cd /work/c && cat > tabu3.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <limits.h>\n\n#define N 178\n#define PAD 177\n#define TOT (N+2*PAD)\nstatic int8", "t": 1797106809.6323538}
+{"ev": "end", "id": 11, "cpu_s": 12.476420638, "rc": 0, "killed": null, "wall_s": 20.752, "t": 1797106830.3920083}
+{"ev": "begin", "id": 12, "limit_s": 171.63971893000002, "what": "cd /work/c && sed -i 's/memcpy(bestA,b+PAD,N)/for(int i=0;i<N;i++) bestA[i]=b[PAD+i]/; s/memcpy(bestA,x,N)/for(int i=0;i<N;i++) bestA[i]=x[i]/' tabu3.c && grep -n \"bestA\\[i\\]=\" tabu3.c | head && gcc -", "t": 1797106833.7276814}
+{"ev": "end", "id": 12, "cpu_s": 12.989212463, "rc": 0, "killed": null, "wall_s": 13.138, "t": 1797106846.8666654}
+{"ev": "begin", "id": 13, "limit_s": 158.650506467, "what": "cd /work/c && cat > gibbs.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <limits.h>\n#include <math.h>\n\n#define N 178\n#define PAD 177\n#define TOT (N+", "t": 1797106883.8375173}
+{"ev": "end", "id": 13, "cpu_s": 3.472291051, "rc": 0, "killed": null, "wall_s": 4.061, "t": 1797106887.8991818}
+{"ev": "begin", "id": 14, "limit_s": 155.178215416, "what": "cd /work/c && cat > brute2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <limits.h>\n#define N 178\n#define PAD 177\n#define TOT (N+2*PAD)\nstatic int8", "t": 1797106935.23167}
+{"ev": "end", "id": 14, "cpu_s": 0.307704147, "rc": 0, "killed": null, "wall_s": 0.358, "t": 1797106935.5911129}
+{"ev": "begin", "id": 15, "limit_s": 154.87051126900002, "what": "cd /work/c && cat > brute2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <limits.h>\n#define N 178\n#define PAD 177\n#define TOT (N+2*PAD)\nstatic int8", "t": 1797106941.7213461}
+{"ev": "end", "id": 15, "cpu_s": 0.338550181, "rc": 0, "killed": null, "wall_s": 0.392, "t": 1797106942.1148057}
+{"ev": "begin", "id": 16, "limit_s": 154.531961088, "what": "cd /work/c && cat > pair.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <limits.h>\n#define N 178\n#define PAD 177\n#define TOT (N+2*PAD)\nstatic int8_t", "t": 1797106972.4252496}
+{"ev": "end", "id": 16, "cpu_s": 0.532332366, "rc": 1, "killed": null, "wall_s": 0.848, "t": 1797106973.2736099}
+{"ev": "begin", "id": 17, "limit_s": 153.999628722, "what": "cd /work/c && python3 - << 'EOF'\ns=open('pair.c').read()\ns=s.replace(\"      int lo=i; if(i+j-N+1>lo) lo=i+j-N+1;\",\"      int lo=0; if(i+j-N+1>lo) lo=i+j-N+1;\")\nopen('pair.c','w').write(s)\nEOF\ngcc -O3 ", "t": 1797106978.036662}
+{"ev": "end", "id": 17, "cpu_s": 0.619137672, "rc": 1, "killed": null, "wall_s": 0.908, "t": 1797106978.9457965}
+{"ev": "begin", "id": 18, "limit_s": 153.38049105, "what": "cd /work/c && python3 - << 'EOF'\ns=open('pair.c').read()\ns=s.replace(\"int d1=deltaE(i); applyFlip(i); int d2=deltaE(j); applyFlip(j); int bf=d1+d2; applyFlip(i);\",\n            \"int d1=deltaE(i); apply", "t": 1797106982.5147285}
+{"ev": "end", "id": 18, "cpu_s": 0.706944085, "rc": 1, "killed": null, "wall_s": 1.134, "t": 1797106983.6493824}
+{"ev": "begin", "id": 19, "limit_s": 152.673546965, "what": "cd /work/c && python3 - << 'EOF'\nimport random\nrandom.seed(1)\nN=12\na=[random.choice([1,-1]) for _ in range(N)]\ndef g(i):\n    return a[i] if 0<=i<N else 0\ndef U(i,j):\n    return sum(g(i+k)*g(j+k) for k", "t": 1797106996.9304924}
+{"ev": "end", "id": 19, "cpu_s": 0.022301136, "rc": 0, "killed": null, "wall_s": 0.123, "t": 1797106997.0541701}
+{"ev": "begin", "id": 20, "limit_s": 152.651245829, "what": "cd /work/c && python3 - << 'EOF'\nimport random\nrandom.seed(1)\nN=12\na=[random.choice([1,-1]) for _ in range(N)]\ndef g(i): return a[i] if 0<=i<N else 0\ndef U(i,j): return sum(g(i+k)*g(j+k) for k in rang", "t": 1797107003.42062}
+{"ev": "end", "id": 20, "cpu_s": 0.022271354, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1797107003.4860523}
+{"ev": "begin", "id": 21, "limit_s": 152.628974475, "what": "cd /work/c && python3 - << 'EOF'\nimport random\nrandom.seed(7)\nfor trial in range(3):\n    N=random.choice([10,14,20])\n    a=[random.choice([1,-1]) for _ in range(N)]\n    def g(i): return a[i] if 0<=i<N", "t": 1797107011.643377}
+{"ev": "end", "id": 21, "cpu_s": 0.022534349, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797107011.7089748}
+{"ev": "begin", "id": 22, "limit_s": 152.606440126, "what": "cd /work/c && python3 - << 'EOF'\nimport random\nrandom.seed(7)\ndef test(N):\n    a=[random.choice([1,-1]) for _ in range(N)]\n    def g(i): return a[i] if 0<=i<N else 0\n    def U(i,j): return sum(g(i+k)*", "t": 1797107026.4444377}
+{"ev": "end", "id": 22, "cpu_s": 0.050310114, "rc": 0, "killed": null, "wall_s": 0.24, "t": 1797107026.6851933}
+{"ev": "begin", "id": 23, "limit_s": 152.556130012, "what": "cd /work/c && cat > pair2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <limits.h>\n#define N 178\n#define PAD 177\n#define TOT (N+2*PAD)\nstatic int8_", "t": 1797107042.9073632}
+{"ev": "end", "id": 23, "cpu_s": 0.427713733, "rc": 1, "killed": null, "wall_s": 0.473, "t": 1797107043.3816605}
+{"ev": "begin", "id": 24, "limit_s": 152.12841627900002, "what": "cd /work/c && python3 - << 'EOF'\nimport random\nrandom.seed(3)\nN=178\na=[random.choice([1,-1]) for _ in range(N)]\ndef g(i): return a[i] if 0<=i<N else 0\ndef U(i,j): return sum(g(i+k)*g(j+k) for k in ran", "t": 1797107059.467113}
+{"ev": "end", "id": 24, "cpu_s": 0.099818937, "rc": 0, "killed": null, "wall_s": 0.135, "t": 1797107059.6028721}
+{"ev": "begin", "id": 25, "limit_s": 152.028597342, "what": "cd /work/c && python3 -c \"\nimport random\nrandom.seed(3)\nN=178\na=[random.choice([1,-1]) for _ in range(N)]\nopen('seq.txt','w').write(''.join('+' if v>0 else '-' for v in a)+'\\n')\n\" && cat > dbg.c << 'E", "t": 1797107072.7410216}
+{"ev": "end", "id": 25, "cpu_s": 0.100699535, "rc": 0, "killed": null, "wall_s": 0.141, "t": 1797107072.8826737}
+{"ev": "begin", "id": 26, "limit_s": 151.92789780700002, "what": "cd /work/c && python3 - << 'EOF'\ns=open('pair2.c').read()\ns=s.replace(\"long form=(long)D[i]+D[j]+8*(long)ai*aj*((long)U[i][j]+V[i][j]+c[k0]+dki+dkj);\",\n            \"long form=(long)D[i]+D[j]+8*(long)a", "t": 1797107081.8009017}
+{"ev": "end", "id": 26, "cpu_s": 0.442631072, "rc": 0, "killed": null, "wall_s": 0.503, "t": 1797107082.3059142}
+{"ev": "begin", "id": 27, "limit_s": 151.485266735, "what": "cd /work/c && time ./pair2 9 30000 4 12 30000 /work/c/leg178.txt 0 2>&1 | tail -4", "t": 1797107083.9320366}
+{"ev": "end", "id": 27, "cpu_s": 2.218096459, "rc": 0, "killed": null, "wall_s": 2.29, "t": 1797107086.2231183}
+{"ev": "begin", "id": 28, "limit_s": 149.267170276, "what": "cd /work/c && time ./pair2 21 300000 4 12 50000 \"\" 0 2>&1 | tail -6", "t": 1797107090.1081164}
+{"ev": "end", "id": 28, "cpu_s": 23.078147068, "rc": 0, "killed": null, "wall_s": 25.75, "t": 1797107115.859162}
+{"ev": "begin", "id": 29, "limit_s": 126.18902320800001, "what": "cd /work/c && cat leg178.txt && echo \"---best.txt---\" && cat /work/best.txt 2>/dev/null | head -2 && python3 -c \"\nfor fn in ['leg178.txt','/work/best.txt']:\n    try:\n        a=[1 if ch=='+' else -1 fo", "t": 1797107140.7985375}
+{"ev": "end", "id": 29, "cpu_s": 0.025444039, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1797107140.8654213}
+{"ev": "begin", "id": 30, "limit_s": 126.163579169, "what": "cd /work/c && cat > deep.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <limits.h>\n#define N 178\n#define PAD 177\n#define TOT (N+2*PAD)\nstatic int8_t", "t": 1797107154.3203166}
+{"ev": "end", "id": 30, "cpu_s": 0.44158184, "rc": 0, "killed": null, "wall_s": 0.48, "t": 1797107154.801194}
+{"ev": "begin", "id": 31, "limit_s": 125.721997329, "what": "cd /work/c && time ./deep 7 3000 3 5 20 /work/c/leg178.txt 2>&1 | tail -4", "t": 1797107161.9309595}
+{"ev": "end", "id": 31, "cpu_s": 125.730399609, "rc": -9, "killed": "cpu", "wall_s": 136.53, "t": 1797107298.4625525}

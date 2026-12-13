@@ -1,0 +1,32 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"-----\"; cat /work/method.md; echo \"-----\"; ls -la /work", "t": 1797097536.095278}
+{"ev": "end", "id": 0, "cpu_s": 0.012442434, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1797097536.1552656}
+{"ev": "begin", "id": 1, "limit_s": 239.987557566, "what": "cat /work/verify.py; echo \"-----\"; head -c 300 /work/solution.txt; echo; python3 /work/verify.py /work/solution.txt", "t": 1797097537.4492757}
+{"ev": "end", "id": 1, "cpu_s": 0.032870914, "rc": 0, "killed": null, "wall_s": 0.08, "t": 1797097537.5303025}
+{"ev": "begin", "id": 2, "limit_s": 239.954686652, "what": "cd /work && cat > t.py <<'EOF'\nN=650\ndef E(x):  # x list of +-1 index 0..N-1 for positions 1..N\n    e=0\n    for d in range(1,N+1):\n        t=0\n        for i in range(d-1,N,d):\n            t+=x[i]; e+=", "t": 1797097596.6865373}
+{"ev": "end", "id": 2, "cpu_s": 0.027603974, "rc": 0, "killed": null, "wall_s": 0.158, "t": 1797097596.8456154}
+{"ev": "begin", "id": 3, "limit_s": 239.927082678, "what": "cd /work && cat > t2.py <<'EOF'\nN=650\ndef contrib(x):\n    res=[]\n    for d in range(1,N+1):\n        t=0;e=0\n        for i in range(d-1,N,d):\n            t+=x[i]; e+=t*t\n        res.append((e,d))\n    r", "t": 1797097600.7984533}
+{"ev": "end", "id": 3, "cpu_s": 0.023268156, "rc": 0, "killed": null, "wall_s": 0.141, "t": 1797097600.9408896}
+{"ev": "begin", "id": 4, "limit_s": 239.903814522, "what": "cd /work && cat > sa.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n\n#define N 650\nstatic int x[N+1];\nstatic int L[N+1], off[N+1];\nstatic int ", "t": 1797097622.2885778}
+{"ev": "end", "id": 4, "cpu_s": 0.880171059, "rc": 0, "killed": null, "wall_s": 0.947, "t": 1797097623.236398}
+{"ev": "begin", "id": 5, "limit_s": 239.023643463, "what": "cd /work && cat > sa2.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 650\nstatic int x[N+1],L[N+1],off[N+1],*T;\nstatic long long E;\ns", "t": 1797097632.8892884}
+{"ev": "end", "id": 5, "cpu_s": 0.01028707, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1797097632.9433904}
+{"ev": "begin", "id": 6, "limit_s": 239.013356393, "what": "cd /work && python3 - <<'EOF'\ns=open('sa2.c').read()\ns=s.replace(\"double tstart=T0s(cyc); cyc++;\",\"double tstart = (cyc%4==0)? 8.0 : 2.0; cyc++;\")\nopen('sa2.c','w').write(s)\nEOF\ngcc -O2 -o sa2 sa2.c -", "t": 1797097634.7179806}
+{"ev": "end", "id": 6, "cpu_s": 20.941156567, "rc": 0, "killed": null, "wall_s": 24.858, "t": 1797097659.5772285}
+{"ev": "begin", "id": 7, "limit_s": 218.072199826, "what": "cd /work && python3 -c \"import numpy; print(numpy.__version__)\" 2>&1 | head -2", "t": 1797097664.4633691}
+{"ev": "end", "id": 7, "cpu_s": 0.095336038, "rc": 0, "killed": null, "wall_s": 0.355, "t": 1797097664.8191698}
+{"ev": "begin", "id": 8, "limit_s": 217.976863788, "what": "cd /work && cat > eig.py <<'EOF'\nimport numpy as np\nN=650\nA=np.zeros((N,N))\nfor d in range(1,N+1):\n    idx=list(range(d,N+1,d)); L=len(idx)\n    # P: L x N prefix sums; A += P^T P\n    for a in range(L)", "t": 1797097666.8402967}
+{"ev": "end", "id": 8, "cpu_s": 0.306947068, "rc": 0, "killed": null, "wall_s": 0.719, "t": 1797097667.559809}
+{"ev": "begin", "id": 9, "limit_s": 217.66991672, "what": "cd /work && cat > eig2.py <<'EOF'\nimport numpy as np\nA=np.load('A.npy'); N=650\nw,V=np.linalg.eigh(A)\nv=V[:,0]\nprint(\"eigs\",w[:6])\nnp.set_printoptions(precision=3,suppress=True,linewidth=200)\nprint(\"v[", "t": 1797097674.3926072}
+{"ev": "end", "id": 9, "cpu_s": 0.158853071, "rc": 0, "killed": null, "wall_s": 0.391, "t": 1797097674.7849467}
+{"ev": "begin", "id": 10, "limit_s": 217.511063649, "what": "cd /work && cat > t3.py <<'EOF'\nimport numpy as np\nA=np.load('A.npy'); N=650\ndef Ev(x):\n    x=np.asarray(x,float); return int(round(x@A@x))\ni=np.arange(1,N+1)\n# Legendre symbols\ndef leg(n,p):\n    r=po", "t": 1797097710.961934}
+{"ev": "end", "id": 10, "cpu_s": 0.18202122, "rc": 1, "killed": null, "wall_s": 0.233, "t": 1797097711.1954865}
+{"ev": "begin", "id": 11, "limit_s": 217.329042429, "what": "cd /work && cat > scan.py <<'EOF'\nimport numpy as np\nN=650\nn=np.arange(1,N+1)\ndef energy_batch(X):\n    # X: (K,N) +-1 float\n    K=X.shape[0]; E=np.zeros(K)\n    for d in range(1,N+1):\n        S=np.cums", "t": 1797097740.9695828}
+{"ev": "end", "id": 11, "cpu_s": 2.535640261, "rc": 0, "killed": null, "wall_s": 2.644, "t": 1797097743.617277}
+{"ev": "begin", "id": 12, "limit_s": 214.793402168, "what": "cd /work && python3 - <<'EOF'\ns=open('sa2.c').read()\ns=s.replace('''  if(initmode==0){for(int i=1;i<=N;i++){int s=0,t=i;while(t){s^=t&1;t>>=1;}x[i]=s?-1:1;}}\n  else {for(int i=1;i<=N;i++)x[i]=(rnd()&1", "t": 1797097753.5950613}
+{"ev": "end", "id": 12, "cpu_s": 23.240737246, "rc": 0, "killed": null, "wall_s": 23.814, "t": 1797097777.410181}
+{"ev": "begin", "id": 13, "limit_s": 191.55266492200002, "what": "cd /work && cat > an.py <<'EOF'\nimport numpy as np\nN=650\ndef per_d(x):\n    res=[]\n    for d in range(1,N+1):\n        t=0;e=0;mx=0\n        for i in range(d-1,N,d):\n            t+=x[i]; e+=t*t; mx=max(m", "t": 1797097787.1965702}
+{"ev": "end", "id": 13, "cpu_s": 0.111170656, "rc": 0, "killed": null, "wall_s": 0.186, "t": 1797097787.3836684}
+{"ev": "begin", "id": 14, "limit_s": 191.441494266, "what": "cd /work && cat > lns.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <time.h>\n#define N 650\nstatic int x[N+1];\nstatic int A[N+1][N+1];\nstatic long long", "t": 1797097832.5196378}
+{"ev": "end", "id": 14, "cpu_s": 10.20268591, "rc": 0, "killed": null, "wall_s": 10.891, "t": 1797097843.412058}
+{"ev": "begin", "id": 15, "limit_s": 181.238808356, "what": "cd /work && python3 - <<'EOF'\ns=open('lns.c').read()\ns=s.replace(\"for(int k=1;k<=N;k++) if(row[k]) g[k]-=2LL*x[j]*row[k];\",\"for(int k=1;k<=N;k++) if(row[k]) g[k]+=2LL*x[j]*row[k];\")\ns=s.replace(\"long ", "t": 1797097848.9727285}
+{"ev": "end", "id": 15, "cpu_s": 181.241804768, "rc": -9, "killed": "cpu", "wall_s": 979.043, "t": 1797098828.016361}

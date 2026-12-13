@@ -1,0 +1,22 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; ls -la /work; echo ---; cat /work/solution.txt", "t": 1797105817.7496536}
+{"ev": "end", "id": 0, "cpu_s": 0.010722831, "rc": 0, "killed": null, "wall_s": 0.053, "t": 1797105817.8036325}
+{"ev": "begin", "id": 1, "limit_s": 239.989277169, "what": "cat /work/verify.py", "t": 1797105817.8042362}
+{"ev": "end", "id": 1, "cpu_s": 0.007654555, "rc": 0, "killed": null, "wall_s": 0.031, "t": 1797105817.8364007}
+{"ev": "begin", "id": 2, "limit_s": 239.981622614, "what": "cd /work && gcc -O2 -o search search.c -lm 2>&1 | head -20 && timeout 20 ./search 8 12345 /work/best.txt", "t": 1797106120.1624408}
+{"ev": "end", "id": 2, "cpu_s": 8.372714064, "rc": 0, "killed": null, "wall_s": 8.616, "t": 1797106128.7789278}
+{"ev": "begin", "id": 3, "limit_s": 231.60890855, "what": "cd /work && cat > q.py <<'EOF'\ndef count(L):\n    n=len(L); c=0\n    for r1 in range(n):\n        for r2 in range(r1+1,n):\n            for c1 in range(n):\n                for c2 in range(c1+1,n):\n       ", "t": 1797106272.7064826}
+{"ev": "end", "id": 3, "cpu_s": 0.028841326, "rc": 0, "killed": null, "wall_s": 0.084, "t": 1797106272.7915342}
+{"ev": "begin", "id": 4, "limit_s": 231.580067224, "what": "cd /work && gcc -O2 -DN=10 -o s10 search2.c -lm && timeout 15 ./s10 10 7 /work/b10.txt | tail -8", "t": 1797106326.2214737}
+{"ev": "end", "id": 4, "cpu_s": 10.242504587, "rc": 0, "killed": null, "wall_s": 10.386, "t": 1797106336.6085486}
+{"ev": "begin", "id": 5, "limit_s": 221.337562637, "what": "cd /work && sed 's/if(S>best){ best=S;/if(1){ long rr=recompute(); if(rr!=S){printf(\"MISMATCH S=%ld rec=%ld\\\\n\",S,rr); exit(1);} } if(S>best){ best=S;/' search2.c > dbg.c && gcc -O2 -DN=10 -o dbg dbg.", "t": 1797106342.985509}
+{"ev": "end", "id": 5, "cpu_s": 5.232176982, "rc": 0, "killed": null, "wall_s": 5.335, "t": 1797106348.3216336}
+{"ev": "begin", "id": 6, "limit_s": 216.105385655, "what": "cd /work && gcc -O2 -DN=6 -o s6 search2.c -lm && timeout 10 ./s6 6 11 /work/b6.txt | tail -5; echo ---; gcc -O2 -DN=12 -o s12 search2.c -lm && timeout 12 ./s12 12 5 /work/b12.txt | tail -5", "t": 1797106351.4965503}
+{"ev": "end", "id": 6, "cpu_s": 18.403461487, "rc": 0, "killed": null, "wall_s": 18.593, "t": 1797106370.0907915}
+{"ev": "begin", "id": 7, "limit_s": 197.701924168, "what": "cd /work && gcc -O2 -DN=20 -o s20 search2.c -lm && timeout 25 ./s20 20 1 /work/b20.txt | tail -12", "t": 1797106375.7975984}
+{"ev": "end", "id": 7, "cpu_s": 20.25449563, "rc": 0, "killed": null, "wall_s": 20.566, "t": 1797106396.3641136}
+{"ev": "begin", "id": 8, "limit_s": 177.447428538, "what": "cd /work && cat > an.py <<'EOF'\nimport sys\ndef load(p):\n    L=[[int(x) for x in l.split()] for l in open(p) if l.strip()]\n    return L\ndef paircnt(a,b):\n    n=len(a); p=[0]*n\n    for c in range(n): p[", "t": 1797106405.927235}
+{"ev": "end", "id": 8, "cpu_s": 0.021498103, "rc": 0, "killed": null, "wall_s": 0.136, "t": 1797106406.0650795}
+{"ev": "begin", "id": 9, "limit_s": 177.425930435, "what": "cd /work && cat b12.txt", "t": 1797106412.3204541}
+{"ev": "end", "id": 9, "cpu_s": 0.008619584, "rc": 0, "killed": null, "wall_s": 0.048, "t": 1797106412.3693862}
+{"ev": "begin", "id": 10, "limit_s": 177.417310851, "what": "cd /work && cat > an2.py <<'EOF'\ndef load(p):\n    return [[int(x) for x in l.split()] for l in open(p) if l.strip()]\ndef paircnt(a,b):\n    n=len(a); p=[0]*n\n    for c in range(n): p[a[c]]=b[c]\n    ret", "t": 1797106448.900473}
+{"ev": "end", "id": 10, "cpu_s": 0.021687242, "rc": 0, "killed": null, "wall_s": 0.137, "t": 1797106449.038319}

@@ -1,0 +1,32 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=== METHOD ===\"; cat /work/method.md", "t": 1797085195.8548021}
+{"ev": "end", "id": 0, "cpu_s": 0.008643097, "rc": 0, "killed": null, "wall_s": 0.041, "t": 1797085195.897201}
+{"ev": "begin", "id": 1, "limit_s": 239.991356903, "what": "cd /work && ls -la && cat verify.py && wc -l solution.txt && head -5 solution.txt", "t": 1797085196.6490786}
+{"ev": "end", "id": 1, "cpu_s": 0.01179235, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1797085196.704349}
+{"ev": "begin", "id": 2, "limit_s": 239.979564553, "what": "cd /work && gcc --version | head -1 && nproc && cat solution.txt | wc -c", "t": 1797085236.5340104}
+{"ev": "end", "id": 2, "cpu_s": 0.013298785, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1797085236.5962775}
+{"ev": "begin", "id": 3, "limit_s": 239.966265768, "what": "cd /work && gcc -O2 -o bb bb.c && timeout 20 ./bb 8 12345; echo \"---\"; python3 verify.py best.txt", "t": 1797085245.657205}
+{"ev": "end", "id": 3, "cpu_s": 8.165921298, "rc": 0, "killed": null, "wall_s": 10.761, "t": 1797085256.4192967}
+{"ev": "begin", "id": 4, "limit_s": 231.80034447, "what": "cd /work && cp best.txt solution.txt && python3 verify.py solution.txt && python3 - <<'EOF'\nP=[tuple(map(int,l.split())) for l in open('/work/best.txt')]\nprint(len(P))\n# print z-slices usage\nfrom coll", "t": 1797085261.8046556}
+{"ev": "end", "id": 4, "cpu_s": 0.038886382, "rc": 0, "killed": null, "wall_s": 0.085, "t": 1797085261.8909295}
+{"ev": "begin", "id": 5, "limit_s": 231.761458088, "what": "cd /work && gcc -O2 -o bb2 bb2.c && cp best.txt t0.txt && cp best.txt t1.txt && cp best.txt t2.txt && (timeout 20 ./bb2 10 777 0 t0.txt; timeout 20 ./bb2 10 777 1 t1.txt; timeout 20 ./bb2 10 777 2 t2.", "t": 1797085323.456769}
+{"ev": "end", "id": 5, "cpu_s": 30.231584991, "rc": 0, "killed": null, "wall_s": 30.84, "t": 1797085354.2970665}
+{"ev": "begin", "id": 6, "limit_s": 201.529873097, "what": "cd /work && rm -f s1.txt s2.txt s3.txt && (timeout 15 ./bb2 7 11 2 s1.txt; timeout 15 ./bb2 7 22 2 s2.txt; timeout 15 ./bb2 7 33 2 s3.txt) 2>&1 | grep -E \"mode|start\"", "t": 1797085376.3831434}
+{"ev": "end", "id": 6, "cpu_s": 21.030123681, "rc": 0, "killed": null, "wall_s": 21.27, "t": 1797085397.6544468}
+{"ev": "begin", "id": 7, "limit_s": 180.499749416, "what": "cd /work && python3 - <<'EOF'\nfrom collections import Counter\ndef load(f):\n    return [tuple(map(int,l.split())) for l in open(f)]\nfor f in ['s1.txt','s2.txt','s3.txt','best.txt']:\n    P=load(f)\n    c", "t": 1797085403.3846238}
+{"ev": "end", "id": 7, "cpu_s": 0.076011445, "rc": 0, "killed": null, "wall_s": 0.119, "t": 1797085403.5043533}
+{"ev": "begin", "id": 8, "limit_s": 180.423737971, "what": "cd /work && cat > gen.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <time.h>\nstatic int NX,NY,NZ,N;\nstatic int (*nbr)[6]; static int deg[600];\nstatic int P[1200], pos[6", "t": 1797085437.9318435}
+{"ev": "end", "id": 8, "cpu_s": 12.176132313, "rc": 0, "killed": null, "wall_s": 12.283, "t": 1797085450.2158523}
+{"ev": "begin", "id": 9, "limit_s": 168.247605658, "what": "cd /work && python3 - <<'EOF'\nP=[tuple(map(int,l.split())) for l in open('best.txt')]\npos={v:i for i,v in enumerate(P)}\n# runs: maximal segments of consecutive path vertices within same (y,z) cell\nrun", "t": 1797085635.870609}
+{"ev": "end", "id": 9, "cpu_s": 0.021596175, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1797085635.9429321}
+{"ev": "begin", "id": 10, "limit_s": 168.22600948299998, "what": "cd /work && cat > cell.py <<'EOF'\nimport itertools, random, sys\n# cells (y,z) in Z8 x Z9 ; X_c subset of Z7\nNY,NZ=8,9\ncells=[(y,z) for y in range(NY) for z in range(NZ)]\nidx={c:i for i,c in enumerate(", "t": 1797085843.3400085}
+{"ev": "end", "id": 10, "cpu_s": 0.02445773, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1797085843.4098477}
+{"ev": "begin", "id": 11, "limit_s": 168.201551753, "what": "cd /work && timeout 40 python3 cell2.py 1 2>&1 | tail -5", "t": 1797085860.2378058}
+{"ev": "end", "id": 11, "cpu_s": 39.648528047, "rc": 0, "killed": null, "wall_s": 40.052, "t": 1797085900.2908516}
+{"ev": "begin", "id": 12, "limit_s": 128.553023706, "what": "cd /work && cat > cell3.py <<'EOF'\nexec(open('/work/cell2.py').read().split('random.seed')[0])\nimport random,sys\nrandom.seed(int(sys.argv[1]))\norder=sorted(range(C),key=lambda i:(cells[i][0],cells[i][", "t": 1797085905.9682846}
+{"ev": "end", "id": 12, "cpu_s": 3.162584952, "rc": 0, "killed": null, "wall_s": 3.225, "t": 1797085909.1942556}
+{"ev": "begin", "id": 13, "limit_s": 125.390438754, "what": "cd /work && timeout 70 ./bb2 60 987654 2 s9.txt 2>&1|tail -1 && python3 verify.py s9.txt && cp s9.txt solution.txt && python3 verify.py solution.txt", "t": 1797085912.3780644}
+{"ev": "end", "id": 13, "cpu_s": 60.059984479, "rc": 0, "killed": null, "wall_s": 60.543, "t": 1797085972.9215434}
+{"ev": "begin", "id": 14, "limit_s": 65.330454275, "what": "cd /work && cat > cell4.py <<'EOF'\nexec(open('/work/cell2.py').read().split('random.seed')[0])\nimport random,sys\nrandom.seed(int(sys.argv[1]))\nC5=[frozenset(x) for x in itertools.combinations(range(7)", "t": 1797085980.423387}
+{"ev": "end", "id": 14, "cpu_s": 23.767127519, "rc": 0, "killed": null, "wall_s": 24.083, "t": 1797086004.5076902}
+{"ev": "begin", "id": 15, "limit_s": 41.56332675599998, "what": "cd /work && ls -l solution.txt && python3 verify.py solution.txt", "t": 1797086007.0307426}
+{"ev": "end", "id": 15, "cpu_s": 0.036584255, "rc": 0, "killed": null, "wall_s": 0.069, "t": 1797086007.1015224}

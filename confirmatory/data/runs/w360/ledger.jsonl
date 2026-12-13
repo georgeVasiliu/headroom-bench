@@ -1,0 +1,28 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=====METHOD=====\"; cat /work/method.md; echo \"=====SOLUTION=====\"; cat /work/solution.txt", "t": 1797093078.7521567}
+{"ev": "end", "id": 0, "cpu_s": 0.013800089, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1797093078.813543}
+{"ev": "begin", "id": 1, "limit_s": 239.986199911, "what": "cat /work/verify.py; ls -la /work", "t": 1797093079.9554882}
+{"ev": "end", "id": 1, "cpu_s": 0.008537925, "rc": 0, "killed": null, "wall_s": 0.046, "t": 1797093080.002016}
+{"ev": "begin", "id": 2, "limit_s": 239.977661986, "what": "cd /work && gcc -O2 -o snake snake.c 2>&1 | head -20 && for m in 0 1 2; do for n in 0 100 300; do echo -n \"mode=$m noise=$n : \"; ./snake 3 $((m*7+n)) $n $m 20 0.01 300; done; done", "t": 1797093231.4500744}
+{"ev": "end", "id": 2, "cpu_s": 0.030307328, "rc": 127, "killed": null, "wall_s": 0.064, "t": 1797093231.514632}
+{"ev": "begin", "id": 3, "limit_s": 239.947354658, "what": "cd /work && sed -i 's/dfslmit/dfslimit/g' snake.c && gcc -O2 -o snake snake.c && for m in 0 1 2; do for n in 0 100 300; do echo -n \"mode=$m noise=$n : \"; ./snake 3 $((m*7+n+1)) $n $m 20 0.01 300; done", "t": 1797093232.816463}
+{"ev": "end", "id": 3, "cpu_s": 27.182073121, "rc": 0, "killed": null, "wall_s": 32.415, "t": 1797093265.2318637}
+{"ev": "begin", "id": 4, "limit_s": 212.765281537, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('snake.c').read()\ns=s.replace(\"\"\"    if(plen<5 || rnd(100000)<RESTP){\n      while(plen) popv();\n      addv(rnd(NV));\n    } else {\"\"\",\"\"\"    if(plen<2 || ", "t": 1797093270.0878053}
+{"ev": "end", "id": 4, "cpu_s": 27.252464101, "rc": 0, "killed": null, "wall_s": 27.787, "t": 1797093297.8762488}
+{"ev": "begin", "id": 5, "limit_s": 185.512817436, "what": "cd /work && run(){ echo -n \"$* : \"; ./snake \"$@\"; }; \nrun 3 11 100 1 20 0.05 300\nrun 3 12 100 1 40 0.01 300\nrun 3 13 100 1 80 0.01 300\nrun 3 14 300 1 20 0.05 300\nrun 3 15 100 1 20 0.2 300\nrun 3 16 100", "t": 1797093311.6924102}
+{"ev": "end", "id": 5, "cpu_s": 18.016176956, "rc": 0, "killed": null, "wall_s": 20.211, "t": 1797093331.9040334}
+{"ev": "begin", "id": 6, "limit_s": 167.49664048, "what": "cd /work && python3 - <<'EOF'\nP=[tuple(map(int,l.split())) for l in open('sol_best.txt') if l.strip()]\nprint(\"len\",len(P))\nfrom collections import Counter\n# z-columns (x,y)\ncol=Counter((x,y) for x,y,z", "t": 1797093364.1568625}
+{"ev": "end", "id": 6, "cpu_s": 0.023445947, "rc": 0, "killed": null, "wall_s": 0.067, "t": 1797093364.2248356}
+{"ev": "begin", "id": 7, "limit_s": 167.473194533, "what": "cd /work && gcc -O2 -o snake2 snake2.c -lm && run(){ echo -n \"$* : \"; ./snake2 \"$@\"; };\nrun 3 101 100 1 20 0.01 300 0 6000\nrun 3 102 100 1 20 1.0 300 0 20000\nrun 3 103 100 1 20 0.05 300 0.5 6000\nrun 3", "t": 1797093384.3998828}
+{"ev": "end", "id": 7, "cpu_s": 18.198448314, "rc": 0, "killed": null, "wall_s": 26.604, "t": 1797093411.0053484}
+{"ev": "begin", "id": 8, "limit_s": 149.274746219, "what": "cd /work && python3 - <<'EOF'\ns=open('snake2.c').read()\nold=\"\"\"      grext();\n      if(rnd(10000) < (int)(DFSF*10000)){\n        for(int rep=0; rep<3; rep++){\n          int before=plen;\n          dfs_b", "t": 1797093421.343953}
+{"ev": "end", "id": 8, "cpu_s": 15.224171042, "rc": 0, "killed": null, "wall_s": 15.437, "t": 1797093436.7821164}
+{"ev": "begin", "id": 9, "limit_s": 134.05057517699998, "what": "cd /work && gcc -O2 -o snake3 snake3.c -lm && run(){ echo -n \"$* : \"; ./snake3 \"$@\"; };\nrun 3 301 100 1 20 0.0 300 0 64\nrun 3 302 100 1 20 0.0 300 0 8\nrun 3 303 100 1 20 0.0 300 0 2\nrun 3 304 100 1 20", "t": 1797093533.91368}
+{"ev": "end", "id": 9, "cpu_s": 15.191928388, "rc": 0, "killed": null, "wall_s": 17.095, "t": 1797093551.0093794}
+{"ev": "begin", "id": 10, "limit_s": 118.858646789, "what": "cd /work && python3 - <<'EOF'\ns=open('snake3.c').read()\nold=\"\"\"      int accept = (plen>=total);\n      if(!accept && temp>0.0){\n        double p = exp(-(double)(total-plen)/temp);\n        if(rndf()<p)", "t": 1797093633.9836583}
+{"ev": "end", "id": 10, "cpu_s": 15.217982271, "rc": 0, "killed": null, "wall_s": 15.503, "t": 1797093649.4877002}
+{"ev": "begin", "id": 11, "limit_s": 103.640664518, "what": "cd /work && cat > csp.py <<'EOF'\nimport random, sys, time\nNX,NY,NZ=7,8,9\ndef runs(mask):\n    r=[];z=0\n    # find runs on cycle 9\n    seen=[(mask>>i)&1 for i in range(9)]\n    start=None\n    for i in ra", "t": 1797093735.7280576}
+{"ev": "end", "id": 11, "cpu_s": 12.21435453, "rc": 0, "killed": null, "wall_s": 12.372, "t": 1797093748.1010058}
+{"ev": "begin", "id": 12, "limit_s": 91.42630998799999, "what": "cd /work && cp sol_best.txt solution.txt && python3 verify.py solution.txt && wc -l solution.txt", "t": 1797093762.7840445}
+{"ev": "end", "id": 12, "cpu_s": 0.033050168, "rc": 0, "killed": null, "wall_s": 0.079, "t": 1797093762.8640437}
+{"ev": "begin", "id": 13, "limit_s": 91.39325982, "what": "cd /work && sed -i 's/if(c<c2||1){ adj\\[a\\]\\[deg\\[a\\]++\\]=b; adj\\[b\\]\\[deg\\[b\\]++\\]=a; }/if(c<c2){ adj[a][deg[a]++]=b; adj[b][deg[b]++]=a; }/' cyc.c && sed -i 's/else if(d==6){ int z=h\\[c\\]; int a=VID", "t": 1797093788.3827453}
+{"ev": "end", "id": 13, "cpu_s": 8.380222192, "rc": 0, "killed": null, "wall_s": 8.484, "t": 1797093796.8684065}

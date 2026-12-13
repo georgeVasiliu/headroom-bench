@@ -1,0 +1,24 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/method.md; echo ===; cat /work/solution.txt; echo ===; ls /work", "t": 1797090404.9271045}
+{"ev": "end", "id": 0, "cpu_s": 0.011776048, "rc": 0, "killed": null, "wall_s": 0.048, "t": 1797090404.9766498}
+{"ev": "begin", "id": 1, "limit_s": 239.988223952, "what": "cat /work/verify.py", "t": 1797090406.2284129}
+{"ev": "end", "id": 1, "cpu_s": 0.008552317, "rc": 0, "killed": null, "wall_s": 0.048, "t": 1797090406.277249}
+{"ev": "begin", "id": 2, "limit_s": 239.979671635, "what": "cd /work && python3 -c \"import sys;print(sys.version)\"; gcc --version | head -1; python3 -c \"import scipy\" 2>&1 | tail -1; python3 -c \"import pulp\" 2>&1|tail -1; python3 -c \"import ortools\" 2>&1|tail ", "t": 1797090448.216226}
+{"ev": "end", "id": 2, "cpu_s": 0.177978014, "rc": 0, "killed": null, "wall_s": 0.222, "t": 1797090448.4391794}
+{"ev": "begin", "id": 3, "limit_s": 239.801693621, "what": "cd /work && cat > tiler.py <<'EOF'\nimport sys\nfrom functools import lru_cache\n\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef orients():\n    s=set()\n    cur=list(P)\n    for _ in range(4):\n        c", "t": 1797090453.7580807}
+{"ev": "end", "id": 3, "cpu_s": 0.035463999, "rc": 0, "killed": null, "wall_s": 0.09, "t": 1797090453.848779}
+{"ev": "begin", "id": 4, "limit_s": 239.766229622, "what": "cd /work && sed -i 's/for dx in range(W-w):/for dx in range(W-w+1):/; s/for dy in range(H-h):/for dy in range(H-h+1):/' tiler.py && timeout 120 python3 tiler.py", "t": 1797090456.5088634}
+{"ev": "end", "id": 4, "cpu_s": 0.045265563, "rc": 0, "killed": null, "wall_s": 0.091, "t": 1797090456.6011198}
+{"ev": "begin", "id": 5, "limit_s": 239.720964059, "what": "cd /work && cat > strip.py <<'EOF'\nimport sys\nfrom functools import lru_cache\nP=[(0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1)]\ndef orients():\n    s=set(); cur=list(P)\n    for _ in range(4):\n        cur=[", "t": 1797090491.800243}
+{"ev": "end", "id": 5, "cpu_s": 215.236479196, "rc": 137, "killed": "mem", "wall_s": 257.936, "t": 1797090749.7368906}
+{"ev": "begin", "id": 6, "limit_s": 24.484484863000006, "what": "cd /work && timeout 10 python3 build.py && python3 verify.py solution.txt", "t": 1797090790.117713}
+{"ev": "end", "id": 6, "cpu_s": 0.047404499, "rc": 1, "killed": null, "wall_s": 0.096, "t": 1797090790.2149286}
+{"ev": "begin", "id": 7, "limit_s": 24.437080363999996, "what": "cd /work && gcc -O2 -o pack pack.c && timeout 20 ./pack 9.0 ; echo \"exit=$?\"; python3 verify.py solution.txt", "t": 1797090850.0479474}
+{"ev": "end", "id": 7, "cpu_s": 9.178486015, "rc": 0, "killed": null, "wall_s": 9.327, "t": 1797090859.3763275}
+{"ev": "begin", "id": 8, "limit_s": 15.258594348999992, "what": "cd /work && gcc -O2 -o strip strip.c && timeout 12 ./strip 8.0; echo \"exit=$?\"; python3 verify.py solution.txt", "t": 1797090967.641632}
+{"ev": "end", "id": 8, "cpu_s": 0.327042433, "rc": 0, "killed": null, "wall_s": 0.38, "t": 1797090968.0224757}
+{"ev": "begin", "id": 9, "limit_s": 14.93155191599999, "what": "cd /work && gcc -O2 -o lns lns.c && timeout 10 ./lns 7.0; echo \"exit=$?\"; python3 verify.py solution.txt", "t": 1797091013.788449}
+{"ev": "end", "id": 9, "cpu_s": 7.303730212, "rc": 0, "killed": null, "wall_s": 8.057, "t": 1797091021.8471706}
+{"ev": "begin", "id": 10, "limit_s": 7.6278217039999845, "what": "cd /work && python3 - <<'EOF'\ns=open('lns.c').read()\nold=\"\"\"      int a=pcell[np][0],b=pcell[np][0];\n      for(int t=1;t<7;t++){ if(pcell[np][t]<a)a=pcell[np][t]; if(pcell[np][t]>b)b=pcell[np][t]; }\n ", "t": 1797091049.9389288}
+{"ev": "end", "id": 10, "cpu_s": 4.62154249, "rc": 0, "killed": null, "wall_s": 6.542, "t": 1797091056.481778}
+{"ev": "begin", "id": 11, "limit_s": 3.0062792139999885, "what": "cd /work && ./strip 8.0 2>/dev/null; python3 patch2.py && gcc -O2 -o lns2 lns2.c && timeout 5 ./lns2 1.7 2>/dev/null; python3 verify.py cand.txt && cp cand.txt solution.txt; python3 verify.py solution", "t": 1797091075.4063563}
+{"ev": "end", "id": 11, "cpu_s": 2.168637166, "rc": 0, "killed": null, "wall_s": 2.269, "t": 1797091077.6767402}

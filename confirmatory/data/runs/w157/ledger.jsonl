@@ -1,0 +1,26 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ---; cat /work/solution.txt; echo ---; cat /work/verify.py", "t": 1797091643.1272004}
+{"ev": "end", "id": 0, "cpu_s": 0.009182315, "rc": 0, "killed": null, "wall_s": 0.051, "t": 1797091643.1797068}
+{"ev": "begin", "id": 1, "limit_s": 239.990817685, "what": "cd /work && gcc -O2 -march=native -o labs labs.c -lm && ./labs -t 5 -s 1 -o best1.txt; cat best1.txt", "t": 1797091698.184982}
+{"ev": "end", "id": 1, "cpu_s": 5.12800977, "rc": 0, "killed": null, "wall_s": 12.506, "t": 1797091710.6916819}
+{"ev": "begin", "id": 2, "limit_s": 234.862807915, "what": "cd /work && python3 - <<'EOF'\nsrc = open('labs.c').read()\nold = \"\"\"static void apply_flip(int i, int delta) {\n    int ai = a[i];\n    const int *pl = PB - i;\n    const int *pr = PB + i;\n    for (int k ", "t": 1797091730.3098733}
+{"ev": "end", "id": 2, "cpu_s": 90.278299605, "rc": 0, "killed": null, "wall_s": 94.341, "t": 1797091824.6519413}
+{"ev": "begin", "id": 3, "limit_s": 144.58450831, "what": "cd /work && gcc -O2 -march=native -o labs labs.c -lm 2>/dev/null && ./labs -t 30 -s 7 -o best1.txt 2>log1.txt; tail -2 log1.txt; cat best1.txt", "t": 1797091826.8808784}
+{"ev": "end", "id": 3, "cpu_s": 30.17387108, "rc": 0, "killed": null, "wall_s": 30.462, "t": 1797091857.3436885}
+{"ev": "begin", "id": 4, "limit_s": 114.41063723, "what": "cd /work && gcc -O2 -march=native -o sa sa.c -lm && (./sa -m 0 -t 6 -s 1 -L 100000 -o g1.txt -v 2>gl1.txt &  ./sa -m 1 -t 6 -s 2 -L 100000 -o s1.txt -v 2>sl1.txt & wait); echo GEN:; tail -1 gl1.txt; e", "t": 1797091896.7762482}
+{"ev": "end", "id": 4, "cpu_s": 12.292105043, "rc": 0, "killed": null, "wall_s": 6.403, "t": 1797091903.1802485}
+{"ev": "begin", "id": 5, "limit_s": 102.118532187, "what": "cd /work && gcc -O3 -march=native -funroll-loops -o labs2 labs2.c 2>&1 | head -5 && ./labs2 -t 4 -s 3 -o t2.txt 2>&1 | tail -3", "t": 1797091934.27267}
+{"ev": "end", "id": 5, "cpu_s": 4.185583678, "rc": 0, "killed": null, "wall_s": 4.295, "t": 1797091938.568394}
+{"ev": "begin", "id": 6, "limit_s": 97.932948509, "what": "cd /work && (./labs2 -t 6 -s 11 -o A.txt -stag 20000 -ten 14 24 2>A.log & ./labs2 -t 6 -s 12 -o B.txt -stag 20000 -ten 30 60 2>B.log & ./labs2 -t 6 -s 13 -o C.txt -stag 100000 -ten 10 20 2>C.log & ./l", "t": 1797091942.197103}
+{"ev": "end", "id": 6, "cpu_s": 24.020797993, "rc": 0, "killed": null, "wall_s": 8.507, "t": 1797091950.7061746}
+{"ev": "begin", "id": 7, "limit_s": 73.912150516, "what": "cd /work && python3 - <<'EOF'\ns=open('labs2.c').read()\ns=s.replace(\"\"\"    int delta[MAXN];\n    long long runs = 0, moves = 0;\n    while (cpu_now() < tlimit) {\n        for (int i = 0; i < N; i++) a[i] ", "t": 1797091969.8843832}
+{"ev": "end", "id": 7, "cpu_s": 0.219128616, "rc": 0, "killed": null, "wall_s": 0.269, "t": 1797091970.154515}
+{"ev": "begin", "id": 8, "limit_s": 73.69302189999999, "what": "cd /work && (./labs3 -t 5 -s 21 -o E.txt -stag 5000 -ten 8 12 -ils 8 2>E.log & ./labs3 -t 5 -s 22 -o F.txt -stag 20000 -ten 14 24 -ils 15 2>F.log & ./labs3 -t 5 -s 23 -o G.txt -stag 5000 -ten 8 12 -il", "t": 1797091973.5625365}
+{"ev": "end", "id": 8, "cpu_s": 20.018936863, "rc": 0, "killed": null, "wall_s": 9.247, "t": 1797091982.8106716}
+{"ev": "begin", "id": 9, "limit_s": 53.674085037, "what": "cd /work && cat > pick.py <<'EOF'\nimport glob, sys\nN=178\nbest=None\nfor f in glob.glob('/work/*.txt'):\n    try: t=open(f).read()\n    except: continue\n    s=''.join(t.split())\n    if len(s)!=N or any(c ", "t": 1797092016.8803916}
+{"ev": "end", "id": 9, "cpu_s": 0.063678645, "rc": 0, "killed": null, "wall_s": 0.107, "t": 1797092016.9882133}
+{"ev": "begin", "id": 10, "limit_s": 53.61040639199999, "what": "cd /work && (./sa -m 0 -t 11 -s 31 -t0 4 -t1 0.5 -L 4000000 -o P1.txt 2>P1.log & ./sa -m 0 -t 11 -s 32 -t0 1.5 -t1 0.7 -L 4000000 -o P2.txt 2>P2.log & ./labs3 -t 11 -s 33 -o P3.txt -stag 5000 -ten 8 1", "t": 1797092034.0533428}
+{"ev": "end", "id": 10, "cpu_s": 44.91764561, "rc": 0, "killed": null, "wall_s": 12.016, "t": 1797092046.0702355}
+{"ev": "begin", "id": 11, "limit_s": 8.692760781999993, "what": "cd /work && gcc -O3 -march=native -funroll-loops -o q2 q2.c && timeout 20 ./q2 -t 6 -s 5 -i solution.txt -o q2.txt 2>&1 | tail -3; python3 pick.py; python3 verify.py solution.txt", "t": 1797092081.6709757}
+{"ev": "end", "id": 11, "cpu_s": 6.268522522, "rc": 0, "killed": null, "wall_s": 7.458, "t": 1797092089.130327}
+{"ev": "begin", "id": 12, "limit_s": 2.4242382599999814, "what": "cd /work && cat solution.txt && python3 verify.py solution.txt", "t": 1797092090.8976145}
+{"ev": "end", "id": 12, "cpu_s": 0.03069081, "rc": 0, "killed": null, "wall_s": 0.108, "t": 1797092091.0082552}

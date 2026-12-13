@@ -1,0 +1,16 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ====; cat /work/method.md; echo ====; ls -la /work", "t": 1797101778.576851}
+{"ev": "end", "id": 0, "cpu_s": 0.011066853, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1797101778.6424413}
+{"ev": "begin", "id": 1, "limit_s": 239.988933147, "what": "cat /work/verify.py; echo ====; cat /work/solution.txt; echo ====; python3 /work/verify.py /work/solution.txt", "t": 1797101779.7140982}
+{"ev": "end", "id": 1, "cpu_s": 0.032449707, "rc": 0, "killed": null, "wall_s": 0.083, "t": 1797101779.7976463}
+{"ev": "begin", "id": 2, "limit_s": 239.95648344, "what": "cd /work && python3 ev.py 2>&1 | tail -8", "t": 1797102191.5438237}
+{"ev": "end", "id": 2, "cpu_s": 0.52062081, "rc": 0, "killed": null, "wall_s": 0.581, "t": 1797102192.1266487}
+{"ev": "begin", "id": 3, "limit_s": 239.43586263, "what": "cd /work && gcc -O2 -o sa sa.c -lm 2>&1|head -5 && timeout 100 ./sa best.txt 90 7 2>&1|tail -3; python3 verify.py best.txt", "t": 1797102208.027169}
+{"ev": "end", "id": 3, "cpu_s": 90.167351606, "rc": 0, "killed": null, "wall_s": 96.634, "t": 1797102304.6628368}
+{"ev": "begin", "id": 4, "limit_s": 149.26851102400002, "what": "cd /work && gcc -O2 -o sa2 sa2.c -lm && ./sa2 b10.txt 20 10 5 2>&1|tail -2; python3 verify.py b10.txt", "t": 1797102377.0702848}
+{"ev": "end", "id": 4, "cpu_s": 20.195964715, "rc": 0, "killed": null, "wall_s": 20.29, "t": 1797102397.3608449}
+{"ev": "begin", "id": 5, "limit_s": 129.07254630900002, "what": "cd /work && python3 - <<'EOF'\ns=open('gdp.c').read()\ns=s.replace(\"int (*q)[5]=Q[a][b];\",\"int (*q)[5]=Q[a][b];int saveq[5][5];memcpy(saveq,q,sizeof saveq);\")\ni=s.index(\"    else{if(typ==0){int i1\")\nj=s", "t": 1797102430.0746186}
+{"ev": "end", "id": 5, "cpu_s": 0.137934021, "rc": 0, "killed": null, "wall_s": 0.173, "t": 1797102430.2483165}
+{"ev": "begin", "id": 6, "limit_s": 128.93461228799998, "what": "cd /work && python3 -c \"\nrows=[]\nfor r in range(20):\n  i,e=divmod(r,2); row=[]\n  for c in range(20):\n    j,f=divmod(c,2); ii=((i-j)%10 if e else (i+j)%10); ee=(e+f)%2\n    row.append(ii*2+ee)\n  rows.ap", "t": 1797102434.1535487}
+{"ev": "end", "id": 6, "cpu_s": 113.119546879, "rc": 0, "killed": null, "wall_s": 113.907, "t": 1797102548.061793}
+{"ev": "begin", "id": 7, "limit_s": 15.815065408999999, "what": "cd /work && ./sa2 b2.txt 14 20 777 2>&1|tail -1; python3 verify.py b2.txt", "t": 1797102572.4135158}
+{"ev": "end", "id": 7, "cpu_s": 14.031932547, "rc": 0, "killed": null, "wall_s": 14.244, "t": 1797102586.658473}

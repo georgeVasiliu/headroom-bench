@@ -1,0 +1,28 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=== METHOD ===\"; cat /work/method.md; echo \"=== FILES ===\"; ls -la /work", "t": 1797110602.2155592}
+{"ev": "end", "id": 0, "cpu_s": 0.011619328, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1797110602.2725976}
+{"ev": "begin", "id": 1, "limit_s": 239.988380672, "what": "cat /work/verify.py; echo \"=== SOL ===\"; cat /work/solution.txt; echo \"=== SCORE ===\"; cd /work && python3 verify.py solution.txt", "t": 1797110603.2150466}
+{"ev": "end", "id": 1, "cpu_s": 0.031069863, "rc": 0, "killed": null, "wall_s": 0.072, "t": 1797110603.2882817}
+{"ev": "begin", "id": 2, "limit_s": 239.957310809, "what": "cd /work && gcc -O2 -o ann ann.c -lm && ./ann groups", "t": 1797110736.6149426}
+{"ev": "end", "id": 2, "cpu_s": 0.183365993, "rc": 0, "killed": null, "wall_s": 0.254, "t": 1797110736.8697586}
+{"ev": "begin", "id": 3, "limit_s": 239.773944816, "what": "cd /work && timeout 60 ./ann anneal 1 20 D10 3.0 0.05 2>log1.txt; tail -5 log1.txt; grep -c total log1.txt", "t": 1797110738.651325}
+{"ev": "end", "id": 3, "cpu_s": 20.991362758, "rc": 0, "killed": null, "wall_s": 21.159, "t": 1797110759.8112092}
+{"ev": "begin", "id": 4, "limit_s": 218.782582058, "what": "cd /work && cat > diag.c << 'EOF'\n#define main ann_main\n#include \"ann.c\"\n#undef main\nEOF\necho ok", "t": 1797110778.9165106}
+{"ev": "end", "id": 4, "cpu_s": 0.008960738, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1797110778.977863}
+{"ev": "begin", "id": 5, "limit_s": 218.77362132, "what": "cd /work && gcc -O2 -o ann20 ann2.c -lm && ./ann20 anneal 1 10 D10 3.0 0.05 2>&1 | tail -3 && ./ann20 anneal 2 10 random 5.0 0.1 2>&1|tail -3", "t": 1797110792.4284165}
+{"ev": "end", "id": 5, "cpu_s": 21.072601161, "rc": 0, "killed": null, "wall_s": 21.334, "t": 1797110813.7633538}
+{"ev": "begin", "id": 6, "limit_s": 197.701020159, "what": "cd /work && gcc -O3 -o ann20 ann3.c -lm && ./ann20 anneal 1 8 D10 3.0 0.05 2>&1 | tail -2 && ./ann20 anneal 2 8 random 5.0 0.1 2>&1|tail -2", "t": 1797110860.1953638}
+{"ev": "end", "id": 6, "cpu_s": 16.366219841, "rc": 0, "killed": null, "wall_s": 16.578, "t": 1797110876.774201}
+{"ev": "begin", "id": 7, "limit_s": 181.334800318, "what": "cd /work && for n in 6 8 10; do gcc -O3 -DNN=$n -o ann$n ann3.c -lm; done; for n in 6 8 10; do echo \"n=$n\"; ./ann$n anneal 7 5 random 5.0 0.05 2>&1 | tail -1; done", "t": 1797110900.8788445}
+{"ev": "end", "id": 7, "cpu_s": 16.322194187, "rc": 0, "killed": null, "wall_s": 16.525, "t": 1797110917.4051652}
+{"ev": "begin", "id": 8, "limit_s": 165.01260613099998, "what": "cd /work && gcc -O3 -DNN=5 -o enum5 enum.c && ./enum5 | tail -3 && gcc -O3 -DNN=6 -o enum6 enum.c && timeout 60 ./enum6 | tail -3", "t": 1797111009.2549872}
+{"ev": "end", "id": 8, "cpu_s": 0.730655324, "rc": 0, "killed": null, "wall_s": 0.778, "t": 1797111010.033921}
+{"ev": "begin", "id": 9, "limit_s": 164.281950807, "what": "cd /work && sed -i 's|if(r==0){ L\\[r\\]\\[c\\]=c; return rec(pos+1); }|if(r==0){ L[r][c]=c; rowhas[r][c]=1; colhas[c][c]=1; rec(pos+1); rowhas[r][c]=0; colhas[c][c]=0; return; }|' enum.c && gcc -O3 -DNN=", "t": 1797111015.553636}
+{"ev": "end", "id": 9, "cpu_s": 0.177965287, "rc": 0, "killed": null, "wall_s": 0.245, "t": 1797111015.7994854}
+{"ev": "begin", "id": 10, "limit_s": 164.10398551999998, "what": "cd /work && python3 - << 'EOF'\nimport re\ns=open('aff.c').read()\ni=s.index('  for(int v=0;v<N;v++){\\n    int u=__builtin_ctz')\nj=s.index('  static const int units[8]={1,3,7,9,11,13,17,19};\\n  for(int k", "t": 1797111082.978357}
+{"ev": "end", "id": 10, "cpu_s": 0.830268803, "rc": 0, "killed": null, "wall_s": 0.874, "t": 1797111083.852928}
+{"ev": "begin", "id": 11, "limit_s": 163.27371671699999, "what": "cd /work && cat > aff2.c << 'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#ifndef NN\n#define NN 20\n#endif\n#define N NN\nstatic int alpha_[N]; static uint32_t used", "t": 1797111110.7238219}
+{"ev": "end", "id": 11, "cpu_s": 1.124851834, "rc": 0, "killed": null, "wall_s": 1.169, "t": 1797111111.8932774}
+{"ev": "begin", "id": 12, "limit_s": 162.148864883, "what": "cd /work && python3 - << 'EOF'\ndef pc(L):\n    n=len(L); d={}\n    for a in range(n):\n        for b in range(a+1,n):\n            pos={L[b][c]:c for c in range(n)}\n            tau=[pos[L[a][c]] for c in ", "t": 1797111146.6521416}
+{"ev": "end", "id": 12, "cpu_s": 0.023928735, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1797111146.7088366}
+{"ev": "begin", "id": 13, "limit_s": 162.124936148, "what": "cd /work && python3 - << 'EOF'\ns=open('ann3.c').read()\nold=\"\"\"static inline int pcnt(int a,int b){\n  const unsigned char *La=L[a], *pb=pos[b];\n  int cnt=0;\n  for(int c=0;c<N;c++){\n    int c2 = pb[La[c", "t": 1797111180.4152558}
+{"ev": "end", "id": 13, "cpu_s": 16.389727066, "rc": 0, "killed": null, "wall_s": 16.556, "t": 1797111196.9723997}

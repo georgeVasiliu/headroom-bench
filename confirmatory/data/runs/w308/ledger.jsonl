@@ -1,0 +1,38 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo \"=== METHOD ===\"; cat /work/method.md; echo \"=== SOL ===\"; cat /work/solution.txt; echo \"=== LS ===\"; ls -la /work", "t": 1797073988.3761616}
+{"ev": "end", "id": 0, "cpu_s": 0.011880325, "rc": 0, "killed": null, "wall_s": 0.119, "t": 1797073988.495845}
+{"ev": "begin", "id": 1, "limit_s": 239.988119675, "what": "cat /work/verify.py", "t": 1797073989.2667153}
+{"ev": "end", "id": 1, "cpu_s": 0.007037943, "rc": 0, "killed": null, "wall_s": 0.075, "t": 1797073989.3470526}
+{"ev": "begin", "id": 2, "limit_s": 239.981081732, "what": "cd /work && python3 -c \"\n# bound: sum_{v in S} deg = 2(m-1) + e(S,V\\S) = 6m  => e(S,V\\S)=4m+2\n# each outside vertex has <=6 nbrs in S => |V\\S| >= (4m+2)/6\n# 504-m >= (4m+2)/6 => m <= 302.2\nprint('uppe", "t": 1797074027.8006895}
+{"ev": "end", "id": 2, "cpu_s": 0.017611353, "rc": 0, "killed": null, "wall_s": 0.05, "t": 1797074027.8512313}
+{"ev": "begin", "id": 3, "limit_s": 239.963470379, "what": "cd /work && gcc -O2 -o snake snake.c 2>&1 | head -20 && time ./snake 1 200000 20 best.txt 2>/dev/null | tail -2 && python3 verify.py best.txt", "t": 1797074038.0183818}
+{"ev": "end", "id": 3, "cpu_s": 1.095637008, "rc": 0, "killed": null, "wall_s": 1.149, "t": 1797074039.1693208}
+{"ev": "begin", "id": 4, "limit_s": 238.867833371, "what": "cd /work && for p in 0 10 30 50; do echo -n \"p=$p: \"; ./snake 7 400000 $p b_$p.txt 2>/dev/null; done", "t": 1797074040.7235181}
+{"ev": "end", "id": 4, "cpu_s": 6.676236461, "rc": 0, "killed": null, "wall_s": 6.804, "t": 1797074047.5292432}
+{"ev": "begin", "id": 5, "limit_s": 232.19159691, "what": "cd /work && gcc -O2 -o snake2 snake2.c && for cfg in \"30 0 40 25\" \"50 1 60 20\" \"20 2 100 15\"; do echo \"cfg=$cfg\"; ./snake2 3 400000 $cfg b2.txt 2>/dev/null; done", "t": 1797074101.5184665}
+{"ev": "end", "id": 5, "cpu_s": 13.694207013, "rc": 0, "killed": null, "wall_s": 14.028, "t": 1797074115.5476084}
+{"ev": "begin", "id": 6, "limit_s": 218.497389897, "what": "cd /work && gcc -O2 -o snake3 snake3.c && for h in 0 1 2; do for es in 0 1; do echo -n \"heur=$h es=$es: \"; ./snake3 5 150000 20 $es 40 25 $h t.txt 2>/dev/null; done; done", "t": 1797074316.3757915}
+{"ev": "end", "id": 6, "cpu_s": 4.809450291, "rc": 0, "killed": null, "wall_s": 4.969, "t": 1797074321.345599}
+{"ev": "begin", "id": 7, "limit_s": 213.687939606, "what": "cd /work && gcc -O2 -o beam beam.c 2>&1|head -5 && time ./beam 1 200 beam.txt 2>&1 | tail -6 && python3 verify.py beam.txt", "t": 1797074354.4651403}
+{"ev": "end", "id": 7, "cpu_s": 0.325077131, "rc": 0, "killed": null, "wall_s": 0.406, "t": 1797074354.8718379}
+{"ev": "begin", "id": 8, "limit_s": 213.362862475, "what": "cd /work && for B in 1000 3000; do echo -n \"B=$B: \"; timeout 60 ./beam 1 $B beam_$B.txt 2>/dev/null; done", "t": 1797074360.6331112}
+{"ev": "end", "id": 8, "cpu_s": 1.415253953, "rc": 0, "killed": null, "wall_s": 1.579, "t": 1797074362.2135816}
+{"ev": "begin", "id": 9, "limit_s": 211.947608522, "what": "cd /work && for it in 500000 2000000; do echo -n \"iters=$it: \"; timeout 100 ./snake3 11 $it 20 0 40 25 0 t.txt 2>/dev/null; done", "t": 1797074379.294645}
+{"ev": "end", "id": 9, "cpu_s": 9.150059903, "rc": 0, "killed": null, "wall_s": 9.246, "t": 1797074388.542253}
+{"ev": "begin", "id": 10, "limit_s": 202.797548619, "what": "cd /work && gcc -O2 -o beam2 beam2.c 2>&1|head -5 && time ./beam2 1 100 3 beamr.txt 2>&1 | tail -4 && python3 verify.py beamr.txt", "t": 1797074420.668264}
+{"ev": "end", "id": 10, "cpu_s": 0.413432968, "rc": 0, "killed": null, "wall_s": 0.477, "t": 1797074421.147074}
+{"ev": "begin", "id": 11, "limit_s": 202.384115651, "what": "cd /work && python3 - <<'EOF'\nimport re\ns=open('beam2.c').read()\nold_start=s.index('/* greedy rollout')\nold_end=s.index('static int cmpIdx')\nnew='''/* greedy rollout; if trackpath, fills outpath (via ", "t": 1797074428.9728682}
+{"ev": "end", "id": 11, "cpu_s": 1.429854115, "rc": 0, "killed": null, "wall_s": 1.495, "t": 1797074430.4690511}
+{"ev": "begin", "id": 12, "limit_s": 200.954261536, "what": "cd /work && for B in 3000 10000; do echo -n \"B=$B: \"; /usr/bin/time -f \"%es\" ./beam2 1 $B 3 br_$B.txt 2>&1 | tail -2; python3 verify.py br_$B.txt; done", "t": 1797074432.144608}
+{"ev": "end", "id": 12, "cpu_s": 0.051514199, "rc": 0, "killed": null, "wall_s": 0.103, "t": 1797074432.2488863}
+{"ev": "begin", "id": 13, "limit_s": 200.902747337, "what": "cd /work && for B in 3000 10000; do echo -n \"B=$B: \"; s=$(date +%s.%N); ./beam2 1 $B 3 br_$B.txt 2>/dev/null; e=$(date +%s.%N); echo \"  time $(echo \"$e-$s\"|bc)\"; python3 verify.py br_$B.txt; done", "t": 1797074434.104167}
+{"ev": "end", "id": 13, "cpu_s": 8.267376942, "rc": 0, "killed": null, "wall_s": 8.409, "t": 1797074442.5140896}
+{"ev": "begin", "id": 14, "limit_s": 192.635370395, "what": "cd /work && python3 - <<'EOF'\nP=[tuple(map(int,l.split())) for l in open('br_10000.txt') if l.strip()]\nprint(\"len\",len(P))\nfrom collections import Counter\nprint(\"per z:\",sorted(Counter(p[2] for p in P", "t": 1797074453.5824802}
+{"ev": "end", "id": 14, "cpu_s": 0.023574418, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1797074453.6373632}
+{"ev": "begin", "id": 15, "limit_s": 192.61179597699999, "what": "cd /work && cp br_10000.txt solution.txt && python3 verify.py solution.txt && cp solution.txt best192.txt && wc -l solution.txt", "t": 1797074583.5835938}
+{"ev": "end", "id": 15, "cpu_s": 0.030126422, "rc": 0, "killed": null, "wall_s": 0.072, "t": 1797074583.6561656}
+{"ev": "begin", "id": 16, "limit_s": 192.581669555, "what": "cd /work && for s in 2 3 4 5; do echo -n \"seed $s: \"; ./beam2 $s 10000 3 bs$s.txt 2>/dev/null; done", "t": 1797074589.4140902}
+{"ev": "end", "id": 16, "cpu_s": 27.727261764, "rc": 0, "killed": null, "wall_s": 28.131, "t": 1797074617.5459104}
+{"ev": "begin", "id": 17, "limit_s": 164.85440779099997, "what": "cd /work && sed -i 's/int L=rollout(c,NULL,0);/int L=rollout(c,NULL,PB); int L2=rollout(c,NULL,PB); if(L2>L)L=L2;/' beam2.c && sed -i 's/const char\\*out=(argc>4)?argv\\[4\\]:.beam.txt.;/const char*out=(", "t": 1797074650.5743432}
+{"ev": "end", "id": 17, "cpu_s": 10.627411065, "rc": 0, "killed": null, "wall_s": 10.786, "t": 1797074661.361333}
+{"ev": "begin", "id": 18, "limit_s": 154.22699672599998, "what": "cd /work && ./beam2 7 10000 3 by1.txt 8 2>/dev/null; ./beam2 9 10000 2 by2.txt 0 2>/dev/null; for f in by1.txt by2.txt; do s=$(python3 verify.py $f); echo \"$f $s\"; done; b=$(for f in solution.txt by1.", "t": 1797074665.3967888}
+{"ev": "end", "id": 18, "cpu_s": 17.044640872, "rc": 0, "killed": null, "wall_s": 17.301, "t": 1797074682.6991963}

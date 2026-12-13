@@ -1,0 +1,7 @@
+orientations: 8
+placements: 15840
+cstart[0]=0 cstart[1]=6 npls=15840
+pls0: (0,0) (2,0) (0,1) (1,1) (2,1) (0,2) (0,3)
+regions_ok(K)=0
+nodes=1 elapsed=0.00
+NOSOL

@@ -1,0 +1,4 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat /work/problem.md; echo ===; cat /work/solution.txt; echo ===; cat /work/verify.py", "t": 1797085288.5115798}
+{"ev": "end", "id": 0, "cpu_s": 0.009956591, "rc": 0, "killed": null, "wall_s": 0.091, "t": 1797085288.6033728}
+{"ev": "begin", "id": 1, "limit_s": 239.990043409, "what": "cd /work && python3 -c \"\nN=20\n# dihedral: (i,a) = r^i s^a ; L[(i,a)][(j,b)] = (i+(-1)^a j mod 10, a+b mod 2)\ndef el(i,a): return i+10*a\nL=[[0]*N for _ in range(N)]\nfor i in range(10):\n for a in range(", "t": 1797085888.3406436}
+{"ev": "end", "id": 1, "cpu_s": 0.077339918, "rc": 0, "killed": null, "wall_s": 0.126, "t": 1797085888.4675403}
