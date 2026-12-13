@@ -1,0 +1,12 @@
+initial 7351 seed 20
+iters 86966272 current 7507 best 7351
+descent 1 E 7475 delta -32 flip 501 507
+descent 2 E 7463 delta -12 flip 547 557
+descent 3 E 7455 delta -8 flip 307 311
+descent 4 E 7447 delta -8 flip 499 503
+descent 5 E 7443 delta -4 flip 521 523
+descent 6 E 7439 delta -4 flip 571 577
+descent 7 E 7435 delta -4 flip 649 650
+descent done rounds 7 E 7435
+descent done rounds 0 E 7351
+7351

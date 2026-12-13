@@ -1,0 +1,52 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "sed -n '1,240p' /work/problem.md && printf '\\n--- VERIFY ---\\n' && sed -n '1,280p' /work/verify.py && printf '\\n--- SOLUTION ---\\n' && cat /work/solution.txt", "t": 1797187699.6686058}
+{"ev": "end", "id": 0, "cpu_s": 0.010673886, "rc": 0, "killed": null, "wall_s": 0.047, "t": 1797187699.7165372}
+{"ev": "begin", "id": 1, "limit_s": 239.989326114, "what": "ls -la /work", "t": 1797187699.7168453}
+{"ev": "end", "id": 1, "cpu_s": 0.008554314, "rc": 0, "killed": null, "wall_s": 0.037, "t": 1797187699.754561}
+{"ev": "begin", "id": 2, "limit_s": 239.9807718, "what": "cat > /work/explore.py <<'PY'\nfrom itertools import permutations\n\ndef inter(L):\n n=len(L); z=0; pairs=[]\n for r in range(n):\n  for s in range(r+1,n):\n   t=0\n   for c in range(n):\n    for d in range(c+", "t": 1797187795.2171865}
+{"ev": "end", "id": 2, "cpu_s": 0.04759349, "rc": 0, "killed": null, "wall_s": 0.092, "t": 1797187795.310266}
+{"ev": "begin", "id": 3, "limit_s": 239.93317831, "what": "python3 - <<'PY'\nexec(open('/work/explore.py').read().split(\"Ls=reduced_latin(5)\")[0])\nV=[[i^j for j in range(4)] for i in range(4)]\nprint(inter(V))\nL=[[int(x) for x in z.split()] for z in open('/work", "t": 1797187813.407825}
+{"ev": "end", "id": 3, "cpu_s": 0.023640939, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1797187813.4656057}
+{"ev": "begin", "id": 4, "limit_s": 239.909537371, "what": "python3 - <<'PY'\nL=[[int(x) for x in z.split()] for z in open('/work/solution.txt')]\nn=0\nfor r in range(20):\n for s in range(r+1,20):\n  if r//4==s//4:continue\n  for c in range(20):\n   for d in range(c", "t": 1797187831.2736404}
+{"ev": "end", "id": 4, "cpu_s": 0.021596521, "rc": 0, "killed": null, "wall_s": 0.081, "t": 1797187831.355978}
+{"ev": "begin", "id": 5, "limit_s": 239.88794085, "what": "cat > /work/groups.py <<'PY'\nN=20\n# D_20 = <r,s | r^10=s^2=e, srs=r^-1>; elements r^i or r^i s\n\ndef mul(x,y):\n xi,xr=divmod(x,10) # wrong ordering helper unused\n\ndef elem(i,ref):return i+10*ref\ndef mu", "t": 1797188211.207694}
+{"ev": "end", "id": 5, "cpu_s": 0.04986131, "rc": 0, "killed": null, "wall_s": 0.092, "t": 1797188211.3014147}
+{"ev": "begin", "id": 6, "limit_s": 239.83807954, "what": "cat > /work/steiner.py <<'PY'\nfrom itertools import combinations\n\ndef cyclic_sts(v):\n # base blocks containing 0, canonical a<b, develop mod v; for v=6k+1\n pairs=[]\n for a,b in combinations(range(1,v)", "t": 1797188426.274278}
+{"ev": "end", "id": 6, "cpu_s": 1.763682994, "rc": 0, "killed": null, "wall_s": 1.825, "t": 1797188428.1001813}
+{"ev": "begin", "id": 7, "limit_s": 238.074396546, "what": "cat > /work/double_sts.py <<'PY'\nfrom itertools import product\n\ndef inter(L):\n n=len(L);z=0;dist={}\n for r in range(n):\n  for s in range(r+1,n):\n   t=sum(L[r][c]==L[s][d] and L[r][d]==L[s][c] for c in", "t": 1797188748.6458156}
+{"ev": "end", "id": 7, "cpu_s": 0.049169074, "rc": 0, "killed": null, "wall_s": 0.101, "t": 1797188748.747839}
+{"ev": "begin", "id": 8, "limit_s": 238.025227472, "what": "cat > /work/opt.cpp <<'CPP'\n#include <bits/stdc++.h>\nusing namespace std;\nconst int N=20;\nusing Sq=array<array<unsigned char,N>,N>;\nint score(const Sq&L){\n int z=0,pos[N],p[N];\n for(int r=0;r<N;r++)fo", "t": 1797188822.7844028}
+{"ev": "end", "id": 8, "cpu_s": 2.133917009, "rc": 0, "killed": null, "wall_s": 2.187, "t": 1797188824.972506}
+{"ev": "begin", "id": 9, "limit_s": 235.891310463, "what": "cat > /work/chein.py <<'PY'\n# G=D10, Chein double order20\n\ndef gm(x,y):\n i=x%5;a=x//5;j=y%5;b=y//5\n return (i+(j if a==0 else -j))%5+5*(a^b)\ndef gi(x):\n i=x%5;a=x//5\n return ((-i if a else i)%5)+5*a\nG", "t": 1797188883.9945223}
+{"ev": "end", "id": 9, "cpu_s": 0.040066514, "rc": 0, "killed": null, "wall_s": 0.09, "t": 1797188884.086177}
+{"ev": "begin", "id": 10, "limit_s": 235.851243949, "what": "cat > /work/plateau.cpp <<'CPP'\n#include <bits/stdc++.h>\nusing namespace std;const int N=20;using Sq=array<array<unsigned char,N>,N>;\nuint64_t rs=88172645463325252ULL;inline uint32_t rnd(){rs^=rs<<7;r", "t": 1797188976.462545}
+{"ev": "end", "id": 10, "cpu_s": 6.438991675, "rc": 0, "killed": null, "wall_s": 6.502, "t": 1797188982.9658694}
+{"ev": "begin", "id": 11, "limit_s": 229.412252274, "what": "python3 - <<'PY'\np='/work/plateau.cpp'\ns=open(p).read()\ns=s.replace('flip(L,bm.r,bm.s,bm.c,bm.d);cur+=bde;','flip(L,bm.r,bm.s,bm.c,bm.d);cur=score(L);')\ns=s.replace('if(de>=-2)ms.push_back', 'if(de>=-", "t": 1797189018.4863107}
+{"ev": "end", "id": 11, "cpu_s": 18.315210572, "rc": 0, "killed": null, "wall_s": 18.423, "t": 1797189036.9105148}
+{"ev": "begin", "id": 12, "limit_s": 211.097041702, "what": "cat > /work/blockopt.cpp <<'CPP'\n#include <bits/stdc++.h>\nusing namespace std;const int N=20,M=10;using Sq=array<array<unsigned char,N>,N>;\nuint64_t rs=88172645463325252ULL;inline uint32_t rnd(){rs^=r", "t": 1797189141.8549383}
+{"ev": "end", "id": 12, "cpu_s": 1.096899388, "rc": 0, "killed": null, "wall_s": 1.148, "t": 1797189143.0038345}
+{"ev": "begin", "id": 13, "limit_s": 210.000142314, "what": "sed -i 's/void apply(/void doMove(/; s/apply(L,m)/doMove(L,m)/g' /work/blockopt.cpp\ng++ -O3 -march=native /work/blockopt.cpp -o /work/blockopt\n/work/blockopt /work/d10double.txt 10000000 2468\npython3 ", "t": 1797189147.4806046}
+{"ev": "end", "id": 13, "cpu_s": 29.816032335, "rc": -9, "killed": "wall", "wall_s": 30.017, "t": 1797189177.4987028}
+{"ev": "begin", "id": 14, "limit_s": 180.184109979, "what": "sed 's/const int N=20/const int N=10/' /work/opt.cpp | sed 's#/work/opt_best.txt#/work/opt10_best.txt#g' > /work/opt10.cpp\ng++ -O3 -march=native /work/opt10.cpp -o /work/opt10\npython3 - <<'PY'\ndef gm(", "t": 1797189205.682878}
+{"ev": "end", "id": 14, "cpu_s": 3.580068933, "rc": 0, "killed": null, "wall_s": 3.637, "t": 1797189209.321919}
+{"ev": "begin", "id": 15, "limit_s": 176.604041046, "what": "cat > /work/reindex.py <<'PY'\ndef mult(x,y):\n i=x%10;a=x//10;j=y%10;b=y//10\n return ((i+(j if a==0 else -j))%10)+10*(a^b)\n# old element -> (macro 0..3 = 2*a+parity, internal=i//2)\ndef rc(x):\n i=x%10;a", "t": 1797189259.4477305}
+{"ev": "end", "id": 15, "cpu_s": 13.704588833, "rc": 0, "killed": null, "wall_s": 13.865, "t": 1797189273.3140438}
+{"ev": "begin", "id": 16, "limit_s": 162.89945221300002, "what": "python3 - <<'PY'\nL=[[int(x) for x in z.split()] for z in open('/work/d20_v4c5.txt')]\npars=[]\nfor a in range(4):\n for b in range(4):\n  Q=[[L[5*a+i][5*b+j]%5 for j in range(5)] for i in range(5)]\n  g=Q[", "t": 1797189459.7657871}
+{"ev": "end", "id": 16, "cpu_s": 9.512697015, "rc": 0, "killed": null, "wall_s": 9.6, "t": 1797189469.3668194}
+{"ev": "begin", "id": 17, "limit_s": 153.386755198, "what": "cat > /work/affinefast.cpp <<'CPP'\n#include <bits/stdc++.h>\nusing namespace std;struct P{int a,b,c;};uint64_t rs=88172645463325252ULL;inline uint32_t rnd(){rs^=rs<<7;rs^=rs>>9;return rs;}\nint R[12][4]", "t": 1797189559.7052662}
+{"ev": "end", "id": 17, "cpu_s": 3.200354516, "rc": 0, "killed": null, "wall_s": 3.269, "t": 1797189562.975327}
+{"ev": "begin", "id": 18, "limit_s": 150.186400682, "what": "cp /work/affinefast_best.txt /work/solution.txt\npython3 /work/verify.py /work/solution.txt\nprintf '%s\\n' '--- parameters ---'\ncat /work/affine_pars.txt\nprintf '%s\\n' '--- best square ---'\ncat /work/so", "t": 1797189567.8034387}
+{"ev": "end", "id": 18, "cpu_s": 0.033876804, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1797189567.882315}
+{"ev": "begin", "id": 19, "limit_s": 150.152523878, "what": "python3 - <<'PY'\nL=[[int(x) for x in z.split()] for z in open('/work/solution.txt')]\npars=[]\nfor a in range(4):\n for b in range(4):\n  Q=[[L[5*a+i][5*b+j]%5 for j in range(5)] for i in range(5)]\n  g=Q[", "t": 1797189678.6516442}
+{"ev": "end", "id": 19, "cpu_s": 0.027363701, "rc": 0, "killed": null, "wall_s": 0.073, "t": 1797189678.7257185}
+{"ev": "begin", "id": 20, "limit_s": 150.125160177, "what": "/work/opt /work/solution.txt 1000000 424242", "t": 1797189690.4193761}
+{"ev": "end", "id": 20, "cpu_s": 1.156750345, "rc": 0, "killed": null, "wall_s": 1.21, "t": 1797189691.6302376}
+{"ev": "begin", "id": 21, "limit_s": 148.968409832, "what": "/work/plateau /work/solution.txt 5000 202503", "t": 1797189853.0621827}
+{"ev": "end", "id": 21, "cpu_s": 12.612338728, "rc": 0, "killed": null, "wall_s": 12.7, "t": 1797189865.7639084}
+{"ev": "begin", "id": 22, "limit_s": 136.356071104, "what": "cat > /work/replaceq.py <<'PY'\nexec(open('/work/explore.py').read().split(\"Ls=reduced_latin(5)\")[0])\nQs=reduced_latin(5)\npars=[tuple(map(int,z.split())) for z in open('/work/affine_best_pars.txt')]\nbe", "t": 1797189949.0059414}
+{"ev": "end", "id": 22, "cpu_s": 0.13351346, "rc": 0, "killed": null, "wall_s": 0.177, "t": 1797189949.184201}
+{"ev": "begin", "id": 23, "limit_s": 136.222557644, "what": "cat > /work/singleblock.py <<'PY'\nexec(open('/work/explore.py').read().split(\"Ls=reduced_latin(5)\")[0])\nQs=reduced_latin(5)\npars=[tuple(map(int,z.split())) for z in open('/work/affine_best_pars.txt')]", "t": 1797189995.244839}
+{"ev": "end", "id": 23, "cpu_s": 0.959375187, "rc": 0, "killed": null, "wall_s": 1.03, "t": 1797189996.2759533}
+{"ev": "begin", "id": 24, "limit_s": 135.26318245699997, "what": "cat > /work/qaffine.cpp <<'CPP'\n#include <bits/stdc++.h>\nusing namespace std;struct P{int a,b,c;};uint64_t rs=88172645463325252ULL;inline uint32_t rnd(){rs^=rs<<7;rs^=rs>>9;return rs;}\nint R[12][4]={{", "t": 1797190021.1898427}
+{"ev": "end", "id": 24, "cpu_s": 11.927621692, "rc": 0, "killed": null, "wall_s": 12.027, "t": 1797190033.2185416}
+{"ev": "begin", "id": 25, "limit_s": 123.33556076499998, "what": "python3 - <<'PY'\ns=open('/work/opt.cpp').read().replace('double T=8.0*pow(0.03/8.0,phase/500000.0);','double T=50.0*pow(0.01/50.0,phase/500000.0);')\nopen('/work/opt_hot.cpp','w').write(s)\nPY\ng++ -O3 -", "t": 1797190044.146593}
+{"ev": "end", "id": 25, "cpu_s": 21.018689142, "rc": 0, "killed": null, "wall_s": 21.19, "t": 1797190065.3373957}

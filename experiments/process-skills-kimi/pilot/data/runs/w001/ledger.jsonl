@@ -1,0 +1,34 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "sed -n '1,240p' /work/problem.md && printf '\\n--- VERIFY ---\\n' && sed -n '1,300p' /work/verify.py && printf '\\n--- SOLUTION ---\\n' && cat /work/solution.txt", "t": 1797189509.203666}
+{"ev": "end", "id": 0, "cpu_s": 0.01335364, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1797189509.2597358}
+{"ev": "begin", "id": 1, "limit_s": 239.98664636, "what": "ls -la /work", "t": 1797189509.260278}
+{"ev": "end", "id": 1, "cpu_s": 0.007778686, "rc": 0, "killed": null, "wall_s": 0.052, "t": 1797189509.3139114}
+{"ev": "begin", "id": 2, "limit_s": 239.978867674, "what": "g++ -O3 -march=native -std=c++17 /work/search.cpp -o /work/search && /work/search 18 12345 2>/work/log.txt; tail -25 /work/log.txt; python3 /work/verify.py /work/solution.txt", "t": 1797189736.0870621}
+{"ev": "end", "id": 2, "cpu_s": 19.24378502, "rc": 0, "killed": null, "wall_s": 19.406, "t": 1797189755.4942548}
+{"ev": "begin", "id": 3, "limit_s": 220.735082654, "what": "g++ -O3 -march=native -std=c++17 /work/sa.cpp -o /work/sa && /work/sa 20 1000 1 20000000 98765 2>/work/log2.txt; tail -45 /work/log2.txt; python3 /work/verify.py /work/solution.txt", "t": 1797189784.2485292}
+{"ev": "end", "id": 3, "cpu_s": 21.286659778, "rc": 0, "killed": null, "wall_s": 21.469, "t": 1797189805.718427}
+{"ev": "begin", "id": 4, "limit_s": 199.448422876, "what": "g++ -O3 -march=native -std=c++17 /work/pairs.cpp -o /work/pairs && /work/pairs 20 23456 2>/work/log3.txt; tail -30 /work/log3.txt; python3 /work/verify.py /work/pairsolution.txt", "t": 1797189939.8077571}
+{"ev": "end", "id": 4, "cpu_s": 26.825980319, "rc": -9, "killed": "wall", "wall_s": 27.023, "t": 1797189966.831903}
+{"ev": "begin", "id": 5, "limit_s": 172.622442557, "what": "wc -c /work/log3.txt; head -20 /work/log3.txt; ls -l /work/pairsolution.txt 2>/dev/null || true", "t": 1797189975.8707192}
+{"ev": "end", "id": 5, "cpu_s": 0.015119891, "rc": 0, "killed": null, "wall_s": 0.063, "t": 1797189975.9344137}
+{"ev": "begin", "id": 6, "limit_s": 172.60732266600002, "what": "g++ -O2 -std=c++17 /work/testdelta.cpp -o /work/testdelta && timeout 2 /work/testdelta", "t": 1797190017.7268648}
+{"ev": "end", "id": 6, "cpu_s": 1.343273633, "rc": 1, "killed": null, "wall_s": 1.39, "t": 1797190019.1173594}
+{"ev": "begin", "id": 7, "limit_s": 171.264049033, "what": "python3 - <<'PY'\np='/work/pairs.cpp'\ns=open(p).read()\ns=s.replace('int dj=-2*aj*sj,dl=-2*al*sl;d+=2*c[k]*(dj+dl)+(dj+dl)*(dj+dl);','int dj=-2*aj*sj,dl=-2*al*sl,dd=dj+dl;if(k==abs(j-l))dd+=4*aj*al;d+=2", "t": 1797190039.446086}
+{"ev": "end", "id": 7, "cpu_s": 20.144789375, "rc": 0, "killed": null, "wall_s": 20.361, "t": 1797190059.8083487}
+{"ev": "begin", "id": 8, "limit_s": 151.119259658, "what": "g++ -O3 -march=native -std=c++17 /work/tabu.cpp -o /work/tabu && /work/tabu 15 20 50000 34567 2>/work/log4.txt; tail -30 /work/log4.txt; python3 /work/verify.py /work/solution.txt", "t": 1797190117.6499817}
+{"ev": "end", "id": 8, "cpu_s": 16.31174089, "rc": 0, "killed": null, "wall_s": 16.39, "t": 1797190134.041057}
+{"ev": "begin", "id": 9, "limit_s": 134.80751876800002, "what": "g++ -O3 -march=native -std=c++17 /work/skew.cpp -o /work/skew && /work/skew 18 15 50000 45678 2>/work/log5.txt; tail -35 /work/log5.txt; python3 /work/verify.py /work/solution.txt", "t": 1797190209.7357883}
+{"ev": "end", "id": 9, "cpu_s": 19.438363683, "rc": 0, "killed": null, "wall_s": 19.578, "t": 1797190229.3145695}
+{"ev": "begin", "id": 10, "limit_s": 115.36915508500002, "what": "g++ -O3 -march=native -std=c++17 /work/block.cpp -o /work/block && /work/block 20 16 56789 2>/work/log6.txt; tail -35 /work/log6.txt; python3 /work/verify.py /work/solution.txt", "t": 1797190266.398278}
+{"ev": "end", "id": 10, "cpu_s": 21.361858275, "rc": 0, "killed": null, "wall_s": 21.559, "t": 1797190287.9581983}
+{"ev": "begin", "id": 11, "limit_s": 94.00729681000001, "what": "python3 - <<'PY'\np='/work/block.cpp';s=open(p).read()\ns=s.replace('int st=rng.idx(N-B+1);State orig=s;', 'int pos[N];for(int i=0;i<N;i++)pos[i]=i;for(int i=0;i<B;i++){int j=i+rng.idx(N-i);swap(pos[i],", "t": 1797190299.5111237}
+{"ev": "end", "id": 11, "cpu_s": 21.035663073, "rc": 0, "killed": null, "wall_s": 21.153, "t": 1797190320.6648817}
+{"ev": "begin", "id": 12, "limit_s": 72.97163373700002, "what": "python3 - <<'PY'\ns=open('/work/solution.txt').read().strip();a=[1 if x=='+' else -1 for x in s];cs=[sum(a[i]*a[i+k] for i in range(len(a)-k)) for k in range(1,len(a))];print(len(s),sum(x*x for x in cs", "t": 1797190358.7257874}
+{"ev": "end", "id": 12, "cpu_s": 0.019574137, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1797190358.7869108}
+{"ev": "begin", "id": 13, "limit_s": 72.95205960000001, "what": "python3 - <<'PY'\np='/work/skew.cpp';s=open(p).read()\ns=s.replace('uint64_t seed=argc>4?strtoull(argv[4],0,10):123;RNG rng(seed);State best;best.e=INT_MAX;', 'int kick=argc>5?atoi(argv[5]):10;uint64_t ", "t": 1797190402.2750733}
+{"ev": "end", "id": 13, "cpu_s": 21.437677064, "rc": 0, "killed": null, "wall_s": 21.591, "t": 1797190423.8669672}
+{"ev": "begin", "id": 14, "limit_s": 51.51438253600003, "what": "g++ -O3 -march=native -std=c++17 /work/skew.cpp -o /work/skew && /work/skew 18 30 50000 89012 90 2>/work/log9.txt; tail -30 /work/log9.txt; python3 /work/verify.py /work/solution.txt", "t": 1797190434.3395731}
+{"ev": "end", "id": 14, "cpu_s": 19.587984957, "rc": 0, "killed": null, "wall_s": 19.784, "t": 1797190454.1259959}
+{"ev": "begin", "id": 15, "limit_s": 31.926397579000025, "what": "python3 - <<'PY'\np='/work/sa.cpp';s=open(p).read()\ns=s.replace('RNG rng(seed);State best;best.e=INT_MAX;auto start=', 'RNG rng(seed);State best;ifstream bf(\"/work/solution.txt\");string bx;bf>>bx;for(i", "t": 1797190463.7272313}
+{"ev": "end", "id": 15, "cpu_s": 23.70395655, "rc": 0, "killed": null, "wall_s": 23.923, "t": 1797190487.652643}
+{"ev": "begin", "id": 16, "limit_s": 8.222441029000038, "what": "/work/skew 6.5 8 20000 91234 90 2>/work/log11.txt; tail -20 /work/log11.txt; python3 /work/verify.py /work/solution.txt", "t": 1797190515.2144227}
+{"ev": "end", "id": 16, "cpu_s": 6.509299691, "rc": 0, "killed": null, "wall_s": 6.583, "t": 1797190521.7992277}

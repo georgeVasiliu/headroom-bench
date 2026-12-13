@@ -1,0 +1,24 @@
+{
+ "status": "finished",
+ "valid": true,
+ "score": "173160",
+ "verifier": "SCORE 173160",
+ "best_score": "173160",
+ "turns": 23,
+ "tokens_used": 35289,
+ "token_budget": 100000,
+ "completion_tokens": 19575,
+ "fresh_prompt_tokens": 15714,
+ "billed_prompt_tokens": 452329,
+ "billed_tokens": 471904,
+ "billed_cap": null,
+ "cpu_used_s": 239.457229426,
+ "cpu_budget_s": 240.0,
+ "served_models": [
+  "moonshotai/kimi-k3.1-pro"
+ ],
+ "served_providers": [
+  "DeepInfra",
+  "Morph"
+ ]
+}

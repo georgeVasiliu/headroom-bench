@@ -1,0 +1,31 @@
+best 12009 run 1 iter 1 time 0.00
+best 9529 run 1 iter 2 time 0.00
+best 7913 run 1 iter 3 time 0.00
+best 6729 run 1 iter 4 time 0.00
+best 5849 run 1 iter 5 time 0.00
+best 5113 run 1 iter 6 time 0.00
+best 4889 run 1 iter 7 time 0.00
+best 4361 run 1 iter 8 time 0.00
+best 4073 run 1 iter 14 time 0.00
+best 3913 run 1 iter 19 time 0.00
+best 3865 run 1 iter 21 time 0.00
+best 3561 run 1 iter 36 time 0.00
+best 3481 run 1 iter 119 time 0.00
+best 3337 run 1 iter 120 time 0.00
+best 2969 run 1 iter 154 time 0.01
+best 2873 run 1 iter 27025 time 0.55
+restart run 1 localbest 2873 best 2873 iter 77025 time 1.57
+best 2825 run 2 iter 77402 time 1.58
+restart run 2 localbest 2825 best 2825 iter 127402 time 2.58
+best 2713 run 3 iter 182540 time 3.68
+restart run 3 localbest 2713 best 2713 iter 232540 time 4.80
+restart run 4 localbest 2889 best 2713 iter 331588 time 6.87
+restart run 5 localbest 3017 best 2713 iter 391598 time 8.08
+best 2697 run 6 iter 464614 time 9.59
+best 2617 run 6 iter 464615 time 9.59
+restart run 6 localbest 2617 best 2617 iter 514615 time 10.64
+restart run 7 localbest 2745 best 2617 iter 626133 time 12.92
+restart run 8 localbest 2729 best 2617 iter 697385 time 14.34
+restart run 9 localbest 2793 best 2617 iter 834661 time 17.08
+restart run 10 localbest 3017 best 2617 iter 880500 time 18.00
+DONE runs 10 iter 880500 best 2617

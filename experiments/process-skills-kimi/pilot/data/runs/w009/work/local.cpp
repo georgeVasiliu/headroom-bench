@@ -1,0 +1,8 @@
+#include <bits/stdc++.h>
+using namespace std;const int N=650;static int A[N][N],x[N],h[N],bestx[N];long long energy(const int*xx){long long e=0;for(int d=1;d<=N;d++){int s=0;for(int i=d;i<=N;i+=d){s+=xx[i-1];e+=s*s;}}return e;}void initA(){for(int d=1;d<=N;d++){int L=N/d;for(int k=1;k<=L;k++)for(int l=k+1;l<=L;l++){int w=2*(L-l+1);A[k*d-1][l*d-1]+=w;A[l*d-1][k*d-1]+=w;}}}void inith(){for(int i=0;i<N;i++){h[i]=0;for(int j=0;j<N;j++)h[i]+=A[i][j]*x[j];}}inline int de(int i){return-2*x[i]*h[i];}inline void flip(int i,long long&e){int o=x[i];e+=-2LL*o*h[i];x[i]=-o;for(int j=0;j<N;j++)h[j]-=2*o*A[i][j];}void save(long long e,const char*out){ofstream f(out);for(int i=0;i<N;i++)f<<(bestx[i]>0?'+':'-');f<<'\n';cerr<<"BEST "<<e<<" check "<<energy(bestx)<<"\n";}
+int main(int argc,char**argv){initA();const char*in=argc>1?argv[1]:"/work/solution.txt";const char*out=argc>2?argv[2]:"/work/solution.txt";ifstream f(in);char c;int n=0;while(f>>c&&n<N)x[n++]=(c=='+'?1:-1);long long e=energy(x),best=e;memcpy(bestx,x,sizeof x);inith();cerr<<"start "<<e<<"\n";
+for(int rounds=0;rounds<10000;rounds++){int bi=-1,bd=0;for(int i=0;i<N;i++)if(de(i)<bd){bd=de(i);bi=i;}if(bi>=0){flip(bi,e);if(e<best){best=e;memcpy(bestx,x,sizeof x);save(best,out);}continue;}
+// best improving pair
+int pi=-1,pj=-1;long long pd=0;for(int i=0;i<N;i++){int di=de(i);for(int j=i+1;j<N;j++){long long d=(long long)di+de(j)+4LL*A[i][j]*x[i]*x[j];if(d<pd){pd=d;pi=i;pj=j;}}}if(pi<0){cerr<<"pair local at "<<e<<" rounds "<<rounds<<"\n";break;}flip(pi,e);flip(pj,e);if(e<best){best=e;memcpy(bestx,x,sizeof x);save(best,out);}if(rounds%100==0)cerr<<"round "<<rounds<<" e "<<e<<" pairdelta "<<pd<<"\n";
+}
+}

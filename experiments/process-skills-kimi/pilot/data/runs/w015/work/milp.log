@@ -1,0 +1,53 @@
+placements 15840
+Running HiGHS 1.12.0 (git hash: 4f96ee8): Copyright (c) 2025 HiGHS under MIT licence terms
+MIP has 2209 rows; 15840 cols; 110880 nonzeros; 15840 integer variables (15840 binary)
+Coefficient ranges:
+  Matrix  [1e+00, 1e+00]
+  Cost    [1e+00, 1e+00]
+  Bound   [1e+00, 1e+00]
+  RHS     [1e+00, 1e+00]
+Presolving model
+2209 rows, 15840 cols, 110880 nonzeros  0s
+2209 rows, 15840 cols, 112225 nonzeros  0s
+Presolve reductions: rows 2209(-0); columns 15840(-0); nonzeros 110880(-0) - Not reduced
+Objective function is integral with scale 1
+
+Solving MIP model with:
+   2209 rows
+   15840 cols (15840 binary, 0 integer, 0 implied int., 0 continuous, 0 domain fixed)
+   112225 nonzeros
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+ z       0       0         0   0.00%   -inf            0                  Large        0      0      0         0     0.3s
+ J       0       0         0   0.00%   -inf            -1                 Large        0      0      0         0     0.4s
+ R       0       0         0   0.00%   -726            -174             317.24%        0      0      0     71536    45.0s
+         0       0         0   0.00%   -726            -174             317.24%        0      0      0     71536    45.0s
+
+Solving report
+  Status            Time limit reached
+  Primal bound      -174
+  Dual bound        -726
+  Gap               317.24%
+  P-D integral      32353.9435037
+  Solution status   feasible
+                    -174 (objective)
+                    0 (bound viol.)
+                    0 (int. viol.)
+                    0 (row viol.)
+  Timing            45.01
+  Max sub-MIP depth 0
+  Nodes             0
+  Repair LPs        0
+  LP iterations     71536
+                    0 (strong br.)
+                    0 (separation)
+                    0 (heuristics)
+Time limit reached. (HiGHS Status 13: Time limit reached) fun -174.0 bound -726.0 gap 3.1724137931034484 time 45.04654002189636
+wrote 174

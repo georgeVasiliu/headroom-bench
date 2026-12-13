@@ -1,0 +1,10 @@
+#include <bits/stdc++.h>
+using namespace std;static const int N=178;
+struct RNG{uint64_t s;RNG(uint64_t x):s(x){}inline uint64_t next(){uint64_t x=s;x^=x>>12;x^=x<<25;x^=x>>27;s=x;return x*2685821657736338717ULL;}inline int idx(int n){return(int)(((__uint128_t)next()*n)>>64);}};
+struct State{int8_t a[N];int c[N],e;void calc(){e=0;memset(c,0,sizeof(c));for(int k=1;k<N;k++){int x=0;for(int i=0;i<N-k;i++)x+=a[i]*a[i+k];c[k]=x;e+=x*x;}}inline void flip(int j){int aj=a[j];for(int k=1;k<=j;k++)c[k]-=2*aj*a[j-k];for(int k=1;k<N-j;k++)c[k]-=2*aj*a[j+k];a[j]=-aj;e=0;for(int k=1;k<N;k++)e+=c[k]*c[k];}};
+string str(const State&s){string x;for(int i=0;i<N;i++)x+=s.a[i]>0?'+':'-';return x;}void save(const State&s){ofstream f("/work/solution.tmp");f<<str(s)<<"\n";f.close();rename("/work/solution.tmp","/work/solution.txt");}
+int main(int argc,char**argv){double secs=argc>1?atof(argv[1]):20;int B=argc>2?atoi(argv[2]):16;uint64_t seed=argc>3?strtoull(argv[3],0,10):123;RNG rng(seed);State s,best;ifstream f("/work/solution.txt");string x;f>>x;for(int i=0;i<N;i++)s.a[i]=x[i]=='+'?1:-1;s.calc();best=s;auto start=chrono::steady_clock::now();long long blocks=0,flips=0;int noimp=0;
+while(chrono::duration<double>(chrono::steady_clock::now()-start).count()<secs){int pos[N];for(int i=0;i<N;i++)pos[i]=i;for(int i=0;i<B;i++){int j=i+rng.idx(N-i);swap(pos[i],pos[j]);}State orig=s;uint32_t mask=0,bestmask=0;int beste=s.e;uint32_t total=1u<<B;for(uint32_t t=1;t<total;t++){int b=__builtin_ctz(t);s.flip(pos[b]);flips++;mask=t^(t>>1);if(s.e<beste){beste=s.e;bestmask=mask;}}s=orig;if(beste<orig.e){for(int b=0;b<B;b++)if((bestmask>>b)&1)s.flip(pos[b]);if(s.e!=beste){fprintf(stderr,"ERROR energy %d %d\n",s.e,beste);return 1;}best=s;save(best);fprintf(stderr,"best %d block %lld start %d mask %u time %.2f\n",best.e,blocks,pos[0],bestmask,chrono::duration<double>(chrono::steady_clock::now()-start).count());noimp=0;}else noimp++;blocks++;
+ s=best;
+}
+cerr<<"DONE blocks "<<blocks<<" flips "<<flips<<" best "<<best.e<<"\n";}

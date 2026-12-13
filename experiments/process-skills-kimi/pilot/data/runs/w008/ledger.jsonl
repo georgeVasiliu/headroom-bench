@@ -1,0 +1,54 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "sed -n '1,240p' /work/problem.md && printf '\\n--- solution ---\\n' && cat /work/solution.txt && printf '\\n--- files ---\\n' && ls -la /work", "t": 1797187699.9106615}
+{"ev": "end", "id": 0, "cpu_s": 0.012243918, "rc": 0, "killed": null, "wall_s": 0.035, "t": 1797187699.9464197}
+{"ev": "begin", "id": 1, "limit_s": 239.987756082, "what": "sed -n '1,280p' /work/verify.py", "t": 1797187699.9466755}
+{"ev": "end", "id": 1, "cpu_s": 0.007216652, "rc": 0, "killed": null, "wall_s": 0.046, "t": 1797187699.993165}
+{"ev": "begin", "id": 2, "limit_s": 239.98053943, "what": "python3 - <<'PY'\nmods=['numpy','scipy','networkx','ortools','z3','pulp','numba','torch']\nfor m in mods:\n try:\n  x=__import__(m); print(m,'yes',getattr(x,'__version__',''))\n except Exception as e: prin", "t": 1797187726.2356741}
+{"ev": "end", "id": 2, "cpu_s": 0.2502274, "rc": 0, "killed": null, "wall_s": 0.738, "t": 1797187726.9743586}
+{"ev": "begin", "id": 3, "limit_s": 239.73031203, "what": "cat > /work/gen.py <<'PY'\nQ=[]\nfor j,y in enumerate(range(0,8,2)):\n    zs=list(range(8)) if j%2==0 else list(range(7,-1,-1))\n    Q += [(y,z) for z in zs]\n    if j<3:\n        Q += [(y+1,zs[-1])]\n# 35 b", "t": 1797188292.4161115}
+{"ev": "end", "id": 3, "cpu_s": 0.042954534, "rc": 0, "killed": null, "wall_s": 0.081, "t": 1797188292.4977543}
+{"ev": "begin", "id": 4, "limit_s": 239.687357496, "what": "g++ -O3 -std=c++17 /work/search.cpp -o /work/search && /work/search 20 12345 && python3 /work/verify.py /work/solution.txt", "t": 1797188506.4857275}
+{"ev": "end", "id": 4, "cpu_s": 21.381109692, "rc": 0, "killed": null, "wall_s": 21.607, "t": 1797188528.0945463}
+{"ev": "begin", "id": 5, "limit_s": 218.306247804, "what": "python3 - <<'PY'\np=[tuple(map(int,l.split())) for l in open('/work/solution.txt')]\ng=[]\nfor v in p:\n b=v[1:]\n if not g or g[-1][0]!=b:g.append([b,[]])\n g[-1][1].append(v[0])\nprint('vertices',len(p),'g", "t": 1797188537.3661923}
+{"ev": "end", "id": 5, "cpu_s": 0.023556406, "rc": 0, "killed": null, "wall_s": 0.074, "t": 1797188537.4415286}
+{"ev": "begin", "id": 6, "limit_s": 218.282691398, "what": "python3 - <<'PY'\np='/work/fixed.cpp'\ns=open(p).read().replace('int nb[72][4]; vector<G> bestg;int bestscore=0;long long nodes;','int nb[72][4]; vector<G> bestg;int bestscore=188;long long nodes;').rep", "t": 1797188814.4743602}
+{"ev": "end", "id": 6, "cpu_s": 21.269384475, "rc": 0, "killed": null, "wall_s": 21.457, "t": 1797188835.9331973}
+{"ev": "begin", "id": 7, "limit_s": 197.01330692300002, "what": "cp /work/fixed.cpp /work/fixed_test.cpp && sed -i 's/int bestscore=188/int bestscore=0/' /work/fixed_test.cpp && sed -i 's#ofstream f(\"/work/solution.txt\")#ofstream f(\"/work/fixed.txt\")#' /work/fixed_", "t": 1797188842.5841413}
+{"ev": "end", "id": 7, "cpu_s": 9.316136763, "rc": 0, "killed": null, "wall_s": 9.425, "t": 1797188852.0098276}
+{"ev": "begin", "id": 8, "limit_s": 187.69717015999998, "what": "cp /work/fixed.txt /work/solution.txt && python3 /work/verify.py /work/solution.txt && python3 - <<'PY'\np=[tuple(map(int,l.split())) for l in open('/work/solution.txt')]\ng=[]\nfor v in p:\n b=v[1:]\n if ", "t": 1797188864.665754}
+{"ev": "end", "id": 8, "cpu_s": 0.047660322, "rc": 0, "killed": null, "wall_s": 0.101, "t": 1797188864.7713523}
+{"ev": "begin", "id": 9, "limit_s": 187.649509838, "what": "sed -i 's/int bestscore=188/int bestscore=194/' /work/fixed.cpp && g++ -O3 /work/fixed.cpp -o /work/fixed && /work/fixed 20 999 && python3 /work/verify.py /work/solution.txt", "t": 1797188876.2275038}
+{"ev": "end", "id": 9, "cpu_s": 21.328878258, "rc": 0, "killed": null, "wall_s": 21.478, "t": 1797188897.7065005}
+{"ev": "begin", "id": 10, "limit_s": 166.32063158, "what": "/work/search 20 23456 && python3 /work/verify.py /work/solution.txt", "t": 1797188914.1813622}
+{"ev": "end", "id": 10, "cpu_s": 19.875738371, "rc": 0, "killed": null, "wall_s": 20.071, "t": 1797188934.2535682}
+{"ev": "begin", "id": 11, "limit_s": 146.44489320899999, "what": "python3 - <<'PY'\np=[tuple(map(int,l.split())) for l in open('/work/solution.txt')]\ng=[]\nfor v in p:\n b=v[1:]\n if not g or g[-1][0]!=b:g.append([b,[]])\n g[-1][1].append(v[0])\nfrom collections import Co", "t": 1797188993.2374089}
+{"ev": "end", "id": 11, "cpu_s": 0.023606787, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1797188993.2978356}
+{"ev": "begin", "id": 12, "limit_s": 146.42128642199998, "what": "g++ -O3 -std=c++17 -DFIBER=1 /work/axis.cpp -o /work/axis1 && g++ -O3 -std=c++17 -DFIBER=2 /work/axis.cpp -o /work/axis2 && /work/axis1 18 1111 /work/axis1.txt && python3 /work/verify.py /work/axis1.t", "t": 1797189040.3757153}
+{"ev": "end", "id": 12, "cpu_s": 38.405982983, "rc": 0, "killed": null, "wall_s": 38.623, "t": 1797189079.0002167}
+{"ev": "begin", "id": 13, "limit_s": 108.01530343899998, "what": "cp /work/axis2.txt /work/solution.txt && python3 /work/verify.py /work/solution.txt && python3 - <<'PY'\np=[tuple(map(int,l.split())) for l in open('/work/solution.txt')]\ng=[]\nfor v in p:\n b=v[:2]\n if ", "t": 1797189105.7758787}
+{"ev": "end", "id": 13, "cpu_s": 0.04144581, "rc": 0, "killed": null, "wall_s": 0.085, "t": 1797189105.8610582}
+{"ev": "begin", "id": 14, "limit_s": 107.97385762899998, "what": "g++ -O3 -std=c++17 -DFIBER=2 /work/fixedaxis.cpp -o /work/fixedaxis2 && /work/fixedaxis2 15 3333 /work/fixedaxis2.txt && python3 /work/verify.py /work/fixedaxis2.txt", "t": 1797189162.2971742}
+{"ev": "end", "id": 14, "cpu_s": 16.133491583, "rc": 0, "killed": null, "wall_s": 16.209, "t": 1797189178.506579}
+{"ev": "begin", "id": 15, "limit_s": 91.84036604599999, "what": "python3 - <<'PY'\np='/work/axis.cpp';s=open(p).read()\nneedle=' auto t0=chrono::steady_clock::now();long long iter=0;vector<Group>g;bool used[80];'\ninsert=r''' // Load an incumbent in the same fiber rep", "t": 1797189191.0898397}
+{"ev": "end", "id": 15, "cpu_s": 26.240014393, "rc": 0, "killed": null, "wall_s": 26.43, "t": 1797189217.5208116}
+{"ev": "begin", "id": 16, "limit_s": 65.60035165299999, "what": "python3 - <<'PY'\np='/work/local.cpp';s=open(p).read();old='if(depth==0){for(int u:nei[v])if(!outside[u]&&!seen[u]){seen[u]=1;connector.push_back(u);if(dfs(u,1))return true;connector.pop_back();seen[u]", "t": 1797189362.5569909}
+{"ev": "end", "id": 16, "cpu_s": 1.110247425, "rc": 0, "killed": null, "wall_s": 1.148, "t": 1797189363.706297}
+{"ev": "begin", "id": 17, "limit_s": 64.49010422799998, "what": "cp /work/local.txt /work/solution.txt && python3 /work/verify.py /work/solution.txt", "t": 1797189367.9808645}
+{"ev": "end", "id": 17, "cpu_s": 0.029808065, "rc": 0, "killed": null, "wall_s": 0.071, "t": 1797189368.052606}
+{"ev": "begin", "id": 18, "limit_s": 64.46029616299998, "what": "cp /work/local.cpp /work/local4.cpp && python3 - <<'PY'\np='/work/local4.cpp';s=open(p).read();s=s.replace('bool outside[504],seen[504];vector<int> connector;int A,B,L;bool found;','bool outside[504],s", "t": 1797189386.0063815}
+{"ev": "end", "id": 18, "cpu_s": 1.311874344, "rc": 0, "killed": null, "wall_s": 1.357, "t": 1797189387.3653383}
+{"ev": "begin", "id": 19, "limit_s": 63.14842181899999, "what": "python3 - <<'PY'\np=[tuple(map(int,l.split())) for l in open('/work/solution.txt')];S=set(p);dims=(7,8,9)\ndef nb(v):\n for k in range(3):\n  for d in (-1,1):\n   w=list(v);w[k]=(w[k]+d)%dims[k];yield tupl", "t": 1797189394.3828287}
+{"ev": "end", "id": 19, "cpu_s": 0.023573908, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1797189394.4457262}
+{"ev": "begin", "id": 20, "limit_s": 63.12484791099999, "what": "g++ -O3 /work/wander.cpp -o /work/wander && /work/wander 20 5555 && python3 /work/verify.py /work/wander.txt", "t": 1797189494.0128489}
+{"ev": "end", "id": 20, "cpu_s": 21.201926521, "rc": 0, "killed": null, "wall_s": 21.399, "t": 1797189515.4124827}
+{"ev": "begin", "id": 21, "limit_s": 41.92292139, "what": "cp /work/wander.txt /work/solution.txt && python3 /work/verify.py /work/solution.txt && /work/local && python3 /work/verify.py /work/local.txt", "t": 1797189519.7073138}
+{"ev": "end", "id": 21, "cpu_s": 0.05565258, "rc": 0, "killed": null, "wall_s": 0.099, "t": 1797189519.8072002}
+{"ev": "begin", "id": 22, "limit_s": 41.86726881000001, "what": "/work/wander 20 6666 && python3 /work/verify.py /work/wander.txt", "t": 1797189530.4282997}
+{"ev": "end", "id": 22, "cpu_s": 19.958825014, "rc": 0, "killed": null, "wall_s": 20.065, "t": 1797189550.4941854}
+{"ev": "begin", "id": 23, "limit_s": 21.90844379600003, "what": "cp /work/local4.cpp /work/localbig.cpp && sed -i 's/r<=4/r<=12/' /work/localbig.cpp && sed -i 's/L=r+5/L=r+3/' /work/localbig.cpp && sed -i 's#local4.txt#localbig.txt#' /work/localbig.cpp && g++ -O3 /", "t": 1797189576.233778}
+{"ev": "end", "id": 23, "cpu_s": 1.441814644, "rc": 0, "killed": null, "wall_s": 1.509, "t": 1797189577.7432778}
+{"ev": "begin", "id": 24, "limit_s": 20.466629152000024, "what": "cp /work/localbig.cpp /work/localbig4.cpp && sed -i 's/L=r+3/L=r+5/' /work/localbig4.cpp && sed -i 's#localbig.txt#localbig4.txt#' /work/localbig4.cpp && g++ -O3 /work/localbig4.cpp -o /work/localbig4", "t": 1797189580.8254583}
+{"ev": "end", "id": 24, "cpu_s": 1.337276191, "rc": 0, "killed": null, "wall_s": 1.407, "t": 1797189582.2331963}
+{"ev": "begin", "id": 25, "limit_s": 19.129352961000023, "what": "g++ -O3 /work/end.cpp -o /work/end && /work/end 14 7777 && python3 /work/verify.py /work/end.txt", "t": 1797189624.1820102}
+{"ev": "end", "id": 25, "cpu_s": 15.666887578, "rc": 0, "killed": null, "wall_s": 15.75, "t": 1797189639.9330285}
+{"ev": "begin", "id": 26, "limit_s": 3.4624653830000227, "what": "/work/wander 2 8888 && if [ $(wc -l < /work/wander.txt) -gt 222 ]; then cp /work/wander.txt /work/solution.txt; fi && python3 /work/verify.py /work/solution.txt", "t": 1797189678.7302673}
+{"ev": "end", "id": 26, "cpu_s": 2.018600832, "rc": 0, "killed": null, "wall_s": 2.079, "t": 1797189680.810254}

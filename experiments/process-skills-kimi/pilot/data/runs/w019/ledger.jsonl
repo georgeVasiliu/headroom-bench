@@ -1,0 +1,40 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "sed -n '1,240p' problem.md && printf '\\n--- VERIFY ---\\n' && sed -n '1,300p' verify.py && printf '\\n--- SOLUTION ---\\n' && cat solution.txt", "t": 1797188808.7288802}
+{"ev": "end", "id": 0, "cpu_s": 0.012977407, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1797188808.7887444}
+{"ev": "begin", "id": 1, "limit_s": 239.987022593, "what": "ls -la /work", "t": 1797188808.7891533}
+{"ev": "end", "id": 1, "cpu_s": 0.008388955, "rc": 0, "killed": null, "wall_s": 0.044, "t": 1797188808.83416}
+{"ev": "begin", "id": 2, "limit_s": 239.978633638, "what": "gcc -O3 -march=native -o search search.c -lm && ./search 15 500000 100 0.2 12345 2>log.txt; tail -30 log.txt; cat best.txt candidate.txt", "t": 1797188938.0112276}
+{"ev": "end", "id": 2, "cpu_s": 14.410361468, "rc": 0, "killed": null, "wall_s": 15.213, "t": 1797188953.225202}
+{"ev": "begin", "id": 3, "limit_s": 225.56827217, "what": "python3 verify.py candidate.txt; sed -n '45,90p' search.c; cp search.c debug.c; python3 - <<'PY'\np='debug.c'\ns=open(p).read()\ns=s.replace('flip(p);E+=d;','{long olde=E; int oldc[N]; memcpy(oldc,c,size", "t": 1797189006.7096744}
+{"ev": "end", "id": 3, "cpu_s": 0.109586113, "rc": 0, "killed": null, "wall_s": 0.153, "t": 1797189006.8643737}
+{"ev": "begin", "id": 4, "limit_s": 225.458686057, "what": "python3 - <<'PY'\np='debug.c';s=open(p).read();s=s.replace('{long olde=E; int oldc[N];', '{int dd=delta(p); if(dd!=d)fprintf(stderr,\"DELTA CHANGED\\\\n\"); long olde=E; int oldc[N];')\ns=s.replace('long re", "t": 1797189022.0226963}
+{"ev": "end", "id": 4, "cpu_s": 0.075829955, "rc": 0, "killed": null, "wall_s": 0.114, "t": 1797189022.137989}
+{"ev": "begin", "id": 5, "limit_s": 225.382856102, "what": "python3 - <<'PY'\nimport random\nN=178\na=[random.choice([-1,1]) for _ in range(N)]\nc=[0]+[sum(a[i]*a[i+k] for i in range(N-k)) for k in range(1,N)]\np=20\nh=sum(a[q]*c[abs(p-q)] for q in range(N) if q!=p)", "t": 1797189029.9128082}
+{"ev": "end", "id": 5, "cpu_s": 0.022048216, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1797189029.973116}
+{"ev": "begin", "id": 6, "limit_s": 225.360807886, "what": "python3 - <<'PY'\nimport random\nN=178;a=[random.choice([-1,1]) for _ in range(N)];c=[0]+[sum(a[i]*a[i+k] for i in range(N-k)) for k in range(1,N)]\nfor p in range(N):\n h=sum(a[q]*c[abs(p-q)] for q in ra", "t": 1797189041.2808075}
+{"ev": "end", "id": 6, "cpu_s": 10.308509821, "rc": 0, "killed": null, "wall_s": 10.405, "t": 1797189051.6865175}
+{"ev": "begin", "id": 7, "limit_s": 215.052298065, "what": "cp candidate.txt solution.txt; ./search 25 10000000 100 0.05 923847 2>log3.txt; tail -20 log3.txt; cat best.txt; python3 verify.py candidate.txt", "t": 1797189057.3718216}
+{"ev": "end", "id": 7, "cpu_s": 24.925705622, "rc": 0, "killed": null, "wall_s": 25.077, "t": 1797189082.4493103}
+{"ev": "begin", "id": 8, "limit_s": 190.126592443, "what": "cp candidate.txt solution.txt; gcc -O3 -march=native -o tabu tabu.c && ./tabu 20 100000 5 15 783452 2>tabulog.txt; tail -25 tabulog.txt; cat best2.txt; python3 verify.py candidate2.txt", "t": 1797189123.263537}
+{"ev": "end", "id": 8, "cpu_s": 20.205970854, "rc": 0, "killed": null, "wall_s": 20.314, "t": 1797189143.5786028}
+{"ev": "begin", "id": 9, "limit_s": 169.920621589, "what": "cp candidate2.txt solution.txt; gcc -O3 -march=native -o pair pair.c && ./pair 20 2 8 238947 2>pairlog.txt; tail -30 pairlog.txt; cat best3.txt; python3 verify.py candidate3.txt", "t": 1797189218.1389134}
+{"ev": "end", "id": 9, "cpu_s": 20.601460665, "rc": 0, "killed": null, "wall_s": 20.759, "t": 1797189238.898448}
+{"ev": "begin", "id": 10, "limit_s": 149.31916092400002, "what": "head -40 pairlog.txt; cp candidate2.txt solution.txt", "t": 1797189243.9213862}
+{"ev": "end", "id": 10, "cpu_s": 0.010211437, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1797189243.9768307}
+{"ev": "begin", "id": 11, "limit_s": 149.308949487, "what": "cp pair.c polish.c; python3 - <<'PY'\np='polish.c';s=open(p).read();s=s.replace('for(int i=0;i<N;i++)a[i]=(rng()&1)?1:-1;E=energy();descend();pairdescent();localbest=E;', 'memcpy(a,besta,N);E=energy();", "t": 1797189256.4953172}
+{"ev": "end", "id": 11, "cpu_s": 8.576212509, "rc": 0, "killed": null, "wall_s": 8.764, "t": 1797189265.2602987}
+{"ev": "begin", "id": 12, "limit_s": 140.732736978, "what": "./tabu 25 100000 20 30 92837465 2>tabu20log.txt; tail -20 tabu20log.txt; cat best2.txt; python3 verify.py candidate2.txt", "t": 1797189274.5980263}
+{"ev": "end", "id": 12, "cpu_s": 24.872028842, "rc": 0, "killed": null, "wall_s": 25.077, "t": 1797189299.6764915}
+{"ev": "begin", "id": 13, "limit_s": 115.860708136, "what": "cp tabu.c tabuk.c; python3 - <<'PY'\np='tabuk.c';s=open(p).read()\ns=s.replace('double secs=ac>1?atof(av[1]):30;int maxiter=ac>2?atoi(av[2]):200000;int tmin=ac>3?atoi(av[3]):5,tspan=ac>4?atoi(av[4]):15;", "t": 1797189326.073515}
+{"ev": "end", "id": 13, "cpu_s": 22.192590836, "rc": 0, "killed": null, "wall_s": 22.414, "t": 1797189348.488764}
+{"ev": "begin", "id": 14, "limit_s": 93.6681173, "what": "cp candidate2.txt solution.txt; ./tabuk 30 50000 5 15 67283947 16 2>tabuk2log.txt; tail -25 tabuk2log.txt; cat best2.txt; python3 verify.py candidate2.txt", "t": 1797189356.6935642}
+{"ev": "end", "id": 14, "cpu_s": 29.994984539, "rc": 0, "killed": null, "wall_s": 30.08, "t": 1797189386.7743678}
+{"ev": "begin", "id": 15, "limit_s": 63.673132761000005, "what": "gcc -O3 -march=native -o triple triple.c && ./triple 20 834273 2>triplelog.txt; cat triplelog.txt; python3 verify.py candidate3.txt", "t": 1797189491.6522076}
+{"ev": "end", "id": 15, "cpu_s": 1.216153574, "rc": 0, "killed": null, "wall_s": 1.261, "t": 1797189492.9141107}
+{"ev": "begin", "id": 16, "limit_s": 62.456979187, "what": "gcc -O3 -march=native -o quad quad.c && ./quad 20 73824 2>quadlog.txt; cat quadlog.txt; python3 verify.py candidate3.txt", "t": 1797189510.6058142}
+{"ev": "end", "id": 16, "cpu_s": 5.487577565, "rc": 0, "killed": null, "wall_s": 5.582, "t": 1797189516.1886396}
+{"ev": "begin", "id": 17, "limit_s": 56.96940162199999, "what": "python3 - <<'PY'\ns=open('solution.txt').read();a=[1 if x=='+' else -1 for x in s if x in '+-'];N=len(a)\nc=[0]+[sum(a[i]*a[i+k] for i in range(N-k)) for k in range(1,N)]\ndef delta(p):\n h=sum(a[q]*c[abs", "t": 1797189531.4801307}
+{"ev": "end", "id": 17, "cpu_s": 0.023651395, "rc": 0, "killed": null, "wall_s": 0.057, "t": 1797189531.5378773}
+{"ev": "begin", "id": 18, "limit_s": 56.94575022699999, "what": "cp candidate2.txt solution.txt; ./tabuk 35 60000 4 16 192837465 32 2>tabuk3log.txt; tail -30 tabuk3log.txt; cat best2.txt; python3 verify.py candidate2.txt", "t": 1797189551.9476566}
+{"ev": "end", "id": 18, "cpu_s": 34.898823683, "rc": 0, "killed": null, "wall_s": 35.074, "t": 1797189587.022442}
+{"ev": "begin", "id": 19, "limit_s": 22.046926543999973, "what": "./tabuk 19 50000 2 9 564738291 12 2>tabuk4log.txt; tail -20 tabuk4log.txt; cat best2.txt; python3 verify.py candidate2.txt; cp candidate2.txt solution.txt; python3 verify.py solution.txt", "t": 1797189614.773576}
+{"ev": "end", "id": 19, "cpu_s": 18.938605394, "rc": 0, "killed": null, "wall_s": 19.101, "t": 1797189633.875141}

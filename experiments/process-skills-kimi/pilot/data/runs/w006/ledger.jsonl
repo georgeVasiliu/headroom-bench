@@ -1,0 +1,34 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "sed -n '1,240p' /work/problem.md && printf '\\n---VERIFY---\\n' && sed -n '1,280p' /work/verify.py && printf '\\n---SOLUTION---\\n' && sed -n '1,160p' /work/solution.txt", "t": 1797187709.2938364}
+{"ev": "end", "id": 0, "cpu_s": 0.013335135, "rc": 0, "killed": null, "wall_s": 0.065, "t": 1797187709.3605347}
+{"ev": "begin", "id": 1, "limit_s": 239.986664865, "what": "gcc -O3 -march=native -ffast-math /work/opt.c -lm -o /work/opt && /work/opt 25 12345 0 /work/solution.txt", "t": 1797187978.1510072}
+{"ev": "end", "id": 1, "cpu_s": 0.046471851, "rc": 1, "killed": null, "wall_s": 0.105, "t": 1797187978.2577128}
+{"ev": "begin", "id": 2, "limit_s": 239.940193014, "what": "sed -i 's/setstate/initstate/g' /work/opt.c && gcc -O3 -march=native -ffast-math /work/opt.c -lm -o /work/opt && /work/opt 25 12345 0 /work/solution.txt", "t": 1797187983.2250345}
+{"ev": "end", "id": 2, "cpu_s": 0.039412173, "rc": 1, "killed": null, "wall_s": 0.092, "t": 1797187983.3188074}
+{"ev": "begin", "id": 3, "limit_s": 239.900780841, "what": "sed -i 's/initstate/loadstate/g' /work/opt.c && gcc -O3 -march=native -ffast-math /work/opt.c -lm -o /work/opt && /work/opt 25 12345 0 /work/solution.txt", "t": 1797187989.3613567}
+{"ev": "end", "id": 3, "cpu_s": 25.016376847, "rc": 0, "killed": null, "wall_s": 25.314, "t": 1797188014.6763535}
+{"ev": "begin", "id": 4, "limit_s": 214.884403994, "what": "cp /work/solution.txt /work/best11171.txt && python3 - <<'PY'\ns=open('/work/solution.txt').read();x=[0]+[1 if c=='+' else -1 for c in s if c in '+-']\nN=650\nE=0\ncs=[]\nfor d in range(1,N+1):\n t=0;e=0\n f", "t": 1797188050.0600092}
+{"ev": "end", "id": 4, "cpu_s": 0.024646876, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1797188050.1272337}
+{"ev": "begin", "id": 5, "limit_s": 214.859757118, "what": "/work/opt 40 987654321 3 /work/solution.txt > /work/run3.log && tail -30 /work/run3.log", "t": 1797188067.9388158}
+{"ev": "end", "id": 5, "cpu_s": 39.896227034, "rc": 0, "killed": null, "wall_s": 40.051, "t": 1797188107.9906588}
+{"ev": "begin", "id": 6, "limit_s": 174.963530084, "what": "python3 - <<'PY'\np='/work/opt.c'\ns=open(p).read()\ns=s.replace('static int readseq', '''static void pairdescent(){\n for(;;){\n   int bi=0,bd=0;\n   for(int i=1;i<=N;i++){int de=delta(i);if(de<bd){bd=de;b", "t": 1797188232.3597724}
+{"ev": "end", "id": 6, "cpu_s": 30.067767259, "rc": 0, "killed": null, "wall_s": 30.313, "t": 1797188262.6735227}
+{"ev": "begin", "id": 7, "limit_s": 144.895762825, "what": "cp /work/solution.txt /work/best5775.txt && python3 - <<'PY'\nN=650\nlb=sum(((N//d)+1)//2 for d in range(1,N+1))\nprint('independent lower bound',lb)\ns=open('/work/solution.txt').read();x=[0]+[1 if c=='+", "t": 1797188285.020384}
+{"ev": "end", "id": 7, "cpu_s": 0.024239949, "rc": 0, "killed": null, "wall_s": 0.073, "t": 1797188285.096426}
+{"ev": "begin", "id": 8, "limit_s": 144.87152287599997, "what": "python3 - <<'PY'\np='/work/opt.c';s=open(p).read()\ns=s.replace('static int W[N][N];','static int W[N][N], C[N][N];')\ns=s.replace('static int readseq', '''static void tripledescent(){\n for(;;){\n   paird", "t": 1797188327.227887}
+{"ev": "end", "id": 8, "cpu_s": 30.357202286, "rc": 0, "killed": null, "wall_s": 30.416, "t": 1797188357.6443412}
+{"ev": "begin", "id": 9, "limit_s": 114.51432058999998, "what": "/work/opt 40 20250308 4 /work/solution.txt > /work/run4b.log && tail -35 /work/run4b.log", "t": 1797188377.190483}
+{"ev": "end", "id": 9, "cpu_s": 39.712754647, "rc": 0, "killed": null, "wall_s": 40.072, "t": 1797188417.263516}
+{"ev": "begin", "id": 10, "limit_s": 74.80156594299999, "what": "python3 - <<'PY'\np='/work/opt.c';s=open(p).read()\ninsert=r'''\nstatic int blocksearch(int cyc){\n  const int k=20; int ids[20],h[20]; long long F=0,bestF=0; unsigned bestmask=0;\n  int D[N+1],ord[N+1];\n ", "t": 1797188457.7255652}
+{"ev": "end", "id": 10, "cpu_s": 30.277910833, "rc": 0, "killed": null, "wall_s": 30.448, "t": 1797188488.1746674}
+{"ev": "begin", "id": 11, "limit_s": 44.52365510999999, "what": "tail -10 /work/run6.log; wc -c /work/solution.txt; head -c 700 /work/solution.txt; echo; gcc -Wall -Wextra -O0 -g /work/opt.c -lm -o /work/optdebug 2>&1 | head -30", "t": 1797188515.6846323}
+{"ev": "end", "id": 11, "cpu_s": 0.082447161, "rc": 0, "killed": null, "wall_s": 0.126, "t": 1797188515.812427}
+{"ev": "begin", "id": 12, "limit_s": 44.44120794899999, "what": "grep -n . /work/opt.c | sed -n '1,240p'", "t": 1797188563.4446576}
+{"ev": "end", "id": 12, "cpu_s": 0.01208656, "rc": 0, "killed": null, "wall_s": 0.055, "t": 1797188563.500732}
+{"ev": "begin", "id": 13, "limit_s": 44.42912138899999, "what": "cp /work/best5775.txt /work/solution.txt && sed -i '127,130s/   long long cycles=0;/   long long cycles=0; loadstate(bestx);/' /work/opt.c && gcc -O3 -march=native -ffast-math /work/opt.c -lm -o /work", "t": 1797188589.1214106}
+{"ev": "end", "id": 13, "cpu_s": 25.345956396, "rc": 0, "killed": null, "wall_s": 25.47, "t": 1797188614.5924487}
+{"ev": "begin", "id": 14, "limit_s": 19.083164992999997, "what": "python3 - <<'PY'\np='/work/opt.c';s=open(p).read()\nfun=r'''\nstatic int quadgreedy(){\n int D[N+1];for(int i=1;i<=N;i++){D[i]=delta(i);for(int j=1;j<=N;j++)C[i-1][j-1]=8*x[i]*x[j]*W[i-1][j-1];}\n int bd=0", "t": 1797188745.4820967}
+{"ev": "end", "id": 14, "cpu_s": 0.795115069, "rc": 0, "killed": null, "wall_s": 0.856, "t": 1797188746.3386908}
+{"ev": "begin", "id": 15, "limit_s": 18.288049924000006, "what": "python3 - <<'PY'\np='/work/opt.c';s=open(p).read()\nold='''   int p=D[i]+D[j]+C[i-1][j-1],kbest=0,tbest=0x7fffffff;\n   for(int k=1;k<=N;k++)if(k!=i&&k!=j){int v=p+D[k]+C[i-1][k-1]+C[j-1][k-1];if(v<tbest", "t": 1797188774.6616056}
+{"ev": "end", "id": 15, "cpu_s": 2.782444393, "rc": 0, "killed": null, "wall_s": 2.862, "t": 1797188777.5245974}
+{"ev": "begin", "id": 16, "limit_s": 15.505605531000015, "what": "sed -i 's/const int KK=16/const int KK=80/' /work/opt.c && gcc -O3 -march=native -ffast-math /work/opt.c -lm -o /work/opt && /work/opt 12 17320508 7 /work/solution.txt > /work/run7c.log && cat /work/r", "t": 1797188785.4133728}
+{"ev": "end", "id": 16, "cpu_s": 14.962834957, "rc": 0, "killed": null, "wall_s": 15.081, "t": 1797188800.4951398}

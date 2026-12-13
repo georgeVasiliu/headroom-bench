@@ -1,0 +1,50 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "pwd && ls -la && cat problem.md && printf '\\n--- verify.py ---\\n' && sed -n '1,240p' verify.py && printf '\\n--- solution ---\\n' && head -100 solution.txt", "t": 1797188487.9390788}
+{"ev": "end", "id": 0, "cpu_s": 0.014743429, "rc": 0, "killed": null, "wall_s": 0.05, "t": 1797188487.9902334}
+{"ev": "begin", "id": 1, "limit_s": 239.985256571, "what": "g++ -O3 -march=native -std=c++17 opt.cpp -o opt && ./opt 5 1 best1.txt", "t": 1797188523.8772893}
+{"ev": "end", "id": 1, "cpu_s": 6.487443842, "rc": 0, "killed": null, "wall_s": 6.608, "t": 1797188530.4868014}
+{"ev": "begin", "id": 2, "limit_s": 233.497812729, "what": "cp best1.txt solution.txt && ./opt 10 2 best2.txt", "t": 1797188540.8903518}
+{"ev": "end", "id": 2, "cpu_s": 9.909534616, "rc": 0, "killed": null, "wall_s": 10.069, "t": 1797188550.96026}
+{"ev": "begin", "id": 3, "limit_s": 223.588278113, "what": "python3 - <<'PY'\nn=650\nlb=sum((n//d+1)//2 for d in range(1,n+1))\nprint('lb independent',lb)\nfor fn in ['best1.txt','best2.txt']:\n s=open(fn).read();x=[0]+[1 if c=='+' else -1 for c in s if c in '+-']\n", "t": 1797188562.8385923}
+{"ev": "end", "id": 3, "cpu_s": 0.023981495, "rc": 0, "killed": null, "wall_s": 0.063, "t": 1797188562.9028454}
+{"ev": "begin", "id": 4, "limit_s": 223.56429661800001, "what": "cp best2.txt solution.txt && python3 - <<'PY'\nfor fn in ['best1.txt','best2.txt']:\n s=open(fn).read();x=[0]+[1 if c=='+' else -1 for c in s if c in '+-'];n=650\n ds=[[] for _ in range(n+1)]\n for i in r", "t": 1797188615.0951514}
+{"ev": "end", "id": 4, "cpu_s": 0.141097405, "rc": 0, "killed": null, "wall_s": 0.184, "t": 1797188615.2798905}
+{"ev": "begin", "id": 5, "limit_s": 223.423199213, "what": "python3 - <<'PY'\np='opt.cpp'\ns=open(p).read()\ns=s.replace('double T0=300,T1=0.3;', 'double T0=argc>5?atof(argv[5]):300,T1=argc>6?atof(argv[6]):0.3;')\ns=s.replace('   double elapsed=chrono::duration<do", "t": 1797188637.485399}
+{"ev": "end", "id": 5, "cpu_s": 11.330676769, "rc": 0, "killed": null, "wall_s": 11.395, "t": 1797188648.8812344}
+{"ev": "begin", "id": 6, "limit_s": 212.092522444, "what": "./opt 20 4 best4.txt '' 100 0.1", "t": 1797188657.4216828}
+{"ev": "end", "id": 6, "cpu_s": 19.964932335, "rc": 0, "killed": null, "wall_s": 20.051, "t": 1797188677.4733217}
+{"ev": "begin", "id": 7, "limit_s": 192.12759010899998, "what": "sed -i 's/if(argc>4)a.load(argv\\[4\\]);else a.init(rng);/if(argc>4 \\&\\& string(argv[4])!=\"-\")a.load(argv[4]);else a.init(rng);/' opt.cpp && g++ -O3 -march=native -std=c++17 opt.cpp -o opt && ./opt 15 5", "t": 1797188698.5386252}
+{"ev": "end", "id": 7, "cpu_s": 16.505335706, "rc": 0, "killed": null, "wall_s": 16.713, "t": 1797188715.2522175}
+{"ev": "begin", "id": 8, "limit_s": 175.622254403, "what": "cp best5.txt solution.txt && ./opt 15 6 best6.txt - 50 0.1", "t": 1797188718.3565989}
+{"ev": "end", "id": 8, "cpu_s": 14.908026761, "rc": 0, "killed": null, "wall_s": 15.067, "t": 1797188733.4251506}
+{"ev": "begin", "id": 9, "limit_s": 160.714227642, "what": "./opt 15 7 best7.txt - 150 0.1", "t": 1797188736.0891144}
+{"ev": "end", "id": 9, "cpu_s": 14.863060399, "rc": 0, "killed": null, "wall_s": 15.056, "t": 1797188751.1454868}
+{"ev": "begin", "id": 10, "limit_s": 145.851167243, "what": "./opt 10 8 best8.txt best5.txt 5 0.05", "t": 1797188758.0860026}
+{"ev": "end", "id": 10, "cpu_s": 9.952227607, "rc": 0, "killed": null, "wall_s": 10.058, "t": 1797188768.1450973}
+{"ev": "begin", "id": 11, "limit_s": 135.898939636, "what": "python3 - <<'PY'\nimport math\ns=open('best5.txt').read();x=[0]+[1 if c=='+' else -1 for c in s if c in '+-'];n=650\nq=[0]+[n//d for d in range(1,n+1)]\nds=[[d for d in range(1,i+1) if i%d==0] for i in ra", "t": 1797188777.6856928}
+{"ev": "end", "id": 11, "cpu_s": 0.161215562, "rc": 0, "killed": null, "wall_s": 0.197, "t": 1797188777.8836887}
+{"ev": "begin", "id": 12, "limit_s": 135.737724074, "what": "python3 - <<'PY'\np='opt.cpp';s=open(p).read()\ns=s.replace('void save(const State &a,string path){', '''static int CC[N+1][N+1];\nvoid initCC(State &a){for(int i=1;i<=N;i++)for(int j=i+1;j<=N;j++){int c", "t": 1797188816.0948536}
+{"ev": "end", "id": 12, "cpu_s": 1.627824459, "rc": 0, "killed": null, "wall_s": 1.702, "t": 1797188817.797947}
+{"ev": "begin", "id": 13, "limit_s": 134.10989961500002, "what": "cp pair5.txt solution.txt; for z in 1 2 6 7; do ./opt 0.01 $z pair$z.txt best$z.txt 1 0.1 > pair$z.log 2>&1; tail -2 pair$z.log; done", "t": 1797188827.990946}
+{"ev": "end", "id": 13, "cpu_s": 0.171299134, "rc": 0, "killed": null, "wall_s": 0.244, "t": 1797188828.2367985}
+{"ev": "begin", "id": 14, "limit_s": 133.938600481, "what": "cp pair1.txt solution.txt; cmp pair1.txt pair2.txt || true; ./opt 0.01 10 pairpair.txt pair1.txt 1 0.1 > pairpair.log 2>&1; tail -3 pairpair.log", "t": 1797188832.1095867}
+{"ev": "end", "id": 14, "cpu_s": 0.036908841, "rc": 0, "killed": null, "wall_s": 0.077, "t": 1797188832.187969}
+{"ev": "begin", "id": 15, "limit_s": 133.90169164000002, "what": "python3 - <<'PY'\np='opt.cpp';s=open(p).read()\nold='''  if(!bi)break;a.flip(bi);if(bj)a.flip(bj);rounds++;cerr<<\"descent \"<<rounds<<\" E \"<<a.E<<\" delta \"<<bd<<\" flip \"<<bi<<\" \"<<bj<<\"\\\\n\";save(a,path);", "t": 1797188868.2439606}
+{"ev": "end", "id": 15, "cpu_s": 1.889067191, "rc": 0, "killed": null, "wall_s": 1.951, "t": 1797188870.1962738}
+{"ev": "begin", "id": 16, "limit_s": 132.01262444900001, "what": "for z in 2 5 6 7; do ./opt 0.001 $z triple$z.txt pair$z.txt 1 0.1 > triple$z.log 2>&1; tail -2 triple$z.log; done", "t": 1797188880.2910185}
+{"ev": "end", "id": 16, "cpu_s": 0.298339733, "rc": 0, "killed": null, "wall_s": 0.358, "t": 1797188880.6509955}
+{"ev": "begin", "id": 17, "limit_s": 131.714284716, "what": "./opt 10 12 anneal12.txt pair1.txt 20 0.1 > anneal12.log 2>&1; tail -15 anneal12.log", "t": 1797188908.5309548}
+{"ev": "end", "id": 17, "cpu_s": 10.014664578, "rc": 0, "killed": null, "wall_s": 10.126, "t": 1797188918.6586096}
+{"ev": "begin", "id": 18, "limit_s": 121.69962013800001, "what": "python3 - <<'PY'\np='opt.cpp';s=open(p).read();old='cerr<<\"iters \"<<iter<<\" current \"<<a.E<<\" best \"<<best.E<<\"\\\\n\";descend(best,out);save(best,out);cout<<best.E<<\"\\\\n\";';new='cerr<<\"iters \"<<iter<<\" c", "t": 1797188945.9355843}
+{"ev": "end", "id": 18, "cpu_s": 11.88585773, "rc": 0, "killed": null, "wall_s": 12.028, "t": 1797188957.964374}
+{"ev": "begin", "id": 19, "limit_s": 109.813762408, "what": "cp anneal13.txt solution.txt && python3 - <<'PY'\nprint(10**9//7535)\nPY", "t": 1797188969.4303534}
+{"ev": "end", "id": 19, "cpu_s": 0.022879033, "rc": 0, "killed": null, "wall_s": 0.069, "t": 1797188969.5012717}
+{"ev": "begin", "id": 20, "limit_s": 109.79088337499999, "what": "./opt 10 14 anneal14.txt anneal13.txt 20 0.1 > anneal14.log 2>&1; tail -20 anneal14.log", "t": 1797188973.8851175}
+{"ev": "end", "id": 20, "cpu_s": 10.109525012, "rc": 0, "killed": null, "wall_s": 10.17, "t": 1797188984.0558298}
+{"ev": "begin", "id": 21, "limit_s": 99.68135836299999, "what": "cp anneal14.txt solution.txt && ./opt 10 15 anneal15.txt anneal14.txt 20 0.1 > anneal15.log 2>&1; tail -20 anneal15.log", "t": 1797188986.6807218}
+{"ev": "end", "id": 21, "cpu_s": 10.119645727, "rc": 0, "killed": null, "wall_s": 10.163, "t": 1797188996.844618}
+{"ev": "begin", "id": 22, "limit_s": 89.56171263599998, "what": "cp anneal15.txt solution.txt; prev=anneal15.txt; for z in 16 17 18; do ./opt 10 $z anneal$z.txt $prev 20 0.1 > anneal$z.log 2>&1; tail -3 anneal$z.log; prev=anneal$z.txt; done; cp $prev solution.txt", "t": 1797189002.1552758}
+{"ev": "end", "id": 22, "cpu_s": 30.172671587, "rc": 0, "killed": null, "wall_s": 30.423, "t": 1797189032.579699}
+{"ev": "begin", "id": 23, "limit_s": 59.389041048999985, "what": "prev=anneal18.txt; for z in 19 20 21 22; do ./opt 10 $z anneal$z.txt $prev 20 0.1 > anneal$z.log 2>&1; tail -3 anneal$z.log; prev=anneal$z.txt; done; cp $prev solution.txt", "t": 1797189035.4848921}
+{"ev": "end", "id": 23, "cpu_s": 40.445517755, "rc": 0, "killed": null, "wall_s": 40.625, "t": 1797189076.1113582}
+{"ev": "begin", "id": 24, "limit_s": 18.943523293999988, "what": "./opt 15 23 anneal23.txt anneal18.txt 20 0.1 > anneal23.log 2>&1; tail -8 anneal23.log; cp anneal23.txt solution.txt", "t": 1797189084.994673}
+{"ev": "end", "id": 24, "cpu_s": 15.054610504, "rc": 0, "killed": null, "wall_s": 15.162, "t": 1797189100.1585603}

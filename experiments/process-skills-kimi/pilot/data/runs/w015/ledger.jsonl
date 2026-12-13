@@ -1,0 +1,42 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "sed -n '1,240p' /work/problem.md && printf '\\n--- verifier ---\\n' && sed -n '1,260p' /work/verify.py && printf '\\n--- solution ---\\n' && cat /work/solution.txt", "t": 1797187699.8951938}
+{"ev": "end", "id": 0, "cpu_s": 0.010652949, "rc": 0, "killed": null, "wall_s": 0.048, "t": 1797187699.944578}
+{"ev": "begin", "id": 1, "limit_s": 239.989347051, "what": "ls -la /work", "t": 1797187699.9449651}
+{"ev": "end", "id": 1, "cpu_s": 0.008068587, "rc": 0, "killed": null, "wall_s": 0.049, "t": 1797187699.9950418}
+{"ev": "begin", "id": 2, "limit_s": 239.981278464, "what": "python3 - <<'PY'\nmods=['numpy','scipy','ortools','pulp','z3','numba']\nfor m in mods:\n try:\n  x=__import__(m); print(m,getattr(x,'__version__','ok'))\n except Exception as e: print(m,'NO')\nPY\nwhich mini", "t": 1797187707.472463}
+{"ev": "end", "id": 2, "cpu_s": 0.12531413, "rc": 0, "killed": null, "wall_s": 0.268, "t": 1797187707.741587}
+{"ev": "begin", "id": 3, "limit_s": 239.855964334, "what": "cat > /work/explore.py <<'PY'\nP=((0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1))\ndef norm(c):\n mx=min(x for x,y in c);my=min(y for x,y in c)\n return tuple(sorted((x-mx,y-my) for x,y in c))\nS=set();c=list(P", "t": 1797187721.2516844}
+{"ev": "end", "id": 3, "cpu_s": 0.037860271, "rc": 0, "killed": null, "wall_s": 0.078, "t": 1797187721.3302705}
+{"ev": "begin", "id": 4, "limit_s": 239.818104063, "what": "cat > /work/milp.py <<'PY'\nimport numpy as np, scipy.sparse as sp, time, sys\nfrom scipy.optimize import milp,LinearConstraint,Bounds\nP=((0,0),(0,1),(0,2),(0,3),(1,1),(2,0),(2,1))\ndef norm(c):\n mx=min(", "t": 1797187757.124148}
+{"ev": "end", "id": 4, "cpu_s": 46.0066132, "rc": 0, "killed": null, "wall_s": 48.676, "t": 1797187805.8016164}
+{"ev": "begin", "id": 5, "limit_s": 193.81149086300002, "what": "cat > /work/strip.cpp <<'CPP'\n#include <bits/stdc++.h>\nusing namespace std;\nstruct Pl {int w; array<uint16_t,4> m; vector<pair<int,int>> cells;};\nint W,H,FULL; vector<Pl> ps; unordered_map<uint64_t,in", "t": 1797187981.6968012}
+{"ev": "end", "id": 5, "cpu_s": 1.948176712, "rc": 0, "killed": null, "wall_s": 2.12, "t": 1797187983.8180113}
+{"ev": "begin", "id": 6, "limit_s": 191.863314151, "what": "timeout 20 /work/strip 47 4 > /work/s4.txt; timeout 20 /work/strip 47 3 > /work/s3.txt; wc -l /work/s4.txt /work/s3.txt", "t": 1797187986.0366414}
+{"ev": "end", "id": 6, "cpu_s": 0.023365441, "rc": 0, "killed": null, "wall_s": 0.064, "t": 1797187986.1026223}
+{"ev": "begin", "id": 7, "limit_s": 191.83994871, "what": "sed -i 's/int best=rec(x,m); \\/\\/ placeholder/int best;/' /work/strip.cpp; g++ -O3 -std=c++17 /work/strip.cpp -o /work/strip; timeout 20 /work/strip 47 4 > /work/s4.txt; timeout 20 /work/strip 47 3 > ", "t": 1797187991.6969085}
+{"ev": "end", "id": 7, "cpu_s": 1.592444711, "rc": 0, "killed": null, "wall_s": 1.644, "t": 1797187993.3418608}
+{"ev": "begin", "id": 8, "limit_s": 190.247503999, "what": "python3 - <<'PY'\np='/work/strip.cpp'\ns=open(p).read();a='return (uint64_t(x)<<60)|(uint64_t(m[3])<<45)|(uint64_t(m[2])<<30)|(uint64_t(m[1])<<15)|m[0];';b='return uint64_t(x)|(uint64_t(m[0])<<6)|(uint6", "t": 1797188011.621916}
+{"ev": "end", "id": 8, "cpu_s": 1.714818505, "rc": 0, "killed": null, "wall_s": 1.764, "t": 1797188013.3867657}
+{"ev": "begin", "id": 9, "limit_s": 188.53268549400002, "what": "python3 - <<'PY'\np='/work/strip.cpp';s=open(p).read();s=s.replace('for(auto [a,b]:p.cells)sol.push_back({});int n=sol.size()-1;','sol.push_back({});int n=sol.size()-1;');open(p,'w').write(s)\nPY\ng++ -O", "t": 1797188036.5193195}
+{"ev": "end", "id": 9, "cpu_s": 6.809018167, "rc": 0, "killed": null, "wall_s": 6.924, "t": 1797188043.4448624}
+{"ev": "begin", "id": 10, "limit_s": 181.72366732700002, "what": "for wh in '7 9' '9 7' '7 10' '10 7' '7 11' '11 7' '7 12' '12 7' '7 13' '13 7' '7 14' '14 7' '7 21' '21 7' '14 9' '9 14' '14 10' '10 14'; do set -- $wh; echo -n \"$1 x $2: \"; timeout 10 /work/strip $1 $", "t": 1797188056.112393}
+{"ev": "end", "id": 10, "cpu_s": 57.804730836, "rc": 124, "killed": null, "wall_s": 58.089, "t": 1797188114.202225}
+{"ev": "begin", "id": 11, "limit_s": 123.91893649100001, "what": "python3 - <<'PY'\nout=[];y=0\nfor h in [8,9,9,9,6,6]:\n for line in open(f'/work/s{h}.txt'):\n  a=list(map(int,line.split()));p=[]\n  for i in range(0,14,2):p += [a[i],a[i+1]+y]\n  out.append(p)\n y+=h\nwith ", "t": 1797188133.232009}
+{"ev": "end", "id": 11, "cpu_s": 0.046694388, "rc": 0, "killed": null, "wall_s": 0.089, "t": 1797188133.32278}
+{"ev": "begin", "id": 12, "limit_s": 123.872242103, "what": "cat > /work/ls.cpp <<'CPP'\n#include <bits/stdc++.h>\nusing namespace std;\nstruct RNG{uint64_t s;RNG(uint64_t x):s(x){} uint64_t next(){uint64_t x=s;x^=x<<7;x^=x>>9;x^=x<<8;return s=x;}int operator()(in", "t": 1797188153.7571075}
+{"ev": "end", "id": 12, "cpu_s": 1.78259611, "rc": 2, "killed": null, "wall_s": 1.836, "t": 1797188155.5944946}
+{"ev": "begin", "id": 13, "limit_s": 122.089645993, "what": "python3 - <<'PY'\np='/work/ls.cpp';s=open(p).read();s=s.replace('owner.assign(2209,-1);selected.assign', 'map<array<int,7>,int> ids;for(int i=0;i<ps.size();i++)ids[ps[i]]=i; owner.assign(2209,-1);selec", "t": 1797188175.6474264}
+{"ev": "end", "id": 13, "cpu_s": 26.761022174, "rc": 0, "killed": null, "wall_s": 26.948, "t": 1797188202.5959358}
+{"ev": "begin", "id": 14, "limit_s": 95.328623819, "what": "python3 /work/verify.py /work/ls_best.txt; cp /work/ls_best.txt /work/solution.txt; sed -i 's/double p2=.0005,p3=.000002;/double p2=0,p3=0;/' /work/ls.cpp; g++ -O3 -std=c++17 /work/ls.cpp -o /work/ls;", "t": 1797188216.177569}
+{"ev": "end", "id": 14, "cpu_s": 26.68960799, "rc": 0, "killed": null, "wall_s": 26.923, "t": 1797188243.1017869}
+{"ev": "begin", "id": 15, "limit_s": 68.63901582900002, "what": "cp /work/ls_best2.txt /work/solution.txt; sed -i 's/double p2=0,p3=0;/double p2=.000001,p3=0;/' /work/ls.cpp; sed -i 's/since>10000000/since>2000000/' /work/ls.cpp; g++ -O3 -std=c++17 /work/ls.cpp -o ", "t": 1797188265.646849}
+{"ev": "end", "id": 15, "cpu_s": 26.723638074, "rc": 0, "killed": null, "wall_s": 26.921, "t": 1797188292.5691352}
+{"ev": "begin", "id": 16, "limit_s": 41.91537775500001, "what": "cat > /work/augment.cpp <<'CPP'\n#include <bits/stdc++.h>\nusing namespace std;vector<array<int,7>>ps;map<array<int,7>,int>ids;vector<int>ownr,sel;\nvoid rem(int j){sel[j]=0;for(int c:ps[j])ownr[c]=-1;}v", "t": 1797188399.501569}
+{"ev": "end", "id": 16, "cpu_s": 1.630625303, "rc": 0, "killed": null, "wall_s": 1.692, "t": 1797188401.1940615}
+{"ev": "begin", "id": 17, "limit_s": 40.28475245200002, "what": "cat > /work/lns.cpp <<'CPP'\n#include <bits/stdc++.h>\nusing namespace std;struct R{uint64_t s;uint64_t n(){s^=s<<7;s^=s>>9;return s^=s<<8;}int operator()(int n){return n()%n;}}rng{123};\nvector<array<in", "t": 1797188493.3050797}
+{"ev": "end", "id": 17, "cpu_s": 1.043582678, "rc": 127, "killed": null, "wall_s": 1.095, "t": 1797188494.4007087}
+{"ev": "begin", "id": 18, "limit_s": 39.241169774000014, "what": "python3 - <<'PY'\np='/work/lns.cpp';s=open(p).read();s=s.replace('int operator()(int n){return n()%n;}','int operator()(int m){return n()%m;}');a=' for(int c:freec)if(ownr[c]==-2){avail++;int n=0;for(i", "t": 1797188515.2326293}
+{"ev": "end", "id": 18, "cpu_s": 19.769967841, "rc": 0, "killed": null, "wall_s": 19.984, "t": 1797188535.2174249}
+{"ev": "begin", "id": 19, "limit_s": 19.471201933000003, "what": "sed -i 's/double p2=.000001,p3=0;/double p2=0,p3=0;/' /work/ls.cpp; g++ -O3 -std=c++17 /work/ls.cpp -o /work/ls; /work/ls 16 987654 /work/solution.txt /work/ls_final.txt", "t": 1797188544.2353725}
+{"ev": "end", "id": 19, "cpu_s": 17.551215885, "rc": 0, "killed": null, "wall_s": 17.681, "t": 1797188561.917047}
+{"ev": "begin", "id": 20, "limit_s": 1.9199860479999984, "what": "cp /work/ls_final.txt /work/solution.txt && python3 /work/verify.py /work/solution.txt && wc -l /work/solution.txt", "t": 1797188574.4711447}
+{"ev": "end", "id": 20, "cpu_s": 0.034823326, "rc": 0, "killed": null, "wall_s": 0.083, "t": 1797188574.5551672}

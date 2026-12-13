@@ -1,0 +1,14 @@
+initial 7467 seed 16
+iters 84672512 current 7543 best 7467
+descent 1 E 7515 delta -28 flip 328 344
+descent 2 E 7495 delta -20 flip 538 542
+descent 3 E 7483 delta -12 flip 41 43
+descent 4 E 7471 delta -12 flip 311 313
+descent 5 E 7463 delta -8 flip 541 551
+descent 6 E 7455 delta -8 flip 554 562
+descent 7 E 7451 delta -4 flip 334 346
+descent 8 E 7447 delta -4 flip 173 179
+descent 9 E 7443 delta -4 flip 521 523
+descent done rounds 9 E 7443
+descent done rounds 0 E 7443
+7443

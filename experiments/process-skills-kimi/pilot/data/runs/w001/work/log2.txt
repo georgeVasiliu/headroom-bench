@@ -1,0 +1,267 @@
+best 19985 run 1 step 0 time 0.00
+run 1 it 0 t 1000.00 e 19985 best 19985
+best 19601 run 1 step 1 time 0.00
+best 17617 run 1 step 2 time 0.00
+best 17305 run 1 step 3 time 0.00
+best 17289 run 1 step 4 time 0.00
+best 16369 run 1 step 6 time 0.00
+best 16057 run 1 step 8 time 0.00
+best 15945 run 1 step 10 time 0.00
+best 15849 run 1 step 11 time 0.00
+best 15673 run 1 step 16 time 0.00
+best 14569 run 1 step 17 time 0.00
+best 14137 run 1 step 19 time 0.00
+best 13625 run 1 step 21 time 0.00
+best 13073 run 1 step 22 time 0.00
+best 12849 run 1 step 23 time 0.00
+best 12761 run 1 step 26 time 0.00
+best 12393 run 1 step 40 time 0.00
+best 12161 run 1 step 74 time 0.00
+best 11473 run 1 step 76 time 0.00
+best 11193 run 1 step 80 time 0.00
+best 11089 run 1 step 84 time 0.00
+best 10993 run 1 step 85 time 0.00
+best 10297 run 1 step 86 time 0.00
+best 10185 run 1 step 112 time 0.00
+best 9977 run 1 step 113 time 0.00
+best 9793 run 1 step 115 time 0.00
+best 9681 run 1 step 186 time 0.00
+best 9633 run 1 step 187 time 0.00
+best 9121 run 1 step 188 time 0.00
+best 8993 run 1 step 707 time 0.00
+best 8721 run 1 step 709 time 0.00
+best 8609 run 1 step 2604 time 0.01
+best 8193 run 1 step 2606 time 0.01
+best 8161 run 1 step 2607 time 0.01
+best 8009 run 1 step 8086 time 0.01
+best 7865 run 1 step 13647 time 0.01
+best 7761 run 1 step 18812 time 0.01
+best 7569 run 1 step 18813 time 0.01
+best 7521 run 1 step 50000 time 0.02
+best 7473 run 1 step 63169 time 0.02
+best 7145 run 1 step 63170 time 0.02
+best 7097 run 1 step 372196 time 0.08
+best 6849 run 1 step 437444 time 0.09
+best 6801 run 1 step 901047 time 0.18
+best 6785 run 1 step 955370 time 0.19
+run 1 it 1000000 t 707.95 e 12441 best 6785
+best 6457 run 1 step 1071067 time 0.21
+best 6393 run 1 step 1906783 time 0.35
+run 1 it 2000000 t 501.19 e 10401 best 6393
+best 6289 run 1 step 2163822 time 0.39
+best 6209 run 1 step 2516554 time 0.45
+best 6177 run 1 step 2516555 time 0.45
+best 6169 run 1 step 2570087 time 0.46
+best 5905 run 1 step 2733168 time 0.50
+run 1 it 3000000 t 354.81 e 7849 best 5905
+best 5817 run 1 step 3408497 time 0.62
+best 5729 run 1 step 3460138 time 0.63
+best 5657 run 1 step 3642028 time 0.66
+best 5641 run 1 step 3762577 time 0.69
+best 5561 run 1 step 3820900 time 0.70
+run 1 it 4000000 t 251.19 e 9217 best 5561
+best 5441 run 1 step 4051586 time 0.74
+best 5265 run 1 step 4083813 time 0.74
+best 5225 run 1 step 4083893 time 0.74
+best 5193 run 1 step 4463252 time 0.81
+best 5177 run 1 step 4501161 time 0.82
+best 5097 run 1 step 4782341 time 0.87
+best 4881 run 1 step 4877941 time 0.88
+run 1 it 5000000 t 177.83 e 7737 best 4881
+best 4737 run 1 step 5318740 time 0.96
+best 4729 run 1 step 5556820 time 1.00
+best 4633 run 1 step 5556823 time 1.00
+best 4625 run 1 step 5794063 time 1.04
+best 4569 run 1 step 5794068 time 1.04
+best 4561 run 1 step 5802494 time 1.04
+best 4425 run 1 step 5845068 time 1.05
+run 1 it 6000000 t 125.89 e 5953 best 4425
+best 4409 run 1 step 6134681 time 1.10
+best 4401 run 1 step 6178486 time 1.11
+best 4361 run 1 step 6369955 time 1.14
+best 4337 run 1 step 6369979 time 1.14
+best 4225 run 1 step 6369991 time 1.14
+best 4201 run 1 step 6597871 time 1.18
+best 4105 run 1 step 6597892 time 1.18
+best 3969 run 1 step 6650883 time 1.19
+run 1 it 7000000 t 89.13 e 5145 best 3969
+best 3913 run 1 step 7124282 time 1.26
+best 3809 run 1 step 7124311 time 1.26
+best 3753 run 1 step 7144345 time 1.27
+best 3737 run 1 step 7326567 time 1.30
+best 3569 run 1 step 7326655 time 1.30
+best 3553 run 1 step 7702723 time 1.36
+best 3521 run 1 step 7708183 time 1.36
+best 3473 run 1 step 7708196 time 1.36
+best 3433 run 1 step 7735468 time 1.37
+run 1 it 8000000 t 63.10 e 4441 best 3433
+best 3417 run 1 step 8062790 time 1.42
+best 3369 run 1 step 8062801 time 1.42
+best 3249 run 1 step 8062810 time 1.42
+best 3217 run 1 step 8097007 time 1.43
+best 3177 run 1 step 8097172 time 1.43
+best 3121 run 1 step 8098110 time 1.43
+best 3089 run 1 step 8098263 time 1.43
+best 3057 run 1 step 8469790 time 1.48
+run 1 it 9000000 t 44.67 e 4089 best 3057
+run 1 it 10000000 t 31.62 e 3257 best 3057
+run 1 it 11000000 t 22.39 e 3121 best 3057
+run 1 it 12000000 t 15.85 e 3121 best 3057
+run 1 it 13000000 t 11.22 e 3137 best 3057
+run 1 it 14000000 t 7.94 e 3121 best 3057
+run 1 it 15000000 t 5.62 e 3121 best 3057
+run 1 it 16000000 t 3.98 e 3121 best 3057
+run 1 it 17000000 t 2.82 e 3121 best 3057
+run 1 it 18000000 t 2.00 e 3121 best 3057
+run 1 it 19000000 t 1.41 e 3121 best 3057
+run 2 it 0 t 1000.00 e 12761 best 3057
+run 2 it 1000000 t 707.95 e 10161 best 3057
+run 2 it 2000000 t 501.19 e 10113 best 3057
+run 2 it 3000000 t 354.81 e 8641 best 3057
+run 2 it 4000000 t 251.19 e 8017 best 3057
+run 2 it 5000000 t 177.83 e 7545 best 3057
+run 2 it 6000000 t 125.89 e 5257 best 3057
+run 2 it 7000000 t 89.13 e 5353 best 3057
+run 2 it 8000000 t 63.10 e 4857 best 3057
+run 2 it 9000000 t 44.67 e 3361 best 3057
+run 2 it 10000000 t 31.62 e 3273 best 3057
+run 2 it 11000000 t 22.39 e 3281 best 3057
+run 2 it 12000000 t 15.85 e 3217 best 3057
+run 2 it 13000000 t 11.22 e 3225 best 3057
+run 2 it 14000000 t 7.94 e 3217 best 3057
+run 2 it 15000000 t 5.62 e 3217 best 3057
+run 2 it 16000000 t 3.98 e 3217 best 3057
+run 2 it 17000000 t 2.82 e 3217 best 3057
+run 2 it 18000000 t 2.00 e 3217 best 3057
+run 2 it 19000000 t 1.41 e 3217 best 3057
+run 3 it 0 t 1000.00 e 13993 best 3057
+run 3 it 1000000 t 707.95 e 15641 best 3057
+run 3 it 2000000 t 501.19 e 10161 best 3057
+run 3 it 3000000 t 354.81 e 7153 best 3057
+run 3 it 4000000 t 251.19 e 8881 best 3057
+run 3 it 5000000 t 177.83 e 7961 best 3057
+run 3 it 6000000 t 125.89 e 5921 best 3057
+run 3 it 7000000 t 89.13 e 5737 best 3057
+run 3 it 8000000 t 63.10 e 4753 best 3057
+run 3 it 9000000 t 44.67 e 3577 best 3057
+run 3 it 10000000 t 31.62 e 3185 best 3057
+run 3 it 11000000 t 22.39 e 3105 best 3057
+run 3 it 12000000 t 15.85 e 3081 best 3057
+run 3 it 13000000 t 11.22 e 3081 best 3057
+run 3 it 14000000 t 7.94 e 3105 best 3057
+run 3 it 15000000 t 5.62 e 3081 best 3057
+run 3 it 16000000 t 3.98 e 3081 best 3057
+run 3 it 17000000 t 2.82 e 3081 best 3057
+run 3 it 18000000 t 2.00 e 3081 best 3057
+run 3 it 19000000 t 1.41 e 3081 best 3057
+run 4 it 0 t 1000.00 e 21321 best 3057
+run 4 it 1000000 t 707.95 e 9409 best 3057
+run 4 it 2000000 t 501.19 e 10065 best 3057
+run 4 it 3000000 t 354.81 e 9281 best 3057
+run 4 it 4000000 t 251.19 e 8297 best 3057
+run 4 it 5000000 t 177.83 e 7849 best 3057
+run 4 it 6000000 t 125.89 e 6041 best 3057
+run 4 it 7000000 t 89.13 e 5825 best 3057
+run 4 it 8000000 t 63.10 e 4633 best 3057
+best 2977 run 4 step 68513134 time 8.19
+run 4 it 9000000 t 44.67 e 3697 best 2977
+run 4 it 10000000 t 31.62 e 3105 best 2977
+run 4 it 11000000 t 22.39 e 3105 best 2977
+run 4 it 12000000 t 15.85 e 3105 best 2977
+run 4 it 13000000 t 11.22 e 3105 best 2977
+run 4 it 14000000 t 7.94 e 3105 best 2977
+run 4 it 15000000 t 5.62 e 3105 best 2977
+run 4 it 16000000 t 3.98 e 3105 best 2977
+run 4 it 17000000 t 2.82 e 3105 best 2977
+run 4 it 18000000 t 2.00 e 3105 best 2977
+run 4 it 19000000 t 1.41 e 3105 best 2977
+run 5 it 0 t 1000.00 e 12681 best 2977
+run 5 it 1000000 t 707.95 e 14593 best 2977
+run 5 it 2000000 t 501.19 e 11225 best 2977
+run 5 it 3000000 t 354.81 e 9441 best 2977
+run 5 it 4000000 t 251.19 e 6913 best 2977
+run 5 it 5000000 t 177.83 e 6865 best 2977
+run 5 it 6000000 t 125.89 e 4817 best 2977
+run 5 it 7000000 t 89.13 e 5697 best 2977
+run 5 it 8000000 t 63.10 e 4625 best 2977
+run 5 it 9000000 t 44.67 e 3609 best 2977
+run 5 it 10000000 t 31.62 e 3065 best 2977
+run 5 it 11000000 t 22.39 e 3065 best 2977
+run 5 it 12000000 t 15.85 e 3065 best 2977
+run 5 it 13000000 t 11.22 e 3049 best 2977
+run 5 it 14000000 t 7.94 e 3065 best 2977
+run 5 it 15000000 t 5.62 e 3065 best 2977
+run 5 it 16000000 t 3.98 e 3065 best 2977
+run 5 it 17000000 t 2.82 e 3065 best 2977
+run 5 it 18000000 t 2.00 e 3065 best 2977
+run 5 it 19000000 t 1.41 e 3065 best 2977
+run 6 it 0 t 1000.00 e 16121 best 2977
+run 6 it 1000000 t 707.95 e 11441 best 2977
+run 6 it 2000000 t 501.19 e 10849 best 2977
+run 6 it 3000000 t 354.81 e 8753 best 2977
+run 6 it 4000000 t 251.19 e 8065 best 2977
+run 6 it 5000000 t 177.83 e 6457 best 2977
+run 6 it 6000000 t 125.89 e 5897 best 2977
+run 6 it 7000000 t 89.13 e 5649 best 2977
+run 6 it 8000000 t 63.10 e 3889 best 2977
+run 6 it 9000000 t 44.67 e 3817 best 2977
+run 6 it 10000000 t 31.62 e 3185 best 2977
+run 6 it 11000000 t 22.39 e 3185 best 2977
+run 6 it 12000000 t 15.85 e 3185 best 2977
+run 6 it 13000000 t 11.22 e 3185 best 2977
+run 6 it 14000000 t 7.94 e 3185 best 2977
+run 6 it 15000000 t 5.62 e 3185 best 2977
+run 6 it 16000000 t 3.98 e 3185 best 2977
+run 6 it 17000000 t 2.82 e 3185 best 2977
+run 6 it 18000000 t 2.00 e 3185 best 2977
+run 6 it 19000000 t 1.41 e 3185 best 2977
+run 7 it 0 t 1000.00 e 14809 best 2977
+run 7 it 1000000 t 707.95 e 9745 best 2977
+run 7 it 2000000 t 501.19 e 9953 best 2977
+run 7 it 3000000 t 354.81 e 10945 best 2977
+run 7 it 4000000 t 251.19 e 7833 best 2977
+run 7 it 5000000 t 177.83 e 8137 best 2977
+run 7 it 6000000 t 125.89 e 5537 best 2977
+run 7 it 7000000 t 89.13 e 5521 best 2977
+run 7 it 8000000 t 63.10 e 4377 best 2977
+run 7 it 9000000 t 44.67 e 3217 best 2977
+run 7 it 10000000 t 31.62 e 3233 best 2977
+run 7 it 11000000 t 22.39 e 3233 best 2977
+run 7 it 12000000 t 15.85 e 3209 best 2977
+run 7 it 13000000 t 11.22 e 3209 best 2977
+run 7 it 14000000 t 7.94 e 3209 best 2977
+run 7 it 15000000 t 5.62 e 3209 best 2977
+run 7 it 16000000 t 3.98 e 3209 best 2977
+run 7 it 17000000 t 2.82 e 3209 best 2977
+run 7 it 18000000 t 2.00 e 3209 best 2977
+run 7 it 19000000 t 1.41 e 3209 best 2977
+run 8 it 0 t 1000.00 e 15697 best 2977
+run 8 it 1000000 t 707.95 e 10129 best 2977
+run 8 it 2000000 t 501.19 e 8417 best 2977
+run 8 it 3000000 t 354.81 e 9985 best 2977
+run 8 it 4000000 t 251.19 e 8161 best 2977
+run 8 it 5000000 t 177.83 e 8345 best 2977
+run 8 it 6000000 t 125.89 e 6097 best 2977
+run 8 it 7000000 t 89.13 e 5433 best 2977
+run 8 it 8000000 t 63.10 e 3905 best 2977
+run 8 it 9000000 t 44.67 e 3945 best 2977
+run 8 it 10000000 t 31.62 e 3137 best 2977
+run 8 it 11000000 t 22.39 e 3065 best 2977
+run 8 it 12000000 t 15.85 e 3065 best 2977
+run 8 it 13000000 t 11.22 e 3065 best 2977
+run 8 it 14000000 t 7.94 e 3065 best 2977
+run 8 it 15000000 t 5.62 e 3065 best 2977
+run 8 it 16000000 t 3.98 e 3065 best 2977
+run 8 it 17000000 t 2.82 e 3065 best 2977
+run 8 it 18000000 t 2.00 e 3065 best 2977
+run 8 it 19000000 t 1.41 e 3065 best 2977
+run 9 it 0 t 1000.00 e 13209 best 2977
+run 9 it 1000000 t 707.95 e 10385 best 2977
+run 9 it 2000000 t 501.19 e 11937 best 2977
+run 9 it 3000000 t 354.81 e 10217 best 2977
+run 9 it 4000000 t 251.19 e 7441 best 2977
+run 9 it 5000000 t 177.83 e 7281 best 2977
+run 9 it 6000000 t 125.89 e 5801 best 2977
+run 9 it 7000000 t 89.13 e 5121 best 2977
+run 9 it 8000000 t 63.10 e 3801 best 2977
+DONE steps 168192000 runs 9 best 2977

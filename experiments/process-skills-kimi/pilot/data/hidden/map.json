@@ -1,0 +1,147 @@
+{
+ "map": {
+  "w001": {
+   "arm": "P",
+   "block": "acorr/0",
+   "rep": 0,
+   "task": "acorr"
+  },
+  "w002": {
+   "arm": "P",
+   "block": "polypack/3",
+   "rep": 3,
+   "task": "polypack"
+  },
+  "w003": {
+   "arm": "P",
+   "block": "acorr/1",
+   "rep": 1,
+   "task": "acorr"
+  },
+  "w004": {
+   "arm": "P",
+   "block": "intercal/1",
+   "rep": 1,
+   "task": "intercal"
+  },
+  "w005": {
+   "arm": "P",
+   "block": "snake/1",
+   "rep": 1,
+   "task": "snake"
+  },
+  "w006": {
+   "arm": "P",
+   "block": "apdisc/2",
+   "rep": 2,
+   "task": "apdisc"
+  },
+  "w007": {
+   "arm": "P",
+   "block": "intercal/3",
+   "rep": 3,
+   "task": "intercal"
+  },
+  "w008": {
+   "arm": "P",
+   "block": "snake/2",
+   "rep": 2,
+   "task": "snake"
+  },
+  "w009": {
+   "arm": "P",
+   "block": "apdisc/1",
+   "rep": 1,
+   "task": "apdisc"
+  },
+  "w010": {
+   "arm": "P",
+   "block": "apdisc/3",
+   "rep": 3,
+   "task": "apdisc"
+  },
+  "w011": {
+   "arm": "P",
+   "block": "apdisc/0",
+   "rep": 0,
+   "task": "apdisc"
+  },
+  "w012": {
+   "arm": "P",
+   "block": "snake/3",
+   "rep": 3,
+   "task": "snake"
+  },
+  "w013": {
+   "arm": "P",
+   "block": "polypack/0",
+   "rep": 0,
+   "task": "polypack"
+  },
+  "w014": {
+   "arm": "P",
+   "block": "acorr/2",
+   "rep": 2,
+   "task": "acorr"
+  },
+  "w015": {
+   "arm": "P",
+   "block": "polypack/1",
+   "rep": 1,
+   "task": "polypack"
+  },
+  "w016": {
+   "arm": "P",
+   "block": "polypack/2",
+   "rep": 2,
+   "task": "polypack"
+  },
+  "w017": {
+   "arm": "P",
+   "block": "snake/0",
+   "rep": 0,
+   "task": "snake"
+  },
+  "w018": {
+   "arm": "P",
+   "block": "intercal/0",
+   "rep": 0,
+   "task": "intercal"
+  },
+  "w019": {
+   "arm": "P",
+   "block": "acorr/3",
+   "rep": 3,
+   "task": "acorr"
+  },
+  "w020": {
+   "arm": "P",
+   "block": "intercal/2",
+   "rep": 2,
+   "task": "intercal"
+  }
+ },
+ "order": [
+  "w020",
+  "w006",
+  "w015",
+  "w018",
+  "w008",
+  "w011",
+  "w014",
+  "w019",
+  "w009",
+  "w001",
+  "w003",
+  "w016",
+  "w010",
+  "w013",
+  "w005",
+  "w002",
+  "w017",
+  "w012",
+  "w007",
+  "w004"
+ ],
+ "spec_sha256": "eb39b1f952454f3e81507ef16b24c03098db23f30faf54a63dd60f03abc9ccbe"
+}

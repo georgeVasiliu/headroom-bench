@@ -1,0 +1,37 @@
+initial 9675 seed 9
+iters 131072 current 9675 best 9675
+descent 1 E 9411 delta -264 flip 94 118
+descent 2 E 9251 delta -160 flip 39 51
+descent 3 E 9091 delta -160 flip 358 382
+descent 4 E 8987 delta -104 flip 302 334
+descent 5 E 8923 delta -64 flip 73 83
+descent 6 E 8859 delta -64 flip 397 421
+descent 7 E 8799 delta -60 flip 251 277
+descent 8 E 8751 delta -48 flip 24 48
+descent 9 E 8639 delta -112 flip 7 49
+descent 10 E 8603 delta -36 flip 87 93
+descent 11 E 8515 delta -88 flip 373 377
+descent 12 E 8467 delta -48 flip 523 527
+descent 13 E 8431 delta -36 flip 439 449
+descent 14 E 8403 delta -28 flip 43 47
+descent 15 E 8347 delta -56 flip 301 329
+descent 16 E 8307 delta -40 flip 303 309
+descent 17 E 8279 delta -28 flip 475 485
+descent 18 E 8251 delta -28 flip 361 367
+descent 19 E 8231 delta -20 flip 383 389
+descent 20 E 8215 delta -16 flip 295 305
+descent 21 E 8191 delta -24 flip 413 427
+descent 22 E 8175 delta -16 flip 514 538
+descent 23 E 8163 delta -12 flip 233 239
+descent 24 E 8151 delta -12 flip 353 359
+descent 25 E 8139 delta -12 flip 394 398
+descent 26 E 8111 delta -28 flip 197 199
+descent 27 E 8099 delta -12 flip 419 421
+descent 28 E 8095 delta -4 flip 347 349
+descent 29 E 8091 delta -4 flip 368 376
+descent 30 E 7991 delta -100 flip 1 23
+descent 31 E 7979 delta -12 flip 611 613
+descent 32 E 7975 delta -4 flip 643 644
+descent 33 E 7967 delta -8 flip 581 583
+descent done rounds 33 E 7967
+7967

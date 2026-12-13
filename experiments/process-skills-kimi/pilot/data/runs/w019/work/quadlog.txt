@@ -1,0 +1,3 @@
+loaded 2761
+round 0 tested 40432700 bestdelta 0 move -1 -1 -1 -1 E 2761 elapsed 3.72
+DONE 2761

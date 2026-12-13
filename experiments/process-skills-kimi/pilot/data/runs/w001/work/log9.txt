@@ -1,0 +1,12 @@
+restart run 1 localbest 3033 best 2617 iter 104113 time 2.14
+restart run 2 localbest 2937 best 2617 iter 255026 time 5.26
+restart run 3 localbest 2985 best 2617 iter 321058 time 6.62
+restart run 4 localbest 2953 best 2617 iter 378038 time 7.80
+restart run 5 localbest 2809 best 2617 iter 436826 time 9.04
+restart run 6 localbest 2937 best 2617 iter 541856 time 11.19
+restart run 7 localbest 2937 best 2617 iter 606914 time 12.55
+restart run 8 localbest 3097 best 2617 iter 659506 time 13.65
+restart run 9 localbest 3065 best 2617 iter 723976 time 14.98
+restart run 10 localbest 2889 best 2617 iter 797245 time 16.66
+restart run 11 localbest 3033 best 2617 iter 849838 time 18.00
+DONE runs 11 iter 849838 best 2617

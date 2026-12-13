@@ -1,0 +1,36 @@
+{
+ "arms": {
+  "P": {}
+ },
+ "cpu_s": 240,
+ "max_turns": 60,
+ "model": {
+  "base_url": "https://openrouter.ai/api/v1",
+  "extra_body": {
+   "provider": {
+    "allow_fallbacks": true,
+    "order": [
+     "DeepInfra"
+    ],
+    "quantizations": [
+     "bf16",
+     "fp8"
+    ]
+   }
+  },
+  "model": "moonshotai/kimi-k3.1-pro"
+ },
+ "phase": "pilot-kimi",
+ "reps": 4,
+ "seed": 20261213,
+ "skills": {},
+ "tasks": [
+  "acorr",
+  "apdisc",
+  "intercal",
+  "polypack",
+  "snake"
+ ],
+ "tasks_dir": "tasks",
+ "tokens": 100000
+}

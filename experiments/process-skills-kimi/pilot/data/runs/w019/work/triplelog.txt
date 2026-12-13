@@ -1,0 +1,3 @@
+loaded 2761
+round 0 tested 924176 bestdelta 0 triple -1 -1 -1 E 2761 elapsed 0.08
+DONE 2761

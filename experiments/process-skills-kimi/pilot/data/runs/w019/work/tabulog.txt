@@ -1,0 +1,45 @@
+loaded 2937
+run 1 it 100000 runbest 3041 global 2937 elapsed 0.8
+run 2 it 100000 runbest 3153 global 2937 elapsed 1.3
+run 3 it 100000 runbest 3113 global 2937 elapsed 1.6
+run 4 it 100000 runbest 3033 global 2937 elapsed 2.4
+run 5 it 100000 runbest 2977 global 2937 elapsed 2.8
+run 6 it 100000 runbest 3001 global 2937 elapsed 3.2
+run 7 it 100000 runbest 3105 global 2937 elapsed 3.6
+run 8 it 100000 runbest 3033 global 2937 elapsed 4.2
+run 9 it 100000 runbest 2993 global 2937 elapsed 4.6
+run 10 it 100000 runbest 3121 global 2937 elapsed 5.2
+BEST 2881 t 2308.21
+run 11 it 100000 runbest 2881 global 2881 elapsed 5.5
+run 12 it 100000 runbest 3201 global 2881 elapsed 5.8
+run 13 it 100000 runbest 3073 global 2881 elapsed 6.1
+run 14 it 100000 runbest 3113 global 2881 elapsed 6.5
+run 15 it 100000 runbest 2945 global 2881 elapsed 7.2
+run 16 it 100000 runbest 3057 global 2881 elapsed 7.8
+BEST 2833 t 2311.07
+run 17 it 100000 runbest 2833 global 2833 elapsed 8.4
+run 18 it 100000 runbest 3041 global 2833 elapsed 8.8
+run 19 it 100000 runbest 3065 global 2833 elapsed 9.3
+run 20 it 100000 runbest 3049 global 2833 elapsed 9.8
+run 21 it 100000 runbest 3097 global 2833 elapsed 10.2
+run 22 it 100000 runbest 3049 global 2833 elapsed 10.5
+run 23 it 100000 runbest 3121 global 2833 elapsed 10.9
+run 24 it 100000 runbest 3033 global 2833 elapsed 11.8
+run 25 it 100000 runbest 3033 global 2833 elapsed 12.2
+run 26 it 100000 runbest 3169 global 2833 elapsed 12.5
+run 27 it 100000 runbest 3025 global 2833 elapsed 12.9
+run 28 it 100000 runbest 3065 global 2833 elapsed 13.6
+run 29 it 100000 runbest 3041 global 2833 elapsed 14.0
+run 30 it 100000 runbest 3057 global 2833 elapsed 14.3
+run 31 it 100000 runbest 3089 global 2833 elapsed 14.7
+run 32 it 100000 runbest 3097 global 2833 elapsed 15.3
+run 33 it 100000 runbest 3081 global 2833 elapsed 15.9
+run 34 it 100000 runbest 3081 global 2833 elapsed 16.4
+run 35 it 100000 runbest 2889 global 2833 elapsed 16.7
+run 36 it 100000 runbest 2961 global 2833 elapsed 17.5
+run 37 it 100000 runbest 3193 global 2833 elapsed 17.9
+run 38 it 100000 runbest 3065 global 2833 elapsed 18.8
+run 39 it 100000 runbest 3049 global 2833 elapsed 19.2
+run 40 it 100000 runbest 2969 global 2833 elapsed 19.6
+run 41 it 100000 runbest 3041 global 2833 elapsed 20.0
+DONE best 2833 runs 41 iters 1504881

@@ -1,0 +1,52 @@
+best 12401 run 1 iter 1 time 0.00
+best 11217 run 1 iter 2 time 0.00
+best 10361 run 1 iter 3 time 0.00
+best 9537 run 1 iter 4 time 0.00
+best 8753 run 1 iter 5 time 0.00
+best 8105 run 1 iter 6 time 0.00
+best 7489 run 1 iter 7 time 0.00
+best 7025 run 1 iter 8 time 0.00
+best 6633 run 1 iter 9 time 0.00
+best 6289 run 1 iter 10 time 0.00
+best 6001 run 1 iter 11 time 0.00
+best 5769 run 1 iter 12 time 0.00
+best 5641 run 1 iter 13 time 0.00
+best 5313 run 1 iter 14 time 0.00
+best 5057 run 1 iter 15 time 0.00
+best 5001 run 1 iter 16 time 0.00
+best 4825 run 1 iter 17 time 0.00
+best 4737 run 1 iter 18 time 0.00
+best 4569 run 1 iter 19 time 0.00
+best 4409 run 1 iter 20 time 0.00
+best 4329 run 1 iter 21 time 0.00
+best 4113 run 1 iter 22 time 0.00
+best 3985 run 1 iter 23 time 0.01
+best 3937 run 1 iter 24 time 0.01
+best 3881 run 1 iter 25 time 0.01
+best 3761 run 1 iter 30 time 0.01
+best 3649 run 1 iter 31 time 0.01
+best 3633 run 1 iter 32 time 0.01
+best 3617 run 1 iter 131 time 0.01
+best 3577 run 1 iter 132 time 0.01
+best 3521 run 1 iter 204 time 0.01
+best 3513 run 1 iter 206 time 0.01
+best 3465 run 1 iter 207 time 0.01
+best 3417 run 1 iter 209 time 0.01
+best 3409 run 1 iter 210 time 0.01
+best 3193 run 1 iter 552 time 0.02
+best 3177 run 1 iter 6138 time 0.12
+best 2993 run 1 iter 6155 time 0.12
+restart run 1 localbest 2993 best 2993 iter 56155 time 0.80
+best 2961 run 2 iter 124464 time 1.69
+restart run 2 localbest 2961 best 2961 iter 174464 time 2.44
+restart run 3 localbest 2993 best 2961 iter 267119 time 3.63
+restart run 4 localbest 3225 best 2961 iter 327363 time 4.41
+restart run 5 localbest 3121 best 2961 iter 406670 time 5.48
+restart run 6 localbest 3121 best 2961 iter 533596 time 7.17
+restart run 7 localbest 3081 best 2961 iter 620543 time 8.29
+restart run 8 localbest 3057 best 2961 iter 704918 time 9.67
+restart run 9 localbest 3065 best 2961 iter 782057 time 10.88
+restart run 10 localbest 3009 best 2961 iter 888840 time 12.95
+restart run 11 localbest 3017 best 2961 iter 948661 time 13.92
+restart run 12 localbest 3041 best 2961 iter 1032703 time 15.00
+DONE runs 12 iter 1032703 best 2961

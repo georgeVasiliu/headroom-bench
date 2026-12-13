@@ -1,0 +1,32 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "cat problem.md; printf '\\n--- VERIFY ---\\n'; sed -n '1,260p' verify.py; printf '\\n--- SOLUTION ---\\n'; cat solution.txt; printf '\\n--- FILES ---\\n'; ls -la", "t": 1797188595.9117723}
+{"ev": "end", "id": 0, "cpu_s": 0.014956249, "rc": 0, "killed": null, "wall_s": 0.056, "t": 1797188595.9693308}
+{"ev": "begin", "id": 1, "limit_s": 239.985043751, "what": "sed -i '/tabu\\[p\\]=0;/d' search.c && gcc -O3 -march=native -ffast-math -o search search.c -lm && ./search 18 1 candidate_sa.txt sa", "t": 1797188829.870522}
+{"ev": "end", "id": 1, "cpu_s": 18.113496287, "rc": 0, "killed": null, "wall_s": 18.243, "t": 1797188848.114464}
+{"ev": "begin", "id": 2, "limit_s": 221.871547464, "what": "./search 20 2 candidate_tabu.txt tabu 20", "t": 1797188851.393533}
+{"ev": "end", "id": 2, "cpu_s": 19.924724388, "rc": 0, "killed": null, "wall_s": 20.05, "t": 1797188871.4445846}
+{"ev": "begin", "id": 3, "limit_s": 201.946823076, "what": "grep -n . search.c | sed -n '70,135p'; python3 - <<'PY'\ns=open('candidate_sa.txt').read().strip();open('solution.txt','w').write(s+'\\n')\nPY\n./search 0.2 3 candidate_t0.txt tabu 0", "t": 1797188910.245472}
+{"ev": "end", "id": 3, "cpu_s": 0.223033548, "rc": 0, "killed": null, "wall_s": 0.269, "t": 1797188910.5156941}
+{"ev": "begin", "id": 4, "limit_s": 201.723789528, "what": "python3 - <<'PY'\np='search.c'\ns=open(p).read().replace('      tabu[bp]=z+tenure', '      flip(&a,bp,bd); tabu[bp]=z+tenure')\nopen(p,'w').write(s)\nPY\ngcc -O3 -march=native -ffast-math -o search search.", "t": 1797188915.4866087}
+{"ev": "end", "id": 4, "cpu_s": 20.093807622, "rc": 0, "killed": null, "wall_s": 20.273, "t": 1797188935.762927}
+{"ev": "begin", "id": 5, "limit_s": 181.629981906, "what": "./search 20 4 candidate_ils.txt ils", "t": 1797188938.7326849}
+{"ev": "end", "id": 5, "cpu_s": 19.808319007, "rc": 0, "killed": null, "wall_s": 20.048, "t": 1797188958.7813919}
+{"ev": "begin", "id": 6, "limit_s": 161.821662899, "what": "cp candidate_tabu.txt solution.txt\npython3 - <<'PY'\np='search.c';s=open(p).read()\npos=s.index('static void run_tabu')\nfn=r'''static void run_salong(double T0,double T1){\n  State a; long long it=0; ran", "t": 1797188975.8946586}
+{"ev": "end", "id": 6, "cpu_s": 25.122373195, "rc": 0, "killed": null, "wall_s": 25.271, "t": 1797189001.166629}
+{"ev": "begin", "id": 7, "limit_s": 136.699289704, "what": "python3 - <<'PY'\nimport random\nfor n in [5,7,177]:\n s=[random.choice([-1,1]) for _ in range(n)]\n c=(n-1)//2\n for d in range(1,c+1):s[c+d]=(-1)**d*s[c-d]\n print(n,[sum(s[i]*s[i+k] for i in range(n-k)) ", "t": 1797189026.9921563}
+{"ev": "end", "id": 7, "cpu_s": 0.021641746, "rc": 0, "killed": null, "wall_s": 0.059, "t": 1797189027.0522678}
+{"ev": "begin", "id": 8, "limit_s": 136.677647958, "what": "python3 - <<'PY'\np='search.c';s=open(p).read();pos=s.index('static void run_tabu')\nfn=r'''typedef struct {int n,p[2];} Group;\nstatic Group gr[90];\nstatic void init_groups(){\n  for(int l=0;l<=88;l++){i", "t": 1797189122.9023583}
+{"ev": "end", "id": 8, "cpu_s": 30.212579272, "rc": 0, "killed": null, "wall_s": 30.407, "t": 1797189153.3106012}
+{"ev": "begin", "id": 9, "limit_s": 106.465068686, "what": "cp candidate_skew.txt solution.txt\npython3 - <<'PY'\np='search.c';s=open(p).read();pos=s.index('static void run_tabu')\nfn=r'''static int load_state(State *a,const char *path){\n  FILE *f=fopen(path,\"r\")", "t": 1797189285.0195558}
+{"ev": "end", "id": 9, "cpu_s": 20.479421125, "rc": 0, "killed": null, "wall_s": 20.599, "t": 1797189305.620159}
+{"ev": "begin", "id": 10, "limit_s": 85.98564756100001, "what": "cp candidate_skew.txt solution.txt\npython3 - <<'PY'\np='search.c';s=open(p).read();pos=s.index('static void run_ils()')\nfn=r'''static void run_fulltabu(const char *init,int tenure){\n  State a;int tabu[", "t": 1797189325.226436}
+{"ev": "end", "id": 10, "cpu_s": 20.626267354, "rc": 0, "killed": null, "wall_s": 20.795, "t": 1797189346.0219302}
+{"ev": "begin", "id": 11, "limit_s": 65.35938020700002, "what": "python3 - <<'PY'\nimport random\nfor n in [6,8,10]:\n m=n//2;s=[random.choice([-1,1]) for _ in range(m)]\n for i in range(m):s.append((-1)**i*s[m-1-i])\n print(n,s,[sum(s[i]*s[i+k] for i in range(n-k)) for", "t": 1797189367.0312538}
+{"ev": "end", "id": 11, "cpu_s": 0.027734106, "rc": 0, "killed": null, "wall_s": 0.069, "t": 1797189367.1020935}
+{"ev": "begin", "id": 12, "limit_s": 65.33164610100002, "what": "python3 - <<'PY'\np='search.c';s=open(p).read();pos=s.index('static void run_ils()')\nfn=r'''static Group allg[268];\nstatic void run_combotabu(const char *init,int tenure){\n  State a;int tabu[268];long ", "t": 1797189410.9319997}
+{"ev": "end", "id": 12, "cpu_s": 30.922783845, "rc": 0, "killed": null, "wall_s": 31.098, "t": 1797189442.0315273}
+{"ev": "begin", "id": 13, "limit_s": 34.40886225600002, "what": "./search 29 11 candidate_skew.txt skewtabu candidate_skew.txt 10", "t": 1797189448.8782847}
+{"ev": "end", "id": 13, "cpu_s": 28.845045149, "rc": 0, "killed": null, "wall_s": 29.049, "t": 1797189477.92904}
+{"ev": "begin", "id": 14, "limit_s": 5.563817107000034, "what": "cp candidate_skew.txt solution.txt && python3 verify.py solution.txt", "t": 1797189482.5913754}
+{"ev": "end", "id": 14, "cpu_s": 0.031162608, "rc": 0, "killed": null, "wall_s": 0.085, "t": 1797189482.6778166}
+{"ev": "begin", "id": 15, "limit_s": 5.532654499000046, "what": "./search 4.8 12 candidate_skew.txt skewils candidate_skew.txt; cp candidate_skew.txt solution.txt; python3 verify.py solution.txt", "t": 1797189491.177923}
+{"ev": "end", "id": 15, "cpu_s": 4.80584515, "rc": 0, "killed": null, "wall_s": 4.88, "t": 1797189496.0593426}

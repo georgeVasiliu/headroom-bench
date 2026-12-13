@@ -1,0 +1,46 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "sed -n '1,240p' /work/problem.md; printf '\\n--- VERIFIER ---\\n'; sed -n '1,280p' /work/verify.py; printf '\\n--- SOLUTION ---\\n'; sed -n '1,240p' /work/solution.txt", "t": 1797189155.6755712}
+{"ev": "end", "id": 0, "cpu_s": 0.011727625, "rc": 0, "killed": null, "wall_s": 0.061, "t": 1797189155.7377825}
+{"ev": "begin", "id": 1, "limit_s": 239.988272375, "what": "cat > /work/test.cpp <<'EOF'\n#include <bits/stdc++.h>\nusing namespace std;\nlong long energy(const vector<int>&x){long long E=0; for(int d=1;d<=650;d++){int s=0;for(int i=d;i<=650;i+=d){s+=x[i];E+=s*s;", "t": 1797189165.50853}
+{"ev": "end", "id": 1, "cpu_s": 1.033714225, "rc": 0, "killed": null, "wall_s": 1.09, "t": 1797189166.5997274}
+{"ev": "begin", "id": 2, "limit_s": 238.95455815, "what": "cat > /work/opt.cpp <<'EOF'\n#include <bits/stdc++.h>\nusing namespace std;\nconst int N=650;\nstatic int A[N][N];\nstatic int x[N], h[N], bestx[N];\nlong long C;\nlong long energy(const int *xx){long long e", "t": 1797189303.9426615}
+{"ev": "end", "id": 2, "cpu_s": 21.035316423, "rc": 0, "killed": null, "wall_s": 21.183, "t": 1797189325.1260493}
+{"ev": "begin", "id": 3, "limit_s": 217.91924172699999, "what": "python3 - <<'PY'\ns=open('/work/solution.txt').read().strip();x=[1 if c=='+' else -1 for c in s]\nprint(len(s), ''.join(s[:200]))\nprint('sum',sum(x),'transitions',sum(a!=b for a,b in zip(x,x[1:])))\nprin", "t": 1797189365.2568545}
+{"ev": "end", "id": 3, "cpu_s": 0.02497389, "rc": 0, "killed": null, "wall_s": 0.066, "t": 1797189365.3231003}
+{"ev": "begin", "id": 4, "limit_s": 217.894267837, "what": "python3 - <<'PY'\nN=650\ndivs=[[] for _ in range(N+1)]\nfor i in range(1,N+1):\n for d in range(1,i+1):\n  if i%d==0:divs[i].append(d)\ndef en(x):\n E=0\n for d in range(1,N+1):\n  s=0\n  for i in range(d,N+1,d", "t": 1797189381.6533732}
+{"ev": "end", "id": 4, "cpu_s": 0.033174289, "rc": 0, "killed": null, "wall_s": 0.085, "t": 1797189381.7408512}
+{"ev": "begin", "id": 5, "limit_s": 217.86109354799999, "what": "cat > /work/gen.cpp <<'EOF'\n#include <bits/stdc++.h>\nusing namespace std; const int N=650;\nvector<int> dv[N+1];\nint gen(const vector<int>& tie, vector<int>&out, double perturb=0, mt19937 *rng=nullptr)", "t": 1797189422.8005557}
+{"ev": "end", "id": 5, "cpu_s": 16.261664849, "rc": 0, "killed": null, "wall_s": 16.354, "t": 1797189439.1556}
+{"ev": "begin", "id": 6, "limit_s": 201.599428699, "what": "cp /work/genbest.txt /work/solution.txt; python3 /work/verify.py /work/solution.txt; cat /work/genbest.txt", "t": 1797189444.8633769}
+{"ev": "end", "id": 6, "cpu_s": 0.028524318, "rc": 0, "killed": null, "wall_s": 0.063, "t": 1797189444.927004}
+{"ev": "begin", "id": 7, "limit_s": 201.570904381, "what": "cat > /work/local.cpp <<'EOF'\n#include <bits/stdc++.h>\nusing namespace std;const int N=650;static int A[N][N],x[N],h[N],bestx[N];long long energy(const int*xx){long long e=0;for(int d=1;d<=N;d++){int ", "t": 1797189535.7668965}
+{"ev": "end", "id": 7, "cpu_s": 1.128013076, "rc": 0, "killed": null, "wall_s": 1.179, "t": 1797189536.9466336}
+{"ev": "begin", "id": 8, "limit_s": 200.442891305, "what": "python3 - <<'PY'\nN=650\nlb=sum(((N//d)+1)//2 for d in range(1,N+1))\nprint('LB independent',lb,'score max',10**9//lb)\ns=open('/work/solution.txt').read().strip();x=[1 if c=='+' else -1 for c in s]\nvals=", "t": 1797189546.01089}
+{"ev": "end", "id": 8, "cpu_s": 0.021677219, "rc": 0, "killed": null, "wall_s": 0.062, "t": 1797189546.0758638}
+{"ev": "begin", "id": 9, "limit_s": 200.421214086, "what": "cat > /work/policy.cpp <<'EOF'\n#include <bits/stdc++.h>\nusing namespace std;const int N=650;vector<int>dv[N+1];int S[N+1],xx[N];int gen(const int*t,bool savex=false){memset(S,0,sizeof(S));int E=0;for(", "t": 1797189574.9808986}
+{"ev": "end", "id": 9, "cpu_s": 26.090825301, "rc": 0, "killed": null, "wall_s": 26.349, "t": 1797189601.3305044}
+{"ev": "begin", "id": 10, "limit_s": 174.330388785, "what": "cp /work/policybest.txt /work/solution.txt && /work/local /work/solution.txt /work/solution.txt", "t": 1797189626.1763122}
+{"ev": "end", "id": 10, "cpu_s": 0.016664602, "rc": 0, "killed": null, "wall_s": 0.06, "t": 1797189626.2372487}
+{"ev": "begin", "id": 11, "limit_s": 174.31372418299998, "what": "cat > /work/sa.cpp <<'EOF'\n#include <bits/stdc++.h>\nusing namespace std;const int N=650;static int A[N][N],x[N],h[N],bestx[N];long long energy(const int*xx){long long e=0;for(int d=1;d<=N;d++){int s=0", "t": 1797189640.8845975}
+{"ev": "end", "id": 11, "cpu_s": 31.405239846, "rc": 0, "killed": null, "wall_s": 31.591, "t": 1797189672.476655}
+{"ev": "begin", "id": 12, "limit_s": 142.908484337, "what": "python3 - <<'PY'\np='/work/policy.cpp'\ns=open(p).read()\ns=s.replace('int mask=9622;for(int i=0;i<N;i++)t[i]=(mask>>(i%15)&1)?1:-1;int e=gen(t),best=e;', 'int mask=9622;for(int i=0;i<N;i++)t[i]=(mask>>(", "t": 1797189706.5527825}
+{"ev": "end", "id": 12, "cpu_s": 31.204054681, "rc": 0, "killed": null, "wall_s": 31.446, "t": 1797189738.000439}
+{"ev": "begin", "id": 13, "limit_s": 111.704429656, "what": "/work/local /work/policybest.txt /work/locpol.txt >/dev/null 2>&1; python3 /work/verify.py /work/locpol.txt; cp /work/locpol.txt /work/solution.txt", "t": 1797189754.5940752}
+{"ev": "end", "id": 13, "cpu_s": 0.03670192, "rc": 0, "killed": null, "wall_s": 0.078, "t": 1797189754.6737342}
+{"ev": "begin", "id": 14, "limit_s": 111.66772773599999, "what": "python3 - <<'PY'\ns=open('/work/gen.cpp').read()\ns=s.replace('for(int k=1;k<=16;k++)','for(int k=17;k<=20;k++)')\ns=s.replace('save(bx,\"/work/genbest.txt\")','save(bx,\"/work/genbest2.txt\")')\ns=s.replace(", "t": 1797189783.432429}
+{"ev": "end", "id": 14, "cpu_s": 29.262062558, "rc": 0, "killed": null, "wall_s": 29.39, "t": 1797189812.8232288}
+{"ev": "begin", "id": 15, "limit_s": 82.40566517799999, "what": "sed 's#ff(\"/work/policybest.txt\")#ff(\"/work/genbest2.txt\")#' /work/policy2.cpp > /work/policy3.cpp; g++ -O3 -march=native -ffast-math /work/policy3.cpp -o /work/policy3 && /work/policy3 25 11 2>/work/", "t": 1797189826.6068904}
+{"ev": "end", "id": 15, "cpu_s": 26.347675308, "rc": 0, "killed": null, "wall_s": 26.556, "t": 1797189853.1651266}
+{"ev": "begin", "id": 16, "limit_s": 56.05798987, "what": "cp /work/locpol3.txt /work/solution.txt; python3 /work/verify.py /work/solution.txt; python3 - <<'PY'\ns=open('/work/solution.txt').read().strip();x=[1 if c=='+' else -1 for c in s];E=0\nfor d in range(", "t": 1797189862.3600912}
+{"ev": "end", "id": 16, "cpu_s": 0.049272743, "rc": 0, "killed": null, "wall_s": 0.092, "t": 1797189862.4527047}
+{"ev": "begin", "id": 17, "limit_s": 56.00871712700001, "what": "/work/policy2 22 17 2>/work/policy4.log; tail -35 /work/policy4.log; /work/local /work/policybest.txt /work/locpol4.txt >/dev/null 2>&1; python3 /work/verify.py /work/locpol4.txt", "t": 1797189876.267973}
+{"ev": "end", "id": 17, "cpu_s": 21.945458241, "rc": 0, "killed": null, "wall_s": 22.083, "t": 1797189898.3518121}
+{"ev": "begin", "id": 18, "limit_s": 34.063258886, "what": "sed 's/double T=8.0;/double T=25.0;/' /work/policy2.cpp > /work/policy5.cpp; g++ -O3 -march=native -ffast-math /work/policy5.cpp -o /work/policy5 && /work/policy5 25 23 2>/work/policy5.log; tail -35 /", "t": 1797189926.6973763}
+{"ev": "end", "id": 18, "cpu_s": 26.20019068, "rc": 0, "killed": null, "wall_s": 26.426, "t": 1797189953.1238713}
+{"ev": "begin", "id": 19, "limit_s": 7.863068206000008, "what": "python3 - <<'PY'\ns=open('/work/local.cpp').read()\nold='if(pi<0){cerr<<\"pair local at \"<<e<<\" rounds \"<<rounds<<\"\\\\n\";break;}flip(pi,e);flip(pj,e);'\nnew='''if(pi<0){int ti=-1,tj=-1,tk=-1;long long td=0", "t": 1797189987.0866287}
+{"ev": "end", "id": 19, "cpu_s": 1.287352655, "rc": 0, "killed": null, "wall_s": 1.338, "t": 1797189988.4260223}
+{"ev": "begin", "id": 20, "limit_s": 6.575715551000002, "what": "python3 - <<'PY'\ns=open('/work/triple.cpp').read()\nold='if(ti<0){cerr<<\"triple local at \"<<e<<\"\\\\n\";break;}flip(ti,e);'\nnew='''if(ti<0){vector<int> id(N);iota(id.begin(),id.end(),0);sort(id.begin(),id", "t": 1797190030.0369158}
+{"ev": "end", "id": 20, "cpu_s": 2.065551834, "rc": 0, "killed": null, "wall_s": 2.12, "t": 1797190032.1575189}
+{"ev": "begin", "id": 21, "limit_s": 4.510163717000012, "what": "cp /work/quadbest.txt /work/solution.txt; sed 's/id.resize(180)/id.resize(240)/' /work/quad.cpp > /work/quad2.cpp; g++ -O3 -march=native /work/quad2.cpp -o /work/quad2 && /work/quad2 /work/solution.tx", "t": 1797190048.007117}
+{"ev": "end", "id": 21, "cpu_s": 1.903155628, "rc": 0, "killed": null, "wall_s": 2.006, "t": 1797190050.015459}
+{"ev": "begin", "id": 22, "limit_s": 2.6070080890000042, "what": "sed 's/id.resize(180)/id.resize(320)/' /work/quad.cpp > /work/quad3.cpp; g++ -O3 -march=native /work/quad3.cpp -o /work/quad3 && /work/quad3 /work/solution.txt /work/solution.txt 2>/work/quad3.log; ta", "t": 1797190059.14371}
+{"ev": "end", "id": 22, "cpu_s": 2.614538464, "rc": -9, "killed": "cpu", "wall_s": 2.688, "t": 1797190061.8327684}

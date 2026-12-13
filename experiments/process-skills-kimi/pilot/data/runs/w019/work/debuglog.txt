@@ -1,0 +1,2 @@
+BEST 16865 time 2186.24
+MISMATCH p 20 d -352 old 13761 tracked 13409 real 13441 mv 0

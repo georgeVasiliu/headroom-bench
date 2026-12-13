@@ -1,0 +1,11 @@
+#include <bits/stdc++.h>
+using namespace std;const int N=20,M=5,K=4;using Sq=array<array<unsigned char,N>,N>;struct P{int a,b,c;};
+uint64_t rs=88172645463325252ULL;inline uint32_t rnd(){rs^=rs<<7;rs^=rs>>9;return rs;}
+Sq build(const array<P,16>&p){Sq L;for(int u=0;u<K;u++)for(int k=0;k<M;k++)for(int v=0;v<K;v++)for(int l=0;l<M;l++){auto q=p[u*K+v];L[u*M+k][v*M+l]=M*(u^v)+(q.a*k+q.b*l+q.c)%M;}return L;}
+int score(const Sq&L){int z=0,pos[N],p[N];for(int r=0;r<N;r++)for(int s=r+1;s<N;s++){for(int c=0;c<N;c++)pos[L[s][c]]=c;for(int c=0;c<N;c++)p[c]=pos[L[r][c]];for(int c=0;c<N;c++)if(p[c]>c&&p[p[c]]==c)z++;}return z;}
+void save(const Sq&L,string p){ofstream f(p);for(int r=0;r<N;r++){for(int c=0;c<N;c++)f<<(int)L[r][c]<<(c==N-1?'\n':' ');}}
+int main(int argc,char**argv){array<P,16>p;{ifstream f("/work/affine_pars.txt");for(auto&q:p)f>>q.a>>q.b>>q.c;}rs^=argc>2?strtoull(argv[2],0,10):1;long long its=argc>1?atoll(argv[1]):1000000;Sq L=build(p),bestL=L;auto bestp=p;int cur=score(L),best=cur;cerr<<"start "<<cur<<"\n";int bd=-999,bi=0,bt=0,bv=0;
+for(int i=0;i<16;i++)for(int t=0;t<3;t++){int lim=t<2?4:5;for(int v=0;v<lim;v++){int old=t==0?p[i].a:t==1?p[i].b:p[i].c;if(v+1==old)continue;if(t==0)p[i].a=v+1;else if(t==1)p[i].b=v+1;else p[i].c=v;int ns=score(build(p));if(ns-cur>bd){bd=ns-cur;bi=i;bt=t;bv=v;}if(t==0)p[i].a=old;else if(t==1)p[i].b=old;else p[i].c=old;}}
+cerr<<"best neighbor delta "<<bd<<" block "<<bi<<" type "<<bt<<" val "<<bv<<"\n";
+long long acc=0;for(long long it=1;it<=its;it++){int phase=(it-1)%200000;if(phase==0&&it>1){p=bestp;cur=best;}double T=20.0*pow(.02/20.0,phase/200000.0);int i=rnd()%16,t=rnd()%3,v=t==0?1+rnd()%4:t==1?1+rnd()%4:rnd()%5;int old=t==0?p[i].a:t==1?p[i].b:p[i].c;if(old==v)continue;if(t==0)p[i].a=v;else if(t==1)p[i].b=v;else p[i].c=v;Sq NL=build(p);int ns=score(NL),de=ns-cur;if(de>=0||(double)rnd()/4294967296.0<exp(de/T)){L=NL;cur=ns;acc++;}else{if(t==0)p[i].a=old;else if(t==1)p[i].b=old;else p[i].c=old;}if(cur>best){best=cur;bestL=L;bestp=p;save(L,"/work/affine_best.txt");cerr<<"BEST "<<best<<" it "<<it<<"\n";}if(it%200000==0)cerr<<"it "<<it<<" cur "<<cur<<" best "<<best<<" acc "<<acc<<"\n";}
+save(bestL,"/work/affine_best.txt");cerr<<"done "<<best<<" acc "<<acc<<"\n";}

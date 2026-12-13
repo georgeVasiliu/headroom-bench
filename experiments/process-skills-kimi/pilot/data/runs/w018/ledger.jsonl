@@ -1,0 +1,38 @@
+{"ev": "begin", "id": 0, "limit_s": 240.0, "what": "sed -n '1,240p' /work/problem.md; printf '\\n--- verify ---\\n'; sed -n '1,260p' /work/verify.py; printf '\\n--- solution ---\\n'; cat /work/solution.txt; printf '\\n--- files ---\\n'; ls -la /work", "t": 1797187698.920989}
+{"ev": "end", "id": 0, "cpu_s": 0.012735109, "rc": 0, "killed": null, "wall_s": 0.054, "t": 1797187698.9759963}
+{"ev": "begin", "id": 1, "limit_s": 239.987264891, "what": "cat > /work/enum5.cpp <<'EOF'\n#include <bits/stdc++.h>\nusing namespace std; int n=5,a[5][5],cnt=0,best=-1,besta[5][5]; long long nodes=0;\nint score(){int z=0;for(int r=0;r<n;r++)for(int s=r+1;s<n;s++)", "t": 1797187749.2403417}
+{"ev": "end", "id": 1, "cpu_s": 1.219820482, "rc": 0, "killed": null, "wall_s": 1.272, "t": 1797187750.5127568}
+{"ev": "begin", "id": 2, "limit_s": 238.767444409, "what": "python3 - <<'PY'\np='/work/enum5.cpp'\ns=open(p).read();s=s.replace('int r=p/n,c=p%n;if(c==0){if(a[r][0]!=r)return;}if(r==0&&a[0][c]!=c)return;','int r=p/n,c=p%n;if(c==0 || r==0){dfs(p+1);return;}')\nope", "t": 1797187772.5118048}
+{"ev": "end", "id": 2, "cpu_s": 1.290700098, "rc": 0, "killed": null, "wall_s": 1.349, "t": 1797187773.8617268}
+{"ev": "begin", "id": 3, "limit_s": 237.476744311, "what": "cat > /work/make.py <<'PY'\nA=[[i^j for j in range(4)] for i in range(4)]\nB=[[0,1,2,3,4],[1,0,3,4,2],[2,3,4,0,1],[3,4,1,2,0],[4,2,0,1,3]]\nL=[]\nfor ra in range(4):\n for rb in range(5):\n  row=[]\n  for ca", "t": 1797187781.5124185}
+{"ev": "end", "id": 3, "cpu_s": 0.041873418, "rc": 0, "killed": null, "wall_s": 0.091, "t": 1797187781.604764}
+{"ev": "begin", "id": 4, "limit_s": 237.434870893, "what": "python3 - <<'PY'\ndef score(L):\n n=len(L);return sum(L[r][c]==L[s][d] and L[r][d]==L[s][c] for r in range(n) for s in range(r+1,n) for c in range(n) for d in range(c+1,n))\nA=[[i^j for j in range(4)] fo", "t": 1797187834.011259}
+{"ev": "end", "id": 4, "cpu_s": 0.028664356, "rc": 0, "killed": null, "wall_s": 0.068, "t": 1797187834.0802455}
+{"ev": "begin", "id": 5, "limit_s": 237.406206537, "what": "python3 - <<'PY'\nB=[[0,1,2,3,4],[1,0,3,4,2],[2,3,4,0,1],[3,4,1,2,0],[4,2,0,1,3]]\nfor r in range(5):\n for s in range(r+1,5):\n  z=[(c,d) for c in range(5) for d in range(c+1,5) if B[r][c]==B[s][d] and B", "t": 1797187908.563884}
+{"ev": "end", "id": 5, "cpu_s": 0.02118193, "rc": 0, "killed": null, "wall_s": 0.063, "t": 1797187908.6279037}
+{"ev": "begin", "id": 6, "limit_s": 237.385024607, "what": "cat > /work/search.cpp <<'EOF'\n#include <bits/stdc++.h>\nusing namespace std;\nconst int N=20;\nint a[N][N],pos[N][N],bestA[N][N];\nint totalScore=0,bestScore=-1; mt19937 rng(1234567);\nint pairScore(int r", "t": 1797188017.5780025}
+{"ev": "end", "id": 6, "cpu_s": 21.182718838, "rc": 0, "killed": null, "wall_s": 21.392, "t": 1797188038.97162}
+{"ev": "begin", "id": 7, "limit_s": 216.202305769, "what": "python3 /work/verify.py /work/candidate.txt && cp /work/candidate.txt /work/solution.txt && python3 /work/verify.py /work/solution.txt", "t": 1797188042.5776877}
+{"ev": "end", "id": 7, "cpu_s": 0.051198009, "rc": 0, "killed": null, "wall_s": 0.092, "t": 1797188042.6714127}
+{"ev": "begin", "id": 8, "limit_s": 216.15110776, "what": "head -3 /work/candidate.txt", "t": 1797188042.671773}
+{"ev": "end", "id": 8, "cpu_s": 0.007815308, "rc": 0, "killed": null, "wall_s": 0.049, "t": 1797188042.722066}
+{"ev": "begin", "id": 9, "limit_s": 216.143292452, "what": "/work/search 40 2", "t": 1797188059.8391328}
+{"ev": "end", "id": 9, "cpu_s": 39.839298576, "rc": 0, "killed": null, "wall_s": 40.044, "t": 1797188099.8841627}
+{"ev": "begin", "id": 10, "limit_s": 176.303993876, "what": "python3 - <<'PY'\nL=[list(map(int,x.split())) for x in open('/work/solution.txt')]\nfrom collections import Counter\nn=20\nS={}\nfor r in range(n):\n for s in range(r+1,n):\n  z=0\n  for c in range(n):\n   x,y", "t": 1797188114.2637012}
+{"ev": "end", "id": 10, "cpu_s": 0.032647381, "rc": 0, "killed": null, "wall_s": 0.07, "t": 1797188114.3350523}
+{"ev": "begin", "id": 11, "limit_s": 176.271346495, "what": "python3 - <<'PY'\np='/work/search.cpp';s=open(p).read()\ns=s.replace('double secs=argc>1?atof(argv[1]):20; unsigned seed=argc>2?atoi(argv[2]):1234567;rng.seed(seed);','double secs=argc>1?atof(argv[1]):2", "t": 1797188158.452596}
+{"ev": "end", "id": 11, "cpu_s": 31.183569792, "rc": 0, "killed": null, "wall_s": 31.433, "t": 1797188189.886601}
+{"ev": "begin", "id": 12, "limit_s": 145.087776703, "what": "python3 - <<'PY'\nL=[list(map(int,x.split())) for x in open('/work/solution.txt')];n=20\nS={}\nfor r in range(n):\n for s in range(r+1,n):\n  S[r,s]=sum(L[r][c]==L[s][d] and L[r][d]==L[s][c] for c in range", "t": 1797188198.2556834}
+{"ev": "end", "id": 12, "cpu_s": 0.024633528, "rc": 0, "killed": null, "wall_s": 0.067, "t": 1797188198.3234246}
+{"ev": "begin", "id": 13, "limit_s": 145.063143175, "what": "cp /work/solution.txt /work/best916.txt; /work/search 35 4 2.0 1500000", "t": 1797188216.8235333}
+{"ev": "end", "id": 13, "cpu_s": 34.80360297, "rc": 0, "killed": null, "wall_s": 35.058, "t": 1797188251.882388}
+{"ev": "begin", "id": 14, "limit_s": 110.25954020500001, "what": "cat > /work/search2.cpp <<'EOF'\n#include <bits/stdc++.h>\nusing namespace std; const int N=20;\nint a[2][N][N],p[2][N][N],bestA[N][N],totalScore,bestScore; mt19937 rng(1);\nint pairScore(int o,int r,int ", "t": 1797188277.6096091}
+{"ev": "end", "id": 14, "cpu_s": 26.288042657, "rc": 0, "killed": null, "wall_s": 26.393, "t": 1797188304.0038948}
+{"ev": "begin", "id": 15, "limit_s": 83.971497548, "what": "/work/search2 30 6 3.0 1500000", "t": 1797188372.0519066}
+{"ev": "end", "id": 15, "cpu_s": 29.855507464, "rc": 0, "killed": null, "wall_s": 30.053, "t": 1797188402.1055088}
+{"ev": "begin", "id": 16, "limit_s": 54.115990084, "what": "python3 - <<'PY'\nwith open('/work/solution.txt','w') as f:\n for r in range(20):f.write(' '.join(str((r+c)%20) for c in range(20))+'\\n')\nPY\n/work/search 25 7 5.0 500000\npython3 /work/verify.py /work/ca", "t": 1797188409.236354}
+{"ev": "end", "id": 16, "cpu_s": 24.76289576, "rc": 0, "killed": null, "wall_s": 25.093, "t": 1797188434.3309107}
+{"ev": "begin", "id": 17, "limit_s": 29.35309432400001, "what": "cp /work/best916.txt /work/solution.txt; python3 /work/verify.py /work/solution.txt", "t": 1797188445.904268}
+{"ev": "end", "id": 17, "cpu_s": 0.030575323, "rc": 0, "killed": null, "wall_s": 0.072, "t": 1797188445.977406}
+{"ev": "begin", "id": 18, "limit_s": 29.322519001000018, "what": "/work/search2 20 8 4.0 2000000", "t": 1797188454.9120893}
+{"ev": "end", "id": 18, "cpu_s": 19.856450597, "rc": 0, "killed": null, "wall_s": 20.042, "t": 1797188474.956039}
